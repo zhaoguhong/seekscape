@@ -1,0 +1,34 @@
+.sources-dialog { width: 560px; padding: 24px; overscroll-behavior: contain; }
+.sources-dialog .dialog-heading { position: sticky; top: -24px; z-index: 1; gap: 12px; margin: -24px -24px 20px; padding: 20px 24px 16px; border-bottom: 1px solid #e4e9dc; background: var(--paper, #fafbf6); }
+.sources-dialog .dialog-symbol { flex-shrink: 0; }
+.sources-dialog .sources-heading-copy { flex: 1; min-width: 0; }
+.sources-dialog .sources-heading-copy .eyebrow { display: block; font-size: 10px; letter-spacing: .5px; }
+.sources-dialog .sources-heading-copy h2 { font-size: 23px; margin: 5px 0 0; line-height: 1.35; }
+.sources-dialog .sources-heading-copy h2:focus { outline: none; }
+.sources-dialog .dialog-heading .icon-button { flex-shrink: 0; min-width: 44px; min-height: 44px; }
+.sources-dialog .source-facts div { align-items: flex-start; gap: 18px; }
+.sources-dialog .source-facts dd { text-align: right; overflow-wrap: anywhere; }
+.sources-dialog .sources-section { margin-top: 20px; }
+.sources-dialog .sources-section h3 { color: #405e43; font-size: 14px; font-weight: 650; margin: 0; }
+.sources-dialog .source-links { gap: 0; margin: 9px 0 0; }
+.sources-dialog .source-links a { gap: 14px; min-height: 48px; padding: 12px 0; font-size: 13px; line-height: 1.55; }
+.sources-dialog .source-links a > span { min-width: 0; overflow-wrap: anywhere; }
+.sources-dialog .source-links a > svg { flex-shrink: 0; }
+.sources-dialog .source-count { display: block; margin-top: 4px; font-size: 11px; line-height: 1.6; color: #63745d; }
+.sources-dialog .sources-foldout { border: 1px solid #dce5d5; border-radius: 10px; padding: 0 14px; }
+.sources-dialog .sources-foldout > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; color: #405e43; font-size: 14px; font-weight: 600; list-style: none; cursor: pointer; }
+.sources-dialog .sources-foldout > summary::-webkit-details-marker { display: none; }
+.sources-dialog .sources-foldout[open] > summary svg { transform: rotate(180deg); }
+.sources-dialog .sources-foldout .source-links { margin: 0 0 6px; }
+.sources-dialog .sources-foldout .source-links a:last-child { border-bottom: 0; }
+.sources-dialog .sources-attribution-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; color: #476a43; font-size: 12px; }
+.sources-dialog .sources-license-links { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-bottom: 12px; }
+.sources-dialog .sources-license-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 12px; color: #476a43; text-decoration: underline; text-underline-offset: 3px; }
+.sources-dialog :is(a, button, summary):focus-visible { outline: 3px solid #91b9a4; outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 540px) {
+  .sources-dialog { padding: 20px; max-height: calc(100dvh - 32px); }
+  .sources-dialog .dialog-heading { top: -20px; margin: -20px -20px 16px; padding: 16px; gap: 10px; }
+  .sources-dialog .dialog-symbol { width: 36px; height: 36px; }
+  .sources-dialog .sources-heading-copy h2 { font-size: 20px; }
+  .sources-dialog .sources-heading-copy .eyebrow { letter-spacing: 0; font-size: 9px; }
+}

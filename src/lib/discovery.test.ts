@@ -1,0 +1,126 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { assembleCatalog } from './datasets.ts'
+import { REGIONS, getRegion } from './regions.ts'
+import { isTravelPlace, matchesExactPlaceName, readDiscoveryMode, visibleInDiscovery } from './discovery.ts'
+import { matchesSearch, sortSearchResults } from './scenic.ts'
+import type { ScenicArea } from './scenic.ts'
+const read = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}.json`, import.meta.url), 'utf8'))
+const places = assembleCatalog({base:read('scenic-areas'),extra:read('open-places'),enrichments:read('enrichments'),metadata:read('metadata')},{index:read('osm-index'),additional:read('additional-places'),ratedOsm:read('rated-osm-places'),grades:read('grade-enrichments'),voyage:read('wikivoyage-places'),voyagePatches:read('additional-enrichments')})
+const example = places.find(p => p.name_zh === '白沙岭' && p.province_zh === '浙江省')!
+
+test('default visitor coverage retains every region and every recorded scenic grade', () => {
+  const travel = places.filter(isTravelPlace)
+  assert.ok(travel.length > 10000 && travel.length < places.length / 2)
+  for (const region of REGIONS) assert.ok(travel.some(p => getRegion(p.province_zh)?.id === region.id), region.id)
+  for (const p of places.filter(p => p.grade)) assert.ok(isTravelPlace(p), p.slug)
+  for (const name of ['九溪烟树', '北高峰', '宝石山', '南高峰', '灵隐寺', '西湖风景名胜区']) assert.ok(travel.some(p => p.name_zh === name && p.province_zh === '浙江省'), name)
+})
+
+test('geographic features and ordinary trail segments do not imply visitor appeal', () => {
+  assert.ok(example)
+  assert.equal(isTravelPlace(example), false)
+  for (const p of places.filter(p => p.source_id === 'geonames' && !p.grade && !p.has_guide && !p.guide_links)) assert.equal(isTravelPlace(p), false, p.slug)
+  for (const name of ['十里琅珰', '九溪十八涧']) assert.ok(places.some(p => p.name_zh === name && p.scope === 'trail' && !isTravelPlace(p)))
+  const sourceOnly = { ...example, guide_links: { zh: { url: 'https://www.openstreetmap.org/node/1', language: 'zh', provider: 'OSM', kind: 'sourceInfo' } } } as ScenicArea
+  assert.equal(isTravelPlace(sourceOnly), false)
+  assert.equal(isTravelPlace({ ...sourceOnly, has_guide: true }), true)
+})
+
+test('exact names and favorites remain discoverable without flooding city searches', () => {
+  assert.equal(visibleInDiscovery(example, 'travel', '杭州'), false)
+  assert.equal(visibleInDiscovery(example, 'travel', example.name_zh), true)
+  assert.equal(visibleInDiscovery(example, 'travel', example.pinyin), true)
+  assert.equal(visibleInDiscovery(example, 'travel', '', true), true)
+  assert.ok(places.every(p => visibleInDiscovery(p, 'all')))
+  assert.equal(readDiscoveryMode(null), 'travel')
+  assert.equal(readDiscoveryMode('invalid'), 'travel')
+  assert.equal(readDiscoveryMode('all'), 'all')
+})
+
+test('qualified exact searches reveal small places while keeping general city searches focused', () => {
+  for (const query of ['杭州 白沙岭', '杭州市白沙岭', '浙江杭州白沙岭', '白沙岭 杭州', 'Hangzhou Bai Sha Ling']) {
+    assert.ok(matchesSearch(example, query), query)
+    assert.ok(matchesExactPlaceName(example, query), query)
+    assert.ok(visibleInDiscovery(example, 'travel', query), query)
+  }
+  for (const query of ['杭州', '杭州市', '杭州 白沙', '北京白沙岭', '白沙岭 北京']) assert.equal(visibleInDiscovery(example, 'travel', query), false, query)
+})
+
+test('bundled catalog returns the Hangzhou West Lake destination first for joined queries', () => {
+  for (const query of ['杭州西湖', '杭州市西湖', '杭州 西湖']) {
+    const found = places.filter(place => matchesSearch(place, query) && visibleInDiscovery(place, 'travel', query))
+    assert.equal(sortSearchResults(found, query)[0]?.slug, 'west-lake', query)
+  }
+})
+
+test('commercial gallery category alone is not treated as a visitor venue', () => {
+  const base = { ...example, source_id: 'overture', subtype: 'gallery', name_zh: '苹果才艺工作室', name_en: 'Apple Art Studio' }
+  assert.equal(isTravelPlace(base), false)
+  assert.equal(isTravelPlace({ ...base, name_zh: '浙江美术馆' }), true)
+  assert.equal(isTravelPlace({ ...base, grade: '3A' }), true)
+})
+
+test('country-scale name groups keep totals and favorites while reducing label density', async () => {
+  const { makeNameGroups, inBounds } = await import('./scenic.ts')
+  const travel = places.filter(isTravelPlace)
+  const bounds: [number, number, number, number] = [73, 18, 135, 54]
+  const groups = makeNameGroups(travel, new Set(), 'zh', 3, undefined, bounds, false)
+  assert.ok(groups.features.length < 60)
+  assert.equal(groups.features.reduce((n, f) => n + Number(f.properties!.count), 0), travel.filter(p => inBounds(p, bounds)).length)
+  const favorite = travel.find(p => p.slug === 'west-lake')!
+  const preserved = makeNameGroups(travel, new Set([favorite.slug]), 'en', 3, undefined, bounds, false)
+  assert.ok(preserved.features.some(f => f.properties!.slug === favorite.slug && f.properties!.count === 1 && f.properties!.favorite))
+  for (const f of groups.features) {
+    const b = JSON.parse(f.properties!.bounds)
+    const [lng, lat] = f.geometry.coordinates
+    assert.ok(lng >= b[0] && lng <= b[2] && lat >= b[1] && lat <= b[3])
+  }
+})
+
+test('West Lake discovery distinguishes outings, interests, and verified landmarks while retaining raw points', async () => {
+  const { nearbyPlaces } = await import('./scenic.ts')
+  const { recommendNearby, siteHighlights } = await import('./nearby-discovery.ts')
+  const westLake = places.find(place => place.slug === 'west-lake')!
+  const center = { latitude: westLake.latitude, longitude: westLake.longitude }
+  const around = nearbyPlaces(center, places, Infinity)
+  const picks = recommendNearby(around)
+  assert.equal(picks.length, 5)
+  assert.equal(picks[0].slug, 'west-lake')
+  assert.ok(picks.some(place => place.name_zh === '浙江美术馆'))
+  assert.equal(picks.filter(place => place.name_zh === '中国丝绸博物馆').length, 1)
+  assert.ok(around.filter(place => place.name_zh === '中国丝绸博物馆').length > 1)
+  assert.ok(recommendNearby(around, 'museum').every(place => place.categories?.includes('museum')))
+  assert.ok(recommendNearby(around, 'walk').some(place => place.name_zh === '苏堤春晓'))
+  const highlights = siteHighlights(westLake, around)
+  assert.equal(highlights.filter(place => place.name_zh === '三潭印月').length, 1)
+  assert.ok(highlights.some(place => place.name_zh === '西泠印社'))
+  const other = recommendNearby(around, undefined, westLake)
+  assert.ok(other.every(place => !highlights.some(child => child.slug === place.slug) && place.name_zh !== '西湖'))
+  assert.deepEqual(recommendNearby([]), [])
+})
+
+test('nearby discovery outside the pilot uses catalog evidence and does not fill a sparse area with trail segments', async () => {
+  const { recommendNearby } = await import('./nearby-discovery.ts')
+  const base = { ...example, slug: 'local-museum', name_zh: '地方博物馆', categories: ['museum'] as ScenicArea['categories'], source_id: 'openstreetmap', subtype: 'museum', distance_km: 2 }
+  const park = { ...base, slug: 'local-park', scope: 'site' as const, categories: ['park'] as ScenicArea['categories'], subtype: 'park', name_zh: '城市公园' }
+  const trail = { ...park, slug: 'segment', name_zh: '步道分段', scope: 'trail' as const, trail_kind: 'segment' as const }
+  const around = [trail, park, base]
+  assert.equal(recommendNearby(around).length, 2)
+  assert.deepEqual(recommendNearby(around, 'museum').map(p => p.slug), [base.slug])
+  assert.deepEqual(recommendNearby(around, 'walk').map(p => p.slug), [park.slug])
+  assert.deepEqual(recommendNearby(around, 'heritage'), [])
+})
+
+test('Potala Palace recommends distinct outings and retains the original nearby records', async () => {
+  const { nearbyPlaces } = await import('./scenic.ts')
+  const { recommendNearby } = await import('./nearby-discovery.ts')
+  const palace = places.find(place => place.slug === 'potala-palace')!
+  const records = nearbyPlaces(palace, places, Infinity)
+  const picks = recommendNearby(records, undefined, palace)
+  assert.equal(picks.length, 5)
+  assert.ok(picks.some(place => place.name_zh === '大昭寺'))
+  assert.ok(!picks.some(place => ['Jokhang Monastery', '布达拉宫'].includes(place.name_zh)))
+  assert.ok(records.some(place => place.slug === 'osm-w226201282'))
+})

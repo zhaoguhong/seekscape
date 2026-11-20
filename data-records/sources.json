@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "notes": "Source configuration; actual files, timestamps, hashes and current counts are in inventory.json. Legacy missing request parameters and fetch times remain explicitly unknown.",
+  "sources": [
+    {
+      "id": "theme-editorial",
+      "name": "寻境主题编选与参考资料",
+      "url": "scripts/data/theme-guide.json",
+      "downloadUrls": [],
+      "referenceUrls": [
+        "https://content.macaotourism.gov.mo/uploads/mgto_brochures/b526a854a7a0151c21c2cf64cb04b662d445e1c6.pdf",
+        "https://culture.tainan.gov.tw/table/index?Parser=4%2C7%2C363%2C50%2C%2C%2C%2C%2C%2C%2C3",
+        "https://dag.nanjing.gov.cn/gzdt/202303/t20230324_3871620.html",
+        "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510758.html",
+        "https://dfz.jl.gov.cn/fzdt/201702/t20170209_5222674.html",
+        "https://dfzb.suzhou.gov.cn/dfzb/gzdt/202001/6ba95d8a67964759b487e9a2011dfa50.shtml",
+        "https://dgepb.dg.gov.cn/ztlm/hjjyjdzt/content/post_474532.html",
+        "https://english.scio.gov.cn/m/featured/chinakeywords/2024-08/30/content_117397257.htm",
+        "https://jdz.gov.cn/zjcd/mljdz/sj/t933002.shtml",
+        "https://jw.beijing.gov.cn/language/ywsh/201612/t20161219_1056554.html",
+        "https://lhsr.sh.gov.cn/jnylwh/20221019/1c7a868327484638b45840204aeb62fa.html",
+        "https://mzzjt.fj.gov.cn/ztbd/fjlt/fjzs/201809/t20180904_4469136.htm",
+        "https://nydi.gov.cn/sitesources/nysjwjw/page_pc/xcjd/wh/articlef829bff4683f41b4823aad7b07e07380.html",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34900",
+        "https://sti.xizang.gov.cn/xxgk/fdzdgk/zsdw/201604/t20160418_107182.html",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+        "https://whc.unesco.org/en/list/1001/",
+        "https://whc.unesco.org/en/list/1002/",
+        "https://whc.unesco.org/en/list/1004/",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://whc.unesco.org/en/list/1113/",
+        "https://whc.unesco.org/en/list/1248/",
+        "https://whc.unesco.org/en/list/1305/",
+        "https://whc.unesco.org/en/list/1335/",
+        "https://whc.unesco.org/en/list/1442/",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://whc.unesco.org/en/list/1561/",
+        "https://whc.unesco.org/en/list/1714/",
+        "https://whc.unesco.org/en/list/439/",
+        "https://whc.unesco.org/en/list/704/",
+        "https://whc.unesco.org/en/list/707/",
+        "https://whc.unesco.org/en/list/779/",
+        "https://whc.unesco.org/en/statesparties/cn/",
+        "https://whc.unesco.org/zh/list/707",
+        "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html",
+        "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202606/t20260612_545231.html",
+        "https://wwj.beijing.gov.cn/bjww/362771/362772/545802/index.html",
+        "https://wwj.chengde.gov.cn/art/2018/11/8/art_962_47081.html",
+        "https://www.beijing.gov.cn/zhengce/mc/zwmcck/csgh/sdhxgn/202307/t20230710_3159184.html",
+        "https://www.cnsa.gov.cn/n6758823/n6758838/c10469700/content.html",
+        "https://www.cq.gov.cn/zjcq/202409/t20240912_13620984.html",
+        "https://www.forestry.gov.cn/c/www/gkzcjd/67181.jhtml",
+        "https://www.gov.cn/zhengce/zhengceku/202510/P020251023673841442628.pdf",
+        "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/201909/t20190928_10468675.html",
+        "https://www.hzzx.gov.cn/cshz/content/2023-03/22/content_8497289.htm",
+        "https://www.jiaxing.gov.cn/module/download/downfile.jsp?classid=0&filename=47aebd6af6314063a99ca7083d1cc4ad.pdf",
+        "https://www.kaiping.gov.cn/kplyj/xxdt/ywsd/content/post_1886508.html",
+        "https://www.lvliang.gov.cn/llxxgk/zfxxgk/xxgkml/shggsy/ggwhty/202512/t20251230_2006306.html",
+        "https://www.nanjing.gov.cn/njxx/202408/t20240827_4749822.html",
+        "https://www.nlc.cn/migrated/www.nlc.cn/newhxjy/wjsy/wjls/wjqcsy/wjd70q/202010/P020201028388575043922.pdf",
+        "https://www.quanzhou.gov.cn/lyb/lyxw/202106/t20210608_2570349.htm",
+        "https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1931999.shtml",
+        "https://www.tlb.gov.hk/sc/legislative/transport/replies/2023/20230118a.html",
+        "https://www.yueyang.gov.cn/web/2570/2607/3809/3810/content_2083146.html",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/zhenjiang/202509/t20250918_8522746.shtml",
+        "https://wxb.xzdw.gov.cn/xxh/xxhgzdt/202610/t20261003_699550.html",
+        "https://ylj.suzhou.gov.cn/szsylj/ylgk/nav_wztt.shtml",
+        "https://zschina.nanjing.gov.cn/lyzx/202507/t20250715_5607540.html"
+      ],
+      "license": "Original editorial notes: MIT. Reference publications retain their rights. Map coordinates retain catalog source licenses.",
+      "version": "2026-11-19",
+      "rawPatterns": [],
+      "publishedPatterns": [
+        "scripts/data/theme-guide.json",
+        "public/data/theme-atlas.json"
+      ],
+      "cleaningSteps": [
+        "theme-atlas"
+      ]
+    },
+    {
+      "id": "lore-routes",
+      "name": "全国 5A / Lore Routes 与双语介绍链接",
+      "url": "https://github.com/tuansuwu/china-5a-scenic-areas",
+      "downloadUrls": [
+        "https://loreroutes.com/data/china-5a-scenic-areas.json",
+        "https://raw.githubusercontent.com/tuansuwu/china-5a-scenic-areas/main/README.md",
+        "https://raw.githubusercontent.com/tuansuwu/china-5a-scenic-areas/main/LICENSE",
+        "https://loreroutes.com/sitemap-index.xml"
+      ],
+      "license": "CC BY-SA 4.0 (dataset); publisher pages retain their rights",
+      "version": "metadata.snapshot",
+      "rawPatterns": [
+        ".cache/data/loreroutes-*",
+        ".cache/data/publisher-*"
+      ],
+      "publishedPatterns": [
+        "public/data/scenic-areas.json",
+        "public/data/LICENSE-5A.txt"
+      ],
+      "cleaningSteps": [
+        "base-5a",
+        "publisher-links"
+      ]
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata 地点身份、坐标、标签与行政区上级",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "downloadUrls": [
+        "https://www.wikidata.org/w/api.php",
+        "https://query.wikidata.org/sparql"
+      ],
+      "license": "CC0",
+      "rawPatterns": [
+        ".cache/data/*entities-*.json",
+        ".cache/data/*-query.json",
+        ".cache/osm/admin-response-*.json",
+        ".cache/data/theme-landmarks-v*.json",
+        ".cache/data/wd-coverage-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/open-places.json",
+        "public/data/enrichments.json"
+      ],
+      "cleaningSteps": [
+        "extra-places",
+        "admin-parents",
+        "theme-landmarks",
+        "place-profile-extraction"
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "name": "维基百科真实中英文链接与实体核对",
+      "url": "https://zh.wikipedia.org/",
+      "downloadUrls": [
+        "https://zh.wikipedia.org/w/api.php"
+      ],
+      "license": "Wikipedia article excerpts: CC BY-SA 4.0. Individual permanent revision links, language and modification notices retained.",
+      "rawPatterns": [
+        ".cache/data/*wiki-pages-*.json",
+        ".cache/osm/wiki-links-response-*.json",
+        ".cache/data/wp-intros-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/enrichments.json",
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "extra-places",
+        "zhejiang-links",
+        "article-profiles"
+      ]
+    },
+    {
+      "id": "taiwan-tourism",
+      "name": "官方观光开放数据（与其他来源统一处理）",
+      "url": "https://data.gov.tw/dataset/7777",
+      "downloadUrls": [
+        "https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Attraction-json.zip"
+      ],
+      "license": "Government Data Open License 1.0",
+      "rawPatterns": [
+        ".cache/data/*taiwan-official.zip"
+      ],
+      "publishedPatterns": [
+        "public/data/open-places.json"
+      ],
+      "cleaningSteps": [
+        "extra-places",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap / Geofabrik 全国细地点",
+      "url": "https://download.geofabrik.de/asia/china.html",
+      "downloadUrls": [
+        "https://download.geofabrik.de/asia/china-latest.osm.pbf",
+        "https://download.geofabrik.de/asia/china/zhejiang-latest.osm.pbf",
+        "https://download.geofabrik.de/asia/taiwan-latest.osm.pbf"
+      ],
+      "license": "ODbL 1.0",
+      "version": "metadata.osmSnapshot",
+      "rawPatterns": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/osm/zhejiang.osm.pbf"
+      ],
+      "publishedPatterns": [
+        "public/data/osm-*.json*",
+        "public/data/osm-details/*.json*",
+        "public/data/rated-osm-places.json*"
+      ],
+      "cleaningSteps": [
+        "osm-extraction",
+        "osm-pavilions",
+        "osm-assignment",
+        "osm-import",
+        "rated-osm-extraction"
+      ]
+    },
+    {
+      "id": "geoboundaries",
+      "name": "geoBoundaries 行政归属回退",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM1/",
+      "downloadUrls": [
+        "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CHN/ADM1/geoBoundaries-CHN-ADM1.geojson"
+      ],
+      "license": "Public Domain",
+      "version": "2019 geometry / CHN-ADM1-43563684",
+      "rawPatterns": [
+        ".cache/osm/region-boundaries.json",
+        ".cache/osm/geoboundaries-*.json"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "osm-assignment",
+        "additional-assignment"
+      ]
+    },
+    {
+      "id": "geonames",
+      "name": "GeoNames 山岳、湖泊、遗迹等自然文化地物",
+      "url": "https://www.geonames.org/",
+      "downloadUrls": [
+        "https://download.geonames.org/export/dump/CN.zip",
+        "https://download.geonames.org/export/dump/TW.zip",
+        "https://download.geonames.org/export/dump/HK.zip",
+        "https://download.geonames.org/export/dump/MO.zip"
+      ],
+      "license": "CC BY 4.0",
+      "rawPatterns": [
+        ".cache/additional/CN.zip",
+        ".cache/additional/TW.zip",
+        ".cache/additional/HK.zip",
+        ".cache/additional/MO.zip",
+        ".cache/data-research-*/CN.zip",
+        ".cache/data-research-*/admin1CodesASCII.txt"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-places.json*"
+      ],
+      "cleaningSteps": [
+        "additional-extraction",
+        "additional-assignment",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "overture",
+      "name": "Overture Places 游览类别点位",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "downloadUrls": [
+        "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release%2F2026-09-23.1%2Ftheme%3Dplaces%2Ftype%3Dplace%2F"
+      ],
+      "requestFile": ".cache/additional/overture-urls.json",
+      "license": "CDLA-Permissive-2.0 / Apache-2.0 / CC0 by upstream source",
+      "version": "2026-09-23.1",
+      "rawPatterns": [
+        ".cache/additional/overture-part-*.json",
+        ".cache/additional/overture-listing-*.xml"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-places.json*"
+      ],
+      "cleaningSteps": [
+        "additional-extraction",
+        "additional-assignment",
+        "additional-import"
+      ],
+      "notes": "缓存是远程 Parquet 范围查询选出的 JSON；没有下载整个全球 Parquet。confidence 是数据存在置信度，不是游客评分。"
+    },
+    {
+      "id": "wikivoyage",
+      "name": "维基导游中英文城市指南",
+      "url": "https://www.wikivoyage.org/",
+      "downloadUrls": [
+        "https://zh.wikivoyage.org/w/api.php",
+        "https://en.wikivoyage.org/w/api.php"
+      ],
+      "license": "CC BY-SA 4.0",
+      "rawPatterns": [
+        ".cache/additional/wikivoyage-zh-*.json",
+        ".cache/additional/wikivoyage-en-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/wikivoyage-places.json*",
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "wikivoyage-extraction",
+        "additional-import",
+        "city-guide-extraction"
+      ]
+    },
+    {
+      "id": "official-a-zhejiang",
+      "name": "浙江省官方 A 级历史名录",
+      "url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "downloadUrls": [
+        "https://ct.zj.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/cms_files/jcms1/web3214/site/attach/0/a185e69bcc144304b3bf82b9d8b8a839.xlsx"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2024-12-31",
+      "rawPatterns": [
+        ".cache/data-research-*/zhejiang-a-scenic-areas-2024.xlsx"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "official-catalog-history",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "official-a-liaoning",
+      "name": "辽宁省官方 A 级历史名录",
+      "url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "downloadUrls": [
+        "https://whly.ln.gov.cn/whly/attachDir/2026/01/2026010616595821538.xlsx"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2025-12-31",
+      "rawPatterns": [
+        ".cache/data-research-*/liaoning-a-scenic-areas-2025.xlsx"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "official-catalog-history",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "official-a-shandong",
+      "name": "山东省官方 A 级历史名录",
+      "url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "downloadUrls": [
+        "http://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=0&filename=67f824db4da14fa8a789204057d8443a.xlsx"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2025-12-31",
+      "rawPatterns": [
+        ".cache/data-research-*/shandong-a-scenic-areas-2025.xlsx"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "official-catalog-history",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "official-a-fujian",
+      "name": "福建省官方 A 级历史名录",
+      "url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "downloadUrls": [
+        "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2025-12-31",
+      "rawPatterns": [
+        ".cache/additional/fujian-2025.xlsx"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "official-catalog-history",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "nature-research",
+      "name": "自然保护区/风景名胜区公告（研究材料，未导入）",
+      "url": "https://www.forestry.gov.cn/lyj/1/lcdt/20260624/677961.html",
+      "downloadUrls": [
+        "https://www.forestry.gov.cn/lyj/1/lcdt/20260624/677961.html"
+      ],
+      "license": "Source rights retained; cached research page only, not redistributed",
+      "version": "2026-06-23",
+      "rawPatterns": [
+        ".cache/data-research-*/zhejiang-nature-2026.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [],
+      "notes": "已缓存公告页面；附件当时仅核对链接，未抓取，不属于当前地图数据。"
+    },
+    {
+      "id": "official-a-tibet",
+      "name": "西藏自治区文旅厅 A 级名录",
+      "url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "downloadUrls": [
+        "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2026-08 (table cutoff)",
+      "rawPatterns": [
+        ".cache/additional/tibet-a-list.html"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "tibet-ratings-extraction",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "official-a-shijiazhuang",
+      "name": "石家庄市文化广电和旅游局 A 级景区名录",
+      "url": "https://wglj.sjz.gov.cn/columns/78ae016a-9b7c-4e84-9855-358e950c4b6b/201909/29/e180a7a4-1769-4748-b305-ad6cea23d762.html",
+      "downloadUrls": [
+        "https://wglj.sjz.gov.cn/columns/78ae016a-9b7c-4e84-9855-358e950c4b6b/201909/29/e180a7a4-1769-4748-b305-ad6cea23d762.html"
+      ],
+      "license": "Public factual designations; source rights retained; originals local only",
+      "version": "2026-01-19 (municipal list publication)",
+      "rawPatterns": [
+        ".cache/additional/shijiazhuang-a-list.html"
+      ],
+      "publishedPatterns": [
+        "public/data/ratings-catalog.json*",
+        "public/data/grade-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "shijiazhuang-ratings-extraction",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "hk-afcd-trails",
+      "name": "香港渔农自然护理署郊野公园远足径",
+      "url": "https://data.gov.hk/en-data/dataset/hk-afcd-afcdlist-hikingtrailscp",
+      "downloadUrls": [
+        "https://portal.csdi.gov.hk/server/rest/services/common/afcd_rcd_1665568199103_4360/MapServer/0/query?where=1%3D1&outFields=TRAIL_ID%2CTRAIL_NAME_EN%2CTRAIL_NAME_TC%2CSECTION_NO%2CSTARTpt_EN%2CSTARTpt_TC%2CFINISHpt_EN%2CFINISHpt_TC%2CWEBSITE%2COBJECTID&outSR=4326&returnGeometry=true&orderByFields=OBJECTID&f=json"
+      ],
+      "license": "Government of the Hong Kong SAR; CSDI open data terms of use",
+      "rawPatterns": [
+        ".cache/additional/hk-afcd-trails-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "hk-trails-extraction",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "suzhou-place-facts",
+      "name": "苏州市政府、文旅局及园林局 · 场馆、公园和文物名录",
+      "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whbf/list_tt.shtml",
+      "downloadUrls": [
+        "https://www.suzhou.gov.cn/szsrmzf/bmwj/202502/69c1ccce20a84cb3a31eeb8252780966.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whbf/list_tt.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/News/202407/4d68d1ae4b764385b8bea339d8a3fda7.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/ptbwg/201611/df39f0899698425e9d8cc8f40f6b3a11.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/zhgy/201912/dd977d35a2454e0e91fd840985ff0dcc.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/zhgy/202407/bc87c2a9954e454383ac7cf3462b7740.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/zhgy/202407/04b7889aa61c42cf943e42639d3740fc.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/jygy/201912/3ecbf134477343d9b50ac9b6a2209873.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/zhgy/202202/b349a73392fa4c76b7f7c5a348973008.shtml"
+      ],
+      "license": "Original factual summaries and translations by Seekscape. Source text rights retained; raw pages kept locally.",
+      "rawPatterns": [
+        ".cache/data/suzhou-profile-*.html"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "ordinary-profiles",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "national-heritage-2019",
+      "name": "国务院 · 第八批全国重点文物保护单位",
+      "url": "https://www.forestry.gov.cn/main/4815/20191016/173000319923859.html",
+      "downloadUrls": [
+        "https://www.forestry.gov.cn/main/4815/20191016/173000319923859.html"
+      ],
+      "version": "国发〔2019〕22号",
+      "license": "Public factual register; original government page rights retained. No source prose redistributed.",
+      "rawPatterns": [
+        ".cache/data/national-heritage-2019.html"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "national-heritage-profiles",
+        "additional-import"
+      ]
+    },
+    {
+      "id": "suzhou-priority",
+      "name": "苏州地方志、水务局及市级部门地点资料",
+      "url": "https://dfzb.suzhou.gov.cn/dfzb/szdq/202404/08e1848842064342ae73ad25ea9496c2.shtml",
+      "downloadUrls": [
+        "https://dfzb.suzhou.gov.cn/dfzb/szdq/202404/08e1848842064342ae73ad25ea9496c2.shtml",
+        "https://water.suzhou.gov.cn/slj/zcgz/201809/a72d45c3a0d046e6b5cd3cc8c36491fa.shtml",
+        "https://dfzb.suzhou.gov.cn/dfzb/szdq/201811/aa0d8f93533a4ff993a6f6f6db284f88.shtml",
+        "https://dfzb.suzhou.gov.cn/dfzb/szdq/202504/8547c2b99baf4884b6e75e1f1487b02b.shtml",
+        "https://www.suzhou.gov.cn/szwgjyhsj/yhsjjbgk/202110/3ad7341d62c24548bd075701ca6bbeda.shtml",
+        "https://tzb.suzhou.gov.cn/tzb/mzzj/201708/df1b389098a94771b7d7cd229fef6f2d.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202506/712dd1d6992b4d2583a2d875b61c57a3.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202310/8a44402be070429797550033e390a204.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/sz5ajjq/201911/6a15e9b2cadf4c76bee53b4c2e8bdf12.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/jnsxgzlm/201611/f75eb778acb74af38269982b9f5348fc.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/sz5ajjq/201911/8b2ada1f13124fb88af803127774b572.shtml"
+      ],
+      "version": "Dated municipal articles and lake registers at the recorded URLs",
+      "license": "Original factual summaries. Rights to source publications retained by publishers.",
+      "rawPatterns": [
+        ".cache/data/suzhou-priority-*.html"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "ordinary-profiles",
+        "additional-import"
+      ]
+    }
+  ]
+}

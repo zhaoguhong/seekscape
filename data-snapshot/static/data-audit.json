@@ -1,0 +1,375 @@
+{
+  "snapshots": {
+    "china": "2026-10-02T20:21:34Z",
+    "taiwan": "2026-10-02T20:21:34Z",
+    "zhejiang": "2026-10-02T20:21:34Z"
+  },
+  "rawUniquePlaces": 181128,
+  "assignedPlaces": 179252,
+  "rejectedCount": 1876,
+  "rejectionReasons": {
+    "no-administrative-polygon": 1795,
+    "outside-map-domain": 81
+  },
+  "administrativeSources": {
+    "osm-district+wikidata-parent": 132393,
+    "geoboundaries": 4667,
+    "osm-city+wikidata-parent": 42119,
+    "osm-boundary": 46,
+    "osm-district-boundary": 27
+  },
+  "geometryErrors": {
+    "china": {
+      "RuntimeError": 2,
+      "route_without_geometry": 8
+    },
+    "taiwan": {
+      "RuntimeError": 4,
+      "route_without_geometry": 11
+    },
+    "zhejiang": {}
+  },
+  "osmProvincePolygons": [
+    "anhui",
+    "beijing",
+    "chongqing",
+    "gansu",
+    "guangdong",
+    "guangxi",
+    "guizhou",
+    "hebei",
+    "heilongjiang",
+    "henan",
+    "hong-kong",
+    "hubei",
+    "hunan",
+    "inner-mongolia",
+    "jiangsu",
+    "jiangxi",
+    "jilin",
+    "liaoning",
+    "macao",
+    "ningxia",
+    "qinghai",
+    "shaanxi",
+    "shandong",
+    "shanghai",
+    "shanxi",
+    "sichuan",
+    "tianjin",
+    "xinjiang",
+    "yunnan",
+    "zhejiang"
+  ],
+  "fallback": {
+    "boundaryID": "CHN-ADM1-43563684",
+    "boundaryLicense": "Public Domain",
+    "boundaryYearRepresented": "2019",
+    "gjDownloadURL": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CHN/ADM1/geoBoundaries-CHN-ADM1.geojson"
+  },
+  "importedOsmPlaces": 169664,
+  "admissionRejectedCount": 4,
+  "admissionRejected": [
+    {
+      "id": "node/13359229723",
+      "name": "2022年2月落石",
+      "region": "zhejiang",
+      "reason": "Numbered rock or dated incident annotation, without a tourism identity"
+    },
+    {
+      "id": "way/747497676",
+      "name": "Boulder 4",
+      "region": "zhejiang",
+      "reason": "Numbered rock or dated incident annotation, without a tourism identity"
+    },
+    {
+      "id": "way/747498024",
+      "name": "Boulder 8",
+      "region": "zhejiang",
+      "reason": "Numbered rock or dated incident annotation, without a tourism identity"
+    },
+    {
+      "id": "way/747498025",
+      "name": "Boulder 8.1",
+      "region": "zhejiang",
+      "reason": "Numbered rock or dated incident annotation, without a tourism identity"
+    }
+  ],
+  "totalPlaces": 200119,
+  "osmByRegion": {
+    "beijing": 8702,
+    "tianjin": 790,
+    "hebei": 4058,
+    "shanxi": 2117,
+    "inner-mongolia": 2247,
+    "liaoning": 1997,
+    "jilin": 1934,
+    "heilongjiang": 1885,
+    "shanghai": 1966,
+    "jiangsu": 6581,
+    "zhejiang": 10368,
+    "anhui": 4402,
+    "fujian": 5209,
+    "jiangxi": 3479,
+    "shandong": 6461,
+    "henan": 2984,
+    "hubei": 2823,
+    "hunan": 2567,
+    "guangdong": 13725,
+    "guangxi": 3312,
+    "hainan": 641,
+    "chongqing": 1660,
+    "sichuan": 6558,
+    "guizhou": 991,
+    "yunnan": 10413,
+    "tibet": 5531,
+    "shaanxi": 1778,
+    "gansu": 1680,
+    "qinghai": 5419,
+    "ningxia": 325,
+    "xinjiang": 2506,
+    "taiwan": 38657,
+    "hong-kong": 5456,
+    "macao": 442
+  },
+  "regionCounts": {
+    "beijing": 9035,
+    "tianjin": 840,
+    "hebei": 4166,
+    "shanxi": 2220,
+    "inner-mongolia": 2335,
+    "liaoning": 2225,
+    "jilin": 2112,
+    "heilongjiang": 2055,
+    "shanghai": 2310,
+    "jiangsu": 7080,
+    "zhejiang": 11117,
+    "anhui": 4583,
+    "fujian": 5713,
+    "jiangxi": 3818,
+    "shandong": 6797,
+    "henan": 3123,
+    "hubei": 2982,
+    "hunan": 2868,
+    "guangdong": 14495,
+    "guangxi": 3483,
+    "hainan": 814,
+    "chongqing": 1803,
+    "sichuan": 6887,
+    "guizhou": 1098,
+    "yunnan": 10861,
+    "tibet": 7001,
+    "shaanxi": 1966,
+    "gansu": 1765,
+    "qinghai": 5527,
+    "ningxia": 381,
+    "xinjiang": 2897,
+    "taiwan": 56864,
+    "hong-kong": 8217,
+    "macao": 681
+  },
+  "duplicateCount": 9584,
+  "duplicateReasons": {
+    "same-name-nearby": 4474,
+    "verified-identity-nearby": 238,
+    "connected-trail-segment": 4872
+  },
+  "categories": {
+    "religious": 27418,
+    "mountain": 43827,
+    "museum": 5869,
+    "attraction": 13378,
+    "culture": 18136,
+    "park": 34444,
+    "viewpoint": 4252,
+    "water": 15175,
+    "hiking": 7165
+  },
+  "indexSize": {
+    "bytes": 34380744,
+    "gzipBytes": 8977487
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "complete",
+      "work": "Nationwide source discovery, license screening and streaming OSM extraction, with detailed Zhejiang coverage"
+    },
+    {
+      "round": 2,
+      "status": "complete",
+      "work": "Stable identities, geometry, administrative parent verification, category and rating audit"
+    },
+    {
+      "round": 3,
+      "status": "complete",
+      "work": "City/scope/viewport filters, nearby exploration, bilingual guides and compressed lazy data loading"
+    },
+    {
+      "round": 4,
+      "status": "complete",
+      "work": "Gap review: Jiuxi and Shili Langdang mapped segments, named pavilions, verified language counterparts and coastal administrative fixes"
+    },
+    {
+      "round": 5,
+      "status": "complete",
+      "work": "Final checks: nationwide data reconciliation, targeted category corrections, 320/390/1280 pixel layouts, saved language/favorites and source downloads"
+    }
+  ],
+  "pending": [],
+  "zhejiang": {
+    "total": 11117,
+    "osmCount": 10368,
+    "categories": {
+      "religious": 959,
+      "mountain": 4346,
+      "museum": 406,
+      "attraction": 698,
+      "culture": 761,
+      "park": 1949,
+      "water": 677,
+      "viewpoint": 261,
+      "hiking": 311
+    },
+    "cities": {
+      "丽水市": 913,
+      "台州市": 736,
+      "嘉兴市": 762,
+      "宁波市": 1945,
+      "杭州市": 2662,
+      "温州市": 968,
+      "湖州市": 571,
+      "绍兴市": 645,
+      "舟山市": 353,
+      "衢州市": 734,
+      "金华市": 828
+    },
+    "scopes": {
+      "spot": 8061,
+      "site": 1996,
+      "trail": 311
+    },
+    "verifiedWikipediaMatches": 146,
+    "verifiedEnglishCounterparts": 37,
+    "totalCategories": {
+      "attraction": 760,
+      "culture": 957,
+      "hiking": 312,
+      "mountain": 4540,
+      "museum": 447,
+      "park": 2031,
+      "religious": 988,
+      "viewpoint": 261,
+      "water": 821
+    }
+  },
+  "auditMethod": "Automated validation across all imported records, source identity and geometry checks, plus focused manual sampling of Zhejiang and browser workflows; not individual travel suitability verification of every record.",
+  "reviewedSources": [
+    {
+      "source": "OpenStreetMap / Geofabrik",
+      "url": "https://download.geofabrik.de/asia/china.html",
+      "status": "imported",
+      "license": "ODbL 1.0"
+    },
+    {
+      "source": "Wikidata administrative parent identities",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "status": "used for administrative identity verification",
+      "license": "CC0"
+    },
+    {
+      "source": "geoBoundaries CHN ADM1",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM1/",
+      "status": "administrative fallback only",
+      "license": "Public Domain",
+      "year": 2019
+    },
+    {
+      "source": "smasterfree/hangzhou_mountain",
+      "url": "https://github.com/smasterfree/hangzhou_mountain",
+      "status": "reference only, not imported",
+      "reason": "No explicit data reuse license found"
+    },
+    {
+      "source": "ChinaTravelKit",
+      "status": "reviewed, not imported",
+      "reason": "Small catalog overlaps existing landmarks and adds little granular coverage"
+    },
+    {
+      "source": "Jinhua government A-rated scenic-area API",
+      "status": "not imported",
+      "reason": "Requires app_id/sign and lacks openly usable coordinates"
+    },
+    {
+      "source": "Overture Maps Places",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "status": "filtered and imported; see expansion-audit.json",
+      "license": "CDLA-Permissive-2.0 / Apache-2.0 / CC0 by source"
+    },
+    {
+      "source": "GeoNames",
+      "url": "https://www.geonames.org/",
+      "status": "filtered and imported; see expansion-audit.json",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source": "村镇景区坐标 · OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "status": "filtered and imported; see expansion-audit.json",
+      "license": "ODbL 1.0"
+    },
+    {
+      "source": "Wikivoyage / 维基导游",
+      "url": "https://www.wikivoyage.org/",
+      "status": "filtered and imported; see expansion-audit.json",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "remainingGaps": [
+    "2927 of 3365 provincial official records remain without a verified entity/coordinate match and are retained unlocated in ratings-catalog.json",
+    "Bulk A designation coverage currently uses four provincial historical snapshots; this is not a complete or live nationwide 1A-5A directory",
+    "Open place sources differ in coverage, precision and update frequency; no individual current admission, opening, entrance or trail access/difficulty verification is claimed",
+    "English place names use source names where available and otherwise labelled transliteration; many fine points only have source information rather than a bilingual article",
+    "Some administrative assignment uses geoBoundaries 2019 fallback geometry; no official boundary representation is claimed"
+  ],
+  "browserVerification": {
+    "status": "passed",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 860
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 320,
+        "height": 740
+      }
+    ],
+    "checks": [
+      "All 34 regions and all 11 Zhejiang cities available",
+      "City and scope filters remain visible while editing",
+      "Viewport list changes when zooming and restores on uncheck",
+      "Place-name and numeric-cluster modes render",
+      "Jiuxi mapped length and segment labels displayed",
+      "Nearby selection clears incompatible previous search",
+      "Chinese/English encyclopedia links follow the active language",
+      "Saved favorite and language survive reload; test favorite removed",
+      "Mobile detail scroll and nearby links usable without horizontal overflow",
+      "Source licenses, snapshots and full database download shown"
+    ],
+    "consoleErrors": 0
+  },
+  "validation": {
+    "status": "passed",
+    "nodeTests": 31,
+    "nodeTestFailures": 0,
+    "productionBuild": "passed",
+    "buildWarning": "Existing MapLibre lazy chunk exceeds Vite 500 kB warning threshold"
+  },
+  "reviewedAt": "2026-10-04T04:45:10.265Z",
+  "expansionAudit": "expansion-audit.json",
+  "auditScopeNote": "Original OSM extraction counters, deduplication, categories and five completed rounds remain scoped to the OSM snapshot. Overall and regional totals now include the separate expansion audit; zhejiang.totalCategories contains all sources."
+}

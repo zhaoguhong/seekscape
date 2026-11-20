@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "overture-147d1063-56d5-4bd9-8e8b-d43ef7f2e580",
+    "name_zh": "湖滨28",
+    "reason": "verified-restaurant-misclassified-as-lake",
+    "evidence_url": "https://www.hyatt.com/grand-hyatt/zh-CN/hangz-grand-hyatt-hangzhou/dining",
+    "reviewed_at": "2026-10-04"
+  },
+  {
+    "slug": "overture-10fc615a-beb5-4ffb-9ea1-d2b62e2c8ae6",
+    "name_zh": "浙江自然博物馆",
+    "reason": "coordinate-conflicts-with-official-museum-address",
+    "evidence_url": "https://www.zmnh.com/news/news_info.html?id=12986&infotype=16&type=33",
+    "reviewed_at": "2026-10-04"
+  },
+  {
+    "slug": "overture-09154732-99d8-4bc1-bb8a-e746747f7230",
+    "name_zh": "琼台仙谷",
+    "reason": "coordinate-outside-official-Tiantai-district",
+    "evidence_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34890",
+    "reviewed_at": "2026-10-04"
+  }
+]

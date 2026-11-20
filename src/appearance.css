@@ -1,0 +1,93 @@
+:root { color-scheme: light; }
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --paper: #18241f;
+  --surface: #21312a;
+  --raised: #2d4136;
+  --ink: #e2eee5;
+  --muted: #b0c2b5;
+  --mint: #a8d7b5;
+  --border: #3e5347;
+  --forest: #385f4c;
+  --amber: #efc48b;
+  color: var(--ink);
+  background: var(--paper);
+
+  .app-shell, .atlas-panel, .site-header, .app-recovery, .sources-dialog {
+    color: var(--ink); background-color: var(--paper); --ink-muted: var(--muted);
+  }
+  .site-header .nav-button, .site-header .header-actions button { color: var(--muted); }
+  .site-header .nav-button.active, .site-header .header-actions button:hover,
+  .site-header .appearance-toggle { background-color: var(--raised); color: var(--mint); }
+  .site-header .nav-button.active::after, .sheet-resize > span, .map-context-dot { background: var(--mint); }
+  .site-header, .atlas-panel, .atlas-footer, .atlas-members, .atlas-members article, .home-places,
+  .atlas-directory, .atlas-directory > button, .area-card-main, .area-detail .detail-topline,
+  .sources-dialog .dialog-heading, .source-links a, .sources-foldout, .nearby-places button { border-color: var(--border); }
+
+  .atlas-panel h1, .atlas-list-heading h2, .area-card-main, .detail-copy h2,
+  .sources-dialog h2, .sources-section h3, .home-places strong, .empty-state h3 { color: var(--ink); }
+  .atlas-description, .atlas-member-body p, .atlas-active, .home-places small,
+  .eyebrow, .discovery-control p, .area-card-location, .empty-state p,
+  .catalog-notice, .list-end, .preview-heading p, .results-heading h2, .suggestions, .viewport-filter,
+  .panel-footer, .detail-facts :is(dt,dd), .fact-note, .detail-note p, .detail-footer, .detail-location,
+  .guide-link small, .source-count, .sources-dialog p, .sources-dialog .license-copy, .source-facts dt,
+  .saved-tools-help, .saved-note-actions > span, .nearby-summary, .nearby-range, .nearby-places small,
+  .theme-context small, .place-description { color: var(--muted); }
+  .atlas-back, .atlas-link, .atlas-member-actions :is(a,button), .atlas-footer a, .atlas-empty button,
+  .home-places a, .desktop-filters-toggle, .panel-footer button, .load-more,
+  .text-button, .icon-button, .suggestions button, .detail-back, .nearby-places button, .guide-link strong,
+  .detail-source-record > summary, .rating-source-link, .sources-dialog :is(a,summary), .saved-tools-manage summary {
+    color: var(--mint);
+  }
+  .atlas-search, .atlas-filter select, .search-form, .mobile-search, .province-select,
+  .saved-collection-select select, .saved-collection-form input, .saved-place-editor textarea,
+  .saved-collection-options label, .sheet-tab, .atlas-fit, .map-tools, .map-tool, .map-status,
+  .map-layers summary, .map-display-switch, .map-context, .map-legend, .map-location-status,
+  .panel-edge button, .sheet-grabber, .map-search-view.is-active {
+    background-color: var(--surface); color: var(--ink); border-color: var(--border);
+  }
+  .atlas-search input, .search-form input, .mobile-search input, .province-select select { color: var(--ink); }
+  input::placeholder, textarea::placeholder, .mobile-search button, .map-status p, .map-context-count { color: var(--muted); }
+  .atlas-filter-toggle, .atlas-index, .atlas-active button, .atlas-members .is-selected,
+  .sheet-count, .results-heading h2 > span, .search-submit, .area-grade.place-type,
+  .theme-context, .discovery-notice, .discovery-switch, .active-filters button,
+  .primary-button.is-saved, .preview-actions .is-saved, .secondary-button,
+  .detail-copy > .guide-link, .detail-note, .dialog-symbol, .source-facts,
+  .saved-place-editor, .saved-rename-form, .saved-undo, .nearby-interests button {
+    color: var(--mint); background-color: var(--raised); border-color: var(--border);
+  }
+  .atlas-directory > button:hover, .atlas-row:hover, .atlas-filter-toggle[aria-expanded=true],
+  .map-tool:hover:not(:disabled), .panel-edge button:hover, .sheet-resize:hover, .sheet-hide:hover,
+  .icon-button:hover, .area-card:hover, .nearby-places button:hover, .guide-link:hover,
+  .saved-collection-options label:has(input:checked) { background-color: var(--raised); color: var(--ink); }
+  .discovery-switch button, .map-display-switch button, .saved-tools, .saved-place-editor legend { color: var(--ink); }
+  .map-display-switch button.active, .discovery-switch button.active, .nearby-interests button[aria-pressed=true],
+  .is-selected .atlas-index, .sheet-tab.active, .map-search-view { background: var(--forest); color: #f4fff7; border-color: #62826c; }
+  .saved-tools :is(form, .saved-backup-actions, .saved-current-actions, .saved-undo) button, .saved-note-actions button {
+    background-color: var(--raised); color: var(--mint);
+  }
+  .saved-current-actions .saved-delete-collection, .saved-tools-status.is-error { color: #ffc4a9; }
+  .saved-tools-status { color: var(--mint); }
+  .area-grade, .grade-filter, .rating-select, .detail-grade, .area-detail .detail-fetch-error {
+    background: #3e3527; border-color: #66573e; color: var(--amber);
+  }
+  .rating-select select, .card-save.is-saved { color: var(--amber); }
+  .area-thumbnail.mountain { background: #293e31; color: #b3d5ac; }
+  .area-thumbnail.water { background: #223d40; color: #a6d3d5; }
+  .area-thumbnail.culture { background: #40382d; color: #dec7a5; }
+  .detail-landscape { background: #263e3d; }
+  .landscape-sun { background: #d2c4a1; }
+  .landscape-mountain-back { background: #40594d; }
+  .landscape-mountain-front { background: #58745e; }
+  .skeleton-line { background-image: linear-gradient(90deg, var(--surface), var(--raised), var(--surface)); }
+  .map-section { background-color: #18201e; }
+  /* Tone only the WebGL canvas. HTML controls, location indicators and attribution keep their own palette. */
+  .maplibregl-canvas { filter: invert(.93) hue-rotate(180deg) saturate(.8); }
+  .map-context-divider, .map-tool-divider { background-color: var(--border); }
+  .legend-dot { background: #aed6bd; box-shadow: 0 0 0 3px var(--raised); }
+  .legend-dot.saved { background: var(--amber); box-shadow: 0 0 0 3px #453c2b; }
+  .maplibregl-ctrl-attrib { background-color: var(--surface) !important; color: var(--muted) !important; }
+  .maplibregl-ctrl-attrib a { color: var(--muted) !important; }
+  .maplibregl-ctrl-attrib-button { filter: invert(1); }
+}

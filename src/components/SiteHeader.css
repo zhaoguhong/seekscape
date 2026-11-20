@@ -1,0 +1,44 @@
+.app-shell .site-header {
+  height: 52px; padding-inline: 18px; gap: 24px; justify-content: flex-start;
+  background: #fcfdf9; border-bottom: 1px solid #d7e0d5;
+}
+.site-header .brand { flex: none; gap: 8px; white-space: nowrap; }
+.site-header .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+.site-header .brand-mark > span { right: 7px; top: 6px; width: 4px; height: 4px; }
+.site-header .brand-copy strong { font-size: 17px; letter-spacing: .04em; }
+.site-header .main-nav { align-self: stretch; gap: 4px; padding: 0; margin: 0; background: transparent; border-radius: 0; }
+.site-header .nav-button {
+  position: relative; gap: 6px; padding: 0 12px; min-width: 0; min-height: 0;
+  font-size: 13px; color: #52645b; border-radius: 0;
+}
+.site-header .nav-button.active { background: #edf3ea; box-shadow: none; color: #204a37; }
+.site-header .nav-button.active::after { position: absolute; content: ''; inset: auto 10px 0; height: 3px; background: #386547; border-radius: 3px 3px 0 0; }
+.site-header .header-actions { display: flex; align-items: center; margin-left: auto; gap: 6px; }
+.site-header .header-actions button { display: inline-flex; justify-content: center; align-items: center; min-width: 34px; min-height: 34px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #385446; font-size: 12px; }
+.site-header .header-actions button:hover { color: #234c35; background: #e7efe5; }
+.app-shell aside[hidden], .atlas-filter [hidden] { display: none; }
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .app-shell .site-header { height: 48px; gap: 12px; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .site-header .main-nav { gap: 0; }
+  .site-header .nav-button { min-width: 44px; padding: 0 8px; font-size: 13px; }
+  .site-header .nav-button svg { display: none; }
+  .site-header .header-actions { gap: 0; }
+  .site-header .header-actions button { min-width: 44px; min-height: 44px; padding: 0 5px; }
+  .site-header .brand { min-height: 44px; }
+  .site-header .brand-copy { display: none; }
+}
+@media (max-width: 360px) {
+  .app-shell .site-header { gap: 4px; padding-inline: 4px; }
+  .site-header .nav-button { padding: 0 6px; }
+}
+@media (max-width: 350px) {
+  .site-header .brand { display: none; }
+}
+
+.panel-edge { position: relative; width: 0; flex: none; align-self: stretch; z-index: 4; }
+.atlas-map > .panel-edge { position: absolute; inset: 0 auto 0 0; }
+.panel-edge button { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 30px; height: 46px; display: grid; place-items: center; border: 1px solid #ccd8cd; border-left: 0; border-radius: 0 8px 8px 0; background: #fcfdf9; color: #315b46; box-shadow: 2px 1px 6px #20382a14; }
+.panel-edge button:hover, .panel-edge button:focus-visible { background: #e7efe5; }
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .panel-edge { display: none; }
+}

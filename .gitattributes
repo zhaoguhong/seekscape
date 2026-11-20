@@ -1,0 +1,12 @@
+* text=auto
+*.sh text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.gz -text
+*.png -text
+*.jpg -text
+*.zst binary
+data-snapshot/static/* -text

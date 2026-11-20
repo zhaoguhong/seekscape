@@ -1,0 +1,258 @@
+{
+  "retrievedAt": "2026-11-20T03:48:36.478Z",
+  "officialRecords": 3615,
+  "matchedRatings": 491,
+  "ratingPatches": 443,
+  "unresolvedRatings": 3124,
+  "ratingSnapshots": [
+    {
+      "province": "浙江省",
+      "date": "2024-12-31",
+      "total": 940,
+      "matched": 159
+    },
+    {
+      "province": "辽宁省",
+      "date": "2025-12-31",
+      "total": 600,
+      "matched": 72
+    },
+    {
+      "province": "山东省",
+      "date": "2025-12-31",
+      "total": 1271,
+      "matched": 145
+    },
+    {
+      "province": "福建省",
+      "date": "2025-12-31",
+      "total": 554,
+      "matched": 62
+    },
+    {
+      "province": "西藏自治区",
+      "date": "2026-08",
+      "total": 209,
+      "matched": 39
+    },
+    {
+      "province": "河北省",
+      "city": "石家庄市",
+      "date": "2026-01-19",
+      "total": 41,
+      "matched": 14
+    }
+  ],
+  "addedPlaces": 29807,
+  "addedBySource": {
+    "geonames": 6225,
+    "overture": 23366,
+    "wikivoyage": 193,
+    "openstreetmap-rated": 23
+  },
+  "guideEnrichmentCount": 1018,
+  "totalPlaces": 200132,
+  "zhejiang": 11118,
+  "gradeCounts": {
+    "5A": 373,
+    "4A": 203,
+    "3A": 202,
+    "2A": 32,
+    "1A": 6
+  },
+  "duplicateCount": 7310,
+  "rejectedCount": 9010,
+  "rejectionReasons": {
+    "wikidata-coordinate-conflict": 2,
+    "no-usable-chinese-name": 2468,
+    "possible-duplicate-with-offset": 1769,
+    "same-name-nearby-classification-conflict": 409,
+    "administrative-region-or-non-place-entity": 1561,
+    "name-city-coordinate-conflict": 220,
+    "non-travel-business-or-facility": 1856,
+    "named-entity-coordinate-conflict": 722,
+    "coordinate-outside-official-Tiantai-district": 1,
+    "coordinate-conflicts-with-official-museum-address": 1,
+    "verified-restaurant-misclassified-as-lake": 1
+  },
+  "matchingRules": [
+    "Exact normalized name or recorded alias",
+    "Province and city or district verification",
+    "No ratings on trail segments, peaks, pavilions or viewpoints",
+    "No older designation overwrites a newer rating",
+    "No invented coordinates for unresolved names"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "complete",
+      "work": "Public source extraction, polygon assignment and official A entity matching"
+    }
+  ],
+  "pending": [
+    "Classification and matching sample review",
+    "Bilingual / mobile interface validation"
+  ],
+  "datasetSizes": {
+    "additional-places.json": {
+      "bytes": 33814250,
+      "gzipBytes": 3911374
+    },
+    "rated-osm-places.json": {
+      "bytes": 13489,
+      "gzipBytes": 2314
+    },
+    "wikivoyage-places.json": {
+      "bytes": 139807,
+      "gzipBytes": 14916
+    },
+    "additional-enrichments.json": {
+      "bytes": 1869874,
+      "gzipBytes": 467872
+    },
+    "grade-enrichments.json": {
+      "bytes": 91327,
+      "gzipBytes": 10314
+    },
+    "ratings-catalog.json": {
+      "bytes": 1242215,
+      "gzipBytes": 80333
+    }
+  },
+  "datasetSizeNote": "Static UTF-8 JSON / gzip bytes, not runtime RAM usage",
+  "categories": {
+    "attraction": 13753,
+    "culture": 27246,
+    "hiking": 7763,
+    "mountain": 50294,
+    "museum": 8833,
+    "park": 40886,
+    "religious": 29009,
+    "viewpoint": 4372,
+    "water": 17976
+  },
+  "zhejiangCategories": {
+    "attraction": 760,
+    "culture": 957,
+    "hiking": 312,
+    "mountain": 4540,
+    "museum": 447,
+    "park": 2031,
+    "religious": 988,
+    "viewpoint": 261,
+    "water": 822
+  },
+  "zhejiangCities": {
+    "丽水市": 913,
+    "台州市": 736,
+    "嘉兴市": 762,
+    "宁波市": 1945,
+    "杭州市": 2663,
+    "温州市": 968,
+    "湖州市": 571,
+    "绍兴市": 645,
+    "舟山市": 353,
+    "衢州市": 734,
+    "金华市": 828
+  },
+  "zhejiangAddedBySource": {
+    "geonames": 204,
+    "openstreetmap-rated": 10,
+    "overture": 326,
+    "wikivoyage": 184
+  },
+  "administrativeAssignment": {
+    "accepted": 45815,
+    "rejectedCount": 344,
+    "rejected": [
+      {
+        "source": "geonames",
+        "id": "1114982",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1161952",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1164617",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1165917",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1267875",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1272392",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1276718",
+        "reason": "no-administrative-polygon"
+      },
+      {
+        "source": "geonames",
+        "id": "1285207",
+        "reason": "no-administrative-polygon"
+      }
+    ],
+    "regions": {
+      "xinjiang": 659,
+      "tibet": 2081,
+      "qinghai": 211,
+      "yunnan": 690,
+      "gansu": 146,
+      "sichuan": 546,
+      "inner-mongolia": 194,
+      "jiangsu": 868,
+      "guizhou": 167,
+      "anhui": 385,
+      "jiangxi": 490,
+      "zhejiang": 1101,
+      "hubei": 300,
+      "henan": 202,
+      "guangxi": 312,
+      "shandong": 571,
+      "fujian": 785,
+      "shanxi": 186,
+      "guangdong": 1407,
+      "hunan": 545,
+      "shaanxi": 299,
+      "hainan": 308,
+      "ningxia": 72,
+      "liaoning": 398,
+      "beijing": 572,
+      "hebei": 177,
+      "chongqing": 187,
+      "shanghai": 507,
+      "tianjin": 72,
+      "jilin": 347,
+      "heilongjiang": 294,
+      "taiwan": 26886,
+      "hong-kong": 3577,
+      "macao": 273
+    }
+  },
+  "wikivoyageExtraction": {
+    "acceptedListings": 280,
+    "rejected": [
+      {
+        "name": "断桥残雪",
+        "article": "杭州",
+        "latitude": 30.47512,
+        "longitude": 106.35177,
+        "reason": "listing-outside-Zhejiang"
+      }
+    ]
+  }
+}

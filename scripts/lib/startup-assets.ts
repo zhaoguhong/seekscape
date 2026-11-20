@@ -1,0 +1,162 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import type { ThemeAtlas } from '../../src/lib/themes.ts'
+import { assembleCatalog } from '../../src/lib/catalog-assembly.ts'
+import { lookupShard, lookupShardCount, packPlaces, type ExactNames, type SearchCard, type LocalDirectory } from '../../src/lib/local-catalog.ts'
+import { getRegion } from '../../src/lib/regions.ts'
+import { normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
+import type { Plugin } from 'vite'
+
+const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json']
+export async function createCatalogSeedAsset(directory: string) {
+  const [base, extra, enrichments, metadata, atlas] = await Promise.all(seedFiles.map(async file => JSON.parse(await readFile(join(directory, file), 'utf8'))))
+  // Plain place descriptions arrive with the city or national catalog. Theme introductions
+  // have their own per-theme notes, so preloading ordinary prose here duplicates both paths.
+  const preview = atlas.preview.map((place: ScenicArea) => {
+    const { description_zh, description_en, description_sources, ...summary } = place
+    return summary
+  })
+  const source = JSON.stringify({ base, extra, enrichments, metadata, preview })
+  return { source, compressed: gzipSync(source, { level: 9 }) }
+}
+
+function packJson(value: unknown) {
+  const source = JSON.stringify(value)
+  return { source, compressed: gzipSync(source, { level: 9 }) }
+}
+
+export async function createThemeAssets(directory: string) {
+  const atlas: ThemeAtlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
+  const summaries = Object.fromEntries(Object.entries(atlas.places).map(([id, place]) => {
+    const { description_en, description_zh, guide_links, ...summary } = place
+    return [id, summary]
+  }))
+  const assets = new Map([['theme-directory.json', packJson({ themes: atlas.themes, places: summaries })]])
+  for (const theme of atlas.themes) {
+    const notes = Object.fromEntries(theme.members.map(id => {
+      const { description_en, description_zh, guide_links } = atlas.places[id]
+      return [id, { description_en, description_zh, guide_links }]
+    }))
+    assets.set('theme-notes/' + theme.id + '.json', packJson(notes))
+  }
+  return assets
+}
+
+const localInputs = ['scenic-areas', 'open-places', 'enrichments', 'metadata', 'osm-index', 'additional-places',
+  'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments']
+
+export async function createLocalCatalogAssets(directory: string) {
+  const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches] =
+    await Promise.all(localInputs.map(async name => JSON.parse(await readFile(join(directory, name + '.json'), 'utf8'))))
+  const places = assembleCatalog({ base, extra, enrichments, metadata }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+  const groups = new Map<string, Map<string, ScenicArea[]>>()
+  for (const place of places) {
+    const region = getRegion(place.province_zh)!.id
+    let cities = groups.get(region)
+    if (!cities) groups.set(region, cities = new Map())
+    let city = cities.get(place.city_zh)
+    if (!city) cities.set(place.city_zh, city = [])
+    city.push(place)
+  }
+  const manifest: LocalDirectory = { metadata, regions: {} }
+  const assets = new Map<string, ReturnType<typeof packJson>>()
+  const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
+  const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
+  for (const [region, cities] of groups) {
+    manifest.regions[region] = [...cities].map(([city, rows], i) => {
+      const file = `local/v1/${region}-${i}.json`
+      assets.set(file, packJson(packPlaces(rows)))
+      for (const p of rows) {
+        locations[lookupShard(p.slug)][p.slug] = file
+        if (p.duplicate_of) continue
+        const card: SearchCard = [p.slug, p.name_zh, p.name_en, region, city, p.city_en || city]
+        const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? [])].filter(Boolean).map(normalizeSearch))
+        for (const key of keys) {
+          if (key) (names[lookupShard(key)][key] ??= []).push(card)
+        }
+      }
+      return { city, en: rows.find(p => p.city_en)?.city_en || city, file, count: rows.length,
+        bounds: rows.reduce<[number, number, number, number]>(([w, s, e, n], p) => [
+          Math.min(w, p.longitude), Math.min(s, p.latitude), Math.max(e, p.longitude), Math.max(n, p.latitude),
+        ], [180, 90, -180, -90]) }
+    })
+  }
+  for (let i = 0; i < lookupShardCount; i++) {
+    assets.set('local/v1/names-' + i + '.json', packJson(names[i]))
+    assets.set('local/v1/ids-' + i + '.json', packJson(locations[i]))
+  }
+  assets.set('local/v1/directory.json', packJson(manifest))
+  return assets
+}
+
+// Packaging existing published bytes only: builds never acquire source data.
+export function startupAssets(directory: string): Plugin {
+  let base = '/'
+  return {
+    name: 'seekscape-startup-assets',
+    configResolved(config) { base = config.base },
+    configureServer(server) {
+      let seed: ReturnType<typeof createCatalogSeedAsset> | undefined
+      let themes: ReturnType<typeof createThemeAssets> | undefined
+      let local: ReturnType<typeof createLocalCatalogAssets> | undefined
+      const localFiles = new Set(localInputs.map(name => join(directory, name + '.json')))
+      server.watcher.on('all', (_event, file) => { if (localFiles.has(file)) local = undefined })
+      const inputs = new Set(seedFiles.map(file => join(directory, file)))
+      server.watcher.on('all', (_event, file) => { if (inputs.has(file)) { seed = undefined; themes = undefined } })
+      server.middlewares.use((request, response, next) => {
+        const path = new URL(request.url ?? '/', 'http://localhost').pathname
+        const match = path.match(/\/data\/(catalog-seed\.json|theme-directory\.json|theme-notes\/[a-z0-9-]+\.json|local\/v1\/[a-z0-9-]+\.json)(?:\.gz)?$/)
+        if (!match) { next(); return }
+        const name = match[1]
+        const assetRequest = name.startsWith('local/')
+          ? (local ??= createLocalCatalogAssets(directory).catch(error => { local = undefined; throw error })).then(assets => assets.get(name))
+          : name === 'catalog-seed.json'
+          ? (seed ??= createCatalogSeedAsset(directory).catch(error => { seed = undefined; throw error }))
+          : (themes ??= createThemeAssets(directory).catch(error => { themes = undefined; throw error })).then(assets => assets.get(name))
+        void assetRequest.then(asset => {
+          if (!asset) { response.statusCode = 404; response.end(); return }
+          const compressed = path.endsWith('.gz')
+          response.setHeader('Content-Type', compressed ? 'application/gzip' : 'application/json; charset=utf-8')
+          response.setHeader('Cache-Control', 'no-cache')
+          response.end(compressed ? asset.compressed : asset.source)
+        }).catch(next)
+      })
+    },
+    async generateBundle() {
+      const assets = await createThemeAssets(directory)
+      for (const [file, asset] of await createLocalCatalogAssets(directory)) assets.set(file, asset)
+      assets.set('catalog-seed.json', await createCatalogSeedAsset(directory))
+      for (const [name, { source, compressed }] of assets) {
+        this.emitFile({ type: 'asset', fileName: 'data/' + name, source })
+        this.emitFile({ type: 'asset', fileName: 'data/' + name + '.gz', source: compressed })
+      }
+    },
+    async writeBundle(options) {
+      // Compress the emitted JS/CSS, including worker bundles, once at build
+      // time. Nginx gzip_static serves these bytes without runtime compression.
+      if (options.dir) await compressStaticAssets(join(options.dir, 'assets'))
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, context) {
+        const map = Object.values(context.bundle ?? {}).find(item => item.type === 'chunk' && item.facadeModuleId?.endsWith('/components/TravelMap.tsx'))
+        return [
+          ...(map ? [{ tag: 'link', attrs: { rel: 'modulepreload', href: `${base}${map.fileName}`, crossorigin: '', fetchpriority: 'low' } }] : []),
+        ]
+      },
+    },
+  }
+}
+
+export async function compressStaticAssets(directory: string): Promise<void> {
+  const { readdir, writeFile } = await import('node:fs/promises')
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) await compressStaticAssets(path)
+    else if (/\.(js|css)$/.test(entry.name)) {
+      const bytes = await readFile(path)
+      await writeFile(`${path}.gz`, gzipSync(bytes, { level: 9 }))
+    }
+  }
+}

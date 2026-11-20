@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "notes": "Definitions of cleaning and import steps. Exact future executions are recorded in history/ with input/output SHA-256, code hashes, timings, status and stdout/stderr logs. Historical manual work is explicitly marked.",
+  "steps": [
+    {
+      "id": "hk-trails-extraction",
+      "inputs": [
+        ".cache/additional/hk-afcd-trails-query.json"
+      ],
+      "outputs": [
+        ".cache/additional/hk-afcd-trails-query.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/extract-hk-trails.mjs"
+      ],
+      "rules": [
+        "向香港渔护署 CSDI 路线图层请求指定字段和 WGS84 折线，验证未截断、来源编号及几何。采集日与资料日期分别记录。"
+      ]
+    },
+    {
+      "id": "shijiazhuang-ratings-extraction",
+      "inputs": [
+        ".cache/additional/shijiazhuang-a-list.html"
+      ],
+      "outputs": [
+        ".cache/additional/shijiazhuang-a-list.html",
+        ".cache/additional/shijiazhuang-a-list.json"
+      ],
+      "reports": [
+        ".cache/additional/shijiazhuang-a-list.json"
+      ],
+      "code": [
+        "scripts/extract-shijiazhuang-ratings.py",
+        "scripts/rating_table.py",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "保留市局名录发布日期、景区简称、等级与原表备注。仅从地址首部提取明确区县，与标准城市字段共同核对。"
+      ]
+    },
+    {
+      "id": "coverage-import",
+      "script": "scripts/sync-coverage.mjs",
+      "inputs": [
+        "scripts/data/reviewed-city-places.json"
+      ],
+      "outputs": [
+        "public/data/metadata.json",
+        ".cache/additional/coverage-matches.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/sync-coverage.mjs"
+      ],
+      "rules": [
+        "复用既有扩充与行政归属缓存，依次记录各来源获取、核对和全量匹配步骤。"
+      ]
+    },
+    {
+      "id": "coverage-audit",
+      "script": "scripts/audit-coverage.mjs",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        "public/data/metadata.json",
+        "public/data/osm-index.json",
+        "public/data/additional-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/grade-enrichments.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/additional-enrichments.json",
+        "public/data/theme-atlas.json",
+        "public/data/osm-places.json.gz"
+      ],
+      "outputs": [
+        ".cache/additional/coverage-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/coverage-audit.json"
+      ],
+      "code": [
+        "scripts/audit-coverage.mjs",
+        "src/lib/catalog-assembly.ts"
+      ],
+      "rules": [
+        "按34地区统计地点、内嵌双语简介、介绍链接及评级；检查名称与坐标重合、全组主题成员重合。"
+      ]
+    },
+    {
+      "id": "trail-member-review",
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        ".cache/osm/*-travel.osm.pbf"
+      ],
+      "outputs": [
+        ".cache/additional/verified-trail-members.json"
+      ],
+      "code": [
+        "scripts/verify-trail-members.py"
+      ],
+      "reports": [
+        ".cache/additional/verified-trail-members.json"
+      ],
+      "rules": [
+        "核实同名、同坐标、同市且路线只有一个 way 成员，该 way 只代表一个分段；保留两方原始 ID。"
+      ]
+    },
+    {
+      "id": "tibet-ratings-extraction",
+      "inputs": [
+        ".cache/additional/tibet-a-list.html"
+      ],
+      "outputs": [
+        ".cache/additional/tibet-a-list.html",
+        ".cache/additional/tibet-a-list.json"
+      ],
+      "code": [
+        "scripts/extract-tibet-ratings.py",
+        "scripts/rating_table.py",
+        "scripts/data_provenance.py"
+      ],
+      "reports": [
+        ".cache/additional/tibet-a-list.json"
+      ],
+      "rules": [
+        "从官方表内读取截止月份、连续序号、景区名称、所在地市和等级，不从网页日期推断名单日期。"
+      ]
+    },
+    {
+      "id": "place-profile-extraction",
+      "script": "scripts/extract-place-profiles.mjs",
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        "public/data/scenic-areas.json",
+        "scripts/data/theme-guide.json",
+        ".cache/data/entities-*.json",
+        ".cache/data/theme-landmarks-v2.json",
+        ".cache/data/wd-coverage-*.json"
+      ],
+      "outputs": [
+        ".cache/data/wd-coverage-*.json",
+        ".cache/additional/selected-place-profiles.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/extract-place-profiles.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "按地区分两批选取最多90个有唯一 Wikidata 身份的地点；优先主题、评级和博物馆。保存实体版本，导入时再检查名称。"
+      ]
+    },
+    {
+      "id": "city-guide-extraction",
+      "inputs": [
+        ".cache/additional/wikivoyage-*-cities-*.json",
+        ".cache/osm/place-boundaries.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/region-boundaries.json"
+      ],
+      "outputs": [
+        ".cache/additional/wikivoyage-*-cities-*.json",
+        ".cache/additional/city-guide-listings.json",
+        ".cache/additional/city-guide-extraction.json"
+      ],
+      "reports": [
+        ".cache/additional/city-guide-extraction.json"
+      ],
+      "code": [
+        "scripts/extract-city-guides.py",
+        "scripts/data_provenance.py",
+        "scripts/place_boundaries.py"
+      ],
+      "rules": [
+        "按所选城市查询两种语言的实际页面，记录页面版本。只采纳 see 模板中的明确中文名称及行政区多边形一致的坐标。"
+      ]
+    },
+    {
+      "id": "theme-landmarks",
+      "script": "scripts/sync-theme-landmarks.mjs",
+      "inputs": [
+        ".cache/data/theme-landmarks-v2.json",
+        "public/data/open-places.json",
+        "public/data/metadata.json",
+        "public/data/scenic-areas.json",
+        "public/data/enrichments.json",
+        "public/data/osm-index.json",
+        "public/data/additional-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/grade-enrichments.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/additional-enrichments.json"
+      ],
+      "outputs": [
+        "public/data/open-places.json",
+        "public/data/metadata.json"
+      ],
+      "reports": [
+        ".cache/data/theme-landmark-revisions.json"
+      ],
+      "code": [
+        "scripts/sync-theme-landmarks.mjs",
+        "src/lib/datasets.ts",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "按预先审核的 Wikidata 实体及中文页面核对身份，验证地球坐标和地区范围；仅将真实语言链接写入目录。按稳定 ID 合并，不继承评级；按完整地点目录重算数量。"
+      ]
+    },
+    {
+      "id": "theme-atlas",
+      "script": "scripts/build-theme-atlas.mjs",
+      "inputs": [
+        "scripts/data/theme-guide.json",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        "public/data/metadata.json",
+        "public/data/osm-index.json",
+        "public/data/additional-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/grade-enrichments.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/additional-enrichments.json"
+      ],
+      "outputs": [
+        "public/data/theme-atlas.json"
+      ],
+      "reports": [
+        "scripts/data/theme-guide.json"
+      ],
+      "code": [
+        "scripts/build-theme-atlas.mjs",
+        "scripts/lib/hk-trail-themes.mjs",
+        "src/lib/datasets.ts",
+        "src/lib/scenic.ts",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "编辑逐条确认成员与现有地点 ID；仅以 ID 关联已发布目录，缺失、重复或缺少双语简介时停止生成",
+        "保留原始坐标及其来源；传统名录和编辑选题分别标记。参考页仅作事实核对与链接，不复制原文"
+      ]
+    },
+    {
+      "id": "base-5a",
+      "script": "scripts/sync-data.mjs",
+      "inputs": [
+        ".cache/data/loreroutes-*",
+        "public/data/metadata.json"
+      ],
+      "outputs": [
+        ".cache/data/loreroutes-*",
+        "public/data/scenic-areas.json",
+        "public/data/metadata.json",
+        "public/data/LICENSE-5A.txt"
+      ],
+      "reports": [
+        "public/data/metadata.json"
+      ],
+      "code": [
+        "scripts/sync-data.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "检验必填名称、slug、行政区、坐标来源",
+        "slug 唯一，评级必须为 5A，坐标在全国预期范围",
+        "出版社链接限定真实 HTTPS 官方域名，保留上游身份与来源快照"
+      ]
+    },
+    {
+      "id": "extra-places",
+      "script": "scripts/sync-extra-data.mjs",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        ".cache/data/*entities-*.json",
+        ".cache/data/*wiki-pages-*.json",
+        ".cache/data/*-query.json",
+        ".cache/data/*taiwan-official.zip"
+      ],
+      "outputs": [
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        "public/data/metadata.json",
+        "public/data/SOURCES-extra.txt",
+        ".cache/data/*entities-*.json",
+        ".cache/data/*wiki-pages-*.json",
+        ".cache/data/*-query.json",
+        ".cache/data/*taiwan-official.zip"
+      ],
+      "reports": [
+        "public/data/metadata.json"
+      ],
+      "code": [
+        "scripts/sync-extra-data.mjs",
+        "src/lib/regions.ts",
+        "scripts/lib/provenance.mjs",
+        "package-lock.json"
+      ],
+      "rules": [
+        "通过 Wikipedia / Wikidata 实体身份、坐标、真实语言链接核对",
+        "排除消歧义页、已撤销机构、重复实体和范围外坐标",
+        "繁体转简体，保留原名与别名；官方观光记录仅名称一致且距离小于 3 公里时合并",
+        "原有 5A 百科链接只在坐标距离小于 20 公里时补充；不推断 A 级或路线可达性"
+      ]
+    },
+    {
+      "id": "publisher-links",
+      "script": "scripts/sync-publisher-links.mjs",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        "public/data/enrichments.json",
+        ".cache/data/publisher-*"
+      ],
+      "outputs": [
+        "public/data/enrichments.json",
+        ".cache/data/publisher-*"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/sync-publisher-links.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "从官方 sitemap 和页面 hreflang 提取实际中文、英文 URL，不猜路径",
+        "保留瞬时失败前的已核对链接；404/410 移除失效的出版社介绍"
+      ]
+    },
+    {
+      "id": "osm-pipeline",
+      "script": "scripts/sync-osm.mjs",
+      "inputs": [
+        "scripts/requirements-import.txt"
+      ],
+      "outputs": [
+        "public/data/metadata.json",
+        "public/data/data-audit.json"
+      ],
+      "reports": [
+        "public/data/data-audit.json",
+        "public/data/metadata.json"
+      ],
+      "code": [
+        "scripts/sync-osm.mjs",
+        "scripts/requirements-import.txt",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "依次运行下载、几何提取、亭子补漏、行政身份核对、归属、浙江语言链接核对、导入；每一步单独留痕"
+      ]
+    },
+    {
+      "id": "osm-download",
+      "inputs": [],
+      "outputs": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/osm/zhejiang.osm.pbf",
+        ".cache/osm/downloads.json"
+      ],
+      "reports": [
+        ".cache/osm/downloads.json"
+      ],
+      "code": [
+        "scripts/download-osm.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "三个运输分区按统一规则处理；文件完整性和 SHA-256 检查；原始版本保留"
+      ]
+    },
+    {
+      "id": "osm-extraction",
+      "inputs": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/osm/zhejiang.osm.pbf"
+      ],
+      "outputs": [
+        ".cache/osm/*-travel.osm.pbf",
+        ".cache/osm/*-candidates.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/extract-osm.py",
+        "scripts/requirements-import.txt"
+      ],
+      "rules": [
+        "流式筛选有名称的自然、文化、游览类型及真实步道",
+        "排除 private/no/military 访问标签；保留永久 OSM node/way/relation ID",
+        "修复有效几何，面采用代表点，真实路径计算长度；记录几何错误和源快照"
+      ]
+    },
+    {
+      "id": "osm-pavilions",
+      "inputs": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/osm/zhejiang.osm.pbf",
+        ".cache/osm/*-candidates.json"
+      ],
+      "outputs": [
+        ".cache/osm/*-pavilions.osm.pbf",
+        ".cache/osm/*-candidates.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/extract-pavilions.py",
+        "scripts/extract-osm.py"
+      ],
+      "rules": [
+        "补充有独立名称的公共亭子，排除公交棚、泛称凉亭与限制访问地点",
+        "按同一 OSM ID 合并补漏记录"
+      ]
+    },
+    {
+      "id": "admin-parents",
+      "inputs": [
+        ".cache/osm/regions.json",
+        ".cache/osm/*-candidates.json",
+        ".cache/osm/admin-parents.json"
+      ],
+      "outputs": [
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/admin-response-*.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/verify-admin-parents.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "通过 Wikidata P131 追溯至省级身份，剔除失效/已结束行政关系，优先 preferred 声明",
+        "已缓存身份复用；新批次保存原始 API 回应和完整请求 URL"
+      ]
+    },
+    {
+      "id": "osm-assignment",
+      "inputs": [
+        ".cache/osm/*-candidates.json",
+        ".cache/osm/regions.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/region-boundaries.json"
+      ],
+      "outputs": [
+        ".cache/osm/assigned-places.json",
+        ".cache/osm/rejected-places.json",
+        ".cache/osm/assignment-audit.json"
+      ],
+      "reports": [
+        ".cache/osm/rejected-places.json",
+        ".cache/osm/assignment-audit.json"
+      ],
+      "code": [
+        "scripts/assign-osm.py"
+      ],
+      "rules": [
+        "真实行政多边形及已核实的上级身份决定省市；缺失时使用 geoBoundaries 2019 回退",
+        "修正回退中的 Guangzhou/Guangdong 标签错误；地图导航矩形不用于归属",
+        "无法归属或越界的候选写入完整隔离表"
+      ]
+    },
+    {
+      "id": "zhejiang-links",
+      "inputs": [
+        ".cache/osm/zhejiang-candidates.json",
+        ".cache/osm/wiki-links-response-*.json"
+      ],
+      "outputs": [
+        ".cache/osm/verified-place-links.json",
+        ".cache/osm/wiki-links-response-*.json"
+      ],
+      "reports": [
+        ".cache/osm/verified-place-links.json"
+      ],
+      "code": [
+        "scripts/verify-zhejiang-links.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "核对带中文百科标签的浙江地点及九溪等重点地物，剔除消歧义与缺失词条",
+        "只使用 API 确认的中英文对应条目；九溪烟树修正为水域/景点类型"
+      ]
+    },
+    {
+      "id": "osm-import",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        ".cache/osm/assigned-places.json",
+        ".cache/osm/assignment-audit.json",
+        ".cache/osm/verified-place-links.json"
+      ],
+      "outputs": [
+        "public/data/osm-*.json*",
+        "public/data/osm-details/*.json*",
+        "public/data/enrichments.json",
+        "public/data/metadata.json",
+        "public/data/data-audit.json",
+        "public/data/SOURCES-osm.txt"
+      ],
+      "reports": [
+        "public/data/data-audit.json",
+        "public/data/osm-deduplication.json"
+      ],
+      "code": [
+        "scripts/import-osm.mjs",
+        "src/lib/regions.ts",
+        "src/lib/scenic.ts",
+        "package-lock.json",
+        "scripts/lib/osm-views.mjs"
+      ],
+      "rules": [
+        "繁简规范化、真实英文优先，无英文时生成拼音并明确标记",
+        "同一 OSM 身份、可信实体和同名近邻去重；保留景区内独立命名地物",
+        "合并相连同名步道分段，过滤岩石编号和落石事件等地图注记",
+        "生成全国检索索引、分区详情与完整 ODbL 派生数据库，保存去重映射和分类计数"
+      ]
+    },
+    {
+      "id": "expansion-pipeline",
+      "script": "scripts/sync-expansion.mjs",
+      "inputs": [
+        "scripts/requirements-import.txt",
+        "scripts/data/official-ratings.json"
+      ],
+      "outputs": [
+        "public/data/metadata.json",
+        "public/data/expansion-audit.json"
+      ],
+      "reports": [
+        "public/data/expansion-audit.json",
+        "public/data/metadata.json"
+      ],
+      "code": [
+        "scripts/sync-expansion.mjs",
+        "scripts/requirements-import.txt",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "开放来源提取、额外村镇 OSM、维基导游、行政归属、去重与评级匹配依次执行并分别留痕"
+      ]
+    },
+    {
+      "id": "additional-extraction",
+      "inputs": [
+        ".cache/additional/CN.zip",
+        ".cache/additional/TW.zip",
+        ".cache/additional/HK.zip",
+        ".cache/additional/MO.zip",
+        ".cache/osm/*-candidates.json",
+        ".cache/osm/region-boundaries.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json"
+      ],
+      "outputs": [
+        ".cache/additional/*.zip",
+        ".cache/additional/geonames-candidates.json",
+        ".cache/additional/overture-candidates.json",
+        ".cache/additional/overture-part-*.json",
+        ".cache/additional/overture-signature.txt",
+        ".cache/additional/extraction.json"
+      ],
+      "reports": [
+        ".cache/additional/extraction.json"
+      ],
+      "code": [
+        "scripts/extract-additional.py",
+        "scripts/place_boundaries.py",
+        "scripts/data_provenance.py",
+        "scripts/requirements-import.txt"
+      ],
+      "rules": [
+        "GeoNames 只保留明确列出的山峰、山脉、溪谷、洞穴、湖泊、瀑布、花园、遗迹等类型",
+        "Overture 固定发布号，confidence≥0.7、中文可用、非永久关闭、游览类别",
+        "全国34地区的多边形包围盒仅减少远程查询范围；导入仍通过真实多边形归属",
+        "逐 Parquet 文件缓存；查询 SQL、参数、发布号和签名自动记入网络获取记录"
+      ]
+    },
+    {
+      "id": "rated-osm-extraction",
+      "inputs": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        "scripts/data/official-ratings.json"
+      ],
+      "outputs": [
+        ".cache/additional/*-rated.osm.pbf",
+        ".cache/additional/*-rated-signature.txt",
+        ".cache/additional/rated-osm-candidates.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/extract-rated-osm.py",
+        "scripts/place_boundaries.py",
+        "scripts/extract-osm.py"
+      ],
+      "rules": [
+        "额外提取与官方名称一致的村镇/景区实体，保留几何代表点和 OSM 身份",
+        "仅是候选，不因近邻或名称片段直接获得评级；最终经官方精确匹配才导入"
+      ]
+    },
+    {
+      "id": "wikivoyage-extraction",
+      "inputs": [
+        ".cache/additional/wikivoyage-zh-zhejiang.json",
+        ".cache/additional/wikivoyage-en-zhejiang.json",
+        ".cache/osm/place-boundaries.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/region-boundaries.json"
+      ],
+      "outputs": [
+        ".cache/additional/wikivoyage-zh-zhejiang.json",
+        ".cache/additional/wikivoyage-en-zhejiang.json",
+        ".cache/additional/wikivoyage-listings.json",
+        ".cache/additional/wikivoyage-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/wikivoyage-audit.json"
+      ],
+      "code": [
+        "scripts/extract-wikivoyage.py",
+        "scripts/place_boundaries.py",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "浙江11地级市的中英文指南 API 仅提取 see/do 模板中的有坐标、有中文名地点",
+        "保留条目 revision ID 和源版本时间；排除浙江以外坐标和不适合地点标记的泛活动",
+        "不发布全文、图片、旧票价和开放时间"
+      ]
+    },
+    {
+      "id": "additional-assignment",
+      "inputs": [
+        ".cache/additional/geonames-candidates.json",
+        ".cache/additional/overture-candidates.json",
+        ".cache/osm/place-boundaries.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/region-boundaries.json"
+      ],
+      "outputs": [
+        ".cache/additional/assigned-additional.json",
+        ".cache/additional/assignment-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/assignment-audit.json"
+      ],
+      "code": [
+        "scripts/assign-additional.py",
+        "scripts/place_boundaries.py"
+      ],
+      "rules": [
+        "全部来源采用相同的行政多边形和上级身份验证",
+        "未落入可靠行政多边形的候选保留完整原因，不生成地图点位"
+      ]
+    },
+    {
+      "id": "additional-import",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/enrichments.json",
+        "public/data/osm-places.json.gz",
+        "public/data/metadata.json",
+        ".cache/additional/assigned-additional.json",
+        ".cache/additional/wikivoyage-listings.json",
+        ".cache/additional/rated-osm-candidates.json",
+        ".cache/additional/assignment-audit.json",
+        ".cache/additional/wikivoyage-audit.json",
+        "scripts/data/official-ratings.json",
+        "scripts/data/place-exclusions.json",
+        ".cache/additional/hk-afcd-trails-query.json",
+        ".cache/additional/verified-trail-members.json",
+        ".cache/additional/city-guide-listings.json",
+        ".cache/additional/selected-place-profiles.json",
+        ".cache/data/taiwan-official.zip",
+        ".cache/additional/tibet-a-list.json",
+        ".cache/additional/shijiazhuang-a-list.json",
+        "scripts/data/reviewed-city-places.json",
+        ".cache/additional/suzhou-intros.json",
+        ".cache/additional/article-intros.json",
+        ".cache/additional/national-heritage-intros.json",
+        "scripts/data/suzhou-garden-duplicates.json",
+        "scripts/data/reviewed-profile-translations.json"
+      ],
+      "outputs": [
+        "public/data/additional-*.json*",
+        "public/data/rated-osm-places.json*",
+        "public/data/wikivoyage-places.json*",
+        "public/data/grade-enrichments.json*",
+        "public/data/ratings-catalog.json*",
+        "public/data/metadata.json",
+        "public/data/expansion-audit.json",
+        "public/data/SOURCES-additional.txt",
+        ".cache/additional/additional-rejected.json",
+        ".cache/additional/rating-ambiguities.json",
+        ".cache/additional/coverage-matches.json"
+      ],
+      "reports": [
+        "public/data/expansion-audit.json",
+        "public/data/additional-deduplication.json",
+        "public/data/ratings-catalog.json",
+        ".cache/additional/additional-rejected.json",
+        ".cache/additional/rating-ambiguities.json",
+        ".cache/additional/coverage-matches.json"
+      ],
+      "code": [
+        "scripts/import-additional.mjs",
+        "scripts/lib/additional-match.mjs",
+        "scripts/lib/rating-match.mjs",
+        "src/lib/scenic.ts",
+        "src/lib/regions.ts",
+        "scripts/data/place-exclusions.json",
+        "package-lock.json",
+        "scripts/lib/coverage-enrichment.mjs",
+        "scripts/lib/hk-trail-endpoints.mjs"
+      ],
+      "rules": [
+        "可用中文名、真实英文优先；繁简/别名规范化，不单凭拼音去重",
+        "行政标签、普通住宅商业机构、错位坐标、名称与所在城市冲突隔离",
+        "按实体、名称、类型、地点层级与距离去重，保留原有 slug 和独立内部地物",
+        "宗教、博物馆、桥梁、喷泉、山峰和真实步道等分类结合原标签与名称核对",
+        "精确官方名称或已记录别名及省市县一致才匹配 A 级，不向山峰亭子步道继承评级",
+        "旧评级不覆盖较新 5A；不编造坐标，未匹配名录完整保留",
+        "保留 Overture 上游来源/许可、来源 confidence 与原始 ID，保存去重映射、完整隔离表及评级歧义表",
+        "全国城市候选保留已核对 ID；精确中文名或记录别名、唯一候选和近邻坐标均吻合才补链接；仅为点位审核清单生成新 ID。香港起终点仅匹配同名同段且在官方线位350米内、双向唯一的既有路线。",
+        "Wikidata 核对唯一实体与原名后补缺失资料；观光署快照需中文同名、250 米内双向唯一，保留原来源与文本署名。"
+      ]
+    },
+    {
+      "id": "official-catalog-history",
+      "historicalOnly": true,
+      "inputs": [
+        ".cache/data-research-*/*-a-scenic-areas-*.xlsx",
+        ".cache/additional/fujian-2025.xlsx"
+      ],
+      "outputs": [
+        ".cache/data-research-*/*-inspection.json",
+        ".cache/additional/fujian-inspection.json",
+        "scripts/data/official-ratings.json"
+      ],
+      "reports": [],
+      "code": [],
+      "rules": [
+        "历史提取使用 XLSX ZIP/XML 读取单元格，去掉标题/表头，合并单元格行政名称向下补齐",
+        "提取事实景区名、省、市、县、1A—5A、名录截止日期与官方出处，清除嵌入名称的行政前缀/表头文字",
+        "四省汇总3365条；原附件不随网站分发；不借用坐标或猜测评级"
+      ],
+      "limitation": "当时逐表解析的临时命令未全部留存，无法复原每一条历史执行命令；原始 XLSX、逐行 inspection 和结果均在本地保留。"
+    },
+    {
+      "id": "ordinary-profiles",
+      "script": "scripts/extract-suzhou-profiles.py",
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/additional-places.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/enrichments.json",
+        "scripts/data/suzhou-place-notes.json",
+        ".cache/data/suzhou-profile-*.html",
+        "scripts/data/suzhou-priority-notes.json",
+        ".cache/data/suzhou-priority-*.html"
+      ],
+      "outputs": [
+        ".cache/additional/suzhou-intros.json",
+        ".cache/additional/suzhou-intro-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/suzhou-intro-audit.json"
+      ],
+      "code": [
+        "scripts/extract-suzhou-profiles.py",
+        "scripts/ordinary_catalog.py",
+        "scripts/data_provenance.py",
+        "scripts/rating_table.py"
+      ],
+      "rules": [
+        "市级目录逐条核对名称与区县。馆内展品按苏州市政府原文整理，文保名录年代保留重建与始建的区别。"
+      ]
+    },
+    {
+      "id": "article-profiles",
+      "script": "scripts/extract-article-profiles.py",
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/additional-places.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/enrichments.json",
+        ".cache/additional/selected-place-profiles.json",
+        "public/data/grade-enrichments.json",
+        ".cache/data/wp-intros-*.json"
+      ],
+      "outputs": [
+        ".cache/additional/article-intros.json",
+        ".cache/additional/article-intro-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/article-intro-audit.json"
+      ],
+      "code": [
+        "scripts/extract-article-profiles.py",
+        "scripts/ordinary_catalog.py",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "维基百科本语言修订、唯一实体与坐标须相符。苏州无实体编号的地点另需唯一同名和250米内坐标。只截取完整句，保留署名和许可。"
+      ]
+    },
+    {
+      "id": "national-heritage-profiles",
+      "script": "scripts/extract-national-heritage-profiles.py",
+      "code": [
+        "scripts/extract-national-heritage-profiles.py",
+        "scripts/ordinary_catalog.py",
+        "scripts/data_provenance.py",
+        "scripts/rating_table.py"
+      ],
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/additional-places.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/enrichments.json",
+        ".cache/data/national-heritage-2019.html"
+      ],
+      "outputs": [
+        ".cache/additional/national-heritage-intros.json",
+        ".cache/additional/national-heritage-intro-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/national-heritage-intro-audit.json"
+      ],
+      "rules": [
+        "只取独立编号的762项，逐一核对相同主名、省份与区县；保留名录类别和年代，不改景区评级。"
+      ]
+    },
+    {
+      "id": "snapshot-pack",
+      "script": "scripts/data-snapshot.mjs",
+      "inputs": [
+        "public/data/*.json",
+        "public/data/*.json.gz",
+        "public/data/osm-details/*.json*",
+        "public/data/*.txt"
+      ],
+      "outputs": [
+        "data-snapshot/*.zst",
+        "data-snapshot/manifest.json",
+        "data-snapshot/static/*.txt",
+        "data-snapshot/static/*.json"
+      ],
+      "reports": [
+        "data-snapshot/manifest.json"
+      ],
+      "code": [
+        "scripts/data-snapshot.mjs",
+        "scripts/lib/osm-views.mjs",
+        "src/lib/regions.ts"
+      ],
+      "rules": [
+        "从完整 OSM 快照重建全国索引和 34 个地区详情，逐项比对 JSON 以及解压后的 gzip。每个独立输入只保存一份 Zstandard 快照，保留原字节、来源与时间。清单记录压缩包和还原内容的 SHA-256。",
+        "在 data-snapshot/static/ 保存网站来源、许可、元数据与审核文件的明文副本。打包前核对最近一次同步的哈希，以保留本地编辑。"
+      ]
+    }
+  ]
+}

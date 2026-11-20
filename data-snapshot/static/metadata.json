@@ -1,0 +1,237 @@
+{
+  "title": "China 5A Scenic Areas",
+  "publisher": "Lore Routes",
+  "source": "https://loreroutes.com/data/china-5a-scenic-areas.json",
+  "repository": "https://github.com/tuansuwu/china-5a-scenic-areas",
+  "snapshot": "2026-08-04",
+  "retrievedAt": "2026-11-20T03:48:36.478Z",
+  "count": 373,
+  "license": "CC BY-SA 4.0",
+  "coordinateSystem": "WGS 84",
+  "coordinateSources": {
+    "wikipedia": "Chinese Wikipedia — CC BY-SA 4.0",
+    "wikidata": "Wikidata — CC0",
+    "openstreetmap": "OpenStreetMap contributors — ODbL 1.0",
+    "manual": "Manual approximation"
+  },
+  "attribution": "China 5A Scenic Areas dataset by Lore Routes, CC BY-SA 4.0. Coordinates derived from Chinese Wikipedia, Wikidata and OpenStreetMap contributors.",
+  "additionalCount": 288,
+  "additionalSnapshot": "2026-10-03T14:30:03+08:00",
+  "sources": [
+    {
+      "id": "lore-routes",
+      "name": "Lore Routes",
+      "url": "https://github.com/tuansuwu/china-5a-scenic-areas",
+      "license": "CC BY-SA 4.0",
+      "count": 373
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "license": "CC0",
+      "count": 241
+    },
+    {
+      "id": "taiwan-tourism",
+      "name": "Taiwan tourism open data",
+      "url": "https://data.gov.tw/dataset/7777",
+      "license": "Government Data Open License 1.0",
+      "licenseUrl": "https://data.gov.tw/license",
+      "count": 47
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap contributors / Geofabrik",
+      "url": "https://download.geofabrik.de/asia/china.html",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "count": 169664
+    },
+    {
+      "id": "overture",
+      "name": "Overture Maps Places",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "license": "CDLA-Permissive-2.0 / Apache-2.0 / CC0 by source",
+      "count": 23366,
+      "snapshot": "2026-09-23.1"
+    },
+    {
+      "id": "geonames",
+      "name": "GeoNames",
+      "url": "https://www.geonames.org/",
+      "license": "CC BY 4.0",
+      "count": 6225
+    },
+    {
+      "id": "openstreetmap-rated",
+      "name": "村镇景区坐标 · OpenStreetMap",
+      "name_en": "Village scenic coordinates · OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "count": 23
+    },
+    {
+      "id": "wikivoyage",
+      "name": "Wikivoyage / 维基导游",
+      "url": "https://www.wikivoyage.org/",
+      "license": "CC BY-SA 4.0",
+      "count": 193
+    },
+    {
+      "id": "official-a-zhejiang",
+      "name": "浙江省文旅部门 · A 级名录",
+      "name_en": "Zhejiang tourism authority · A scenic list",
+      "url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "license": "Public factual designations; source rights retained",
+      "count": 940,
+      "matchedCount": 159,
+      "role": "ratings",
+      "snapshot": "2024-12-31"
+    },
+    {
+      "id": "official-a-liaoning",
+      "name": "辽宁省文旅部门 · A 级名录",
+      "name_en": "Liaoning tourism authority · A scenic list",
+      "url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "license": "Public factual designations; source rights retained",
+      "count": 600,
+      "matchedCount": 72,
+      "role": "ratings",
+      "snapshot": "2025-12-31"
+    },
+    {
+      "id": "official-a-shandong",
+      "name": "山东省文旅部门 · A 级名录",
+      "name_en": "Shandong tourism authority · A scenic list",
+      "url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "license": "Public factual designations; source rights retained",
+      "count": 1271,
+      "matchedCount": 145,
+      "role": "ratings",
+      "snapshot": "2025-12-31"
+    },
+    {
+      "id": "official-a-fujian",
+      "name": "福建省文旅部门 · A 级名录",
+      "name_en": "Fujian tourism authority · A scenic list",
+      "url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "license": "Public factual designations; source rights retained",
+      "count": 554,
+      "matchedCount": 62,
+      "role": "ratings",
+      "snapshot": "2025-12-31"
+    },
+    {
+      "id": "official-a-tibet",
+      "name": "西藏自治区文旅部门 · A 级名录",
+      "name_en": "Tibet tourism authority · A scenic list",
+      "url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "license": "Public factual designations; source rights retained",
+      "count": 209,
+      "matchedCount": 39,
+      "role": "ratings",
+      "snapshot": "2026-08"
+    },
+    {
+      "id": "official-a-shijiazhuang",
+      "name": "石家庄市文旅部门 · A 级名录",
+      "name_en": "Shijiazhuang municipal tourism authority · A scenic list",
+      "url": "https://wglj.sjz.gov.cn/columns/78ae016a-9b7c-4e84-9855-358e950c4b6b/201909/29/e180a7a4-1769-4748-b305-ad6cea23d762.html",
+      "license": "Public factual designations; source rights retained",
+      "count": 41,
+      "matchedCount": 14,
+      "role": "ratings",
+      "snapshot": "2026-01-19"
+    }
+  ],
+  "osmCount": 169664,
+  "osmSnapshot": "2026-10-02T20:21:34Z",
+  "totalCount": 200132,
+  "regionCounts": {
+    "beijing": 9035,
+    "tianjin": 840,
+    "hebei": 4166,
+    "shanxi": 2220,
+    "inner-mongolia": 2336,
+    "liaoning": 2225,
+    "jilin": 2112,
+    "heilongjiang": 2055,
+    "shanghai": 2310,
+    "jiangsu": 7081,
+    "zhejiang": 11118,
+    "anhui": 4583,
+    "fujian": 5713,
+    "jiangxi": 3818,
+    "shandong": 6798,
+    "henan": 3124,
+    "hubei": 2982,
+    "hunan": 2869,
+    "guangdong": 14495,
+    "guangxi": 3483,
+    "hainan": 815,
+    "chongqing": 1803,
+    "sichuan": 6887,
+    "guizhou": 1099,
+    "yunnan": 10861,
+    "tibet": 7003,
+    "shaanxi": 1966,
+    "gansu": 1765,
+    "qinghai": 5527,
+    "ningxia": 381,
+    "xinjiang": 2897,
+    "taiwan": 56864,
+    "hong-kong": 8220,
+    "macao": 681
+  },
+  "expansionCount": 29784,
+  "ratedOsmCount": 23,
+  "ratingMatchCount": 491,
+  "ratingCatalogCount": 3615,
+  "ratingSnapshots": [
+    {
+      "province": "浙江省",
+      "date": "2024-12-31",
+      "total": 940,
+      "matched": 159
+    },
+    {
+      "province": "辽宁省",
+      "date": "2025-12-31",
+      "total": 600,
+      "matched": 72
+    },
+    {
+      "province": "山东省",
+      "date": "2025-12-31",
+      "total": 1271,
+      "matched": 145
+    },
+    {
+      "province": "福建省",
+      "date": "2025-12-31",
+      "total": 554,
+      "matched": 62
+    },
+    {
+      "province": "西藏自治区",
+      "date": "2026-08",
+      "total": 209,
+      "matched": 39
+    },
+    {
+      "province": "河北省",
+      "city": "石家庄市",
+      "date": "2026-01-19",
+      "total": 41,
+      "matched": 14
+    }
+  ],
+  "gradeCounts": {
+    "5A": 373,
+    "4A": 203,
+    "3A": 202,
+    "2A": 32,
+    "1A": 6
+  }
+}

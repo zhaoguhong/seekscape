@@ -1,0 +1,93 @@
+[
+  {
+    "name": "内蒙古大学民族博物馆",
+    "region": "inner-mongolia",
+    "language": "zh",
+    "page": 5455,
+    "latitude": 40.818299,
+    "longitude": 111.694571,
+    "slug": "wikivoyage-inner-mongolia-university-museum",
+    "reference": "https://www.imu.edu.cn/xsyy/xsg_mzbwgyy.htm"
+  },
+  {
+    "name": "南京艺术学院美术馆",
+    "region": "jiangsu",
+    "language": "en",
+    "page": 23843,
+    "latitude": 32.066405,
+    "longitude": 118.749441,
+    "slug": "wikivoyage-nanjing-arts-museum",
+    "reference": "https://www.nua.edu.cn/2022/0513/c4427a87229/page.htm"
+  },
+  {
+    "name": "隆平水稻博物馆",
+    "region": "hunan",
+    "language": "en",
+    "page": 6792,
+    "latitude": 28.19305,
+    "longitude": 113.05362,
+    "slug": "wikivoyage-longping-rice",
+    "reference": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/201909/t20190928_10468675.html"
+  },
+  {
+    "name": "济南市长清区博物馆",
+    "region": "shandong",
+    "language": "en",
+    "page": 16356,
+    "latitude": 36.3941,
+    "longitude": 117.052,
+    "slug": "wikivoyage-changqing-museum",
+    "reference": "https://jnwl.jinan.gov.cn/col97687/art/2025/art_97687_4775968.html"
+  },
+  {
+    "name": "洛阳民俗博物馆",
+    "region": "henan",
+    "language": "en",
+    "page": 20537,
+    "latitude": 34.6799,
+    "longitude": 112.483439,
+    "slug": "wikivoyage-luoyang-folk",
+    "reference": "https://oss.ly.gov.cn/upload-file/files/20250117/8b8b8b59fef24026a790e4324075a93a.pdf"
+  },
+  {
+    "name": "贵州省民族博物馆",
+    "region": "guizhou",
+    "language": "en",
+    "page": 13646,
+    "latitude": 26.57208,
+    "longitude": 106.70852,
+    "slug": "wikivoyage-guizhou-ethnic"
+  },
+  {
+    "name": "海南农垦博物馆",
+    "region": "hainan",
+    "language": "en",
+    "page": 13860,
+    "latitude": 20.0277519377,
+    "longitude": 110.304850973,
+    "slug": "wikivoyage-hainan-reclamation"
+  },
+  {
+    "name": "西藏自然科学博物馆",
+    "region": "tibet",
+    "language": "en",
+    "page": 19601,
+    "latitude": 29.65011077376545,
+    "longitude": 91.18060913125896,
+    "slug": "wikivoyage-tibet-natural-science",
+    "reference": "https://sti.xizang.gov.cn/xxgk/fdzdgk/zsdw/201604/t20160418_107182.html"
+  },
+  {
+    "name": "西藏牦牛博物馆",
+    "region": "tibet",
+    "language": "en",
+    "page": 19601,
+    "latitude": 29.62179,
+    "longitude": 91.08869,
+    "slug": "wikivoyage-tibet-yak",
+    "reference": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202606/t20260612_545231.html",
+    "aliases": [
+      "牦牛博物馆"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "name": "seekscape",
+  "private": true,
+  "version": "0.1.0",
+  "description": "发现中国旅行目的地的开源地图网站 · An open travel discovery map of China",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/data-snapshot.mjs restore",
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "node scripts/data-snapshot.mjs restore",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "pretest": "node scripts/data-snapshot.mjs restore",
+    "test": "node --test src/lib/*.test.ts scripts/lib/*.test.mjs",
+    "licenses:generate": "node scripts/generate-notices.mjs",
+    "licenses:check": "node scripts/generate-notices.mjs --check",
+    "data:restore": "node scripts/data-snapshot.mjs restore",
+    "data:pack": "node scripts/run-data.mjs pack",
+    "data:sync": "node --use-env-proxy scripts/run-data.mjs sync",
+    "data:landmarks": "node --use-env-proxy scripts/run-data.mjs landmarks",
+    "data:coverage": "node --use-env-proxy scripts/run-data.mjs coverage",
+    "data:themes": "node scripts/run-data.mjs themes",
+    "data:base": "node --use-env-proxy scripts/run-data.mjs base",
+    "data:extra": "node --use-env-proxy scripts/run-data.mjs extra",
+    "data:links": "node --use-env-proxy scripts/run-data.mjs links",
+    "data:osm": "node --use-env-proxy scripts/run-data.mjs osm",
+    "data:expand": "node --use-env-proxy scripts/run-data.mjs expand",
+    "predata:records": "node scripts/data-snapshot.mjs restore",
+    "data:records": "node scripts/record-data.mjs",
+    "deploy": "bash scripts/deploy.sh",
+    "verify:dist": "node scripts/verify-dist.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.51.0",
+    "maplibre-gl": "^6.11.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "fflate": "^0.8.3",
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.4",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2"
+  }
+}

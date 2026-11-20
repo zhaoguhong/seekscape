@@ -1,0 +1,4 @@
+Additional place labels, coordinates and Wikipedia sitelinks: Wikidata, CC0. https://www.wikidata.org/wiki/Wikidata:Data_access
+Taiwan tourism names, coordinates and selected descriptions: Tourism Administration open data, Government Data Open License 1.0. https://data.gov.tw/dataset/7777 / https://data.gov.tw/license
+Wikipedia article bodies are not bundled. Article links are resolved from existing pages and Wikidata sitelinks. No inferred A ratings or hiking accessibility. Regional navigation extents are not administrative boundary geometries.
+Retrieved: 2026-10-03T16:39:49.018Z

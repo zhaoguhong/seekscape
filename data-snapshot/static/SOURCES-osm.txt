@@ -1,0 +1,13 @@
+© OpenStreetMap contributors. Derived OSM database licensed under ODbL 1.0.
+License: https://opendatacommons.org/licenses/odbl/1-0/
+Attribution: https://www.openstreetmap.org/copyright
+Extracts: Geofabrik China, Taiwan, Zhejiang (transport partitions, identical admission rules).
+Snapshot: 2026-10-02T20:21:34Z
+Public domain administrative fallback: geoBoundaries CHN ADM1, boundaryID CHN-ADM1-43563684, 2019 geometry. https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CHN/ADM1/geoBoundaries-CHN-ADM1.geojson
+Geometries are used for region assignment, not drawn as official borders.
+Chinese names may be simplified, Latin names may be transliterated; no A ratings or visitor scores inferred.
+Trail markers represent mapped routes or explicitly labelled segments, not recommended itineraries or verified trailheads.
+Administrative parent identities: Wikidata CC0, https://www.wikidata.org/wiki/Wikidata:Data_access.
+Wikipedia links come from OSM source tags and verified Wikipedia API counterparts; article bodies and images are not included.
+Download the complete derived OSM database: osm-places.json.gz. Other sources retain their own licenses in separate files.
+Retrieved: 2026-10-03T18:18:21.444Z

@@ -1,0 +1,31 @@
+# 静态部署
+
+Seekscape 可托管为纯静态网站，不需要地图密钥或应用后端。默认构建路径为域名根目录。
+
+```sh
+npm ci
+npm test
+npm run licenses:check
+npm run build
+npm run verify:dist
+```
+
+上传整个 `dist/`，包括 `data/`、gzip 文件和 `THIRD-PARTY-NOTICES.txt`。不要上传源码目录、原始数据缓存、`.local/` 或抓取日志。公开 GitHub 仓库与部署网站是独立操作，当前 CI 仅验证，不会自动部署。
+
+## 托管配置
+
+- 使用 HTTPS，使浏览器定位在正式域名可用。
+- 带内容哈希的 `/assets/` 适合长期缓存；HTML 和固定名称的 `/data/` 文件应重新验证缓存。
+- `/data/` 下缺失的文件应返回 404，避免返回 HTML。保留 `.json` 回退供不支持解压的浏览器使用。
+- 应用显式请求 `.json.gz` 并识别 gzip 数据；若主机通过 `Content-Encoding: gzip` 解码，应返回正确的 JSON 字节。不要对压缩文件重复压缩或错误添加编码头。
+- 保留来源、许可、完整 OSM 派生库下载和地图署名；外链内容与地图服务仍需要网络。
+
+通用 Nginx 示例在 [ops/nginx.example.conf](../ops/nginx.example.conf)，需要自行填写域名、站点路径和 TLS 配置。它不包含证书申请和服务器初始化。
+
+如需部署至子路径，可通过 Vite 的 `--base` 指定路径；发布前检查该路径下的 JS、Worker、数据、图标与分享链接。当前 `verify:dist` 的首页资源校验面向默认根路径部署，不能代替子路径验收。
+
+## 本机私人部署
+
+`npm run deploy` 是本机部署入口，只有存在 `.local/deployment/deploy.sh` 时才执行。原项目的服务器脚本、地址、账号和运维说明保存在被 Git 忽略的 `.local/deployment/`，不随开源仓库分发。新克隆的仓库运行该命令会提示按照本页配置托管。
+
+现有本机工具仍使用自己的服务器流程；开源准备期间没有连接服务器或执行发布。不要把私人部署配置复制到公共 Issue、PR 或网站构建产物中。

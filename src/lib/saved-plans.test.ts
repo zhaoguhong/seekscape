@@ -1,0 +1,74 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { MAX_BACKUP_BYTES, SAVED_PLANS_KEY, emptySavedPlans, isInCollection, mergeSavedPlans, parseSavedBackup, readSavedPlans, removeCollection, saveSavedPlans, serializeSavedBackup, type SavedPlans } from './saved-plans.ts'
+
+const original: SavedPlans = {
+  version: 1,
+  collections: [{ id: 'weekend', name: '杭州周末' }],
+  places: { 'west-lake': { note: '周六看日落', collectionIds: ['weekend'] } },
+}
+
+test('backups preserve stable IDs, Unicode notes and collections, including unloaded places', () => {
+  const serialized = serializeSavedBackup(new Set(['west-lake', 'not-yet-loaded']), original)
+  const backup = parseSavedBackup(serialized)
+  assert.deepEqual(backup.favorites, ['west-lake', 'not-yet-loaded'])
+  assert.deepEqual(backup.plans, original)
+  assert.deepEqual(original.places['west-lake'].collectionIds, ['weekend'])
+})
+
+test('the original favorites array and versioned favorites-only backups remain importable', () => {
+  assert.deepEqual(parseSavedBackup('["west-lake","west-lake","日月潭"]'), {
+    format: 'seekscape-backup', version: 1, favorites: ['west-lake', '日月潭'], plans: emptySavedPlans(),
+  })
+  assert.deepEqual(parseSavedBackup('{"version":1,"favorites":["west-lake"]}').favorites, ['west-lake'])
+})
+
+test('import merges list ID collisions and same-name lists without overwriting existing notes', () => {
+  const incoming: SavedPlans = {
+    version: 1,
+    collections: [{ id: 'weekend', name: '川西备选' }, { id: 'hangzhou', name: '杭州周末' }],
+    places: {
+      'west-lake': { note: '导入备注', collectionIds: ['hangzhou', 'weekend'] },
+      'mount-peak': { note: '核对路线', collectionIds: ['weekend'] },
+    },
+  }
+  const merged = mergeSavedPlans(original, incoming)
+  assert.deepEqual(merged.collections, [{ id: 'weekend', name: '杭州周末' }, { id: 'weekend-imported-1', name: '川西备选' }])
+  assert.deepEqual(merged.places['west-lake'], { note: '周六看日落', collectionIds: ['weekend', 'weekend-imported-1'] })
+  assert.deepEqual(merged.places['mount-peak'], { note: '核对路线', collectionIds: ['weekend-imported-1'] })
+  assert.deepEqual(mergeSavedPlans(merged, incoming), merged, 'repeated imports are idempotent')
+  assert.deepEqual(original.collections, [{ id: 'weekend', name: '杭州周末' }], 'does not mutate current state')
+})
+
+test('removing a travel list preserves notes and does not mutate favorites', () => {
+  assert.equal(isInCollection(original, 'west-lake', 'weekend'), true)
+  assert.equal(isInCollection(original, 'other', 'weekend'), false)
+  assert.equal(isInCollection(original, 'other', ''), true)
+  const removed = removeCollection(original, 'weekend')
+  assert.deepEqual(removed.collections, [])
+  assert.deepEqual(removed.places['west-lake'], { note: '周六看日落', collectionIds: [] })
+})
+
+test('malformed, unsupported, oversized or unsafe backups are rejected before merging', () => {
+  for (const input of [
+    'null', '{}', 'not json', '[null]', '[42]', '[""]', '["constructor"]',
+    '{"version":2,"favorites":[]}',
+    '{"format":"another-app","version":1,"favorites":[]}',
+    '{"version":1,"favorites":[],"plans":{"version":1,"collections":[],"places":{"__proto__":{"note":"unsafe","collectionIds":[]}}}}',
+    JSON.stringify({ version: 1, favorites: [], plans: { ...original, places: { a: { note: '', collectionIds: ['missing'] } } } }),
+    JSON.stringify({ version: 1, favorites: [], plans: { ...original, places: { a: { note: 'x'.repeat(2001), collectionIds: [] } } } }),
+    JSON.stringify({ version: 1, favorites: [], plans: { ...original, collections: [...original.collections, ...original.collections] } }),
+  ]) assert.throws(() => parseSavedBackup(input))
+  assert.throws(() => parseSavedBackup(' '.repeat(MAX_BACKUP_BYTES + 1)))
+  assert.equal(({} as Record<string, unknown>).note, undefined)
+})
+
+test('local storage failures remain detectable by the UI and corrupt values use an empty state', () => {
+  const storage = new Map<string, string>()
+  saveSavedPlans({ setItem: (key, value) => { storage.set(key, value) } }, original)
+  assert.ok(storage.has(SAVED_PLANS_KEY))
+  assert.deepEqual(readSavedPlans({ getItem: key => storage.get(key) ?? null }), original)
+  assert.deepEqual(readSavedPlans({ getItem: () => 'bad json' }), emptySavedPlans())
+  assert.deepEqual(readSavedPlans({ getItem: () => { throw new Error('blocked') } }), emptySavedPlans())
+  assert.throws(() => saveSavedPlans({ setItem: () => { throw new Error('quota') } }, original), /quota/)
+})

@@ -1,0 +1,45 @@
+.saved-tools { margin-top: 16px; color: #425b4c; font-size: 12px; }
+.saved-collection-select { display: grid; gap: 7px; font-weight: 600; }
+.saved-collection-select select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #dce3d6; border-radius: 8px; padding: 9px 10px; background: #fff; color: #365540; font-size: 13px; font-weight: 400; }
+.saved-tools-manage { margin-top: 9px; }
+.saved-tools-manage summary { cursor: pointer; padding: 12px 0; color: #56735b; font-size: 12px; }
+.saved-collection-form { display: flex; gap: 6px; margin-top: 9px; align-items: center; }
+.saved-collection-form input { flex: 1; min-width: 0; border: 1px solid #dce3d6; border-radius: 6px; padding: 9px; font-size: 12px; color: #365540; background: #fff; }
+.saved-collection-form button, .saved-backup-actions button, .saved-note-actions button, .saved-current-actions button, .saved-undo button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 10px; border-radius: 7px; color: #365e45; background: #eaf0e5; font-size: 12px; }
+.saved-collection-form button { flex-shrink: 0; }
+.saved-collection-form button:hover:not(:disabled), .saved-backup-actions button:hover:not(:disabled), .saved-note-actions button:hover:not(:disabled), .saved-current-actions button:hover, .saved-undo button:hover { background: #dce7d5; }
+.saved-tools button:disabled, .saved-place-editor button:disabled { opacity: .5; cursor: default; }
+.saved-tools :is(button, input, select, summary):focus-visible, .saved-place-editor :is(button, input):focus-visible { outline: 3px solid #91b9a4; outline-offset: 3px; }
+.saved-current-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.saved-current-actions .saved-delete-collection { color: #7c4f3d; background: #f5eee7; }
+.saved-current-actions .saved-delete-collection:hover { background: #f0e2d6; }
+.saved-rename-form { display: grid; gap: 8px; margin: 0 0 12px; padding: 12px; border-radius: 9px; background: #f0f4eb; }
+.saved-rename-form > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.saved-undo { display: flex; align-items: center; gap: 8px; margin: 10px 0; padding: 9px 10px; border: 1px solid #d7e4cf; border-radius: 9px; background: #f0f6eb; }
+.saved-undo p { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.6; }
+.saved-undo button { flex-shrink: 0; background: #e0ebd7; }
+.saved-backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.saved-backup-actions button { flex: 1; }
+.saved-loading-icon { animation: saved-spin 1s linear infinite; }
+@keyframes saved-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .saved-loading-icon { animation: none; } }
+.saved-tools-help { color: #687466; line-height: 1.65; font-size: 11px; margin: 8px 0 0; }
+.saved-tools-status { color: #356e43; font-size: 12px; line-height: 1.6; margin: 8px 0 0; }
+.saved-tools-status.is-error { color: #935329; }
+.saved-place-editor { padding: 14px; margin-top: 18px; border: 1px solid #e0e6da; background: #f4f7ef; border-radius: 9px; color: #405b46; }
+.saved-place-editor form > label, .saved-place-editor legend { font-size: 12px; font-weight: 600; }
+.saved-place-editor textarea { display: block; width: 100%; resize: vertical; min-height: 62px; max-height: 240px; margin-top: 8px; padding: 9px; font: inherit; font-size: 13px; line-height: 1.6; border: 1px solid #dce3d6; border-radius: 6px; background: #fff; color: #365540; }
+.saved-place-editor textarea:focus-visible { outline: 3px solid #91b9a4; outline-offset: 2px; }
+.saved-note-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; }
+.saved-note-actions > span { font-size: 11px; color: #64765e; }
+.saved-place-editor fieldset { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+.saved-place-editor legend { padding: 0; margin-bottom: 5px; }
+.saved-collection-options { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow: auto; }
+.saved-collection-options label { display: flex; align-items: center; gap: 6px; border: 1px solid #dce3d6; border-radius: 7px; background: #fff; padding: 9px; cursor: pointer; min-height: 42px; max-width: 100%; font-size: 12px; }
+.saved-collection-options label:has(input:checked) { background: #e6efdf; border-color: #a8bea0; }
+.saved-collection-options label span { overflow-wrap: anywhere; }
+.saved-collection-options input { accent-color: #365e45; }
+@media (max-width: 720px) {
+  .saved-collection-select select, .saved-collection-form input, .saved-place-editor textarea { font-size: 16px; }
+  .saved-collection-form button, .saved-backup-actions button, .saved-collection-options label, .saved-current-actions button, .saved-note-actions button, .saved-undo button { min-height: 44px; }
+}

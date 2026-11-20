@@ -1,0 +1,209 @@
+{
+  "pages": {
+    "scenic": "https://dfzb.suzhou.gov.cn/dfzb/szdq/202404/08e1848842064342ae73ad25ea9496c2.shtml",
+    "lakes": "https://water.suzhou.gov.cn/slj/zcgz/201809/a72d45c3a0d046e6b5cd3cc8c36491fa.shtml",
+    "pingmen": "https://dfzb.suzhou.gov.cn/dfzb/szdq/201811/aa0d8f93533a4ff993a6f6f6db284f88.shtml",
+    "changmen": "https://dfzb.suzhou.gov.cn/dfzb/szdq/202504/8547c2b99baf4884b6e75e1f1487b02b.shtml",
+    "panmen": "https://www.suzhou.gov.cn/szwgjyhsj/yhsjjbgk/202110/3ad7341d62c24548bd075701ca6bbeda.shtml",
+    "shishan": "https://tzb.suzhou.gov.cn/tzb/mzzj/201708/df1b389098a94771b7d7cd229fef6f2d.shtml",
+    "metro": "https://www.suzhou.gov.cn/szsrmzf/szyw/202506/712dd1d6992b4d2583a2d875b61c57a3.shtml",
+    "wuzhong": "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202310/8a44402be070429797550033e390a204.shtml",
+    "jinji-en": "https://english.suzhou.gov.cn/szsenglish/sz5ajjq/201911/6a15e9b2cadf4c76bee53b4c2e8bdf12.shtml",
+    "tongli-en": "https://english.suzhou.gov.cn/szsenglish/jnsxgzlm/201611/f75eb778acb74af38269982b9f5348fc.shtml",
+    "zhouzhuang-en": "https://english.suzhou.gov.cn/szsenglish/sz5ajjq/201911/8b2ada1f13124fb88af803127774b572.shtml"
+  },
+  "notes": [
+    [
+      "jinji-lake",
+      "金鸡湖景区",
+      "scenic",
+      "李公堤",
+      "环湖步道把李公堤、月光码头和苏州文化艺术中心连在一起。沿途既能看到伸进湖里的堤岸，也能看到园区的城市天际线。",
+      ""
+    ],
+    [
+      "jinji-lake",
+      "金鸡湖景区",
+      "jinji-en",
+      "Causeway",
+      "",
+      "Ligong Causeway reaches into Jinji Lake. Around its shores are the Suzhou Culture and Arts Center and the International Expo Center."
+    ],
+    [
+      "shajiabang-yushan-and-shanghu-tourist-area",
+      "沙家浜·虞山尚湖旅游区",
+      "scenic",
+      "尚湖与虞山相依",
+      "在常熟，尚湖紧挨着虞山，湖中的太公岛与山上的剑门分属两处景区。沙家浜也是这片旅游区的一部分。",
+      "In Changshu, Shang Lake lies at the foot of Mount Yu. Taigong Island is on the lake and Jianmen is on the mountain. Shajiabang is the third part of the scenic area."
+    ],
+    [
+      "wujiang-tongli-ancient-town-scenic-area",
+      "吴江同里古镇风景区",
+      "scenic",
+      "退思园",
+      "同里河道纵横，古桥把两岸的街巷接起来。除了退思园，镇上还保留着崇本堂、嘉荫堂等宅第。",
+      ""
+    ],
+    [
+      "wujiang-tongli-ancient-town-scenic-area",
+      "吴江同里古镇风景区",
+      "tongli-en",
+      "Chongben",
+      "",
+      "Tongli lies east of the Grand Canal in Wujiang. Its old town includes the Retreat and Reflection Garden, the former Lize Girls’ School and the historic halls of Chongben and Jiayin."
+    ],
+    [
+      "wu-zhong-tai-lake-tourist-area",
+      "吴中太湖旅游区",
+      "wuzhong",
+      "旺山景区",
+      "这一处地点涵盖吴中太湖一带的三个景区。查找具体目的地时，可以分别看东山、穹窿山和旺山。",
+      "This entry covers three scenic areas in Wuzhong around Lake Tai. Look for Dongshan, Qionglong Mountain or Wangshan to locate the individual destinations."
+    ],
+    [
+      "zhouzhuang-ancient-town-scenic-area",
+      "周庄古镇景区",
+      "scenic",
+      "富安桥",
+      "元代的周庄集镇围着富安桥发展，粮食和丝绸都曾沿河运来交易。今天看古镇的格局，仍能辨出四条相交河道和沿岸的长街。",
+      ""
+    ],
+    [
+      "zhouzhuang-ancient-town-scenic-area",
+      "周庄古镇景区",
+      "zhouzhuang-en",
+      "Fuan Bridge",
+      "",
+      "Canals connect Zhouzhuang to the surrounding lakes. Its Twin Bridges and Fuan Bridge are landmarks of the old town, alongside the historic Zhang and Shen residences."
+    ],
+    [
+      "osm-r12087016",
+      "巴城湖",
+      "lakes",
+      "巴城湖",
+      "巴城湖在昆山。苏州市水务部门将它与陈墓荡、同里湖等归入古镇古村湖泊群，2018年名录所记的湖面约为1.44平方公里。",
+      "Bacheng Lake in Kunshan is among the lakes associated with Suzhou’s old towns and villages. The city’s 2018 register records a water area of about 1.44 square kilometres."
+    ],
+    [
+      "osm-w206076447",
+      "北寺塔",
+      "heritage",
+      "报恩寺塔",
+      "人民路上的北寺塔，在文物名录里叫报恩寺塔。名录将塔的年代记为宋至清，反映的是这座建筑跨越多个朝代的历史。",
+      "The North Temple Pagoda on Renmin Road appears in the heritage register under its temple name, Bao’en. The register dates the structure from the Song through the Qing dynasty."
+    ],
+    [
+      "osm-w857434712",
+      "柴园·苏州教育博物馆",
+      "museums",
+      "苏州教育博物馆",
+      "",
+      "The museum occupies Chai Garden at 44 Cuku Lane. Exhibits trace education in Suzhou from antiquity to modern times, inside a compound with the residence to the east and the garden to the west."
+    ],
+    [
+      "osm-w783426393",
+      "阊门",
+      "changmen",
+      "水关桥",
+      "阊门外通往山塘街。穿过陆城门向左是水关桥，城墙、桥和水道在这一带紧挨着。",
+      "Outside Chang Gate lies Shantang Street. Just inside the land gate, Shuiguan Bridge marks the close meeting of the wall and the waterways."
+    ],
+    [
+      "osm-w529003311",
+      "城隍庙",
+      "heritage",
+      "城隍庙工字殿",
+      "景德路城隍庙里有一座明代工字殿。苏州文物名录单独登记了这座殿，地址是景德路94号。",
+      "The City God Temple on Jingde Road contains a Ming-dynasty hall with a plan shaped like the character 工. The city register lists the hall at 94 Jingde Road."
+    ],
+    [
+      "osm-r7029057",
+      "澄湖",
+      "lakes",
+      "澄湖",
+      "澄湖属于苏州古镇古村湖泊群。同里湖、白蚬湖和巴城湖也在市水务部门划出的这一组湖泊之中。",
+      "Suzhou groups Cheng Lake with the lakes of its historic towns and villages. Others in the same group include Tongli, Baixian and Bacheng lakes."
+    ],
+    [
+      "osm-r6836410",
+      "独墅湖",
+      "lakes",
+      "独墅湖",
+      "独墅湖横跨工业园区和吴中区。2018年的苏州湖泊名录记录水域约9.39平方公里，并将它与金鸡湖同列为城市湖泊。",
+      "Dushu Lake spans Suzhou Industrial Park and Wuzhong District. The city’s 2018 register records about 9.39 square kilometres of water and groups it with urban lakes such as Jinji."
+    ],
+    [
+      "osm-w442386635",
+      "宫巷基督教堂",
+      "heritage",
+      "乐群社会堂",
+      "宫巷里的这座教堂旧称乐群社会堂。苏州文物名录把它列在近现代建筑中，年代记为1921年。",
+      "The church on Gong Lane is recorded under its historic name, Lequn Social Hall. Suzhou’s heritage register dates the building to 1921."
+    ],
+    [
+      "osm-w206069300",
+      "虎丘塔",
+      "heritage",
+      "云岩寺塔",
+      "虎丘山上的塔在文物名录里叫云岩寺塔，年代记为五代。1961年，它被列入第一批全国重点文物保护单位。",
+      "The pagoda on Tiger Hill is registered under the name Yunyan Temple Pagoda. It dates to the Five Dynasties and was included in China’s first national heritage list in 1961."
+    ],
+    [
+      "osm-r11076013",
+      "镬底潭",
+      "lakes",
+      "镬底潭",
+      "镬底潭跨吴中区和苏州工业园区。2018年市水务部门在跨区湖泊名录中登记了这片水域，面积约1.81平方公里。",
+      "Huoditan is a lake shared by Wuzhong District and Suzhou Industrial Park. Suzhou’s 2018 register of lakes crossing district boundaries gives its water area as about 1.81 square kilometres."
+    ],
+    [
+      "osm-w442387355",
+      "基督教狮山堂",
+      "shishan",
+      "高新区狮山基督堂",
+      "狮山堂位于苏州高新区。2017年，苏州市基督教两会曾在这里召集市属各堂的同工开会。",
+      "Shishan Church is in Suzhou New District. In 2017 it hosted a citywide meeting of workers from Suzhou’s Protestant churches."
+    ],
+    [
+      "osm-r6819705",
+      "金鸡湖",
+      "jinji-en",
+      "7.4",
+      "金鸡湖位于苏州工业园区，市政府的景区介绍记载湖面约7.4平方公里。李公堤伸入湖中，湖岸一带分布着文化和会展场馆。",
+      "Jinji Lake covers about 7.4 square kilometres in Suzhou Industrial Park. Ligong Causeway extends into the water, and cultural venues and exhibition halls stand along its shores."
+    ],
+    [
+      "osm-w402967651",
+      "九里湖",
+      "lakes",
+      "九里湖",
+      "九里湖在吴江。苏州市水务部门2018年公布的湖泊名录将它与莺脰湖等吴江湖泊一同登记，所列水域约2.29平方公里。",
+      "Jiuli Lake lies in Wujiang. Suzhou’s 2018 register lists it alongside other lakes in the district, including Yingdou Lake, and gives its water area as about 2.29 square kilometres."
+    ],
+    [
+      "osm-w128898272",
+      "盘门景区",
+      "panmen",
+      "吴门桥",
+      "盘门一带可以看到古城的水陆两套交通怎样衔接。城门对面是跨外城河的吴门桥，城门内还有一座八面的瑞光塔。",
+      "At Pan Gate the city’s land and water approaches meet. Wumen Bridge spans the outer moat across from the gate, while the octagonal Ruiguang Pagoda stands inside the walls."
+    ],
+    [
+      "osm-w620590994",
+      "平门",
+      "pingmen",
+      "2012年",
+      "平门在苏州古城北侧。民国时这里曾开出两个并列的门洞，今天看到的城楼和一段城墙是2012年重建的。",
+      "Ping Gate stands on the north side of the old city. Two gateways stood side by side here in the Republican period. The gate tower and an adjoining stretch of wall were rebuilt in 2012."
+    ],
+    [
+      "overture-59ccbd95-5aee-41fe-858b-1a618c3d2e70",
+      "桐泾公园站",
+      "metro",
+      "桐泾公园站",
+      "这是地铁2号线的桐泾公园站。公园改造时，4号口与公园相接。",
+      "Tongjing Park is a station on Suzhou Metro Line 2. Exit 4 was incorporated into the adjoining park during its renovation."
+    ]
+  ]
+}

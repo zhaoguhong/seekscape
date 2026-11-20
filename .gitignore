@@ -1,0 +1,35 @@
+node_modules/
+.cache/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+.deploy-lock/
+.local/
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.ssh/
+id_ed25519
+id_rsa
+*.ppk
+.venv/
+npm-debug.log*
+coverage/
+seekscape-backup-*.json
+
+# Immutable local acquisition history may contain machine paths and request details.
+data-records/history/
+data-records/logs/
+
+# Restored website data and temporary snapshot writes.
+/public/data/
+/data-snapshot/**/*.tmp

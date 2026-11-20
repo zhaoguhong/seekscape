@@ -1,0 +1,15 @@
+GeoNames names and WGS84 coordinates: CC BY 4.0, https://download.geonames.org/export/dump/readme.txt
+Overture Maps Places release 2026-09-23.1: CDLA-Permissive-2.0 / Apache-2.0 / CC0 by upstream source. Per-record upstream_sources retained. https://docs.overturemaps.org/guides/places/
+Additional OSM named scenic/village geometry: © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright . The derived database is provided separately in rated-osm-places.json.gz.
+Official A designations: Zhejiang (2024-12-31), Liaoning, Shandong and Fujian (2025-12-31), Tibet (2026-08, month precision) and the Shijiazhuang municipal directory (published 2026-01-19). Public factual name/grade/date records with citation; no open-license claim is made for original government attachments. Source rights retained. Full government texts and original attachments are not redistributed.
+Administrative polygons: same OSM/Wikidata/geoBoundaries fallback as SOURCES-osm.txt; no official boundary claim.
+No visitor scores, walking accessibility, current admission fees or rating inheritance inferred.
+Wikivoyage listing names, coordinates and actual language-specific guide links: CC BY-SA 4.0. Newly added records retain article revision IDs. Article bodies, images, prices and opening hours are not bundled. https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft
+Seekscape modifications: selected travel categories, simplified Chinese names, generated pinyin, rounded coordinates, verified polygon administration and deduplication. Original provider IDs and Overture upstream source records are retained.
+Hong Kong country park route start/finish names: Agriculture, Fisheries and Conservation Department, HKSAR Government, via CSDI / https://data.gov.hk/en-data/dataset/hk-afcd-afcdlist-hikingtrailscp . Names converted to simplified Chinese. Official route links retained.
+Wikipedia article leads: excerpts from the linked language edition and revision, by its Wikipedia contributors under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Excerpts are shortened; Chinese is converted to simplified script. License applies to those passages.
+The 2019 national heritage register: State Council, Guo Fa [2019] No. 22. Factual categories and periods; no scenic grade inferred.
+Suzhou museums, parks and monuments: factual summaries and translations by Seekscape from the individual municipal sources linked in each record. No source articles are redistributed.
+Additional descriptions and article links: Wikidata (CC0; entity revisions retained in the review ledger). Selected official Taiwan tourism descriptions: Tourism Administration, Government Data Open License 1.0, https://data.gov.tw/dataset/7777 and https://data.gov.tw/license. Chinese excerpts were shortened and converted to simplified script.
+License texts accompany the shared data: LICENSE-CDLA-Permissive-2.0.txt, LICENSE-Apache-2.0.txt, LICENSE-CC-BY-4.0.txt and LICENSE-CC-BY-SA-4.0.txt.
+Retrieved: 2026-11-20T03:48:36.478Z
