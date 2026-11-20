@@ -1,0 +1,668 @@
+{
+  "snapshot": "2026-08-04",
+  "reviewedAt": "2026-11-20T16:07:05.812Z",
+  "source": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "records": [
+    {
+      "slug": "ba-li-river-scenic-area",
+      "name": "八里河景区",
+      "city": "阜阳市",
+      "reason": "scope-mismatch",
+      "note": "Q30018461 是自然保护区，Q10892481 是镇。",
+      "candidateItems": [
+        "Q30018461",
+        "Q10892481"
+      ]
+    },
+    {
+      "slug": "fantawild-tourist-area",
+      "name": "方特旅游区",
+      "city": "芜湖市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "gu-hui-zhou-cultural-tourism-area",
+      "name": "古徽州文化旅游区",
+      "city": "黄山市",
+      "reason": "multiple-sites",
+      "note": "旅游区下含多个景点，待核整体代表位置。"
+    },
+    {
+      "slug": "badaling-and-mutianyu-great-wall-beijing-mu-tian-yu-chang-cheng-lv-you",
+      "name": "慕田峪长城旅游景区（八达岭-慕田峪长城）",
+      "city": "北京市",
+      "reason": "multiple-sites",
+      "note": "Q212610 仅对应慕田峪段，上游名称也列有八达岭。",
+      "candidateItems": [
+        "Q212610"
+      ]
+    },
+    {
+      "slug": "beijing-tongzhou-grand-canal-cultural-tourism-scenic-area",
+      "name": "北京（通州）大运河文化旅游景区",
+      "city": "北京市",
+      "reason": "scope-mismatch",
+      "note": "Q106777821 指大运河森林公园，旅游景区范围更广。",
+      "candidateItems": [
+        "Q106777821"
+      ]
+    },
+    {
+      "slug": "a-yi-river-scenic-area",
+      "name": "阿依河景区",
+      "city": "重庆市",
+      "reason": "no-usable-coordinate",
+      "note": "Q15940706 无可用 P625，项目与旅游景区的范围也待核。",
+      "candidateItems": [
+        "Q15940706"
+      ]
+    },
+    {
+      "slug": "chong-qing-xiao-san-xia-xiao-xiao-san-gorge",
+      "name": "重庆小三峡-小小三峡",
+      "city": "重庆市",
+      "reason": "multiple-sites",
+      "note": "名录同时包含小三峡与小小三峡，待核整体代表位置。"
+    },
+    {
+      "slug": "hei-shan-valley-scenic-area",
+      "name": "黑山谷景区",
+      "city": "重庆市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "you-yang-tao-hua-yuan-scenic-area",
+      "name": "酉阳桃花源景区",
+      "city": "重庆市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "yun-yang-long-gang-scenic-area",
+      "name": "云阳龙缸景区",
+      "city": "重庆市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "guan-e-gou-scenic-area",
+      "name": "官鹅沟景区",
+      "city": "陇南市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "ye-li-pass-tourist-area",
+      "name": "冶力关旅游区",
+      "city": "甘南藏族自治州",
+      "reason": "scope-mismatch",
+      "note": "Q10895533 是冶力关镇。",
+      "candidateItems": [
+        "Q10895533"
+      ]
+    },
+    {
+      "slug": "chang-long-tourist-resort",
+      "name": "长隆旅游度假区",
+      "city": "广州市",
+      "inputSha256": "80405793120ab2874f05f08b55999faab94aa3829c5fc11e16d7a7b305215b58",
+      "wikidata": {
+        "item": "Q62020000",
+        "revision": 2498435285,
+        "statement": "Q62020000$ddc56cf9-4c7e-155a-369f-f184e1e5c3f8",
+        "latitude": 22.998611111111,
+        "longitude": 113.32888888889,
+        "precision": 0.00027777777777778
+      },
+      "distanceKm": 0.93,
+      "note": "广州市名录与 Wikidata 均指番禺的广州长隆度假区，P625 给出度假区代表位置。",
+      "identitySource": "https://wglj.gz.gov.cn/zlxz/content/post_10878688.html"
+    },
+    {
+      "slug": "chang-lu-lv-you-xiu-bo-garden",
+      "name": "长鹿旅游休博园",
+      "city": "佛山市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "lian-zhou-di-xia-river-tourist-scenic-area",
+      "name": "连州地下河旅游景区",
+      "city": "清远市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "mission-hills-resort",
+      "name": "观澜湖休闲旅游区",
+      "city": "深圳市",
+      "reason": "scope-mismatch",
+      "note": "附近条目分别指地铁站和高尔夫球会，同名海口项目位于另一省。",
+      "candidateItems": [
+        "Q24839199",
+        "Q655999",
+        "Q6878608"
+      ]
+    },
+    {
+      "slug": "yannanfei-tea-fields-scenic-area",
+      "name": "雁南飞茶田景区",
+      "city": "梅州市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "baise-uprising-memorial-park-scenic-area",
+      "name": "百色起义纪念园景区",
+      "city": "百色市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "cheng-yang-ba-zhai-scenic-area",
+      "name": "程阳八寨景区",
+      "city": "柳州市",
+      "reason": "scope-mismatch",
+      "note": "附近的程阳永济桥只是单个地物。",
+      "candidateItems": [
+        "Q2035546"
+      ]
+    },
+    {
+      "slug": "huashan-rock-art-scenic-area",
+      "name": "花山岩画景区",
+      "city": "崇左市",
+      "reason": "scope-mismatch",
+      "note": "Q1632877 的坐标对应宁明县花山岩画，距现标记约 4.7 千米，待核景区范围。",
+      "candidateItems": [
+        "Q1632877"
+      ]
+    },
+    {
+      "slug": "dragon-palace-scenic-area",
+      "name": "龙宫景区",
+      "city": "安顺市",
+      "reason": "scope-mismatch",
+      "note": "Q11181097 指龙宫镇。",
+      "candidateItems": [
+        "Q11181097"
+      ]
+    },
+    {
+      "slug": "libo-zhangjiang-scenic-area",
+      "name": "荔波樟江景区",
+      "city": "黔南布依族苗族自治州",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "bin-lang-gu-li-miao-cultural-tourism-area",
+      "name": "槟榔谷黎苗文化旅游区",
+      "city": "海南省",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "nanshan-cultural-tourism-area",
+      "name": "南山文化旅游区",
+      "city": "三亚市",
+      "reason": "scope-mismatch",
+      "note": "关联项目是南山寺、南山海上观音等单个地物。",
+      "candidateItems": [
+        "Q4494941",
+        "Q2976528"
+      ]
+    },
+    {
+      "slug": "wuzhizhou-island-tourist-area",
+      "name": "蜈支洲岛旅游区",
+      "city": "三亚市",
+      "inputSha256": "2e3d730613aa34ab2ffc4d24d8aeb05bed17e0c8f134b4d75b1270f62251b9e8",
+      "wikidata": {
+        "item": "Q2595545",
+        "revision": 2498588815,
+        "statement": "Q2595545$1279A9AB-D2C3-4204-9AD5-DE2C0D4A834B",
+        "latitude": 18.31111111,
+        "longitude": 109.7625,
+        "precision": 0.00027777777777778
+      },
+      "distanceKm": 0.07,
+      "note": "文旅部将景区定位于三亚蜈支洲岛，P625 在岛上，可作景区代表位置。",
+      "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35032"
+    },
+    {
+      "slug": "yanoda-rainforest-cultural-tourism-area",
+      "name": "呀诺达雨林文化旅游区",
+      "city": "海南省",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "tang-wang-he-lin-hai-qi-shi-scenic-area",
+      "name": "汤旺河林海奇石景区",
+      "city": "伊春市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "ba-li-gou-scenic-area",
+      "name": "八里沟景区",
+      "city": "新乡市",
+      "reason": "multiple-sites",
+      "note": "Q4850886 名为 Baligou Valley，景区还包括九莲山和天界山。",
+      "candidateItems": [
+        "Q4850886"
+      ],
+      "identitySource": "https://ct.xinxiang.gov.cn/xwzx/ggfw/jqjd/837550.html"
+    },
+    {
+      "slug": "bao-quan-tourist-area",
+      "name": "宝泉旅游区",
+      "city": "新乡市",
+      "reason": "scope-mismatch",
+      "note": "找到附近的抽水蓄能电站。",
+      "candidateItems": [
+        "Q4857466"
+      ]
+    },
+    {
+      "slug": "chang-yang-qing-jiang-hua-lang-scenic-area",
+      "name": "长阳清江画廊风景区",
+      "city": "宜昌市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "huang-bei-mu-lan-cultural-ecotourism-area",
+      "name": "黄陂木兰文化生态旅游区",
+      "city": "武汉市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "ma-cheng-gui-feng-mountain-scenic-area",
+      "name": "麻城龟峰山景区",
+      "city": "黄冈市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "san-xia-ren-jia-scenic-area",
+      "name": "三峡人家风景区",
+      "city": "宜昌市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "shen-nong-jia-sheng-tai-tourist-area",
+      "name": "神农架生态旅游区",
+      "city": "神农架林区",
+      "reason": "scope-mismatch",
+      "note": "Q1359055 是县级神农架林区。",
+      "candidateItems": [
+        "Q1359055"
+      ]
+    },
+    {
+      "slug": "three-kingdoms-chibi-ancient-battlefield-scenic-area",
+      "name": "三国赤壁古战场景区",
+      "city": "咸宁市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "shaoshan-tourist-area",
+      "name": "韶山旅游区",
+      "city": "湘潭市",
+      "reason": "no-usable-coordinate",
+      "note": "韶山旅游区 Q15933380 未提供 P625；韶山市 Q838542 是行政区。",
+      "candidateItems": [
+        "Q15933380",
+        "Q838542"
+      ]
+    },
+    {
+      "slug": "tao-hua-yuan",
+      "name": "桃花源旅游区",
+      "city": "常德市",
+      "reason": "location-not-confirmed",
+      "note": "Q11112513 指湖南桃花源，P625 距原点约 2.5 千米，复合景区的代表位置仍待核。",
+      "candidateItems": [
+        "Q11112513"
+      ],
+      "identitySource": "https://www.changde.gov.cn/lccd/tscd/content_1063530"
+    },
+    {
+      "slug": "arxan-chaihe-tourist-scenic-area",
+      "name": "阿尔山·柴河旅游景区",
+      "city": "兴安盟",
+      "reason": "multiple-sites",
+      "note": "名录包含阿尔山与柴河，待核整体代表位置。"
+    },
+    {
+      "slug": "ha-si-ha-tu-shi-zhen-tourist-area",
+      "name": "哈斯哈图石阵旅游区",
+      "city": "赤峰市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "hu-yang-lin-tourist-area",
+      "name": "胡杨林旅游区",
+      "city": "阿拉善盟",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "lao-niu-wan-huang-he-grand-canyon-tourist-area",
+      "name": "老牛湾黄河大峡谷旅游区",
+      "city": "呼和浩特市",
+      "reason": "scope-mismatch",
+      "note": "附近同名项目为老牛湾镇。",
+      "candidateItems": [
+        "Q52807750"
+      ]
+    },
+    {
+      "slug": "xiang-sha-wan-tourist-scenic-area",
+      "name": "响沙湾旅游景区",
+      "city": "鄂尔多斯市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "hao-river-scenic-area",
+      "name": "濠河景区",
+      "city": "南通市",
+      "reason": "no-usable-coordinate",
+      "note": "Q16888843 指濠河且无可用 P625。",
+      "candidateItems": [
+        "Q16888843"
+      ]
+    },
+    {
+      "slug": "jin-mountain",
+      "name": "金山（金山·焦山·北固山旅游景区）",
+      "city": "镇江市",
+      "reason": "multiple-sites",
+      "note": "名录包含金山、焦山和北固山。",
+      "candidateItems": [
+        "Q10902620"
+      ]
+    },
+    {
+      "slug": "shajiabang-yushan-and-shanghu-tourist-area",
+      "name": "沙家浜·虞山尚湖旅游区",
+      "city": "苏州市",
+      "reason": "multiple-sites",
+      "note": "名录包含沙家浜、虞山和尚湖，Q11039589 只指尚湖。",
+      "candidateItems": [
+        "Q11039589"
+      ]
+    },
+    {
+      "slug": "tian-mu-lake-scenic-area",
+      "name": "天目湖景区",
+      "city": "常州市",
+      "reason": "scope-mismatch",
+      "note": "Q7800232 指沙河水库，景区范围仍待核。",
+      "candidateItems": [
+        "Q7800232"
+      ]
+    },
+    {
+      "slug": "wu-zhong-tai-lake-tourist-area",
+      "name": "吴中太湖旅游区",
+      "city": "苏州市",
+      "reason": "no-usable-coordinate",
+      "note": "Q140235778 指吴中太湖旅游区，但缺少 P625。",
+      "candidateItems": [
+        "Q140235778"
+      ]
+    },
+    {
+      "slug": "zhen-lake-tourist-scenic-area",
+      "name": "溱湖旅游景区",
+      "city": "泰州市",
+      "reason": "location-not-confirmed",
+      "note": "Q13988333 的 P625 距现标记约 3.3 千米，超出所对照的湿地园区，代表位置待核。",
+      "candidateItems": [
+        "Q13988333"
+      ],
+      "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34862"
+    },
+    {
+      "slug": "gong-he-guo-yao-lan-tourist-area",
+      "name": "共和国摇篮旅游区",
+      "city": "赣州市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "huangling-wuyuan-county",
+      "name": "篁岭景区",
+      "city": "上饶市",
+      "reason": "no-usable-coordinate",
+      "note": "Q97165408 指篁岭村，缺少可用 P625。",
+      "candidateItems": [
+        "Q97165408"
+      ]
+    },
+    {
+      "slug": "jingdezhen-ancient-kiln-folk-customs-museum-area",
+      "name": "景德镇古窑民俗博览区",
+      "city": "景德镇市",
+      "inputSha256": "03f298c0f26ef500edb7650b8cc6816202cd4d3069116085ef098a73bf8b94c0",
+      "wikidata": {
+        "item": "Q17276316",
+        "revision": 1404237133,
+        "statement": "Q17276316$3BF837D8-2B23-4501-9F3A-6AB7C91F3A05",
+        "latitude": 29.28611111,
+        "longitude": 117.17888889,
+        "precision": 0.000001
+      },
+      "distanceKm": 0.13,
+      "note": "Wikidata 项目名称与景德镇市政府公布的古窑民俗博览区一致，P625 位于博览区。",
+      "identitySource": "https://www.jdz.gov.cn/zjcd/mljdz/tscd/t291365.shtml"
+    },
+    {
+      "slug": "mingyue-mountain-tourist-area",
+      "name": "明月山旅游区",
+      "city": "宜春市",
+      "reason": "scope-mismatch",
+      "note": "同名明月山 P625 所在位置与宜春景区不符。",
+      "candidateItems": [
+        "Q24693341"
+      ]
+    },
+    {
+      "slug": "changchun-movie-wonderland",
+      "name": "长影世纪城旅游区",
+      "city": "长春市",
+      "inputSha256": "3d1cbde29edbcd8e19b6ff058f0590e38c4fc109a5c8edccc5cd42ed1f5616af",
+      "wikidata": {
+        "item": "Q74567548",
+        "revision": 2516008993,
+        "statement": "Q74567548$5ac00a82-4c68-8ae9-1e02-85970d65dff6",
+        "latitude": 43.769548,
+        "longitude": 125.440846,
+        "precision": 1e-7
+      },
+      "distanceKm": 0.14,
+      "note": "吉林省文旅厅资料与 Wikidata 均指长春净月的电影主题公园，P625 位于园区。",
+      "identitySource": "https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/zcs/zcs_424332/202507/t20250703_9272004.html"
+    },
+    {
+      "slug": "da-an-nen-jiang-wan-tourist-area",
+      "name": "大安嫩江湾旅游区",
+      "city": "白城市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "gao-ju-li-wen-wu-gu-ji-tourist-scenic-area",
+      "name": "高句丽文物古迹旅游景区",
+      "city": "通化市",
+      "reason": "multiple-sites",
+      "note": "Q134873 是包括王城、王陵和贵族墓葬的系列遗产，旅游区代表位置待核。",
+      "candidateItems": [
+        "Q134873"
+      ]
+    },
+    {
+      "slug": "liu-ding-mountain-cultural-tourism-area",
+      "name": "六鼎山文化旅游区",
+      "city": "延边朝鲜族自治州",
+      "reason": "scope-mismatch",
+      "note": "Q10893509 指六顶山古墓群，旅游区范围更广。",
+      "candidateItems": [
+        "Q10893509"
+      ]
+    },
+    {
+      "slug": "wei-man-huang-gong-bo-wu-yuan",
+      "name": "伪满皇宫博物院",
+      "city": "长春市",
+      "inputSha256": "dafd408ebd39913077643eb574b71816c024330ff42f1b670819986085ad5fc9",
+      "wikidata": {
+        "item": "Q83332",
+        "revision": 2529531089,
+        "statement": "Q83332$58A5584B-96CE-45E2-AB0F-95AAB00B82E4",
+        "latitude": 43.90361111111111,
+        "longitude": 125.34222222222222,
+        "precision": 0.0002777777777777778
+      },
+      "distanceKm": 0.05,
+      "note": "来源均指长春市宽城区的伪满皇宫博物院，P625 位于院区。",
+      "identitySource": "https://dfz.jl.gov.cn/jgdg/202511/t20251114_9353200.html"
+    },
+    {
+      "slug": "hong-hai-tan-feng-jing-lang-dao-scenic-area",
+      "name": "红海滩风景廊道景区",
+      "city": "盘锦市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "huang-he-grand-canyon-tourist-area",
+      "name": "黄河大峡谷旅游区",
+      "city": "吴忠市",
+      "reason": "scope-mismatch",
+      "note": "Q1637483 指单个景点一百零八塔。",
+      "candidateItems": [
+        "Q1637483"
+      ]
+    },
+    {
+      "slug": "sand-lake-tourist-scenic-area",
+      "name": "沙湖旅游景区",
+      "city": "石嘴山市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "a-mi-dong-suo-scenic-area",
+      "name": "阿咪东索景区",
+      "city": "海北藏族自治州",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "hu-zhu-tu-zu-gu-tu-garden-scenic-area",
+      "name": "互助土族故土园景区",
+      "city": "海东市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "jinsi-gorge-scenic-area",
+      "name": "金丝峡景区",
+      "city": "商洛市",
+      "reason": "no-usable-coordinate",
+      "note": "Q55696911 名称对应金丝峡景区，但缺少 P625。",
+      "candidateItems": [
+        "Q55696911"
+      ]
+    },
+    {
+      "slug": "yan-an-ge-ming-ji-nian-di-scenic-area",
+      "name": "延安革命纪念地景区",
+      "city": "延安市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "hua-xia-city-tourist-scenic-area",
+      "name": "华夏城旅游景区",
+      "city": "威海市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "long-kou-nan-mountain-scenic-area",
+      "name": "龙口南山景区",
+      "city": "烟台市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "ying-huo-chong-shui-dong-di-xia-grand-canyon-tourist-area",
+      "name": "萤火虫水洞·地下大峡谷旅游区",
+      "city": "临沂市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "xi-sha-ming-zhu-lake-scenic-area",
+      "name": "西沙明珠湖景区",
+      "city": "上海市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "jie-xiu-mian-mountain-scenic-area",
+      "name": "介休绵山景区",
+      "city": "晋中市",
+      "reason": "scope-mismatch",
+      "note": "候选分别为山体和绵山镇，坐标与原景区相距较远。",
+      "candidateItems": [
+        "Q43531116",
+        "Q14094718"
+      ]
+    },
+    {
+      "slug": "yun-qiu-mountain-scenic-area",
+      "name": "云丘山景区",
+      "city": "临汾市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "tian-tai-mountain-scenic-area",
+      "name": "天台山景区",
+      "city": "成都市",
+      "reason": "scope-mismatch",
+      "note": "主要同名条目位于浙江等地，待核邛崃天台山景区。",
+      "candidateItems": [
+        "Q1146118"
+      ]
+    },
+    {
+      "slug": "bai-sha-lake-scenic-area",
+      "name": "白沙湖景区",
+      "city": "阿勒泰地区",
+      "reason": "scope-mismatch",
+      "note": "同名湖泊条目位于其他地区，待核阿勒泰白沙湖景区。",
+      "candidateItems": [
+        "Q31845346"
+      ]
+    },
+    {
+      "slug": "jiangbulak-scenic-area",
+      "name": "江布拉克景区",
+      "city": "昌吉回族自治州",
+      "reason": "scope-mismatch",
+      "note": "江布拉克村与景区身份不同。",
+      "candidateItems": [
+        "Q14125386"
+      ]
+    },
+    {
+      "slug": "ta-ke-la-ma-gan-san-wu-jiu-lv-cultural-tourism-area",
+      "name": "塔克拉玛干·三五九旅文化旅游区",
+      "city": "新疆维吾尔自治区",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "tian-shan-tuo-mu-er-scenic-area",
+      "name": "天山托木尔景区",
+      "city": "阿克苏地区",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "kai-hua-gen-gong-fo-guo-wen-hua-tourist-scenic-area",
+      "name": "开化根宫佛国文化旅游景区",
+      "city": "衢州市",
+      "reason": "no-confirmed-wikidata-match"
+    },
+    {
+      "slug": "tai-zhou-fu-city-cultural-tourism-area",
+      "name": "台州府城文化旅游区",
+      "city": "台州市",
+      "reason": "scope-mismatch",
+      "note": "Q10914513 指台州府城墙，5A 项目为府城文化旅游区。",
+      "candidateItems": [
+        "Q10914513"
+      ]
+    }
+  ]
+}

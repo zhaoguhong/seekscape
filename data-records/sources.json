@@ -100,6 +100,7 @@
       ],
       "cleaningSteps": [
         "base-5a",
+        "base-coordinate-review",
         "publisher-links"
       ]
     },
@@ -117,14 +118,17 @@
         ".cache/data/*-query.json",
         ".cache/osm/admin-response-*.json",
         ".cache/data/theme-landmarks-v*.json",
-        ".cache/data/wd-coverage-*.json"
+        ".cache/data/wd-coverage-*.json",
+        ".cache/data/wd-5a-coordinates-*.json"
       ],
       "publishedPatterns": [
         "public/data/open-places.json",
-        "public/data/enrichments.json"
+        "public/data/enrichments.json",
+        "public/data/scenic-areas.json"
       ],
       "cleaningSteps": [
         "extra-places",
+        "base-coordinate-review",
         "admin-parents",
         "theme-landmarks",
         "place-profile-extraction"

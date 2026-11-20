@@ -28,6 +28,8 @@ export interface ScenicArea {
   latitude: number
   longitude: number
   coordinate_source: CoordinateSource
+  coordinate_source_url?: string
+  coordinate_precision?: number
   profile_url: string
   guide_url: string
   categories?: PlaceCategory[]

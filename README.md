@@ -71,6 +71,6 @@ React、TypeScript、Vite、Tailwind CSS、MapLibre GL JS；底图使用 OpenFre
 
 项目原创代码与文档采用 [MIT License](LICENSE)，允许商业使用、修改和再分发，须保留版权及许可声明。[MIT 原文](https://opensource.org/license/mit)
 
-**地点数据、底图和依赖各自沿用原许可。** OpenStreetMap 派生数据库采用 ODbL 1.0，维基导游摘录采用 CC BY-SA 4.0。5A 名录的发布者 Lore Routes 声明使用 CC BY-SA 4.0，其中 77 条坐标标注来自 OpenStreetMap，相关坐标的再分发条件仍待核实。[数据署名与许可](NOTICE.md) · [5A 上游来源说明](https://github.com/tuansuwu/china-5a-scenic-areas#sources) · [运行依赖声明](public/THIRD-PARTY-NOTICES.txt)
+**地点数据、底图和依赖各自沿用原许可。** OpenStreetMap 派生数据库采用 ODbL 1.0，维基导游摘录采用 CC BY-SA 4.0。5A 名录由 Lore Routes 按 CC BY-SA 4.0 发布，寻境已用 Wikidata（CC0）核实并更新其中 5 个景区的代表坐标。其余 72 条沿用上游标注的 OpenStreetMap 坐标，再分发条件仍待核实。[数据署名与许可](NOTICE.md) · [坐标核对记录](scripts/data/5a-coordinate-review.json) · [运行依赖声明](public/THIRD-PARTY-NOTICES.txt)
 
 欢迎提交问题、数据纠错和 Pull Request，提交前请阅读[贡献说明](CONTRIBUTING.md)。安全问题请按[安全政策](SECURITY.md)报告。

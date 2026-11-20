@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-20T15:28:04.488Z",
+  "generatedAt": "2026-11-20T16:08:28.333Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
@@ -237,6 +237,7 @@
       ],
       "cleaningSteps": [
         "base-5a",
+        "base-coordinate-review",
         "publisher-links"
       ],
       "count": 373,
@@ -372,14 +373,17 @@
         ".cache/data/*-query.json",
         ".cache/osm/admin-response-*.json",
         ".cache/data/theme-landmarks-v*.json",
-        ".cache/data/wd-coverage-*.json"
+        ".cache/data/wd-coverage-*.json",
+        ".cache/data/wd-5a-coordinates-*.json"
       ],
       "publishedPatterns": [
         "public/data/open-places.json",
-        "public/data/enrichments.json"
+        "public/data/enrichments.json",
+        "public/data/scenic-areas.json"
       ],
       "cleaningSteps": [
         "extra-places",
+        "base-coordinate-review",
         "admin-parents",
         "theme-landmarks",
         "place-profile-extraction"
@@ -409,6 +413,121 @@
         ".cache/data/taiwan-query.json",
         ".cache/data/theme-landmarks-v1.json",
         ".cache/data/theme-landmarks-v2.json",
+        ".cache/data/wd-5a-coordinates-entities-06537b8c4e0c16b9.json",
+        ".cache/data/wd-5a-coordinates-entities-1487c46655ada8f2.json",
+        ".cache/data/wd-5a-coordinates-entities-15dc7a047baa6e6e.json",
+        ".cache/data/wd-5a-coordinates-entities-3cef23e780f853f9.json",
+        ".cache/data/wd-5a-coordinates-entities-9d234934844ca4ce.json",
+        ".cache/data/wd-5a-coordinates-entities-cbb294e21b280064.json",
+        ".cache/data/wd-5a-coordinates-search-04809979c775c208.json",
+        ".cache/data/wd-5a-coordinates-search-0ae15234a8c43113.json",
+        ".cache/data/wd-5a-coordinates-search-0b38b39a73f56552.json",
+        ".cache/data/wd-5a-coordinates-search-0cd486c2cf23f4be.json",
+        ".cache/data/wd-5a-coordinates-search-1506e010b1518831.json",
+        ".cache/data/wd-5a-coordinates-search-182aebe2ef9b96e5.json",
+        ".cache/data/wd-5a-coordinates-search-1b828a9bf24139f1.json",
+        ".cache/data/wd-5a-coordinates-search-1c908aa507409849.json",
+        ".cache/data/wd-5a-coordinates-search-1d06b3d64f3ce819.json",
+        ".cache/data/wd-5a-coordinates-search-1dfe84ef39853657.json",
+        ".cache/data/wd-5a-coordinates-search-293aefc7be42f6e6.json",
+        ".cache/data/wd-5a-coordinates-search-2a0e68936a451601.json",
+        ".cache/data/wd-5a-coordinates-search-2ce56953fb7ab300.json",
+        ".cache/data/wd-5a-coordinates-search-2f4bfcca917b2e0b.json",
+        ".cache/data/wd-5a-coordinates-search-300a4e90a83fa79c.json",
+        ".cache/data/wd-5a-coordinates-search-370684772b02c286.json",
+        ".cache/data/wd-5a-coordinates-search-37c29e8a0adfbd6c.json",
+        ".cache/data/wd-5a-coordinates-search-4190241e10bae0a5.json",
+        ".cache/data/wd-5a-coordinates-search-4af45d9ad6d6ee24.json",
+        ".cache/data/wd-5a-coordinates-search-4bdf33cd0f0573a8.json",
+        ".cache/data/wd-5a-coordinates-search-4bfce9f47d3a2f15.json",
+        ".cache/data/wd-5a-coordinates-search-4bfda47f0d490aee.json",
+        ".cache/data/wd-5a-coordinates-search-4d4b76178f4b8276.json",
+        ".cache/data/wd-5a-coordinates-search-4ed415fbf55ab779.json",
+        ".cache/data/wd-5a-coordinates-search-528943ac825bf551.json",
+        ".cache/data/wd-5a-coordinates-search-552431b2932d647d.json",
+        ".cache/data/wd-5a-coordinates-search-55d34e25fab2de17.json",
+        ".cache/data/wd-5a-coordinates-search-55f73eca167863b8.json",
+        ".cache/data/wd-5a-coordinates-search-586add6a15895f0b.json",
+        ".cache/data/wd-5a-coordinates-search-5bdb81d135ad294c.json",
+        ".cache/data/wd-5a-coordinates-search-5c8813a0acc8dacf.json",
+        ".cache/data/wd-5a-coordinates-search-654708b11fae6c0b.json",
+        ".cache/data/wd-5a-coordinates-search-662c3cd0273881c3.json",
+        ".cache/data/wd-5a-coordinates-search-67072d2912262f42.json",
+        ".cache/data/wd-5a-coordinates-search-694a30ad52461a93.json",
+        ".cache/data/wd-5a-coordinates-search-695b50856f4ea5c1.json",
+        ".cache/data/wd-5a-coordinates-search-6a75014f89cfec68.json",
+        ".cache/data/wd-5a-coordinates-search-6b64dfd6ad639dd1.json",
+        ".cache/data/wd-5a-coordinates-search-6c72d924b8753849.json",
+        ".cache/data/wd-5a-coordinates-search-71078cd26f6617f0.json",
+        ".cache/data/wd-5a-coordinates-search-7218d15f1753c4fd.json",
+        ".cache/data/wd-5a-coordinates-search-734b22c155aae06d.json",
+        ".cache/data/wd-5a-coordinates-search-735bc32123a29821.json",
+        ".cache/data/wd-5a-coordinates-search-74acd51b9c8328c3.json",
+        ".cache/data/wd-5a-coordinates-search-74bc063447a17517.json",
+        ".cache/data/wd-5a-coordinates-search-76d9dd76257fa798.json",
+        ".cache/data/wd-5a-coordinates-search-77ac9d5c0ce78bbf.json",
+        ".cache/data/wd-5a-coordinates-search-77fa6b52c1dfc2d2.json",
+        ".cache/data/wd-5a-coordinates-search-78c832ac625e3d89.json",
+        ".cache/data/wd-5a-coordinates-search-78d44b53192d420d.json",
+        ".cache/data/wd-5a-coordinates-search-78fd33090c41925c.json",
+        ".cache/data/wd-5a-coordinates-search-7dafc9ec2b06ae30.json",
+        ".cache/data/wd-5a-coordinates-search-7e5692fe1f08e991.json",
+        ".cache/data/wd-5a-coordinates-search-7e86460dd2a6815d.json",
+        ".cache/data/wd-5a-coordinates-search-8184d672b82faecb.json",
+        ".cache/data/wd-5a-coordinates-search-83861bc94456c390.json",
+        ".cache/data/wd-5a-coordinates-search-8485d561e3bacce3.json",
+        ".cache/data/wd-5a-coordinates-search-8bef268d68ab7449.json",
+        ".cache/data/wd-5a-coordinates-search-8c3883697877428e.json",
+        ".cache/data/wd-5a-coordinates-search-8edf951198db88b6.json",
+        ".cache/data/wd-5a-coordinates-search-91a1dcfbb37d02d1.json",
+        ".cache/data/wd-5a-coordinates-search-96ab3debc3c98d8d.json",
+        ".cache/data/wd-5a-coordinates-search-9774630a1b7ae943.json",
+        ".cache/data/wd-5a-coordinates-search-987da7d917eb625e.json",
+        ".cache/data/wd-5a-coordinates-search-99233ea2403d16f7.json",
+        ".cache/data/wd-5a-coordinates-search-99c2d5515737497c.json",
+        ".cache/data/wd-5a-coordinates-search-9bdac63b9b5e49b8.json",
+        ".cache/data/wd-5a-coordinates-search-9beffc477ec032e4.json",
+        ".cache/data/wd-5a-coordinates-search-a442dbf39da8c70a.json",
+        ".cache/data/wd-5a-coordinates-search-a670cb109e542d97.json",
+        ".cache/data/wd-5a-coordinates-search-a77d45566610c13d.json",
+        ".cache/data/wd-5a-coordinates-search-aa2b1e8362243ba8.json",
+        ".cache/data/wd-5a-coordinates-search-aaee0513cd7d6245.json",
+        ".cache/data/wd-5a-coordinates-search-ac819885cf79327c.json",
+        ".cache/data/wd-5a-coordinates-search-acd4aabed3e0d7f8.json",
+        ".cache/data/wd-5a-coordinates-search-ae31878841a80125.json",
+        ".cache/data/wd-5a-coordinates-search-b0c063523aed39c4.json",
+        ".cache/data/wd-5a-coordinates-search-b6138d5dca5e186c.json",
+        ".cache/data/wd-5a-coordinates-search-b77be8fbf5fb4bd2.json",
+        ".cache/data/wd-5a-coordinates-search-b808335f12273c7e.json",
+        ".cache/data/wd-5a-coordinates-search-bc9eafb3a93ec3dd.json",
+        ".cache/data/wd-5a-coordinates-search-bd4b03c2e21b808a.json",
+        ".cache/data/wd-5a-coordinates-search-bfe268824b333f82.json",
+        ".cache/data/wd-5a-coordinates-search-c044b998126e85bc.json",
+        ".cache/data/wd-5a-coordinates-search-c387a6fb201e7841.json",
+        ".cache/data/wd-5a-coordinates-search-c38ed34ceb4a6348.json",
+        ".cache/data/wd-5a-coordinates-search-c5ebb09d6178a12e.json",
+        ".cache/data/wd-5a-coordinates-search-caf5e24b21e10da9.json",
+        ".cache/data/wd-5a-coordinates-search-cf8410315c07b9bc.json",
+        ".cache/data/wd-5a-coordinates-search-d0ae5fabb2822742.json",
+        ".cache/data/wd-5a-coordinates-search-d0be4d44c414de28.json",
+        ".cache/data/wd-5a-coordinates-search-d1c7d52a26920361.json",
+        ".cache/data/wd-5a-coordinates-search-d61499ea95203a89.json",
+        ".cache/data/wd-5a-coordinates-search-d61acd8d188f34ab.json",
+        ".cache/data/wd-5a-coordinates-search-d67fb6e7e2839473.json",
+        ".cache/data/wd-5a-coordinates-search-e0f46d1f94b598fe.json",
+        ".cache/data/wd-5a-coordinates-search-e14602f1b58a2d3a.json",
+        ".cache/data/wd-5a-coordinates-search-e38cbd05fefd8437.json",
+        ".cache/data/wd-5a-coordinates-search-e49ceb8f94b7cbe1.json",
+        ".cache/data/wd-5a-coordinates-search-e83d7f5ea730bc29.json",
+        ".cache/data/wd-5a-coordinates-search-e9e31d2e63dd8f22.json",
+        ".cache/data/wd-5a-coordinates-search-ea22629cc685bc9b.json",
+        ".cache/data/wd-5a-coordinates-search-ec0f74c57a91b6ec.json",
+        ".cache/data/wd-5a-coordinates-search-ee6dea241112c4db.json",
+        ".cache/data/wd-5a-coordinates-search-f0e372e1f32366d4.json",
+        ".cache/data/wd-5a-coordinates-search-f253e43475acf651.json",
+        ".cache/data/wd-5a-coordinates-search-f5dabbca4f10ada5.json",
+        ".cache/data/wd-5a-coordinates-search-f7ff3bb1e9a9e2d8.json",
+        ".cache/data/wd-5a-coordinates-search-f99ed6abdc21814f.json",
         ".cache/data/wd-coverage-001a34fb69788164.json",
         ".cache/data/wd-coverage-00ad8c624a587b16.json",
         ".cache/data/wd-coverage-08b0186a8d75fe00.json",
@@ -484,8 +603,10 @@
         ".cache/osm/province-identities.json",
         "data-snapshot/enrichments.json.zst",
         "data-snapshot/open-places.json.zst",
+        "data-snapshot/scenic-areas.json.zst",
         "public/data/enrichments.json",
-        "public/data/open-places.json"
+        "public/data/open-places.json",
+        "public/data/scenic-areas.json"
       ]
     },
     {
@@ -1537,7 +1658,7 @@
   },
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
-    "curated-rules-or-catalog": 8,
+    "curated-rules-or-catalog": 9,
     "derived-or-audit-cache": 55,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
@@ -1549,10 +1670,10 @@
     "research-sample": 2,
     "selected-remote-query-result": 17,
     "source-distribution-snapshot": 26,
-    "source-response": 328,
-    "verification-artifact": 51
+    "source-response": 443,
+    "verification-artifact": 58
   },
-  "fileCount": 723,
+  "fileCount": 846,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -9205,6 +9326,3389 @@
         "2026-11-18T17-39-55.577Z-63c059e8-7a4f-4669-abf0-d0833a59872d"
       ],
       "storedPath": ".cache/provenance/snapshots/120609cb867c65e82379da44594f70eaf296bd830fbdccba37c93c665e1ceebd/theme-landmarks-v2.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-06537b8c4e0c16b9.json",
+      "bytes": 361925,
+      "mtimeNs": "1795190507010607291",
+      "ctimeNs": "1795190507011030411",
+      "sha256": "d69bb799bacb3ac6b7b14867d79737cfae9b0cbc295e7370d3823cdf132efc64",
+      "modifiedAt": "2026-11-20T16:01:47.010Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3322189%7CQ37502084%7CQ37505307%7CQ39865433%7CQ43285113%7CQ484448%7CQ4857465%7CQ4857466%7CQ48928474%7CQ48928485%7CQ51402976%7CQ5380136%7CQ5465163%7CQ55696911%7CQ62020000%7CQ63496379%7CQ64491156%7CQ65011308%7CQ65014933%7CQ65060694%7CQ655999%7CQ6796757%7CQ6878608%7CQ6962076%7CQ742252%7CQ744165%7CQ74567548%7CQ748040%7CQ7489186%7CQ7800232%7CQ83332%7CQ838542%7CQ841770%7CQ895811%7CQ910739&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:47.011Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:47.010Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-47.014Z-37109dbb-2b8a-4582-8b96-8a6dee71cbe4"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d69bb799bacb3ac6b7b14867d79737cfae9b0cbc295e7370d3823cdf132efc64/wd-5a-coordinates-entities-06537b8c4e0c16b9.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-1487c46655ada8f2.json",
+      "bytes": 246269,
+      "mtimeNs": "1795190504743061739",
+      "ctimeNs": "1795190504743570774",
+      "sha256": "f248f8d05e567fe7f9c7ca611dfad5e77d216ba128b82288e71f2e8cf6803c88",
+      "modifiedAt": "2026-11-20T16:01:44.743Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q14792634%7CQ14807533%7CQ14836481%7CQ14842740%7CQ14843326%7CQ15735536%7CQ15928787%7CQ15933380%7CQ15940706%7CQ15941635%7CQ1632877%7CQ16888843%7CQ16895506%7CQ17038993%7CQ17164612%7CQ17276316%7CQ1793768%7CQ18110796%7CQ18124216%7CQ197873%7CQ212610%7CQ213594%7CQ21450649%7CQ22774311%7CQ24693341%7CQ24833999%7CQ24839199%7CQ2494268%7CQ2509232%7CQ2595545%7CQ28416247%7CQ30017863%7CQ30018461%7CQ30020081%7CQ31845346&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:44.743Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:44.743Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-44.746Z-acf942d5-de3e-4724-914a-1c6292639548"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f248f8d05e567fe7f9c7ca611dfad5e77d216ba128b82288e71f2e8cf6803c88/wd-5a-coordinates-entities-1487c46655ada8f2.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-15dc7a047baa6e6e.json",
+      "bytes": 221315,
+      "mtimeNs": "1795190502629341859",
+      "ctimeNs": "1795190502629952099",
+      "sha256": "745aafae283e55242e6206bc5cc6d9d827afe3c4d0594d13b0cf64e647f96e38",
+      "modifiedAt": "2026-11-20T16:01:42.629Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q121261948%7CQ121271892%7CQ121423821%7CQ135204471%7CQ135989250%7CQ136323977%7CQ136659041%7CQ13669534%7CQ13694751%7CQ13746751%7CQ13760134%7CQ13809729%7CQ1385178%7CQ13873473%7CQ13876066%7CQ13934977%7CQ13988333%7CQ140235778%7CQ14027304%7CQ14099344%7CQ14125386%7CQ14129589%7CQ14129590%7CQ14138601%7CQ14160371%7CQ14242308%7CQ14242333%7CQ14254061%7CQ14255078%7CQ14268411%7CQ14450889%7CQ14485711%7CQ14579824%7CQ14734300%7CQ14745432&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:42.630Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:42.629Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-42.634Z-4df49ad0-9339-44a9-b137-0d4207e64b8e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/745aafae283e55242e6206bc5cc6d9d827afe3c4d0594d13b0cf64e647f96e38/wd-5a-coordinates-entities-15dc7a047baa6e6e.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-3cef23e780f853f9.json",
+      "bytes": 404694,
+      "mtimeNs": "1795190500707163372",
+      "ctimeNs": "1795190500708921842",
+      "sha256": "5320055342177f62d19470772a84aaea8fa376c392ce7613607a2c89c1a3e270",
+      "modifiedAt": "2026-11-20T16:01:40.707Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1000025%7CQ101037752%7CQ106433544%7CQ106534323%7CQ108071521%7CQ10892481%7CQ10895533%7CQ10914513%7CQ10939184%7CQ10940528%7CQ10949435%7CQ110518159%7CQ11067558%7CQ11087950%7CQ11112513%7CQ11112518%7CQ11140406%7CQ11140411%7CQ11140414%7CQ11140415%7CQ11181097%7CQ114313241%7CQ1146118%7CQ114836045%7CQ11652988%7CQ116634272%7CQ118452629%7CQ119291053%7CQ11983219%7CQ120136556%7CQ120137105%7CQ120140533%7CQ120142135%7CQ1201828%7CQ121205238&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:40.709Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:40.707Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-40.712Z-d9e6fefe-81f3-446c-ae29-b6abd0654df9"
+      ],
+      "storedPath": ".cache/provenance/snapshots/5320055342177f62d19470772a84aaea8fa376c392ce7613607a2c89c1a3e270/wd-5a-coordinates-entities-3cef23e780f853f9.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-9d234934844ca4ce.json",
+      "bytes": 10778,
+      "mtimeNs": "1795190507815995148",
+      "ctimeNs": "1795190507816452310",
+      "sha256": "362f3abaabf0163e74463b25a5e0db570fe1838e4cdda1f682191f7d9535af66",
+      "modifiedAt": "2026-11-20T16:01:47.815Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q9329448%7CQ97165408&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:47.816Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:47.815Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-47.819Z-6df44ce2-0634-46f8-8f18-f8796929a939"
+      ],
+      "storedPath": ".cache/provenance/snapshots/362f3abaabf0163e74463b25a5e0db570fe1838e4cdda1f682191f7d9535af66/wd-5a-coordinates-entities-9d234934844ca4ce.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-entities-cbb294e21b280064.json",
+      "bytes": 277456,
+      "mtimeNs": "1795190667287061419",
+      "ctimeNs": "1795190667287754752",
+      "sha256": "9d0e17e980bd938316c6b020de0d9a6cac40e2d44765f605520768b19bef1e49",
+      "modifiedAt": "2026-11-20T16:04:27.287Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q10544941%7CQ106777821%7CQ10853774%7CQ10893509%7CQ11039589%7CQ114068744%7CQ117437560%7CQ134873%7CQ1359055%7CQ13662488%7CQ13732943%7CQ13894633%7CQ14094094%7CQ14094180%7CQ14094718%7CQ14111101%7CQ14117335%7CQ14488252%7CQ14640555%7CQ15226819%7CQ15240282%7CQ15245041%7CQ15528644%7CQ1637483%7CQ16690876%7CQ22101113%7CQ30016946%7CQ43531116%7CQ4850886%7CQ52807750%7CQ63610005%7CQ795096%7CQ8039103%7CQ97300322&props=info%7Clabels%7Caliases%7Cdescriptions%7Cclaims%7Csitelinks&languages=zh%7Czh-hans%7Czh-cn%7Cen&sitefilter=zhwiki%7Cenwiki&redirects=yes&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:27.287Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:27.287Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "extra-places"
+      ],
+      "usedByCleaningSteps": [
+        "base-coordinate-review",
+        "extra-places"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-27.291Z-e5d478c4-1282-42e9-a2e7-f965a2d675fe"
+      ],
+      "storedPath": ".cache/provenance/snapshots/9d0e17e980bd938316c6b020de0d9a6cac40e2d44765f605520768b19bef1e49/wd-5a-coordinates-entities-cbb294e21b280064.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-04809979c775c208.json",
+      "bytes": 4256,
+      "mtimeNs": "1795190464955323081",
+      "ctimeNs": "1795190464955782087",
+      "sha256": "959dca85343b19d185b1752c6eab6a3fd93c6dac8cd91192fa69f48a98b3ac5f",
+      "modifiedAt": "2026-11-20T16:01:04.955Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%9F%B6%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:04.955Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:04.955Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-04.958Z-8bd3efb7-cc93-43e7-a512-640ec6f7959c"
+      ],
+      "storedPath": ".cache/provenance/snapshots/959dca85343b19d185b1752c6eab6a3fd93c6dac8cd91192fa69f48a98b3ac5f/wd-5a-coordinates-search-04809979c775c208.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-0ae15234a8c43113.json",
+      "bytes": 88,
+      "mtimeNs": "1795190633876785112",
+      "ctimeNs": "1795190633877300153",
+      "sha256": "6f97e7d954fb58ea93697353f329a167b7e2db92eb155234e207b4f03ebddaa5",
+      "modifiedAt": "2026-11-20T16:03:53.876Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%B5%A4%E5%A3%81%E4%B9%8B%E6%88%98%E9%81%97%E5%9D%80&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:53.877Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:53.876Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-53.879Z-d12fdc68-4e82-43da-a6ff-63ed63c9919d",
+        "2026-11-20T16-04-12.637Z-c167e95f-3da5-4277-a12c-f39ea85a27e4"
+      ],
+      "storedPath": ".cache/provenance/snapshots/6f97e7d954fb58ea93697353f329a167b7e2db92eb155234e207b4f03ebddaa5/wd-5a-coordinates-search-0ae15234a8c43113.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-0b38b39a73f56552.json",
+      "bytes": 157,
+      "mtimeNs": "1795190438994932541",
+      "ctimeNs": "1795190438995304583",
+      "sha256": "6da8a96bd3d35da3f793bd686871efeca432443ef3720dc6ca12bb8d49514856",
+      "modifiedAt": "2026-11-20T16:00:38.994Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%85%95%E7%94%B0%E5%B3%AA%E9%95%BF%E5%9F%8E%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA%28%E5%85%AB%E8%BE%BE%E5%B2%AD-%E6%85%95%E7%94%B0%E5%B3%AA%E9%95%BF%E5%9F%8E%29&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:38.995Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:38.994Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-38.998Z-5d4cf14a-f8dd-47af-a3da-f5f9a7692216"
+      ],
+      "storedPath": ".cache/provenance/snapshots/6da8a96bd3d35da3f793bd686871efeca432443ef3720dc6ca12bb8d49514856/wd-5a-coordinates-search-0b38b39a73f56552.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-0cd486c2cf23f4be.json",
+      "bytes": 100,
+      "mtimeNs": "1795190625204680369",
+      "ctimeNs": "1795190625205142701",
+      "sha256": "35d991149ea3d9ef00a489bd5ad9a43e9c3f2600638ed18109fd7e742d448a10",
+      "modifiedAt": "2026-11-20T16:03:45.204Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8F%A4%E5%BE%BD%E5%B7%9E%E6%96%87%E5%8C%96%E6%97%85%E6%B8%B8%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:45.205Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:45.204Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-45.208Z-2195c1e4-e091-4d9c-b87d-a80c4a1c4848",
+        "2026-11-20T16-04-12.171Z-48e4c9d4-5a38-4ee7-972b-4a5609136b02"
+      ],
+      "storedPath": ".cache/provenance/snapshots/35d991149ea3d9ef00a489bd5ad9a43e9c3f2600638ed18109fd7e742d448a10/wd-5a-coordinates-search-0cd486c2cf23f4be.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-1506e010b1518831.json",
+      "bytes": 76,
+      "mtimeNs": "1795190629015235258",
+      "ctimeNs": "1795190629015575592",
+      "sha256": "759c89ba18877e9b0f7787f271c7ea1bdfc7edb4c5d4f481dfa7d49ad4d9f8a7",
+      "modifiedAt": "2026-11-20T16:03:49.015Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%AE%89%E9%A1%BA%E9%BE%99%E5%AE%AB&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:49.015Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:49.015Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-49.017Z-85ff3d93-517d-4ac3-921a-167ca9d78af7",
+        "2026-11-20T16-04-12.430Z-c3c743d3-5b91-4d33-b00f-c6776290f5ce"
+      ],
+      "storedPath": ".cache/provenance/snapshots/759c89ba18877e9b0f7787f271c7ea1bdfc7edb4c5d4f481dfa7d49ad4d9f8a7/wd-5a-coordinates-search-1506e010b1518831.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-182aebe2ef9b96e5.json",
+      "bytes": 88,
+      "mtimeNs": "1795190662697611741",
+      "ctimeNs": "1795190662698172366",
+      "sha256": "777caca654b9843806d846600d0a12db7aacac69cfc0cabc5b66e87f5b59046b",
+      "modifiedAt": "2026-11-20T16:04:22.697Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%93%88%E5%B7%B4%E6%B2%B3%E7%99%BD%E6%B2%99%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:22.698Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:22.697Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-22.700Z-a5da413c-7d4d-4a39-b42a-0174a40ef8c1"
+      ],
+      "storedPath": ".cache/provenance/snapshots/777caca654b9843806d846600d0a12db7aacac69cfc0cabc5b66e87f5b59046b/wd-5a-coordinates-search-182aebe2ef9b96e5.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-1b828a9bf24139f1.json",
+      "bytes": 3365,
+      "mtimeNs": "1795190465803372448",
+      "ctimeNs": "1795190465803779342",
+      "sha256": "de80f1bc0052e09f4a3262ff4c49f4b118d46019c03e634ba2738b98fb68f3a9",
+      "modifiedAt": "2026-11-20T16:01:05.803Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%A1%83%E8%8A%B1%E6%BA%90&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:05.803Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:05.803Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-05.806Z-e50ac96b-6052-438f-937e-0dd316841831"
+      ],
+      "storedPath": ".cache/provenance/snapshots/de80f1bc0052e09f4a3262ff4c49f4b118d46019c03e634ba2738b98fb68f3a9/wd-5a-coordinates-search-1b828a9bf24139f1.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-1c908aa507409849.json",
+      "bytes": 70,
+      "mtimeNs": "1795190481073530033",
+      "ctimeNs": "1795190481073737229",
+      "sha256": "3e60b4466d56755e7f8f700eb5ad0315ecc39d749e9bfd3ce447ac4b11a194c6",
+      "modifiedAt": "2026-11-20T16:01:21.073Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%85%AD%E9%BC%8E%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:21.073Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:21.073Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-21.075Z-d818def0-cb08-43d6-bd57-f17bc0c74c78"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3e60b4466d56755e7f8f700eb5ad0315ecc39d749e9bfd3ce447ac4b11a194c6/wd-5a-coordinates-search-1c908aa507409849.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-1d06b3d64f3ce819.json",
+      "bytes": 76,
+      "mtimeNs": "1795190638164000981",
+      "ctimeNs": "1795190638164254772",
+      "sha256": "8cb51f9b94830ae606586ea6646db519e175399d385f06bb8dfe01773d420225",
+      "modifiedAt": "2026-11-20T16:03:58.164Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8D%97%E9%80%9A%E6%BF%A0%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:58.164Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:58.164Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-58.165Z-9209f980-c653-4271-a159-7c57293b4fcd",
+        "2026-11-20T16-04-12.749Z-a91f32f5-7005-4cf6-868e-e3f0c41126d5"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8cb51f9b94830ae606586ea6646db519e175399d385f06bb8dfe01773d420225/wd-5a-coordinates-search-1d06b3d64f3ce819.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-1dfe84ef39853657.json",
+      "bytes": 118,
+      "mtimeNs": "1795190490144298463",
+      "ctimeNs": "1795190490144632993",
+      "sha256": "24e09563b1960ad6a6a389a35818dbf2e4c3915becf2f54e8d79d8ea932faf05",
+      "modifiedAt": "2026-11-20T16:01:30.144Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%90%A4%E7%81%AB%E8%99%AB%E6%B0%B4%E6%B4%9E%C2%B7%E5%9C%B0%E4%B8%8B%E5%A4%A7%E5%B3%A1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:30.144Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:30.144Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-30.146Z-fb3482a3-b914-46cf-9c2a-1fd2f5a68c2e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/24e09563b1960ad6a6a389a35818dbf2e4c3915becf2f54e8d79d8ea932faf05/wd-5a-coordinates-search-1dfe84ef39853657.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-293aefc7be42f6e6.json",
+      "bytes": 2963,
+      "mtimeNs": "1795190448701593900",
+      "ctimeNs": "1795190448701997461",
+      "sha256": "4e8b65bd3bbc0465aaf878c807e94a7cfb4cb37dbdc69040289ca84d1ab8056c",
+      "modifiedAt": "2026-11-20T16:00:48.701Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%A7%82%E6%BE%9C%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:48.702Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:48.701Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-48.704Z-b3e6685c-19bc-4c03-891c-f44c0b8aac28"
+      ],
+      "storedPath": ".cache/provenance/snapshots/4e8b65bd3bbc0465aaf878c807e94a7cfb4cb37dbdc69040289ca84d1ab8056c/wd-5a-coordinates-search-293aefc7be42f6e6.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-2a0e68936a451601.json",
+      "bytes": 82,
+      "mtimeNs": "1795190449510671946",
+      "ctimeNs": "1795190449511199074",
+      "sha256": "694350b10b6275ddce1a1a8cdd0a7d87f1cd570302cd1dbb6beaace4b83c8e22",
+      "modifiedAt": "2026-11-20T16:00:49.510Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%9B%81%E5%8D%97%E9%A3%9E%E8%8C%B6%E7%94%B0&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:49.511Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:49.510Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-49.514Z-90c51a6d-5a25-4cfd-8491-9f5fb8476d71"
+      ],
+      "storedPath": ".cache/provenance/snapshots/694350b10b6275ddce1a1a8cdd0a7d87f1cd570302cd1dbb6beaace4b83c8e22/wd-5a-coordinates-search-2a0e68936a451601.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-2ce56953fb7ab300.json",
+      "bytes": 1265,
+      "mtimeNs": "1795190486745502074",
+      "ctimeNs": "1795190486745893975",
+      "sha256": "6aba5d18a55ff0809a4033780846dbd00752164adbb6de8830f40b1d6c651729",
+      "modifiedAt": "2026-11-20T16:01:26.745Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%87%91%E4%B8%9D%E5%B3%A1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:26.745Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:26.745Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-26.747Z-47fa4bf8-9089-42ae-bb56-8c856caef1c3"
+      ],
+      "storedPath": ".cache/provenance/snapshots/6aba5d18a55ff0809a4033780846dbd00752164adbb6de8830f40b1d6c651729/wd-5a-coordinates-search-2ce56953fb7ab300.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-2f4bfcca917b2e0b.json",
+      "bytes": 96,
+      "mtimeNs": "1795190439787123278",
+      "ctimeNs": "1795190439787475274",
+      "sha256": "07b49e631fc7e256a7dff159034cd77129b5f696868175463eb7cbd2e4be92ee",
+      "modifiedAt": "2026-11-20T16:00:39.787Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8C%97%E4%BA%AC%28%E9%80%9A%E5%B7%9E%29%E5%A4%A7%E8%BF%90%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:39.787Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:39.787Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-39.790Z-cfd543db-cc24-4b67-9b07-0f16747ef68f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/07b49e631fc7e256a7dff159034cd77129b5f696868175463eb7cbd2e4be92ee/wd-5a-coordinates-search-2f4bfcca917b2e0b.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-300a4e90a83fa79c.json",
+      "bytes": 944,
+      "mtimeNs": "1795190628091972297",
+      "ctimeNs": "1795190628092415547",
+      "sha256": "9c3c14dd0cd7f5f11259d8bee53d53fbe712eb8245f1e1e863a6686af641dbcd",
+      "modifiedAt": "2026-11-20T16:03:48.091Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%86%B6%E5%8A%9B%E5%85%B3%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:48.092Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:48.091Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-48.094Z-fbd3dd91-e4d4-4f3a-b889-ad7ada103ccb",
+        "2026-11-20T16-04-12.300Z-9b03470b-78bc-4f28-8cb7-afd45e171639"
+      ],
+      "storedPath": ".cache/provenance/snapshots/9c3c14dd0cd7f5f11259d8bee53d53fbe712eb8245f1e1e863a6686af641dbcd/wd-5a-coordinates-search-300a4e90a83fa79c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-370684772b02c286.json",
+      "bytes": 100,
+      "mtimeNs": "1795190468939615007",
+      "ctimeNs": "1795190468940009915",
+      "sha256": "7e1ed8b85844f9913d7ba831393d28abec7174e7f92aec4122d2b8bba08e9ff4",
+      "modifiedAt": "2026-11-20T16:01:08.939Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%80%81%E7%89%9B%E6%B9%BE%E9%BB%84%E6%B2%B3%E5%A4%A7%E5%B3%A1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:08.940Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:08.939Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-08.941Z-b5ef3b0c-25c9-4f84-836a-197ef3816191"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7e1ed8b85844f9913d7ba831393d28abec7174e7f92aec4122d2b8bba08e9ff4/wd-5a-coordinates-search-370684772b02c286.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-37c29e8a0adfbd6c.json",
+      "bytes": 3590,
+      "mtimeNs": "1795190493524421528",
+      "ctimeNs": "1795190493525011511",
+      "sha256": "85940cb4f65621ae4ef49cefcd7a0c21ca3b4d925dca69e474e210071d2b1839",
+      "modifiedAt": "2026-11-20T16:01:33.524Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A9%E5%8F%B0%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:33.525Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:33.524Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-33.527Z-af510451-cecd-4ff2-93f3-caa20c5cd519"
+      ],
+      "storedPath": ".cache/provenance/snapshots/85940cb4f65621ae4ef49cefcd7a0c21ca3b4d925dca69e474e210071d2b1839/wd-5a-coordinates-search-37c29e8a0adfbd6c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4190241e10bae0a5.json",
+      "bytes": 1951,
+      "mtimeNs": "1795190494452069647",
+      "ctimeNs": "1795190494452534593",
+      "sha256": "7c159619ebb41fa9cb49c550e714613495ac56610d93a89b2ccbafbd550490c8",
+      "modifiedAt": "2026-11-20T16:01:34.452Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%99%BD%E6%B2%99%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:34.452Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:34.452Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-34.454Z-5e3ac747-ac18-496d-9958-9f0478af838f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7c159619ebb41fa9cb49c550e714613495ac56610d93a89b2ccbafbd550490c8/wd-5a-coordinates-search-4190241e10bae0a5.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4af45d9ad6d6ee24.json",
+      "bytes": 82,
+      "mtimeNs": "1795190483531860569",
+      "ctimeNs": "1795190483532425956",
+      "sha256": "609ea9d94d391a5b04e1b63f3fadd25af6f75a8580c47e090c5ce643a076e610",
+      "modifiedAt": "2026-11-20T16:01:23.531Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BB%84%E6%B2%B3%E5%A4%A7%E5%B3%A1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:23.532Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:23.531Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-23.535Z-5c8eaf17-7f77-496e-af37-f5fb3829a93b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/609ea9d94d391a5b04e1b63f3fadd25af6f75a8580c47e090c5ce643a076e610/wd-5a-coordinates-search-4af45d9ad6d6ee24.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4bdf33cd0f0573a8.json",
+      "bytes": 112,
+      "mtimeNs": "1795190496163431801",
+      "ctimeNs": "1795190496164054578",
+      "sha256": "7bee08a449ebe751ca3d4d4b8e75929796557ae6273eba45b4dc253b5288fb68",
+      "modifiedAt": "2026-11-20T16:01:36.163Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A1%94%E5%85%8B%E6%8B%89%E7%8E%9B%E5%B9%B2%C2%B7%E4%B8%89%E4%BA%94%E4%B9%9D%E6%97%85&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:36.164Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:36.163Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-36.167Z-c1331026-6756-4e6d-bc89-c2516569f529"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7bee08a449ebe751ca3d4d4b8e75929796557ae6273eba45b4dc253b5288fb68/wd-5a-coordinates-search-4bdf33cd0f0573a8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4bfce9f47d3a2f15.json",
+      "bytes": 3342,
+      "mtimeNs": "1795190472927927126",
+      "ctimeNs": "1795190472928251635",
+      "sha256": "2d5c40160f50e0faf04c6fc6ddee1f94f815b945bcbff1b6226c8b06c441313d",
+      "modifiedAt": "2026-11-20T16:01:12.927Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A9%E7%9B%AE%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:12.928Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:12.927Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-12.929Z-48438217-3a39-4b29-8241-831bbd8b3e9f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/2d5c40160f50e0faf04c6fc6ddee1f94f815b945bcbff1b6226c8b06c441313d/wd-5a-coordinates-search-4bfce9f47d3a2f15.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4bfda47f0d490aee.json",
+      "bytes": 3855,
+      "mtimeNs": "1795190633073752693",
+      "ctimeNs": "1795190633074035318",
+      "sha256": "2e870240cee30aeeccc501b307143c7bacb9b055a59d0096c3f39f1efa82e8c2",
+      "modifiedAt": "2026-11-20T16:03:53.073Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%A5%9E%E5%86%9C%E6%9E%B6&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:53.074Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:53.073Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-53.075Z-30a2a589-cff3-411a-ac42-0a286992f35b",
+        "2026-11-20T16-04-12.622Z-058aec0c-8823-47ac-9cf8-db52e107cfdd"
+      ],
+      "storedPath": ".cache/provenance/snapshots/2e870240cee30aeeccc501b307143c7bacb9b055a59d0096c3f39f1efa82e8c2/wd-5a-coordinates-search-4bfda47f0d490aee.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4d4b76178f4b8276.json",
+      "bytes": 94,
+      "mtimeNs": "1795190655102169163",
+      "ctimeNs": "1795190655102662121",
+      "sha256": "ae7e7c2da046b7231668ae26534f92b7a2118b9bc930e14819eeb1409cf40155",
+      "modifiedAt": "2026-11-20T16:04:15.102Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%91%9E%E9%87%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%91%87%E7%AF%AE&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:15.102Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:15.102Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-15.106Z-0f3d222c-714d-4755-8367-36d79eaf7f5b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/ae7e7c2da046b7231668ae26534f92b7a2118b9bc930e14819eeb1409cf40155/wd-5a-coordinates-search-4d4b76178f4b8276.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-4ed415fbf55ab779.json",
+      "bytes": 70,
+      "mtimeNs": "1795190488415763929",
+      "ctimeNs": "1795190488416355073",
+      "sha256": "e5c53cde45091085a617cb0d7ae131a093560930a74e10a91bda6a87d4eeb4eb",
+      "modifiedAt": "2026-11-20T16:01:28.415Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8D%8E%E5%A4%8F%E5%9F%8E&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:28.416Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:28.415Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-28.421Z-49662eed-c89a-4542-ba39-0032d305ee35"
+      ],
+      "storedPath": ".cache/provenance/snapshots/e5c53cde45091085a617cb0d7ae131a093560930a74e10a91bda6a87d4eeb4eb/wd-5a-coordinates-search-4ed415fbf55ab779.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-528943ac825bf551.json",
+      "bytes": 82,
+      "mtimeNs": "1795190475323712057",
+      "ctimeNs": "1795190475324069276",
+      "sha256": "c3c4d4431c51b5ffb3336a9a2e1873ab1c476b0c5d2ab157d2cf4bca0ee0ef19",
+      "modifiedAt": "2026-11-20T16:01:15.323Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%85%B1%E5%92%8C%E5%9B%BD%E6%91%87%E7%AF%AE&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:15.324Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:15.323Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-15.326Z-c3914c27-e246-42ad-8b3e-ce0c3bacf5ec"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c3c4d4431c51b5ffb3336a9a2e1873ab1c476b0c5d2ab157d2cf4bca0ee0ef19/wd-5a-coordinates-search-528943ac825bf551.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-552431b2932d647d.json",
+      "bytes": 100,
+      "mtimeNs": "1795190460941556584",
+      "ctimeNs": "1795190460941873057",
+      "sha256": "fcc502c5f05d1a1782346321959ccddce7cf40de4b6bb7236dc48b4219653ea5",
+      "modifiedAt": "2026-11-20T16:01:00.941Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BB%84%E9%99%82%E6%9C%A8%E5%85%B0%E6%96%87%E5%8C%96%E7%94%9F%E6%80%81&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:00.941Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:00.941Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-00.946Z-ea303e7b-d584-412c-bbb7-df72beaaa3eb"
+      ],
+      "storedPath": ".cache/provenance/snapshots/fcc502c5f05d1a1782346321959ccddce7cf40de4b6bb7236dc48b4219653ea5/wd-5a-coordinates-search-552431b2932d647d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-55d34e25fab2de17.json",
+      "bytes": 685,
+      "mtimeNs": "1795190655945886681",
+      "ctimeNs": "1795190655946468222",
+      "sha256": "b34641ff973b13b6e236c84ebe447a2994fc531bff2e476a66f0a3a21ec96d61",
+      "modifiedAt": "2026-11-20T16:04:15.945Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%AE%9C%E6%98%A5%E6%98%8E%E6%9C%88%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:15.946Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:15.945Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-15.949Z-2a0b443c-301d-4b92-bdea-9ea935f45e29"
+      ],
+      "storedPath": ".cache/provenance/snapshots/b34641ff973b13b6e236c84ebe447a2994fc531bff2e476a66f0a3a21ec96d61/wd-5a-coordinates-search-55d34e25fab2de17.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-55f73eca167863b8.json",
+      "bytes": 3438,
+      "mtimeNs": "1795190455280647735",
+      "ctimeNs": "1795190455281050273",
+      "sha256": "fde3d536bf0bbd638fa5ade6c6fa1e1f52bb0be359156433de5be9bd1efa7c7c",
+      "modifiedAt": "2026-11-20T16:00:55.280Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8D%97%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:55.281Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:55.280Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-55.282Z-bf597722-064e-4de1-aedb-2b612aba80b4"
+      ],
+      "storedPath": ".cache/provenance/snapshots/fde3d536bf0bbd638fa5ade6c6fa1e1f52bb0be359156433de5be9bd1efa7c7c/wd-5a-coordinates-search-55f73eca167863b8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-586add6a15895f0b.json",
+      "bytes": 2752,
+      "mtimeNs": "1795190470542736473",
+      "ctimeNs": "1795190470543206999",
+      "sha256": "1ec75cc208ea53b7228a9923e165e48f92a9d0e3c0e6d10913d5fe2669160fd8",
+      "modifiedAt": "2026-11-20T16:01:10.542Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%BF%A0%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:10.543Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:10.542Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-10.545Z-a2eb27fc-4d91-4e41-b02d-465e37040093"
+      ],
+      "storedPath": ".cache/provenance/snapshots/1ec75cc208ea53b7228a9923e165e48f92a9d0e3c0e6d10913d5fe2669160fd8/wd-5a-coordinates-search-586add6a15895f0b.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-5bdb81d135ad294c.json",
+      "bytes": 82,
+      "mtimeNs": "1795190454379365614",
+      "ctimeNs": "1795190454379824042",
+      "sha256": "7e88ee6c26d19a502492c1dbd990614f80a198c6870a2ba92bb3ae60eb26c63c",
+      "modifiedAt": "2026-11-20T16:00:54.379Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%A7%9F%E6%A6%94%E8%B0%B7%E9%BB%8E%E8%8B%97&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:54.379Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:54.379Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-54.382Z-c2ef1e46-2379-4c70-9c2d-6d34e3301ff5"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7e88ee6c26d19a502492c1dbd990614f80a198c6870a2ba92bb3ae60eb26c63c/wd-5a-coordinates-search-5bdb81d135ad294c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-5c8813a0acc8dacf.json",
+      "bytes": 88,
+      "mtimeNs": "1795190466585411329",
+      "ctimeNs": "1795190466585814724",
+      "sha256": "912cda2f72f021cd6e907102b463a9a5f4502e5eb7564bb26b0abbd7196d7141",
+      "modifiedAt": "2026-11-20T16:01:06.585Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%98%BF%E5%B0%94%E5%B1%B1%C2%B7%E6%9F%B4%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:06.585Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:06.585Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-06.587Z-02dad82b-bb6c-414b-aef8-2a4ba26e55f5"
+      ],
+      "storedPath": ".cache/provenance/snapshots/912cda2f72f021cd6e907102b463a9a5f4502e5eb7564bb26b0abbd7196d7141/wd-5a-coordinates-search-5c8813a0acc8dacf.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-654708b11fae6c0b.json",
+      "bytes": 538,
+      "mtimeNs": "1795190461733495090",
+      "ctimeNs": "1795190461733866223",
+      "sha256": "9bc373ee2c738d8e95878207db381b21018fc2dfe9c9e37b7ec3a60aae13203e",
+      "modifiedAt": "2026-11-20T16:01:01.733Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BA%BB%E5%9F%8E%E9%BE%9F%E5%B3%B0%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:01.733Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:01.733Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-01.735Z-0b957a0a-aee9-49f3-8c03-2330cfc09a0e",
+        "2026-11-20T16-03-52.633Z-632b4a7b-6cdb-4662-ae48-b113b53935ae",
+        "2026-11-20T16-04-12.594Z-787888c0-7206-4cb7-8749-46b9de7e66f3"
+      ],
+      "storedPath": ".cache/provenance/snapshots/9bc373ee2c738d8e95878207db381b21018fc2dfe9c9e37b7ec3a60aae13203e/wd-5a-coordinates-search-654708b11fae6c0b.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-662c3cd0273881c3.json",
+      "bytes": 76,
+      "mtimeNs": "1795190485124210562",
+      "ctimeNs": "1795190485124695290",
+      "sha256": "cdc17c711cb50b60d7a8fb62c56312638c9be421df469a83eef22222a5f81560",
+      "modifiedAt": "2026-11-20T16:01:25.124Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%98%BF%E5%92%AA%E4%B8%9C%E7%B4%A2&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:25.124Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:25.124Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-25.127Z-c6796bef-e830-44f2-b7cb-10fe3c204daa"
+      ],
+      "storedPath": ".cache/provenance/snapshots/cdc17c711cb50b60d7a8fb62c56312638c9be421df469a83eef22222a5f81560/wd-5a-coordinates-search-662c3cd0273881c3.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-67072d2912262f42.json",
+      "bytes": 1356,
+      "mtimeNs": "1795190438185508046",
+      "ctimeNs": "1795190438185792774",
+      "sha256": "d1c7fd51543e68fdf8be8ddef4f8ef27bd23323a002da83481e8f0a644379ff1",
+      "modifiedAt": "2026-11-20T16:00:38.185Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8F%A4%E5%BE%BD%E5%B7%9E&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:38.185Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:38.185Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-38.188Z-dc4f569c-2e85-4351-8246-e9fe42116a7d"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d1c7fd51543e68fdf8be8ddef4f8ef27bd23323a002da83481e8f0a644379ff1/wd-5a-coordinates-search-67072d2912262f42.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-694a30ad52461a93.json",
+      "bytes": 94,
+      "mtimeNs": "1795190450314672962",
+      "ctimeNs": "1795190450315261411",
+      "sha256": "c7b6d210f80bb510366176aed7b72a1c52f68f4775e18fa66a1f6fe9d773c4c4",
+      "modifiedAt": "2026-11-20T16:00:50.314Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%99%BE%E8%89%B2%E8%B5%B7%E4%B9%89%E7%BA%AA%E5%BF%B5%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:50.315Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:50.314Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-50.317Z-b34409e2-871b-4bc4-ae4a-c1c4aa92d770"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c7b6d210f80bb510366176aed7b72a1c52f68f4775e18fa66a1f6fe9d773c4c4/wd-5a-coordinates-search-694a30ad52461a93.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-695b50856f4ea5c1.json",
+      "bytes": 82,
+      "mtimeNs": "1795190456895741128",
+      "ctimeNs": "1795190456896204165",
+      "sha256": "927f83a345e4941998a6861cff4f56a822adab1542e7d87479edd0a0c4074e1f",
+      "modifiedAt": "2026-11-20T16:00:56.895Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%91%80%E8%AF%BA%E8%BE%BE%E9%9B%A8%E6%9E%97&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:56.896Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:56.895Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-56.898Z-1a01c4be-7716-4177-b0ad-9e3baa03d7ac"
+      ],
+      "storedPath": ".cache/provenance/snapshots/927f83a345e4941998a6861cff4f56a822adab1542e7d87479edd0a0c4074e1f/wd-5a-coordinates-search-695b50856f4ea5c1.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-6a75014f89cfec68.json",
+      "bytes": 3265,
+      "mtimeNs": "1795190477776684064",
+      "ctimeNs": "1795190477777005124",
+      "sha256": "ca815f0d86d85f29d64cebe7844b772c5999221c436e79a8068c2ab18428c528",
+      "modifiedAt": "2026-11-20T16:01:17.776Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%98%8E%E6%9C%88%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:17.777Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:17.776Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-17.778Z-fe1363b4-7a52-450d-88ce-a6c127eae8c5"
+      ],
+      "storedPath": ".cache/provenance/snapshots/ca815f0d86d85f29d64cebe7844b772c5999221c436e79a8068c2ab18428c528/wd-5a-coordinates-search-6a75014f89cfec68.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-6b64dfd6ad639dd1.json",
+      "bytes": 1320,
+      "mtimeNs": "1795190498645058230",
+      "ctimeNs": "1795190498645389890",
+      "sha256": "16c5bc108338816e0cf9211ab1c652bb412ed7b417ec6c71b562206c6e8c12e2",
+      "modifiedAt": "2026-11-20T16:01:38.645Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8F%B0%E5%B7%9E%E5%BA%9C%E5%9F%8E&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:38.645Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:38.645Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-38.647Z-0e9f9488-7601-49d0-a33d-eba8023663db",
+        "2026-11-20T16-04-25.624Z-e7109f3b-bf24-41bc-b74d-a86920fcdda7"
+      ],
+      "storedPath": ".cache/provenance/snapshots/16c5bc108338816e0cf9211ab1c652bb412ed7b417ec6c71b562206c6e8c12e2/wd-5a-coordinates-search-6b64dfd6ad639dd1.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-6c72d924b8753849.json",
+      "bytes": 683,
+      "mtimeNs": "1795190481951142757",
+      "ctimeNs": "1795190481951531944",
+      "sha256": "bb279263fdd754edbfb0e44f9c6fd04eda561e27b193ce449025b52c56752ee0",
+      "modifiedAt": "2026-11-20T16:01:21.951Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%BC%AA%E6%BB%A1%E7%9A%87%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:21.951Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:21.951Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-21.953Z-d0a96c17-1c70-44fb-8456-76cc97bdeba8"
+      ],
+      "storedPath": ".cache/provenance/snapshots/bb279263fdd754edbfb0e44f9c6fd04eda561e27b193ce449025b52c56752ee0/wd-5a-coordinates-search-6c72d924b8753849.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-71078cd26f6617f0.json",
+      "bytes": 94,
+      "mtimeNs": "1795190629781396576",
+      "ctimeNs": "1795190629781839617",
+      "sha256": "c3f911740ba8280789514b5a824b30a7e572fe0d5405e0cecb20425eb74a405b",
+      "modifiedAt": "2026-11-20T16:03:49.781Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%A8%9F%E6%B1%9F%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:49.781Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:49.781Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-49.783Z-b67e3157-58b7-4b2d-bf3b-ddb5a37b9519",
+        "2026-11-20T16-04-12.448Z-b631278a-5fba-41b9-a3db-31d317d020e1"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c3f911740ba8280789514b5a824b30a7e572fe0d5405e0cecb20425eb74a405b/wd-5a-coordinates-search-71078cd26f6617f0.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-7218d15f1753c4fd.json",
+      "bytes": 94,
+      "mtimeNs": "1795190480312454014",
+      "ctimeNs": "1795190480312808491",
+      "sha256": "33cc4d65fb71ada104355df56932a438fa4cb953115b647d8b4aa599814f3c00",
+      "modifiedAt": "2026-11-20T16:01:20.312Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%AB%98%E5%8F%A5%E4%B8%BD%E6%96%87%E7%89%A9%E5%8F%A4%E8%BF%B9&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:20.312Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:20.312Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-20.314Z-d6d95806-e5b0-4706-925e-5d7d7425bd92"
+      ],
+      "storedPath": ".cache/provenance/snapshots/33cc4d65fb71ada104355df56932a438fa4cb953115b647d8b4aa599814f3c00/wd-5a-coordinates-search-7218d15f1753c4fd.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-734b22c155aae06d.json",
+      "bytes": 496,
+      "mtimeNs": "1795190473763433190",
+      "ctimeNs": "1795190473763954058",
+      "sha256": "069bee5f87e33e03dcfe624e7670e1b753db46122df921e2ed68e08754c7d94d",
+      "modifiedAt": "2026-11-20T16:01:13.763Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%90%B4%E4%B8%AD%E5%A4%AA%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:13.764Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:13.763Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-13.766Z-d243e1ba-e795-4729-940d-153c2fb02d38"
+      ],
+      "storedPath": ".cache/provenance/snapshots/069bee5f87e33e03dcfe624e7670e1b753db46122df921e2ed68e08754c7d94d/wd-5a-coordinates-search-734b22c155aae06d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-735bc32123a29821.json",
+      "bytes": 94,
+      "mtimeNs": "1795190457677364697",
+      "ctimeNs": "1795190457677769466",
+      "sha256": "c016f8b40e5f86d3d82a8a66c634948820cfca72d481c9195e9950acf6659b7a",
+      "modifiedAt": "2026-11-20T16:00:57.677Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%B1%A4%E6%97%BA%E6%B2%B3%E6%9E%97%E6%B5%B7%E5%A5%87%E7%9F%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:57.677Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:57.677Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-57.680Z-23a08e52-e7a1-415d-9b40-eb0ed35fbbca"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c016f8b40e5f86d3d82a8a66c634948820cfca72d481c9195e9950acf6659b7a/wd-5a-coordinates-search-735bc32123a29821.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-74acd51b9c8328c3.json",
+      "bytes": 100,
+      "mtimeNs": "1795190472115447047",
+      "ctimeNs": "1795190472115779678",
+      "sha256": "f19d403387c54cf2be163a6c787f8dce6f8cd997801eba1abe32c0dee885b055",
+      "modifiedAt": "2026-11-20T16:01:12.115Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%B2%99%E5%AE%B6%E6%B5%9C%C2%B7%E8%99%9E%E5%B1%B1%E5%B0%9A%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:12.115Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:12.115Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-12.119Z-43396ec9-fc34-446a-bd42-f33e6c588cf8"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f19d403387c54cf2be163a6c787f8dce6f8cd997801eba1abe32c0dee885b055/wd-5a-coordinates-search-74acd51b9c8328c3.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-74bc063447a17517.json",
+      "bytes": 636,
+      "mtimeNs": "1795190624421222647",
+      "ctimeNs": "1795190624421477897",
+      "sha256": "cf947db6db7481bd43ce54f3b7adfc0fb7a07d9c014462c7799c594671ffc670",
+      "modifiedAt": "2026-11-20T16:03:44.421Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%8A%9C%E6%B9%96%E6%96%B9%E7%89%B9&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:44.421Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:44.421Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-44.423Z-e3af2666-4a16-4a32-adca-8d52b51713cb",
+        "2026-11-20T16-04-12.153Z-ad2c543a-1807-4615-8a76-439d77d2565b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/cf947db6db7481bd43ce54f3b7adfc0fb7a07d9c014462c7799c594671ffc670/wd-5a-coordinates-search-74bc063447a17517.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-76d9dd76257fa798.json",
+      "bytes": 88,
+      "mtimeNs": "1795190497813378314",
+      "ctimeNs": "1795190497813769181",
+      "sha256": "a6021c3aeb5377a523094de1c0ab72364c9e3fb910e3a889345775f6ad29273a",
+      "modifiedAt": "2026-11-20T16:01:37.813Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%BC%80%E5%8C%96%E6%A0%B9%E5%AE%AB%E4%BD%9B%E5%9B%BD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:37.813Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:37.813Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-37.815Z-c06187bb-5de8-45b8-9d12-0eae42dd10ed"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a6021c3aeb5377a523094de1c0ab72364c9e3fb910e3a889345775f6ad29273a/wd-5a-coordinates-search-76d9dd76257fa798.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-77ac9d5c0ce78bbf.json",
+      "bytes": 94,
+      "mtimeNs": "1795190447094868478",
+      "ctimeNs": "1795190447095268473",
+      "sha256": "99cdf9195dd391e9e81f7d459aaf569502631fe254cef2866e3dd503ca7b14fb",
+      "modifiedAt": "2026-11-20T16:00:47.094Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%95%BF%E9%B9%BF%E6%97%85%E6%B8%B8%E4%BC%91%E5%8D%9A%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:47.095Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:47.094Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-47.098Z-d5d270dc-810e-4650-a629-c97d8279be54"
+      ],
+      "storedPath": ".cache/provenance/snapshots/99cdf9195dd391e9e81f7d459aaf569502631fe254cef2866e3dd503ca7b14fb/wd-5a-coordinates-search-77ac9d5c0ce78bbf.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-77fa6b52c1dfc2d2.json",
+      "bytes": 82,
+      "mtimeNs": "1795190626000103749",
+      "ctimeNs": "1795190626000375624",
+      "sha256": "fa6b93bb49b4b27722af8fd82abe87139e1852ec067fb0ea97c8ceb242b6169d",
+      "modifiedAt": "2026-11-20T16:03:46.000Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%80%9A%E5%B7%9E%E5%A4%A7%E8%BF%90%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:46.000Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:46.000Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-46.001Z-256de078-74b7-4e9c-84e7-de491408fcce",
+        "2026-11-20T16-04-12.201Z-9604b4f7-cbd8-4a9f-9a5f-a4ea658c85d9"
+      ],
+      "storedPath": ".cache/provenance/snapshots/fa6b93bb49b4b27722af8fd82abe87139e1852ec067fb0ea97c8ceb242b6169d/wd-5a-coordinates-search-77fa6b52c1dfc2d2.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-78c832ac625e3d89.json",
+      "bytes": 88,
+      "mtimeNs": "1795190635493726067",
+      "ctimeNs": "1795190635494223441",
+      "sha256": "d9feee5dc59267a78651348b21ef3b26664b8d5ed411929a72ab3d7c124ea98e",
+      "modifiedAt": "2026-11-20T16:03:55.493Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%98%BF%E6%96%AF%E5%93%88%E5%9B%BE%E7%9F%B3%E6%9E%97&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:55.494Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:55.493Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-55.496Z-12e69d51-8789-46bd-88f6-0b0045279369",
+        "2026-11-20T16-04-12.693Z-04237425-cd9d-43fe-ae32-cbd7f591c050"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d9feee5dc59267a78651348b21ef3b26664b8d5ed411929a72ab3d7c124ea98e/wd-5a-coordinates-search-78c832ac625e3d89.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-78d44b53192d420d.json",
+      "bytes": 82,
+      "mtimeNs": "1795190479525266950",
+      "ctimeNs": "1795190479525685589",
+      "sha256": "3c808fb3f104970de19b3c3183f9c25fd02a1ab440231266fe429c6baaee6431",
+      "modifiedAt": "2026-11-20T16:01:19.525Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A7%E5%AE%89%E5%AB%A9%E6%B1%9F%E6%B9%BE&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:19.525Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:19.525Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-19.527Z-71b1b2f4-2a0c-4c29-9c0d-8f03ea0d7c75"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3c808fb3f104970de19b3c3183f9c25fd02a1ab440231266fe429c6baaee6431/wd-5a-coordinates-search-78d44b53192d420d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-78fd33090c41925c.json",
+      "bytes": 94,
+      "mtimeNs": "1795190630565232465",
+      "ctimeNs": "1795190630565609464",
+      "sha256": "7533c834aa5a4157ed32910436fddfd59aa7930950aec0694f849e4d5b84b2a0",
+      "modifiedAt": "2026-11-20T16:03:50.565Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%8D%97%E5%B1%B1%E6%96%87%E5%8C%96%E6%97%85%E9%81%8A%E5%8D%80&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:50.565Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:50.565Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-50.567Z-e4f1f95e-6a0e-4cf8-8b03-b6e852a783c3",
+        "2026-11-20T16-04-12.478Z-75e22c11-90d2-45cc-bc3f-8dfb2551a697"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7533c834aa5a4157ed32910436fddfd59aa7930950aec0694f849e4d5b84b2a0/wd-5a-coordinates-search-78fd33090c41925c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-7dafc9ec2b06ae30.json",
+      "bytes": 94,
+      "mtimeNs": "1795190485945363540",
+      "ctimeNs": "1795190485945722274",
+      "sha256": "8bf8cb1f130c71c3e3d263fcc066fd495ba8a7ad16d3053282f2019b40945742",
+      "modifiedAt": "2026-11-20T16:01:25.945Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%BA%92%E5%8A%A9%E5%9C%9F%E6%97%8F%E6%95%85%E5%9C%9F%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:25.945Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:25.945Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-25.947Z-f24d8b87-6513-4604-bef9-2f316c6f6d02"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8bf8cb1f130c71c3e3d263fcc066fd495ba8a7ad16d3053282f2019b40945742/wd-5a-coordinates-search-7dafc9ec2b06ae30.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-7e5692fe1f08e991.json",
+      "bytes": 70,
+      "mtimeNs": "1795190626814337700",
+      "ctimeNs": "1795190626814698825",
+      "sha256": "cafe1e735e44b1656c7166aa1a2ed6a0cb9fb05585482747ff87ff8b3a04c167",
+      "modifiedAt": "2026-11-20T16:03:46.814Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%B0%8F%E4%B8%89%E5%B3%BD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:46.814Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:46.814Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-46.817Z-a737e9b7-71fc-4c2b-97f9-624a47d01dd0",
+        "2026-11-20T16-04-12.231Z-3eb67049-3070-4d7f-b222-772c9feafceb"
+      ],
+      "storedPath": ".cache/provenance/snapshots/cafe1e735e44b1656c7166aa1a2ed6a0cb9fb05585482747ff87ff8b3a04c167/wd-5a-coordinates-search-7e5692fe1f08e991.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-7e86460dd2a6815d.json",
+      "bytes": 70,
+      "mtimeNs": "1795190444652955203",
+      "ctimeNs": "1795190444653292831",
+      "sha256": "d53a07b26cae43971e25f664d6e8a606077a73238db1256c413ccec66ebf5730",
+      "modifiedAt": "2026-11-20T16:00:44.652Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%AE%98%E9%B9%85%E6%B2%9F&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:44.653Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:44.652Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-44.657Z-e82c1c3a-e9e7-4ffd-92c9-ff99a5c63b0a"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d53a07b26cae43971e25f664d6e8a606077a73238db1256c413ccec66ebf5730/wd-5a-coordinates-search-7e86460dd2a6815d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-8184d672b82faecb.json",
+      "bytes": 100,
+      "mtimeNs": "1795190654235494702",
+      "ctimeNs": "1795190654236013827",
+      "sha256": "944d4756ddcaae6f9dd258ee256f9417082405ac0de0264ad11329dd3163010d",
+      "modifiedAt": "2026-11-20T16:04:14.235Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%BA%B1%E6%B9%96%E5%9B%BD%E5%AE%B6%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:14.236Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:14.235Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-14.240Z-0ccc9f00-6da1-444e-a1bf-6d097c2f25d4"
+      ],
+      "storedPath": ".cache/provenance/snapshots/944d4756ddcaae6f9dd258ee256f9417082405ac0de0264ad11329dd3163010d/wd-5a-coordinates-search-8184d672b82faecb.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-83861bc94456c390.json",
+      "bytes": 76,
+      "mtimeNs": "1795190443827978278",
+      "ctimeNs": "1795190443828420492",
+      "sha256": "3af44aceeb4e075518f7a78618adc4a891ae7c28584a8915abba063032dbf77c",
+      "modifiedAt": "2026-11-20T16:00:43.827Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%BA%91%E9%98%B3%E9%BE%99%E7%BC%B8&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:43.828Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:43.827Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-43.831Z-4e8f7ff0-e2da-49b1-af73-16d4a13386ba",
+        "2026-11-20T16-03-47.267Z-055ea39e-ed68-4ab5-b3ba-5e443024096d",
+        "2026-11-20T16-04-12.274Z-90bbb1af-116e-483d-9300-e45fa3b2c8f8"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3af44aceeb4e075518f7a78618adc4a891ae7c28584a8915abba063032dbf77c/wd-5a-coordinates-search-83861bc94456c390.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-8485d561e3bacce3.json",
+      "bytes": 581,
+      "mtimeNs": "1795190476974688290",
+      "ctimeNs": "1795190476975137172",
+      "sha256": "8c152c58a29a41220a45edca63181d86ea01f2c422b37674995c61732fe5009f",
+      "modifiedAt": "2026-11-20T16:01:16.974Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%99%AF%E5%BE%B7%E9%95%87%E5%8F%A4%E7%AA%91%E6%B0%91%E4%BF%97%E5%8D%9A%E8%A7%88%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:16.975Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:16.974Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-16.977Z-626f4d9c-4ae9-4171-a27f-6ca873bfdb0f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8c152c58a29a41220a45edca63181d86ea01f2c422b37674995c61732fe5009f/wd-5a-coordinates-search-8485d561e3bacce3.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-8bef268d68ab7449.json",
+      "bytes": 94,
+      "mtimeNs": "1795190631371095214",
+      "ctimeNs": "1795190631371454630",
+      "sha256": "78c05eccc002cc275ade2b503e44d53aca048943778b7b9f55ba07da4639c406",
+      "modifiedAt": "2026-11-20T16:03:51.371Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%B1%A4%E6%97%BA%E6%B2%B3%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:51.371Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:51.371Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-51.373Z-0c6ff36b-9dfe-4f19-aab2-be06706e5686",
+        "2026-11-20T16-04-12.523Z-380829e0-8376-43f9-bf8e-9640a029cdfc"
+      ],
+      "storedPath": ".cache/provenance/snapshots/78c05eccc002cc275ade2b503e44d53aca048943778b7b9f55ba07da4639c406/wd-5a-coordinates-search-8bef268d68ab7449.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-8c3883697877428e.json",
+      "bytes": 106,
+      "mtimeNs": "1795190664390935483",
+      "ctimeNs": "1795190664391336774",
+      "sha256": "92a58439ef01fa3b7b1c5fbcc562f7ebd77835cecca6bd43e2516ad7e1284f4a",
+      "modifiedAt": "2026-11-20T16:04:24.390Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%B8%89%E4%BA%94%E4%B9%9D%E6%97%85%E6%96%87%E5%8C%96%E6%97%85%E6%B8%B8%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:24.391Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:24.390Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-24.393Z-cbee37da-3638-47be-b67a-b97f8eae7495"
+      ],
+      "storedPath": ".cache/provenance/snapshots/92a58439ef01fa3b7b1c5fbcc562f7ebd77835cecca6bd43e2516ad7e1284f4a/wd-5a-coordinates-search-8c3883697877428e.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-8edf951198db88b6.json",
+      "bytes": 106,
+      "mtimeNs": "1795190632219668059",
+      "ctimeNs": "1795190632220003226",
+      "sha256": "8222d661d1e84bbab82363fba02c47bc8ae3ce583b635c8379c82be0dd7a93dd",
+      "modifiedAt": "2026-11-20T16:03:52.219Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%9C%A8%E5%85%B0%E6%96%87%E5%8C%96%E7%94%9F%E6%80%81%E6%97%85%E6%B8%B8%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:52.220Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:52.219Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-52.221Z-53223080-38fc-46b5-a05d-a1050f5fee49",
+        "2026-11-20T16-04-12.579Z-bd91e190-5417-4879-874d-6ade563db883"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8222d661d1e84bbab82363fba02c47bc8ae3ce583b635c8379c82be0dd7a93dd/wd-5a-coordinates-search-8edf951198db88b6.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-91a1dcfbb37d02d1.json",
+      "bytes": 449,
+      "mtimeNs": "1795190660252436128",
+      "ctimeNs": "1795190660252857045",
+      "sha256": "8d2e22715a45ab253e2c9c19a965c2157ba2f237db6b2f6cc54afbff816f5f50",
+      "modifiedAt": "2026-11-20T16:04:20.252Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%98%8E%E7%8F%A0%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:20.252Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:20.252Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-20.256Z-1cab3294-0e3a-449d-8e74-9989a42e8957"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8d2e22715a45ab253e2c9c19a965c2157ba2f237db6b2f6cc54afbff816f5f50/wd-5a-coordinates-search-91a1dcfbb37d02d1.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-96ab3debc3c98d8d.json",
+      "bytes": 2427,
+      "mtimeNs": "1795190656858364944",
+      "ctimeNs": "1795190656858918152",
+      "sha256": "20249322a83ee8d15985115468543da2604722d72dc4955df22759e242d8d8f2",
+      "modifiedAt": "2026-11-20T16:04:16.858Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%85%AD%E9%A1%B6%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:16.858Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:16.858Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-16.861Z-3bb79e79-ce2d-4821-95ac-caba88a3e7a8"
+      ],
+      "storedPath": ".cache/provenance/snapshots/20249322a83ee8d15985115468543da2604722d72dc4955df22759e242d8d8f2/wd-5a-coordinates-search-96ab3debc3c98d8d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-9774630a1b7ae943.json",
+      "bytes": 2201,
+      "mtimeNs": "1795190495365753453",
+      "ctimeNs": "1795190495366423520",
+      "sha256": "fe5e828d9c93d60d150194120fbd850de01c34fdad131c784527744f2e78ab0f",
+      "modifiedAt": "2026-11-20T16:01:35.365Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%B1%9F%E5%B8%83%E6%8B%89%E5%85%8B&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:35.366Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:35.365Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-35.369Z-82b03eaf-e0a2-43c8-8511-d2381ea3604d"
+      ],
+      "storedPath": ".cache/provenance/snapshots/fe5e828d9c93d60d150194120fbd850de01c34fdad131c784527744f2e78ab0f/wd-5a-coordinates-search-9774630a1b7ae943.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-987da7d917eb625e.json",
+      "bytes": 82,
+      "mtimeNs": "1795190661906777728",
+      "ctimeNs": "1795190661907371353",
+      "sha256": "335a950b7641a4ca48df23eea6dd74574dd750549eb8ef9ec194f52031cc7bd6",
+      "modifiedAt": "2026-11-20T16:04:21.906Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%82%9B%E5%B4%83%E5%A4%A9%E5%8F%B0%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:21.907Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:21.906Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-21.910Z-a99df9c6-6f5b-4716-895c-0b748074b2a2"
+      ],
+      "storedPath": ".cache/provenance/snapshots/335a950b7641a4ca48df23eea6dd74574dd750549eb8ef9ec194f52031cc7bd6/wd-5a-coordinates-search-987da7d917eb625e.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-99233ea2403d16f7.json",
+      "bytes": 144,
+      "mtimeNs": "1795190471347637888",
+      "ctimeNs": "1795190471348059048",
+      "sha256": "305a046b3d3f1df2374f0c7af995c617422d246127b093becf830479802c3a0a",
+      "modifiedAt": "2026-11-20T16:01:11.347Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%87%91%E5%B1%B1%28%E9%87%91%E5%B1%B1%C2%B7%E7%84%A6%E5%B1%B1%C2%B7%E5%8C%97%E5%9B%BA%E5%B1%B1%E6%97%85%E6%B8%B8%E6%99%AF%E5%8C%BA%29&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:11.348Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:11.347Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-11.350Z-2cb5cd15-c748-47ea-a35a-03ab4e649d00"
+      ],
+      "storedPath": ".cache/provenance/snapshots/305a046b3d3f1df2374f0c7af995c617422d246127b093becf830479802c3a0a/wd-5a-coordinates-search-99233ea2403d16f7.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-99c2d5515737497c.json",
+      "bytes": 70,
+      "mtimeNs": "1795190637233107356",
+      "ctimeNs": "1795190637233732689",
+      "sha256": "c08f7b3a761a3714824ba7b32d9474d563781a7d128801b9976b73edfda2e304",
+      "modifiedAt": "2026-11-20T16:03:57.233Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%9F%BF%E6%B2%99%E7%81%A3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:57.233Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:57.233Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-57.239Z-4d5316ad-fe30-4290-9e83-2042af2699fc",
+        "2026-11-20T16-04-12.735Z-7965483e-a4e5-4b3d-a840-d0bfefc62007"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c08f7b3a761a3714824ba7b32d9474d563781a7d128801b9976b73edfda2e304/wd-5a-coordinates-search-99c2d5515737497c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-9bdac63b9b5e49b8.json",
+      "bytes": 3564,
+      "mtimeNs": "1795190437314621321",
+      "ctimeNs": "1795190437314931422",
+      "sha256": "4a0804f75b27514855df446a678b2522ce3e5fb64b98885844da4596b1d94374",
+      "modifiedAt": "2026-11-20T16:00:37.314Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%96%B9%E7%89%B9&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:37.314Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:37.314Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-37.317Z-a7e8864f-1ee6-4715-b685-3d99ee3af838"
+      ],
+      "storedPath": ".cache/provenance/snapshots/4a0804f75b27514855df446a678b2522ce3e5fb64b98885844da4596b1d94374/wd-5a-coordinates-search-9bdac63b9b5e49b8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-9beffc477ec032e4.json",
+      "bytes": 1558,
+      "mtimeNs": "1795190445493119413",
+      "ctimeNs": "1795190445493554898",
+      "sha256": "52045be2eed618f97043b062910787775d7bb43121bbd463f060d2bcb53fc74d",
+      "modifiedAt": "2026-11-20T16:00:45.493Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%86%B6%E5%8A%9B%E5%85%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:45.493Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:45.493Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-45.496Z-6db0f51c-90af-4a15-853e-5c61f5749af6"
+      ],
+      "storedPath": ".cache/provenance/snapshots/52045be2eed618f97043b062910787775d7bb43121bbd463f060d2bcb53fc74d/wd-5a-coordinates-search-9beffc477ec032e4.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-a442dbf39da8c70a.json",
+      "bytes": 82,
+      "mtimeNs": "1795190447885056465",
+      "ctimeNs": "1795190447885376180",
+      "sha256": "3c2fc84a1de662f78b48ff3234632cd8ea55d01042bf39210d727276b2252e1a",
+      "modifiedAt": "2026-11-20T16:00:47.885Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%BF%9E%E5%B7%9E%E5%9C%B0%E4%B8%8B%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:47.885Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:47.885Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-47.887Z-9f0c430e-6872-485d-9b8d-664894f3a2bd",
+        "2026-11-20T16-03-48.528Z-b1d9b702-49a0-46e5-943a-3c0c44b5f6ff",
+        "2026-11-20T16-04-12.341Z-6cfa46a5-20d5-48b1-8672-dd4903ab5f30"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3c2fc84a1de662f78b48ff3234632cd8ea55d01042bf39210d727276b2252e1a/wd-5a-coordinates-search-a442dbf39da8c70a.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-a670cb109e542d97.json",
+      "bytes": 107,
+      "mtimeNs": "1795190441434821811",
+      "ctimeNs": "1795190441435288361",
+      "sha256": "1f84da684fde9f6ecb3f6fa365b22f6c6d7c247ff508ef07e3802adaebb96f84",
+      "modifiedAt": "2026-11-20T16:00:41.434Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%87%8D%E5%BA%86%E5%B0%8F%E4%B8%89%E5%B3%A1-%E5%B0%8F%E5%B0%8F%E4%B8%89%E5%B3%A1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:41.435Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:41.434Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-41.439Z-39579339-e082-4e8f-8bd5-7d8d1ceb8e64"
+      ],
+      "storedPath": ".cache/provenance/snapshots/1f84da684fde9f6ecb3f6fa365b22f6c6d7c247ff508ef07e3802adaebb96f84/wd-5a-coordinates-search-a670cb109e542d97.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-a77d45566610c13d.json",
+      "bytes": 3297,
+      "mtimeNs": "1795190436452104658",
+      "ctimeNs": "1795190436452411325",
+      "sha256": "f927e9193166e70a21f08fbb319a8e924d69ae618e894f3c467090d89220675e",
+      "modifiedAt": "2026-11-20T16:00:36.452Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%85%AB%E9%87%8C%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:36.452Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:36.452Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-36.455Z-c74ea991-3f2a-47df-a4d2-0991d7d92c89"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f927e9193166e70a21f08fbb319a8e924d69ae618e894f3c467090d89220675e/wd-5a-coordinates-search-a77d45566610c13d.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-aa2b1e8362243ba8.json",
+      "bytes": 3217,
+      "mtimeNs": "1795190484351909360",
+      "ctimeNs": "1795190484352254259",
+      "sha256": "8feea6a6aa97b38ecf3660fc14dffd69a7f1d5dd78501241ebfddc4edee241cb",
+      "modifiedAt": "2026-11-20T16:01:24.351Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%B2%99%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:24.352Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:24.351Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-24.354Z-9687f86e-7739-4694-bc0d-2b5f11c03599"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8feea6a6aa97b38ecf3660fc14dffd69a7f1d5dd78501241ebfddc4edee241cb/wd-5a-coordinates-search-aa2b1e8362243ba8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-aaee0513cd7d6245.json",
+      "bytes": 100,
+      "mtimeNs": "1795190658482640606",
+      "ctimeNs": "1795190658483022856",
+      "sha256": "8ed28e06b038aaa0480e9f36347ad73c3a4c7b25e810901d8523db9b595b2fe8",
+      "modifiedAt": "2026-11-20T16:04:18.482Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%9D%92%E9%93%9C%E5%B3%A1%E9%BB%84%E6%B2%B3%E5%A4%A7%E5%B3%A1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:18.483Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:18.482Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-18.484Z-6fce2b1e-5d06-4959-ab3f-54490c94f5da"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8ed28e06b038aaa0480e9f36347ad73c3a4c7b25e810901d8523db9b595b2fe8/wd-5a-coordinates-search-aaee0513cd7d6245.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-ac819885cf79327c.json",
+      "bytes": 82,
+      "mtimeNs": "1795190634719562712",
+      "ctimeNs": "1795190634719976129",
+      "sha256": "2818f1f4c6a2ededb0299f9d9ee5c4f09b4b138dd9e68352a14d352c73d141c1",
+      "modifiedAt": "2026-11-20T16:03:54.719Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%98%BF%E5%B0%94%E5%B1%B1%E6%9F%B4%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:54.720Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:54.719Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-54.722Z-df7eaf35-d05b-4b13-ba4f-efb8de5d23f0",
+        "2026-11-20T16-04-12.679Z-a6dd3222-a1c5-4fd9-9882-a26b3c3fa11e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/2818f1f4c6a2ededb0299f9d9ee5c4f09b4b138dd9e68352a14d352c73d141c1/wd-5a-coordinates-search-ac819885cf79327c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-acd4aabed3e0d7f8.json",
+      "bytes": 82,
+      "mtimeNs": "1795190490971598939",
+      "ctimeNs": "1795190490972107048",
+      "sha256": "df3b02f00ba67437f03987e10559986ed5f5d8267fd3a77b8c2ae4b8b910654b",
+      "modifiedAt": "2026-11-20T16:01:30.971Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%A5%BF%E6%B2%99%E6%98%8E%E7%8F%A0%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:30.972Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:30.971Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-30.976Z-dde481e2-270e-4101-ada4-ab0d6d217a79"
+      ],
+      "storedPath": ".cache/provenance/snapshots/df3b02f00ba67437f03987e10559986ed5f5d8267fd3a77b8c2ae4b8b910654b/wd-5a-coordinates-search-acd4aabed3e0d7f8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-ae31878841a80125.json",
+      "bytes": 70,
+      "mtimeNs": "1795190442223763944",
+      "ctimeNs": "1795190442224253750",
+      "sha256": "69702119014a52e5592c036df47cbf2c09d4dc36d794e0c5b3890c72efb0ed0d",
+      "modifiedAt": "2026-11-20T16:00:42.223Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BB%91%E5%B1%B1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:42.224Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:42.223Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-42.227Z-b89cedd1-85ca-46d0-85b9-f2e5c96b85c9",
+        "2026-11-20T16-03-47.224Z-a699add9-7e2f-46f9-a9d8-fe5eb40c3964",
+        "2026-11-20T16-04-12.245Z-7ac8e9c3-4345-4a05-b63a-d6814d437f32"
+      ],
+      "storedPath": ".cache/provenance/snapshots/69702119014a52e5592c036df47cbf2c09d4dc36d794e0c5b3890c72efb0ed0d/wd-5a-coordinates-search-ae31878841a80125.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-b0c063523aed39c4.json",
+      "bytes": 2300,
+      "mtimeNs": "1795190468171047873",
+      "ctimeNs": "1795190468171421405",
+      "sha256": "c2f71d736889f2f61c8177edf3b12693af7fd0ecb45455d5b642c45823cc8129",
+      "modifiedAt": "2026-11-20T16:01:08.171Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%83%A1%E6%9D%A8%E6%9E%97&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:08.171Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:08.171Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-08.173Z-6a186faa-a760-466f-83e6-931acc1426e9"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c2f71d736889f2f61c8177edf3b12693af7fd0ecb45455d5b642c45823cc8129/wd-5a-coordinates-search-b0c063523aed39c4.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-b6138d5dca5e186c.json",
+      "bytes": 576,
+      "mtimeNs": "1795190456104085320",
+      "ctimeNs": "1795190456104504820",
+      "sha256": "329b0935f88cb2e043a76c4b6c77822dd8393d69024bfea497fe9dd1a4a1061b",
+      "modifiedAt": "2026-11-20T16:00:56.104Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%9C%88%E6%94%AF%E6%B4%B2%E5%B2%9B&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:56.104Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:56.104Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-56.107Z-57afb594-90b9-45f3-951c-f9ad9ac347e3"
+      ],
+      "storedPath": ".cache/provenance/snapshots/329b0935f88cb2e043a76c4b6c77822dd8393d69024bfea497fe9dd1a4a1061b/wd-5a-coordinates-search-b6138d5dca5e186c.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-b77be8fbf5fb4bd2.json",
+      "bytes": 5007,
+      "mtimeNs": "1795190451989834147",
+      "ctimeNs": "1795190451990072305",
+      "sha256": "34e395eaf8c19ea8f53433e6779810383877ed0991e887a6acf69b05cafeb21e",
+      "modifiedAt": "2026-11-20T16:00:51.989Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%8A%B1%E5%B1%B1%E5%B2%A9%E7%94%BB&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:51.990Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:51.989Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-51.991Z-deef2edf-9ebb-4ba6-b98f-beb032d07f89"
+      ],
+      "storedPath": ".cache/provenance/snapshots/34e395eaf8c19ea8f53433e6779810383877ed0991e887a6acf69b05cafeb21e/wd-5a-coordinates-search-b77be8fbf5fb4bd2.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-b808335f12273c7e.json",
+      "bytes": 779,
+      "mtimeNs": "1795190492588800283",
+      "ctimeNs": "1795190492589269561",
+      "sha256": "f1dfa67a757788666e73e2aa1c7ecd920c35c24227cb1694fab1d297f78783a2",
+      "modifiedAt": "2026-11-20T16:01:32.588Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%BA%91%E4%B8%98%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:32.589Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:32.588Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-32.591Z-6b2b17f0-d67c-4a1c-b13e-016fc6cf259c"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f1dfa67a757788666e73e2aa1c7ecd920c35c24227cb1694fab1d297f78783a2/wd-5a-coordinates-search-b808335f12273c7e.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-bc9eafb3a93ec3dd.json",
+      "bytes": 1271,
+      "mtimeNs": "1795190478618746677",
+      "ctimeNs": "1795190478619183895",
+      "sha256": "b54d11937f2830c975c31b01a6c91c33a7394c07e4d03e716514e675e2bfbe90",
+      "modifiedAt": "2026-11-20T16:01:18.618Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%95%BF%E5%BD%B1%E4%B8%96%E7%BA%AA%E5%9F%8E&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:18.619Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:18.618Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-18.621Z-73803696-a4cd-4bf1-9c66-e8147ab96407"
+      ],
+      "storedPath": ".cache/provenance/snapshots/b54d11937f2830c975c31b01a6c91c33a7394c07e4d03e716514e675e2bfbe90/wd-5a-coordinates-search-bc9eafb3a93ec3dd.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-bd4b03c2e21b808a.json",
+      "bytes": 82,
+      "mtimeNs": "1795190443006986147",
+      "ctimeNs": "1795190443007413435",
+      "sha256": "048bfda1f10dc98ba59f643a5a9114488e6ad8ca219fda115d54aa327cf62bab",
+      "modifiedAt": "2026-11-20T16:00:43.006Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%85%89%E9%98%B3%E6%A1%83%E8%8A%B1%E6%BA%90&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:43.007Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:43.006Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-43.010Z-7a14cbf0-a578-4ad6-a7f0-ca33b170d0de",
+        "2026-11-20T16-03-47.248Z-7d4175ad-aea7-4c66-9c46-92646b1e4a78",
+        "2026-11-20T16-04-12.260Z-b1d6c43c-6b4a-4398-a9d1-11490d6241a6"
+      ],
+      "storedPath": ".cache/provenance/snapshots/048bfda1f10dc98ba59f643a5a9114488e6ad8ca219fda115d54aa327cf62bab/wd-5a-coordinates-search-bd4b03c2e21b808a.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-bfe268824b333f82.json",
+      "bytes": 100,
+      "mtimeNs": "1795190665192808530",
+      "ctimeNs": "1795190665193165238",
+      "sha256": "48014a97267917a464a75c5efa5afb4a8f57acddc656debf0bc9ff5df58529bb",
+      "modifiedAt": "2026-11-20T16:04:25.192Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A9%E5%B1%B1%E6%89%98%E6%9C%A8%E5%B0%94%E5%A4%A7%E5%B3%A1%E8%B0%B7&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:25.193Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:25.192Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-25.195Z-8eec0276-9110-49a3-86c8-73a74943fadb"
+      ],
+      "storedPath": ".cache/provenance/snapshots/48014a97267917a464a75c5efa5afb4a8f57acddc656debf0bc9ff5df58529bb/wd-5a-coordinates-search-bfe268824b333f82.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-c044b998126e85bc.json",
+      "bytes": 413,
+      "mtimeNs": "1795190440632926830",
+      "ctimeNs": "1795190440633784735",
+      "sha256": "094fda9d415cb1e3439f73800c7f928abcba93eb73fae924567a1409361b108a",
+      "modifiedAt": "2026-11-20T16:00:40.632Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%98%BF%E4%BE%9D%E6%B2%B3&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:40.633Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:40.632Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-40.636Z-d3dbdc82-3e6d-47cb-9fc9-ecb2c089c6e2"
+      ],
+      "storedPath": ".cache/provenance/snapshots/094fda9d415cb1e3439f73800c7f928abcba93eb73fae924567a1409361b108a/wd-5a-coordinates-search-c044b998126e85bc.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-c387a6fb201e7841.json",
+      "bytes": 94,
+      "mtimeNs": "1795190446318303161",
+      "ctimeNs": "1795190446318602948",
+      "sha256": "9e9e87537a9e54fc14442c51ce8051b4e90e93de0ae690949dd7290519ae678b",
+      "modifiedAt": "2026-11-20T16:00:46.318Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%95%BF%E9%9A%86%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:46.318Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:46.318Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-46.320Z-29cc85bf-4b24-42f8-ae0d-368ec36539b1"
+      ],
+      "storedPath": ".cache/provenance/snapshots/9e9e87537a9e54fc14442c51ce8051b4e90e93de0ae690949dd7290519ae678b/wd-5a-coordinates-search-c387a6fb201e7841.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-c38ed34ceb4a6348.json",
+      "bytes": 499,
+      "mtimeNs": "1795190476164274017",
+      "ctimeNs": "1795190476164646444",
+      "sha256": "a18bbd2316bd7150abc0071749faa6d1bff9c811533c8c07deb1fa1357487e48",
+      "modifiedAt": "2026-11-20T16:01:16.164Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%AF%81%E5%B2%AD&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:16.164Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:16.164Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-16.167Z-c36015ee-e2f6-412d-8a95-c653c9cd35ea"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a18bbd2316bd7150abc0071749faa6d1bff9c811533c8c07deb1fa1357487e48/wd-5a-coordinates-search-c38ed34ceb4a6348.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-c5ebb09d6178a12e.json",
+      "bytes": 76,
+      "mtimeNs": "1795190462499584806",
+      "ctimeNs": "1795190462499990348",
+      "sha256": "63d8498cc2d7cdc51dffcfc86b80ca721e016c490db4c0dbd8b535eea5671d0b",
+      "modifiedAt": "2026-11-20T16:01:02.499Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%B8%89%E5%B3%A1%E4%BA%BA%E5%AE%B6&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:02.500Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:02.499Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-02.502Z-0bbd381d-dbcb-429a-b6cc-d4d0980a103f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/63d8498cc2d7cdc51dffcfc86b80ca721e016c490db4c0dbd8b535eea5671d0b/wd-5a-coordinates-search-c5ebb09d6178a12e.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-caf5e24b21e10da9.json",
+      "bytes": 3616,
+      "mtimeNs": "1795190452785418168",
+      "ctimeNs": "1795190452785846096",
+      "sha256": "16b7c7f69618f8f0f7847697528972657ba6d649b744c4a210229ba5850d872a",
+      "modifiedAt": "2026-11-20T16:00:52.785Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BE%99%E5%AE%AB&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:52.785Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:52.785Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-52.789Z-87172c35-042c-468b-8d86-d461b23a295e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/16b7c7f69618f8f0f7847697528972657ba6d649b744c4a210229ba5850d872a/wd-5a-coordinates-search-caf5e24b21e10da9.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-cf8410315c07b9bc.json",
+      "bytes": 82,
+      "mtimeNs": "1795190657671573191",
+      "ctimeNs": "1795190657672118774",
+      "sha256": "8e5e5f62cb8e6b970003c7dc2b8965abbb1c1775eb7e4ba3802b2fca6831dee7",
+      "modifiedAt": "2026-11-20T16:04:17.671Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%9B%98%E9%94%A6%E7%BA%A2%E6%B5%B7%E6%BB%A9&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:17.672Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:17.671Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-17.674Z-4091c328-0620-4955-9e5c-120d624ee99b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8e5e5f62cb8e6b970003c7dc2b8965abbb1c1775eb7e4ba3802b2fca6831dee7/wd-5a-coordinates-search-cf8410315c07b9bc.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d0ae5fabb2822742.json",
+      "bytes": 82,
+      "mtimeNs": "1795190659366794347",
+      "ctimeNs": "1795190659367300180",
+      "sha256": "a0d60980f47a89547147778b246b29db7c602bc7cab6f64c9a89cdd038dd2f95",
+      "modifiedAt": "2026-11-20T16:04:19.366Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A8%81%E6%B5%B7%E5%8D%8E%E5%A4%8F%E5%9F%8E&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:19.367Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:19.366Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-19.369Z-62375b63-1792-429a-9598-96e3ed79b6bd"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a0d60980f47a89547147778b246b29db7c602bc7cab6f64c9a89cdd038dd2f95/wd-5a-coordinates-search-d0ae5fabb2822742.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d0be4d44c414de28.json",
+      "bytes": 3583,
+      "mtimeNs": "1795190636373577684",
+      "ctimeNs": "1795190636374211392",
+      "sha256": "a2b56b45ca477e8099cc5e024874634c3e4a721cbfbf07dbce50d9eebe35ae58",
+      "modifiedAt": "2026-11-20T16:03:56.373Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%80%81%E7%89%9B%E6%B9%BE&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:03:56.374Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:03:56.373Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-03-56.381Z-7fb8e7af-0ffd-4753-bd16-b12403e35e4a",
+        "2026-11-20T16-04-12.721Z-03380d66-94ed-4ab2-9a23-58bee8dbe9f2"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a2b56b45ca477e8099cc5e024874634c3e4a721cbfbf07dbce50d9eebe35ae58/wd-5a-coordinates-search-d0be4d44c414de28.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d1c7d52a26920361.json",
+      "bytes": 63,
+      "mtimeNs": "1795190663611917962",
+      "ctimeNs": "1795190663612397045",
+      "sha256": "fe2a2083151d6144c75302e9e42d5c97fc3765e8a8f0568b227cc6671b7220d3",
+      "modifiedAt": "2026-11-20T16:04:23.611Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=Jiangbulake&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:23.612Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:23.611Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-23.614Z-41551f9b-d73e-4c3b-9431-a80b7539b47a"
+      ],
+      "storedPath": ".cache/provenance/snapshots/fe2a2083151d6144c75302e9e42d5c97fc3765e8a8f0568b227cc6671b7220d3/wd-5a-coordinates-search-d1c7d52a26920361.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d61499ea95203a89.json",
+      "bytes": 70,
+      "mtimeNs": "1795190469745288591",
+      "ctimeNs": "1795190469745642965",
+      "sha256": "7c8674359363c97ff58605017d5a44a56a0ca142515ed1c89cb35096fa076f44",
+      "modifiedAt": "2026-11-20T16:01:09.745Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%93%8D%E6%B2%99%E6%B9%BE&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:09.745Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:09.745Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-09.747Z-a16e4be1-1d16-4a2f-922d-2a5f82301904"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7c8674359363c97ff58605017d5a44a56a0ca142515ed1c89cb35096fa076f44/wd-5a-coordinates-search-d61499ea95203a89.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d61acd8d188f34ab.json",
+      "bytes": 2821,
+      "mtimeNs": "1795190458514077950",
+      "ctimeNs": "1795190458514428483",
+      "sha256": "d799b4c75d228352dd6f68440dbae28a8168c2a152cc9dba342d009366340e31",
+      "modifiedAt": "2026-11-20T16:00:58.514Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%85%AB%E9%87%8C%E6%B2%9F&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:58.514Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:58.514Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-58.516Z-300ffd05-9fb3-48ee-8efb-f57d8ea0e8f5"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d799b4c75d228352dd6f68440dbae28a8168c2a152cc9dba342d009366340e31/wd-5a-coordinates-search-d61acd8d188f34ab.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-d67fb6e7e2839473.json",
+      "bytes": 76,
+      "mtimeNs": "1795190491781616145",
+      "ctimeNs": "1795190491782053882",
+      "sha256": "b6b5137e9dfb9ace9d8fb49f73b67717594312f83e66fb6d2c357072d158212e",
+      "modifiedAt": "2026-11-20T16:01:31.781Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%BB%8B%E4%BC%91%E7%BB%B5%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:31.782Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:31.781Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-31.784Z-d539f83e-33b9-42ff-a45c-5e945fcc964c"
+      ],
+      "storedPath": ".cache/provenance/snapshots/b6b5137e9dfb9ace9d8fb49f73b67717594312f83e66fb6d2c357072d158212e/wd-5a-coordinates-search-d67fb6e7e2839473.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e0f46d1f94b598fe.json",
+      "bytes": 3033,
+      "mtimeNs": "1795190661102313392",
+      "ctimeNs": "1795190661102709392",
+      "sha256": "6c85099a961e916b9f21f921db7f732aaadb0ada2454771d5c058207521d796a",
+      "modifiedAt": "2026-11-20T16:04:21.102Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%BB%B5%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:21.102Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:21.102Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-21.105Z-5cd219f7-63bb-4620-ba54-869c530adf4e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/6c85099a961e916b9f21f921db7f732aaadb0ada2454771d5c058207521d796a/wd-5a-coordinates-search-e0f46d1f94b598fe.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e14602f1b58a2d3a.json",
+      "bytes": 88,
+      "mtimeNs": "1795190467367033299",
+      "ctimeNs": "1795190467367580218",
+      "sha256": "87c9c4513f21b132be0d4d538bf5472f52d374d073ba1b8b993f7189e10a38bd",
+      "modifiedAt": "2026-11-20T16:01:07.367Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%93%88%E6%96%AF%E5%93%88%E5%9B%BE%E7%9F%B3%E9%98%B5&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:07.367Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:07.367Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-07.369Z-49dc759c-1b77-4b46-a642-e60a7940127b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/87c9c4513f21b132be0d4d538bf5472f52d374d073ba1b8b993f7189e10a38bd/wd-5a-coordinates-search-e14602f1b58a2d3a.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e38cbd05fefd8437.json",
+      "bytes": 94,
+      "mtimeNs": "1795190487587140156",
+      "ctimeNs": "1795190487587664343",
+      "sha256": "8cd327806006c779f5903c6a2020cf837275330e2171d1429138b77f90db9877",
+      "modifiedAt": "2026-11-20T16:01:27.587Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%BB%B6%E5%AE%89%E9%9D%A9%E5%91%BD%E7%BA%AA%E5%BF%B5%E5%9C%B0&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:27.587Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:27.587Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-27.590Z-4a4ef064-729b-4673-bcbd-d911c1f62352"
+      ],
+      "storedPath": ".cache/provenance/snapshots/8cd327806006c779f5903c6a2020cf837275330e2171d1429138b77f90db9877/wd-5a-coordinates-search-e38cbd05fefd8437.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e49ceb8f94b7cbe1.json",
+      "bytes": 3531,
+      "mtimeNs": "1795190459367285521",
+      "ctimeNs": "1795190459367687838",
+      "sha256": "3efb7be65b7b35f48efa1d46148aa5bd09ecbad1584ce37ea47191fdbb008a13",
+      "modifiedAt": "2026-11-20T16:00:59.367Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%AE%9D%E6%B3%89&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:59.367Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:59.367Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-59.370Z-3fc34fed-64ec-4313-bc16-1505465affd1"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3efb7be65b7b35f48efa1d46148aa5bd09ecbad1584ce37ea47191fdbb008a13/wd-5a-coordinates-search-e49ceb8f94b7cbe1.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e83d7f5ea730bc29.json",
+      "bytes": 997,
+      "mtimeNs": "1795190474544859998",
+      "ctimeNs": "1795190474545292458",
+      "sha256": "3c551e714f443240e128461ce0aa1007d5a87f29ed74e2f27c4146ab1e1f5660",
+      "modifiedAt": "2026-11-20T16:01:14.544Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E6%BA%B1%E6%B9%96&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:14.545Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:14.544Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-14.547Z-3feebc4b-ea4c-4609-afac-0d18c136a71f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/3c551e714f443240e128461ce0aa1007d5a87f29ed74e2f27c4146ab1e1f5660/wd-5a-coordinates-search-e83d7f5ea730bc29.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-e9e31d2e63dd8f22.json",
+      "bytes": 76,
+      "mtimeNs": "1795190489216369191",
+      "ctimeNs": "1795190489216674639",
+      "sha256": "72f8844051ff84af4e76585de507c046c200807e24adb9da92691de271fca052",
+      "modifiedAt": "2026-11-20T16:01:29.216Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%BE%99%E5%8F%A3%E5%8D%97%E5%B1%B1&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:29.216Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:29.216Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-29.218Z-a3f8f2b6-93c7-4209-823a-4ba873a4cd68"
+      ],
+      "storedPath": ".cache/provenance/snapshots/72f8844051ff84af4e76585de507c046c200807e24adb9da92691de271fca052/wd-5a-coordinates-search-e9e31d2e63dd8f22.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-ea22629cc685bc9b.json",
+      "bytes": 94,
+      "mtimeNs": "1795190464069493511",
+      "ctimeNs": "1795190464069819745",
+      "sha256": "7ca384cced86e5544c7777013e7b32ecf1d4fbdc54f4f2404c42a2fd46c3aa27",
+      "modifiedAt": "2026-11-20T16:01:04.069Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E4%B8%89%E5%9B%BD%E8%B5%A4%E5%A3%81%E5%8F%A4%E6%88%98%E5%9C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:04.069Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:04.069Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-04.071Z-e4f4b58f-853f-48cd-a562-647d69750025"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7ca384cced86e5544c7777013e7b32ecf1d4fbdc54f4f2404c42a2fd46c3aa27/wd-5a-coordinates-search-ea22629cc685bc9b.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-ec0f74c57a91b6ec.json",
+      "bytes": 1803,
+      "mtimeNs": "1795190497004125701",
+      "ctimeNs": "1795190497004572150",
+      "sha256": "2490f6902869f738ac8d605e32d1dfabdce6272ab559eac03533f51bced6f5c0",
+      "modifiedAt": "2026-11-20T16:01:37.004Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A9%E5%B1%B1%E6%89%98%E6%9C%A8%E5%B0%94&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:37.004Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:37.004Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-37.006Z-98ec7180-83e5-43f0-97be-532bd6c13c03"
+      ],
+      "storedPath": ".cache/provenance/snapshots/2490f6902869f738ac8d605e32d1dfabdce6272ab559eac03533f51bced6f5c0/wd-5a-coordinates-search-ec0f74c57a91b6ec.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-ee6dea241112c4db.json",
+      "bytes": 94,
+      "mtimeNs": "1795190482730136373",
+      "ctimeNs": "1795190482730637222",
+      "sha256": "7eff7da35349e6ab3dd10e57fd69fc60aab0dbf232813d9e4d8bed9a9ce0cc6b",
+      "modifiedAt": "2026-11-20T16:01:22.730Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%BA%A2%E6%B5%B7%E6%BB%A9%E9%A3%8E%E6%99%AF%E5%BB%8A%E9%81%93&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:22.730Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:22.730Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-22.733Z-0ca1d88a-d4e6-42af-abe1-74a461de7169"
+      ],
+      "storedPath": ".cache/provenance/snapshots/7eff7da35349e6ab3dd10e57fd69fc60aab0dbf232813d9e4d8bed9a9ce0cc6b/wd-5a-coordinates-search-ee6dea241112c4db.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-f0e372e1f32366d4.json",
+      "bytes": 76,
+      "mtimeNs": "1795190453573673273",
+      "ctimeNs": "1795190453574107241",
+      "sha256": "23f5b2fcae2cc9103cf4a01c49e2e6260d62ba21a6f04e342b3e6a0107259bcb",
+      "modifiedAt": "2026-11-20T16:00:53.573Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E8%8D%94%E6%B3%A2%E6%A8%9F%E6%B1%9F&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:53.574Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:53.573Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-53.577Z-8781a284-4fa6-4405-be2b-12d58406ed2e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/23f5b2fcae2cc9103cf4a01c49e2e6260d62ba21a6f04e342b3e6a0107259bcb/wd-5a-coordinates-search-f0e372e1f32366d4.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-f253e43475acf651.json",
+      "bytes": 88,
+      "mtimeNs": "1795190460147134986",
+      "ctimeNs": "1795190460147465409",
+      "sha256": "25b0294f1b981231bee793d5a1ed9452973fcc188dad55d517bc198baf995143",
+      "modifiedAt": "2026-11-20T16:01:00.147Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E9%95%BF%E9%98%B3%E6%B8%85%E6%B1%9F%E7%94%BB%E5%BB%8A&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:00.147Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:00.147Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-00.149Z-38db7438-879f-4700-958d-69962630804b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/25b0294f1b981231bee793d5a1ed9452973fcc188dad55d517bc198baf995143/wd-5a-coordinates-search-f253e43475acf651.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-f5dabbca4f10ada5.json",
+      "bytes": 82,
+      "mtimeNs": "1795190463265050451",
+      "ctimeNs": "1795190463265407175",
+      "sha256": "ecc80b97546d006e9ec6b4adc38f25c0173a40a99d0e308bf1e14aa183d5fb4b",
+      "modifiedAt": "2026-11-20T16:01:03.265Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%A5%9E%E5%86%9C%E6%9E%B6%E7%94%9F%E6%80%81&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:01:03.265Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:01:03.265Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-01-03.267Z-204fc23d-757a-4fac-a4db-7ccf36e2a17f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/ecc80b97546d006e9ec6b4adc38f25c0173a40a99d0e308bf1e14aa183d5fb4b/wd-5a-coordinates-search-f5dabbca4f10ada5.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-f7ff3bb1e9a9e2d8.json",
+      "bytes": 533,
+      "mtimeNs": "1795190653422457539",
+      "ctimeNs": "1795190653422876497",
+      "sha256": "c5b6aceea4820bddd089d8af4dec79a1f1a81dc394b77aef763ec97dad2d753a",
+      "modifiedAt": "2026-11-20T16:04:13.422Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E5%A4%A9%E7%9B%AE%E6%B9%96%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:04:13.422Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:04:13.422Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-04-13.426Z-b41702e7-5d62-4aa7-91a1-8b00889ca390"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c5b6aceea4820bddd089d8af4dec79a1f1a81dc394b77aef763ec97dad2d753a/wd-5a-coordinates-search-f7ff3bb1e9a9e2d8.json"
+    },
+    {
+      "path": ".cache/data/wd-5a-coordinates-search-f99ed6abdc21814f.json",
+      "bytes": 76,
+      "mtimeNs": "1795190451150245629",
+      "ctimeNs": "1795190451150605522",
+      "sha256": "9b88d42f3986f3288b96b626b3ae6a4ea281200bc34139de2011b088fce546ee",
+      "modifiedAt": "2026-11-20T16:00:51.150Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikidata"
+      ],
+      "sourceUrls": [
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      "requestUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&language=zh&uselang=zh&type=item&limit=7&search=%E7%A8%8B%E9%98%B3%E5%85%AB%E5%AF%A8&format=json",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-11-20T16:00:51.150Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-11-20T16:00:51.150Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [
+        "2026-11-20T16-00-51.152Z-cf067cbb-a11c-4faa-b2d5-7478391de83b",
+        "2026-11-20T16-03-48.584Z-3ae33d07-81e1-4e8f-9b8f-41c1ec712fab",
+        "2026-11-20T16-04-12.399Z-022ec65f-3766-475f-afa2-4f6ce40c78f7"
+      ],
+      "storedPath": ".cache/provenance/snapshots/9b88d42f3986f3288b96b626b3ae6a4ea281200bc34139de2011b088fce546ee/wd-5a-coordinates-search-f99ed6abdc21814f.json"
     },
     {
       "path": ".cache/data/wd-coverage-001a34fb69788164.json",
@@ -19182,6 +22686,109 @@
       "importStatus": "source-used-in-current-import; see published counts, not all raw rows admitted"
     },
     {
+      "path": ".cache/qa/5a-coordinate-candidates-audit.json",
+      "bytes": 135221,
+      "mtimeNs": "1795190825814961761",
+      "ctimeNs": "1795190825815133552",
+      "sha256": "512cc261eeeaa8869b9a47a5d0c8bd447bb6dcdf1e42f0c95194c4beaa776e35",
+      "modifiedAt": "2026-11-20T16:07:05.814Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:07:05.814Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/512cc261eeeaa8869b9a47a5d0c8bd447bb6dcdf1e42f0c95194c4beaa776e35/5a-coordinate-candidates-audit.json"
+    },
+    {
+      "path": ".cache/qa/5a-coordinate-candidates-first.json",
+      "bytes": 112648,
+      "mtimeNs": "1795190623575934260",
+      "ctimeNs": "1795190623576052968",
+      "sha256": "24bc790dd4f721a715d259e6afd27272192aebffc51d3f6020f67063ff359bb2",
+      "modifiedAt": "2026-11-20T16:03:43.575Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:03:43.575Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/5a-coordinate-candidates.json",
+      "bytes": 135221,
+      "mtimeNs": "1795190667684964487",
+      "ctimeNs": "1795190667685465528",
+      "sha256": "512cc261eeeaa8869b9a47a5d0c8bd447bb6dcdf1e42f0c95194c4beaa776e35",
+      "modifiedAt": "2026-11-20T16:04:27.684Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:04:27.684Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/5a-coordinate-queries.json",
+      "bytes": 2303,
+      "mtimeNs": "1795190623623594227",
+      "ctimeNs": "1795190623623594227",
+      "sha256": "a4246222ccfa0dce8145b08351588638bf75bdce4bc56348f507766143d3c2c5",
+      "modifiedAt": "2026-11-20T16:03:43.623Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:03:43.623Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/5a-local-osm-candidates.json",
+      "bytes": 6404,
+      "mtimeNs": "1795190593174638136",
+      "ctimeNs": "1795190593174842719",
+      "sha256": "6452f0d9a8e5ab656ef704ac22ac4e6152c64a353570751ab0116a6bbf39e7b1",
+      "modifiedAt": "2026-11-20T16:03:13.174Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:03:13.174Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
       "path": ".cache/qa/compare-published-data.mjs",
       "bytes": 604,
       "mtimeNs": "1791092791349513735",
@@ -19964,6 +23571,26 @@
       "historyEventIds": []
     },
     {
+      "path": ".cache/qa/prepare-5a-review.mjs",
+      "bytes": 8147,
+      "mtimeNs": "1795190825763728337",
+      "ctimeNs": "1795190825763728337",
+      "sha256": "5806e4e698ec11c75aaa6afac2ba46de65f214c8b8740576ed262d02e822e9ac",
+      "modifiedAt": "2026-11-20T16:07:05.763Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:07:05.763Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
       "path": ".cache/qa/provenance-published-before.json",
       "bytes": 10899,
       "mtimeNs": "1791090151507174334",
@@ -20078,6 +23705,26 @@
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
       "lastLocalWriteAt": "2026-10-04T04:06:41.226Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/research-5a-coordinates.mjs",
+      "bytes": 5875,
+      "mtimeNs": "1795190651996735995",
+      "ctimeNs": "1795190651996948161",
+      "sha256": "34ae8142592c838bc82b9458c3493b90ce93319caa2569dbdb046abaf6ced2db",
+      "modifiedAt": "2026-11-20T16:04:11.996Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:04:11.996Z",
       "sourceVersion": [],
       "cleaningSteps": [],
       "usedByCleaningSteps": [],
@@ -20373,10 +24020,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10193,
-      "mtimeNs": "1795188483841937157",
-      "ctimeNs": "1795188483842094614",
-      "sha256": "b3edb1916b8cd1b832dfee33335d611db38772e059697b1692c1e56099a49b3b",
-      "modifiedAt": "2026-11-20T15:28:03.841Z",
+      "mtimeNs": "1795190893744186818",
+      "ctimeNs": "1795190893744272568",
+      "sha256": "c23a2c276b722170e3cbf130b4a8604e5343c978552f24cc532b46d915584a8b",
+      "modifiedAt": "2026-11-20T16:08:13.744Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -20384,7 +24031,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:28:03.841Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:13.744Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -20554,23 +24201,25 @@
     },
     {
       "path": "data-snapshot/scenic-areas.json.zst",
-      "bytes": 25967,
-      "mtimeNs": "1795187433132502700",
-      "ctimeNs": "1795187433132567325",
-      "sha256": "728d6ec900d49ba1cc63bda13e4ad82cbc044e0d39d34b177f3549dc7c7a9e71",
-      "modifiedAt": "2026-11-20T15:10:33.132Z",
+      "bytes": 26083,
+      "mtimeNs": "1795190893742282361",
+      "ctimeNs": "1795190893742486111",
+      "sha256": "c34e0e73d08ad3f66645fc9940d543bd981526416d64ded2b86e19dd6fe26334",
+      "modifiedAt": "2026-11-20T16:08:13.742Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
-        "lore-routes"
+        "lore-routes",
+        "wikidata"
       ],
       "sourceUrls": [
-        "https://github.com/tuansuwu/china-5a-scenic-areas"
+        "https://github.com/tuansuwu/china-5a-scenic-areas",
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
       ],
       "requestUrl": null,
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:10:33.132Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:13.742Z",
       "sourceVersion": [
         "2026-08-04"
       ],
@@ -20833,11 +24482,11 @@
     },
     {
       "path": "data-snapshot/static/metadata.json",
-      "bytes": 6970,
-      "mtimeNs": "1795146517170988121",
-      "ctimeNs": "1795188427670998463",
-      "sha256": "3672bff734481199e48a81d484decba081e07a11f8bbe64197ad528453be0f30",
-      "modifiedAt": "2026-11-20T03:48:37.170Z",
+      "bytes": 15230,
+      "mtimeNs": "1795190893743587318",
+      "ctimeNs": "1795190893743691943",
+      "sha256": "f9c6df667d6a261e9e39a7f10d86ba5d25f13b3e51a105094b2c5e109c7fe70e",
+      "modifiedAt": "2026-11-20T16:08:13.743Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -20845,7 +24494,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T03:48:37.170Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:13.743Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -20855,11 +24504,11 @@
     },
     {
       "path": "data-snapshot/theme-atlas.json.zst",
-      "bytes": 126067,
-      "mtimeNs": "1795187433132721615",
-      "ctimeNs": "1795187433132795615",
-      "sha256": "c1ec6669d370482beb5943b116a3a038b703d51bee8fd7364aecad00fb040073",
-      "modifiedAt": "2026-11-20T15:10:33.132Z",
+      "bytes": 126064,
+      "mtimeNs": "1795190893743241652",
+      "ctimeNs": "1795190893743344818",
+      "sha256": "3ecfcde0657725c096425af594f32558e958c8f9fb0e39bb9df848823c15a198",
+      "modifiedAt": "2026-11-20T16:08:13.743Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "theme-editorial"
@@ -20871,7 +24520,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:10:33.132Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:13.743Z",
       "sourceVersion": [
         "2026-11-19"
       ],
@@ -21491,11 +25140,11 @@
     },
     {
       "path": "public/data/metadata.json",
-      "bytes": 6970,
-      "mtimeNs": "1795146517170988121",
-      "ctimeNs": "1795146517171199620",
-      "sha256": "3672bff734481199e48a81d484decba081e07a11f8bbe64197ad528453be0f30",
-      "modifiedAt": "2026-11-20T03:48:37.170Z",
+      "bytes": 15230,
+      "mtimeNs": "1795190890077418811",
+      "ctimeNs": "1795190890077504103",
+      "sha256": "f9c6df667d6a261e9e39a7f10d86ba5d25f13b3e51a105094b2c5e109c7fe70e",
+      "modifiedAt": "2026-11-20T16:08:10.077Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -21503,12 +25152,13 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T03:48:37.170Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:10.077Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-import",
         "theme-landmarks",
         "base-5a",
+        "base-coordinate-review",
         "extra-places",
         "osm-pipeline",
         "osm-import",
@@ -21520,6 +25170,7 @@
         "theme-landmarks",
         "theme-atlas",
         "base-5a",
+        "base-coordinate-review",
         "additional-import",
         "snapshot-pack"
       ],
@@ -23895,34 +27546,38 @@
     },
     {
       "path": "public/data/scenic-areas.json",
-      "bytes": 169007,
-      "mtimeNs": "1791042984049150732",
-      "ctimeNs": "1791042984049150732",
-      "sha256": "dc0ada32faab68755095f167eb10db526737c81b94f24c11620da17fed187e50",
-      "modifiedAt": "2026-10-03T15:56:24.049Z",
+      "bytes": 169649,
+      "mtimeNs": "1795190890076825978",
+      "ctimeNs": "1795190890076968853",
+      "sha256": "ed423864a6ee618d7b3017318e89b197195b5ba5afee7f6121fe453d681a2f79",
+      "modifiedAt": "2026-11-20T16:08:10.076Z",
       "role": "published-data",
       "sourceIds": [
-        "lore-routes"
+        "lore-routes",
+        "wikidata"
       ],
       "sourceUrls": [
-        "https://github.com/tuansuwu/china-5a-scenic-areas"
+        "https://github.com/tuansuwu/china-5a-scenic-areas",
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
       ],
       "requestUrl": null,
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T15:56:24.049Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:10.076Z",
       "sourceVersion": [
         "2026-08-04"
       ],
       "cleaningSteps": [
-        "base-5a"
+        "base-5a",
+        "base-coordinate-review"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
         "place-profile-extraction",
         "theme-landmarks",
         "theme-atlas",
+        "base-coordinate-review",
         "extra-places",
         "publisher-links",
         "osm-import",
@@ -23932,15 +27587,17 @@
         "national-heritage-profiles",
         "snapshot-pack"
       ],
-      "historyEventIds": []
+      "historyEventIds": [
+        "2026-11-20T16-08-10.074Z-3a683c91-806e-4e0a-a0ef-90ff45c0a48f"
+      ]
     },
     {
       "path": "public/data/theme-atlas.json",
-      "bytes": 673431,
-      "mtimeNs": "1795146518484238283",
-      "ctimeNs": "1795146518484495741",
-      "sha256": "5dc1c28322c3f207d2052e943ed76d6239db89e82d7c397525feb1daf8be1a56",
-      "modifiedAt": "2026-11-20T03:48:38.484Z",
+      "bytes": 673678,
+      "mtimeNs": "1795190891505778610",
+      "ctimeNs": "1795190891506124527",
+      "sha256": "c5cd9a0e2abf777e5c9a4b4b13f60fd1314be088733ecee803978e8c90d133f4",
+      "modifiedAt": "2026-11-20T16:08:11.505Z",
       "role": "published-data",
       "sourceIds": [
         "theme-editorial"
@@ -23952,7 +27609,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T03:48:38.484Z",
+      "lastLocalWriteAt": "2026-11-20T16:08:11.505Z",
       "sourceVersion": [
         "2026-11-19"
       ],
@@ -24026,6 +27683,29 @@
         "snapshot-pack"
       ],
       "historyEventIds": []
+    },
+    {
+      "path": "scripts/data/5a-coordinate-review.json",
+      "bytes": 21249,
+      "mtimeNs": "1795190825813949428",
+      "ctimeNs": "1795190825814131719",
+      "sha256": "9867934ae9c0fb89b9865a34b3d99b993ecd8ae470304ed993ce9d91d77b5966",
+      "modifiedAt": "2026-11-20T16:07:05.813Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-11-20T16:07:05.813Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "base-coordinate-review"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/9867934ae9c0fb89b9865a34b3d99b993ecd8ae470304ed993ce9d91d77b5966/5a-coordinate-review.json"
     },
     {
       "path": "scripts/data/official-ratings.json",
@@ -24249,10 +27929,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 2060,
-    "acquisitionCount": 1810,
-    "networkAttempts": 279,
-    "reuseCount": 1531,
-    "processingRuns": 124
+    "eventCount": 2251,
+    "acquisitionCount": 1994,
+    "networkAttempts": 433,
+    "reuseCount": 1561,
+    "processingRuns": 127
   }
 }

@@ -107,7 +107,9 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
           <summary>{t(language, 'sourceDetails')}<ChevronDown size={16} /></summary>
           <dl className="detail-facts">
             <div><dt>{t(language, 'regionFact')}</dt><dd>{locationName(area, language)}{language === 'zh' && area.district_zh && <span className="fact-note">{area.district_zh}</span>}</dd></div>
-            <div><dt>{t(language, 'coordinateSource')}</dt><dd>{t(language, source)}</dd></div>
+            <div><dt>{t(language, 'coordinateSource')}</dt><dd>{area.coordinate_source_url
+              ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{t(language, source)}<ArrowUpRight size={13} /></a>
+              : t(language, source)}</dd></div>
             {area.source_snapshot && <div><dt>{t(language, 'sourceSnapshot')}</dt><dd>{area.source_snapshot}</dd></div>}
             <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{area.longitude.toFixed(4)}° E · {area.latitude.toFixed(4)}° N</dd></div>
           </dl>

@@ -233,5 +233,301 @@
     "3A": 202,
     "2A": 32,
     "1A": 6
+  },
+  "baseCoordinateReview": {
+    "reviewedAt": "2026-11-20T16:07:05.812Z",
+    "reviewedSnapshot": "2026-08-04",
+    "wikidataReplacements": 5,
+    "upstreamOsmCoordinates": 72,
+    "unresolved": [
+      {
+        "slug": "ba-li-river-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "fantawild-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "gu-hui-zhou-cultural-tourism-area",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "badaling-and-mutianyu-great-wall-beijing-mu-tian-yu-chang-cheng-lv-you",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "beijing-tongzhou-grand-canal-cultural-tourism-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "a-yi-river-scenic-area",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "chong-qing-xiao-san-xia-xiao-xiao-san-gorge",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "hei-shan-valley-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "you-yang-tao-hua-yuan-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "yun-yang-long-gang-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "guan-e-gou-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "ye-li-pass-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "chang-lu-lv-you-xiu-bo-garden",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "lian-zhou-di-xia-river-tourist-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "mission-hills-resort",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "yannanfei-tea-fields-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "baise-uprising-memorial-park-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "cheng-yang-ba-zhai-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "huashan-rock-art-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "dragon-palace-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "libo-zhangjiang-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "bin-lang-gu-li-miao-cultural-tourism-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "nanshan-cultural-tourism-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "yanoda-rainforest-cultural-tourism-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "tang-wang-he-lin-hai-qi-shi-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "ba-li-gou-scenic-area",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "bao-quan-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "chang-yang-qing-jiang-hua-lang-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "huang-bei-mu-lan-cultural-ecotourism-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "ma-cheng-gui-feng-mountain-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "san-xia-ren-jia-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "shen-nong-jia-sheng-tai-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "three-kingdoms-chibi-ancient-battlefield-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "shaoshan-tourist-area",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "tao-hua-yuan",
+        "reason": "location-not-confirmed"
+      },
+      {
+        "slug": "arxan-chaihe-tourist-scenic-area",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "ha-si-ha-tu-shi-zhen-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "hu-yang-lin-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "lao-niu-wan-huang-he-grand-canyon-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "xiang-sha-wan-tourist-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "hao-river-scenic-area",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "jin-mountain",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "shajiabang-yushan-and-shanghu-tourist-area",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "tian-mu-lake-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "wu-zhong-tai-lake-tourist-area",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "zhen-lake-tourist-scenic-area",
+        "reason": "location-not-confirmed"
+      },
+      {
+        "slug": "gong-he-guo-yao-lan-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "huangling-wuyuan-county",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "mingyue-mountain-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "da-an-nen-jiang-wan-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "gao-ju-li-wen-wu-gu-ji-tourist-scenic-area",
+        "reason": "multiple-sites"
+      },
+      {
+        "slug": "liu-ding-mountain-cultural-tourism-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "hong-hai-tan-feng-jing-lang-dao-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "huang-he-grand-canyon-tourist-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "sand-lake-tourist-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "a-mi-dong-suo-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "hu-zhu-tu-zu-gu-tu-garden-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "jinsi-gorge-scenic-area",
+        "reason": "no-usable-coordinate"
+      },
+      {
+        "slug": "yan-an-ge-ming-ji-nian-di-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "hua-xia-city-tourist-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "long-kou-nan-mountain-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "ying-huo-chong-shui-dong-di-xia-grand-canyon-tourist-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "xi-sha-ming-zhu-lake-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "jie-xiu-mian-mountain-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "yun-qiu-mountain-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "tian-tai-mountain-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "bai-sha-lake-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "jiangbulak-scenic-area",
+        "reason": "scope-mismatch"
+      },
+      {
+        "slug": "ta-ke-la-ma-gan-san-wu-jiu-lv-cultural-tourism-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "tian-shan-tuo-mu-er-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "kai-hua-gen-gong-fo-guo-wen-hua-tourist-scenic-area",
+        "reason": "no-confirmed-wikidata-match"
+      },
+      {
+        "slug": "tai-zhou-fu-city-cultural-tourism-area",
+        "reason": "scope-mismatch"
+      }
+    ]
   }
 }

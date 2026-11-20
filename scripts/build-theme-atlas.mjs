@@ -21,9 +21,9 @@ for (const area of catalog) {
   assert(getRegion(area.province_zh) && Number.isFinite(area.latitude) && Number.isFinite(area.longitude), area.slug)
   // The editorial label may describe a view within the catalog's wider site.
   // Keep official grades and original names on the linked catalog entry.
-  const { slug, pinyin, province_zh, province_en, city_zh, city_en, latitude, longitude, coordinate_source,
+  const { slug, pinyin, province_zh, province_en, city_zh, city_en, latitude, longitude, coordinate_source, coordinate_source_url, coordinate_precision,
     source_id, source_url, profile_url, guide_url, guide_links, osm_id, geonames_id, wikidata_id, overture_id } = area
-  places[slug] = { slug, pinyin, province_zh, province_en, city_zh, city_en, latitude, longitude, coordinate_source,
+  places[slug] = { slug, pinyin, province_zh, province_en, city_zh, city_en, latitude, longitude, coordinate_source, coordinate_source_url, coordinate_precision,
     source_id, source_url, profile_url, guide_url, guide_links, osm_id, geonames_id, wikidata_id, overture_id,
     grade: null, name_zh: note.name.zh, name_en: note.name.en, description_zh: note.description.zh, description_en: note.description.en }
 

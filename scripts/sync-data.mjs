@@ -11,6 +11,7 @@ try { previous = JSON.parse(await readFile(new URL('metadata.json', destination)
 // Older versions saved the validated rows only. Reuse that snapshot honestly,
 // without claiming these serialized bytes were the original HTTP response.
 for (const [name, published] of [['loreroutes-5a.json', 'scenic-areas.json'], ['loreroutes-license.txt', 'LICENSE-5A.txt']]) {
+  if (published === 'scenic-areas.json' && previous.baseCoordinateReview?.wikidataReplacements > 0) continue
   const path = `.cache/data/${name}`
   if (!refresh && (await recorder.artifact(path)).missing) {
     try {

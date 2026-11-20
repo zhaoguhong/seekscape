@@ -27,6 +27,8 @@
 
 数据并非完整的全国旅游景点清单，也未逐项核验最新评级、入口或开放情况。支持 **5A、4A、3A、2A、1A**，并提供“已收录 A 级景区”和“未记录 A 级”筛选。评级仅来自有日期的官方名录与原始 5A 数据，不推断游客星评分，不向景区内部的山峰、亭子、观景点或步道继承评级。较旧的省级名录不会覆盖较新的 5A 记录；详情显示评级日期和官方出处。未找到可靠坐标的官方记录保留在核对表中，不会生成地图点位。
 
+5A 名录中有 77 条原坐标标注来自 OpenStreetMap。逐条比对景区名称、行政区和范围后，广州长隆、蜈支洲岛、景德镇古窑、长影世纪城和伪满皇宫博物院改用 Wikidata 的 WGS 84 代表坐标，详情可打开对应的固定修订。核对表保留 Wikidata 项目、P625 声明与原始精度字段。其余 72 条保留上游坐标及待核原因，包含八里沟等由多个游览区组成的景区。改动只涉及坐标与坐标来源字段。[逐条核对记录](../scripts/data/5a-coordinate-review.json)
+
 山峰点位不表示可通行的登山路线；OSM 步道长度来自地图几何，相连同名分段合并，但仍标记为分段，不能据此推断完整行程。其他来源的步道点只有位置和名称，不会编造长度或完整路线。坐标表示代表位置，不是地点边界或入口。原始数据中的人工近似坐标继续在详情中标记。
 
 新数据用 OSM 行政区多边形、Wikidata 上级行政区身份确定省市，缺失时使用 geoBoundaries 公共领域边界作为归属回退；地图上的地区定位范围不参与归属判断。这些边界不作为官方边界绘制。身份或坐标无法可靠归属的 1,876 条候选记录已隔离，未导入；另排除 4 条只有岩石编号或落石事件描述的地图注记。通过同一 OSM 身份、可信实体和同名近邻去重，保留景区内独立命名的山峰、寺庙、观景点与路径。
@@ -93,7 +95,8 @@ Wikidata 查询有范围与数量限制，补充数据包含精选地点并要�
 
 ```sh
 npm run data:records               # 只盘点现有本地文件，不联网
-npm run data:base                  # 复用原有 5A 缓存并校验
+npm run data:base                  # 校验 5A 名录并应用已核实的坐标
+npm run data:base -- --review-coordinates  # 离线应用已记录的坐标核对结果
 npm run data:sync -- --refresh     # 明确重新获取全部流水线数据
 ```
 
@@ -104,7 +107,7 @@ npm run data:sync -- --refresh     # 明确重新获取全部流水线数据
 这些台账和原始缓存不随网站发布。备份时请同时保留 `data-records/` 及 `.cache/` 中的数据与 `provenance/` 目录；依赖虚拟环境可重建。
 ## 授权与署名
 
-5A 数据由原项目声明为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，授权文本保存在 `public/data/LICENSE-5A.txt`。原始坐标来源包含中文维基百科（CC BY-SA 4.0）、Wikidata（CC0）与 OpenStreetMap contributors（ODbL 1.0）。
+5A 数据由原项目声明为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，授权文本保存在 `public/data/LICENSE-5A.txt`。原始坐标来源包含中文维基百科（CC BY-SA 4.0）、Wikidata（CC0）与 OpenStreetMap contributors（ODbL 1.0）。当前名录包含寻境依据 Wikidata CC0 结构化数据更新的 5 条坐标。
 
 > China 5A Scenic Areas dataset by Lore Routes, CC BY-SA 4.0. Coordinates derived from Chinese Wikipedia, Wikidata and OpenStreetMap contributors.
 

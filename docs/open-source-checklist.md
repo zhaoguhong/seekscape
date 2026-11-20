@@ -36,7 +36,7 @@ GitHub 上创建空仓库，使用实际仓库地址添加远程后再推送。`
 
 ## 公开推送前
 
-- **核实 5A 坐标的再分发条件。** 上游对整份名录声明 CC BY-SA 4.0。本地 373 条记录中有 77 条坐标标注来自 OpenStreetMap，上游将其标为 ODbL 1.0。向上游确认这些坐标的分发条件，或用许可明确的坐标替换并保留地点 ID。[上游来源](https://github.com/tuansuwu/china-5a-scenic-areas#sources) · [数据署名与许可](../NOTICE.md)
+- **跟进 5A 坐标的再分发条件。** 上游名录有 77 条坐标标注来自 OpenStreetMap。逐条核对后，5 条已改用同一景区的 Wikidata 坐标。其余 72 条保留原坐标、署名与待核原因。后续可核实上游提取方法，或在找到适合的替代坐标后按原地点 ID 更新。[坐标核对记录](../scripts/data/5a-coordinate-review.json) · [上游来源](https://github.com/tuansuwu/china-5a-scenic-areas#sources) · [数据署名与许可](../NOTICE.md)
 - **确认原创部分署名。** LICENSE 当前署名为 `Seekscape contributors`。第三方数据按来源逐项署名，网站同时提供运行依赖的许可。
 - **仓库创建后**，按 [SECURITY.md](../SECURITY.md) 启用私密漏洞报告。首次推送后查看 GitHub Actions 的 CI 结果。
 

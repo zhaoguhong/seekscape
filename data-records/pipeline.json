@@ -273,6 +273,33 @@
       ]
     },
     {
+      "id": "base-coordinate-review",
+      "script": "scripts/review-5a-coordinates.mjs",
+      "inputs": [
+        "public/data/scenic-areas.json",
+        "public/data/metadata.json",
+        "scripts/data/5a-coordinate-review.json",
+        ".cache/data/wd-5a-coordinates-*.json",
+        ".cache/qa/5a-coordinate-candidates-audit.json"
+      ],
+      "outputs": [
+        "public/data/scenic-areas.json",
+        "public/data/metadata.json"
+      ],
+      "reports": [
+        "public/data/metadata.json"
+      ],
+      "code": [
+        "scripts/review-5a-coordinates.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "逐项核对景区名称、地区、范围与 Wikidata P625 坐标，保留 Wikidata 项目、固定修订和原始精度",
+        "仅应用绑定到已核对名录记录的坐标更正，保留 slug、评级和原名录来源",
+        "复合景区、子地物、同名地点及无可靠坐标的记录保留上游值与待核原因"
+      ]
+    },
+    {
       "id": "extra-places",
       "script": "scripts/sync-extra-data.mjs",
       "inputs": [
