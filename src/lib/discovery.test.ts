@@ -57,6 +57,15 @@ test('bundled catalog returns the Hangzhou West Lake destination first for joine
   }
 })
 
+test('a namesake from the first city partition cannot take the lead while local results are incomplete', () => {
+  const city = { region: 'zhejiang', city: '杭州市' }
+  const otherLake = places.find(p => p.slug === 'osm-w765145034')!
+  const westLake = places.find(p => p.slug === 'west-lake')!
+  const term = '杭州西湖'
+  assert.deepEqual(rankPlaceSuggestions(term, [otherLake], [], '', city, 'travel', undefined, true), [])
+  assert.equal(rankPlaceSuggestions(term, [otherLake, westLake], [], '', city)[0].slug, westLake.slug)
+})
+
 test('home suggestions merge local and exact candidates with the national ranking', () => {
   const hangzhou = places.filter(p => p.city_zh === '杭州市')
   const elsewhere = places.filter(p => p.name_zh === '杭州西湖' && p.city_zh !== '杭州市').map(p => searchCard(p))

@@ -8,6 +8,8 @@ import { getRegion, regionName } from '../lib/regions.ts'
 import { locationName, placeName, hasVerifiedPosition, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
 
+export { loadCityDirectory } from '../hooks/useLocalCatalog.ts'
+
 export interface SearchPreview { term: string; region: string; areas: ScenicArea[]; loading: boolean }
 interface Props {
   query: string; region: string; language: Language; active: boolean
@@ -40,9 +42,8 @@ export default function HomePlaceSearch({ query, region, language, active, favor
   const results = useMemo(() => {
     // Wait for city resolution before offering an identically named place elsewhere.
     if (!directory && !directoryFailed) return []
-    const waitingForCity = city && loadState !== 'ready'
-    const exact = waitingForCity ? cards.filter(row => row[3] === city.region && row[4] === city.city) : cards
-    return rankPlaceSuggestions(term, areas, exact, region, city, discoveryMode, favorites)
+    const cityLoading = loadState === 'loading' || loadState === 'partial'
+    return rankPlaceSuggestions(term, areas, cards, region, city, discoveryMode, favorites, cityLoading)
   }, [directory, directoryFailed, city, loadState, cards, term, areas, region, discoveryMode, favorites])
   const loading = !resolved || (needsFuzzy && !national) || (!directory && !directoryFailed) || ((!!localRegion || national) && !['ready', 'error', 'partial-error'].includes(loadState))
   useEffect(() => { if (active) onPreview({ term, region, areas: results, loading }) }, [active, onPreview, term, region, results, loading])

@@ -17,7 +17,12 @@ import type { MapCamera } from './lib/map-layout.ts'
 import './themes.css'
 
 const TravelMap = lazy(() => import('./components/TravelMap.tsx'))
-const HomePlaceSearch = lazy(() => import('./components/HomePlaceSearch.tsx'))
+const loadHomeSearch = () => import('./components/HomePlaceSearch.tsx')
+const HomePlaceSearch = lazy(loadHomeSearch)
+function prepareHomeSearch() {
+  // Keyboard focus and touch often precede the first committed IME character.
+  void loadHomeSearch().then(module => module.loadCityDirectory()).catch(() => { /* Typing retries the same request. */ })
+}
 const emptyPlaces: ScenicArea[] = []
 const noop = () => {}
 type Notes = Record<string, Pick<ScenicArea, 'description_zh' | 'description_en' | 'guide_links'>>
@@ -248,7 +253,7 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
             })}</div>
           </> : <>
             <h1 className="sr-only">{c.title}</h1>
-            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" placeholder={c.search} aria-label={c.search} value={query} onChange={e => { lastPlace.current = undefined; setQuery(e.target.value) }} onKeyDown={event => {
+            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" onFocus={prepareHomeSearch} placeholder={c.search} aria-label={c.search} value={query} onChange={e => { lastPlace.current = undefined; setQuery(e.target.value) }} onKeyDown={event => {
                 if (!query.trim() || event.nativeEvent.isComposing || !['ArrowDown', 'Enter'].includes(event.key)) return
                 event.preventDefault()
                 const next = panel.current?.querySelector<HTMLElement>('[data-search-place]') ??

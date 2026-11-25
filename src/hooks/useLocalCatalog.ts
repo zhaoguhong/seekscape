@@ -11,6 +11,14 @@ export { useExactPlaceSearch } from './useQueryPreview.ts'
 import type { CatalogLoadState } from './useCatalogLoader.ts'
 
 let directoryRequest: Promise<LocalDirectory> | undefined
+export function loadCityDirectory() {
+  directoryRequest ??= loadDataset<LocalDirectory>('local/v2/directory.json').catch(error => {
+    directoryRequest = undefined
+    throw error
+  })
+  return directoryRequest
+}
+
 export function useCityDirectory(enabled: boolean) {
   const [directory, setDirectory] = useState<LocalDirectory>()
   const [failed, setFailed] = useState(false)
@@ -20,14 +28,7 @@ export function useCityDirectory(enabled: boolean) {
     if (!enabled || directory) return
     let active = true
     setFailed(false)
-    directoryRequest ??= loadDataset<LocalDirectory>('local/v2/directory.json').then(value => {
-      if (!value?.metadata || !value.regions || !Array.isArray(value.spatial)) throw Error('Invalid local directory')
-      return value
-    }).catch(error => {
-      directoryRequest = undefined
-      throw error
-    })
-    void directoryRequest.then(value => { if (active) setDirectory(value) }, () => { if (active) setFailed(true) })
+    void loadCityDirectory().then(value => { if (active) setDirectory(value) }, () => { if (active) setFailed(true) })
     return () => { active = false }
   }, [enabled, directory, attempt])
   return { directory, failed, retry }
