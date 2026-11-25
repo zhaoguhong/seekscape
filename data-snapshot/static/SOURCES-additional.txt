@@ -13,3 +13,9 @@ Suzhou museums, parks and monuments: factual summaries and translations by Seeks
 Additional descriptions and article links: Wikidata (CC0; entity revisions retained in the review ledger). Selected official Taiwan tourism descriptions: Tourism Administration, Government Data Open License 1.0, https://data.gov.tw/dataset/7777 and https://data.gov.tw/license. Chinese excerpts were shortened and converted to simplified script.
 License texts accompany the shared data: LICENSE-CDLA-Permissive-2.0.txt, LICENSE-Apache-2.0.txt, LICENSE-CC-BY-4.0.txt and LICENSE-CC-BY-SA-4.0.txt.
 Retrieved: 2026-11-20T03:48:36.478Z
+
+Destination identity and profiles (2026-11-25):
+Wanfo Lake: Seekscape uses the WGS84 representative of OSM way 1512884359 in the enrichment overlay. © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/way/1512884359 and https://opendatacommons.org/licenses/odbl/1-0/. The original Lore Routes snapshot retains its original fields.
+English adaptations of Taiwan Tourism Administration records: Government Data Open License 1.0, https://data.gov.tw/license . The attribution in each translated entry retains the official record and source snapshot. Wikipedia adaptations retain CC BY-SA 4.0 attribution and language-specific revisions.
+The two Tianjin municipal accounts are Seekscape summaries of public facts. The local source pages and PDF retain their original rights. Added Wikivoyage records retain their language edition and revision, CC BY-SA 4.0.
+Decisions on 50 profiles, 50 rating subjects and 20 city listings: scripts/data/destinations-2026-11.json in the source repository.

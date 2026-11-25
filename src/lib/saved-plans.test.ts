@@ -72,3 +72,20 @@ test('local storage failures remain detectable by the UI and corrupt values use 
   assert.deepEqual(readSavedPlans({ getItem: () => { throw new Error('blocked') } }), emptySavedPlans())
   assert.throws(() => saveSavedPlans({ setItem: () => { throw new Error('quota') } }, original), /quota/)
 })
+
+test('a failed import restores the exact legacy favorite record and leaves notes intact', async () => {
+  const { persistImportedBackup, SAVED_PLANS_KEY } = await import('./saved-plans.ts')
+  const { FAVORITES_KEY } = await import('./scenic.ts')
+  for (const hadFavorites of [false, true]) {
+    const data = new Map([[SAVED_PLANS_KEY, JSON.stringify(original)]])
+    if (hadFavorites) data.set(FAVORITES_KEY, '["west-lake"]')
+    const before = new Map(data)
+    const storage = { getItem: (key: string) => data.get(key) ?? null, removeItem: (key: string) => { data.delete(key) },
+      setItem: (key: string, value: string) => {
+        if (key === SAVED_PLANS_KEY) throw new Error('QuotaExceededError')
+        data.set(key, value)
+      } }
+    assert.throws(() => persistImportedBackup(storage, new Set(['west-lake', 'new']), original))
+    assert.deepEqual(data, before)
+  }
+})

@@ -1,0 +1,237 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import { readFile } from 'node:fs/promises'
+import { pinyin } from 'pinyin-pro'
+import { recorder } from './lib/provenance.mjs'
+import { assembleCatalog } from '../src/lib/catalog-assembly.ts'
+import { getCategories } from '../src/lib/scenic.ts'
+import { REGIONS, getRegion } from '../src/lib/regions.ts'
+import { adminName, gradePatch, normalizeName } from './lib/rating-match.mjs'
+
+const directory = 'public/data/'
+const load = name => recorder.json(directory + name + '.json')
+const review = await recorder.json('scripts/data/destinations-2026-11.json')
+const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches, catalog, audit] =
+  await Promise.all(['scenic-areas', 'open-places', 'enrichments', 'metadata', 'osm-index', 'additional-places',
+    'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments', 'ratings-catalog', 'expansion-audit'].map(load))
+const seed = { base, extra, enrichments, metadata }
+const extras = { index, additional, ratedOsm, grades, voyage, voyagePatches }
+const original = assembleCatalog(seed, extras)
+const byId = new Map(original.map(place => [place.slug, place]))
+const sourceConfig = await recorder.json('data-records/sources.json')
+const sourceById = new Map(sourceConfig.sources.map(source => [source.id, source]))
+const regionDetails = new Map()
+async function details(place) {
+  if (place.source_id !== 'openstreetmap') return {}
+  const region = getRegion(place.province_zh).id
+  if (!regionDetails.has(region)) regionDetails.set(region, await load('osm-details/' + region))
+  return regionDetails.get(region)[place.slug] ?? {}
+}
+const sha = text => createHash('sha256').update(text).digest('hex')
+for (const [sourceId, evidence] of Object.entries(review.officialEvidence)) {
+  const source = sourceById.get(sourceId)
+  assert.equal(source?.url, evidence.url)
+  assert.equal(source?.version, evidence.sourceVersion)
+  const bytes = await readFile(source.rawPatterns[0]).catch(error => {
+    if (error.code !== 'ENOENT') throw error
+  })
+  if (bytes) assert.equal(sha(bytes), evidence.sha256, 'Reviewed source changed: ' + sourceId)
+}
+const patchFor = slug => voyagePatches[slug] ??= {}
+
+// Keep the publisher's source database intact. The ODbL coordinate belongs to
+// the attributed supplement. Seed, national and local views merge this same patch.
+for (const decision of review.coordinates) {
+  const place = base.find(place => place.slug === decision.slug)
+  assert.equal(place?.name_zh, decision.name)
+  assert.deepEqual([place.latitude, place.longitude], decision.previous, 'Source coordinates changed; review again')
+  const patch = enrichments[place.slug] ??= {}
+  if (!decision.osmSlug) {
+    Object.assign(patch, { coordinate_status: 'unverified', coordinate_review_url: decision.identityUrl })
+    continue
+  }
+  const target = byId.get(decision.osmSlug)
+  assert.equal(target?.name_zh, decision.osmName)
+  assert.equal(target.province_zh, place.province_zh)
+  assert.equal(target.city_zh, place.city_zh)
+  assert.equal((await details(target)).source_url, decision.coordinateUrl)
+  assert.deepEqual([target.latitude, target.longitude], decision.representative)
+  Object.assign(patch, { latitude: target.latitude, longitude: target.longitude, coordinate_source: 'openstreetmap',
+    coordinate_source_url: decision.coordinateUrl, coordinate_review_url: decision.identityUrl })
+  delete patch.coordinate_status
+  const equivalent = patchFor(target.slug)
+  assert(!equivalent.duplicate_of || equivalent.duplicate_of === place.slug)
+  Object.assign(equivalent, { duplicate_of: place.slug, duplicate_kind: 'scenic-area' })
+}
+
+for (const entry of review.profiles) {
+  const place = byId.get(entry.slug)
+  assert.equal(place?.name_zh, entry.name)
+  assert.equal(place.province_zh, entry.region)
+  const text = entry.textByLanguage ?? { [entry.language]: entry.text }
+  if (entry.sourceTextSha256) {
+    assert.equal(sha(place['description_' + entry.sourceLanguage] || ''), entry.sourceTextSha256,
+      'Original text changed; recheck translation for ' + place.slug)
+    const originalSource = place.description_sources?.[entry.sourceLanguage]
+    assert.equal(originalSource?.url, entry.source.url, place.slug)
+    assert.equal(originalSource?.record, entry.source.record, place.slug)
+    assert.equal(originalSource?.revision, entry.source.revision, place.slug)
+  }
+  const patch = patchFor(place.slug)
+  for (const [language, body] of Object.entries(text)) {
+    const field = 'description_' + language
+    assert(!place[field] || place[field] === body, 'A different translation already exists for ' + place.slug)
+    patch[field] = body
+    const sources = patch.description_sources ??= { ...place.description_sources }
+    sources[language] = { ...entry.source, source_language: entry.sourceLanguage,
+      ...(language !== entry.sourceLanguage ? { translation_by: 'Seekscape' } : {}) }
+  }
+}
+
+const knownNames = new Map()
+for (const place of original) {
+  for (const name of [place.name_zh, place.name_en, ...(place.aliases ?? [])].filter(Boolean)) {
+    const key = place.province_zh + '|' + normalizeName(name)
+    const ids = knownNames.get(key) ?? new Set()
+    ids.add(place.slug)
+    knownNames.set(key, ids)
+  }
+}
+for (const decision of review.cityCandidates) {
+  if (decision.decision === 'pending') continue
+  const s = decision.source
+  const guide = { url: 'https://' + s.language + '.wikivoyage.org/wiki/' + encodeURIComponent(s.article.replaceAll(' ', '_')),
+    kind: 'travelGuide', provider: 'Wikivoyage', language: s.language }
+  if (decision.decision === 'add') {
+    assert.equal(getRegion(s.province_zh)?.id, decision.region)
+    assert(s.city_zh && s.district_zh && s.snapshot && s.revision && s.name_en && Number.isFinite(s.latitude) && Number.isFinite(s.longitude))
+    for (const name of [decision.name, s.name_en, ...(decision.aliases ?? [])]) {
+      const collisions = knownNames.get(s.province_zh + '|' + normalizeName(name))
+      assert(!collisions || [...collisions].every(slug => slug === decision.slug), 'Recheck duplicate candidate ' + name)
+    }
+    const existing = byId.get(decision.slug)
+    if (existing) {
+      assert.equal(existing.name_zh, decision.name)
+      assert.equal(existing.source_revision, s.revision)
+      assert.deepEqual([existing.latitude, existing.longitude], [s.latitude, s.longitude])
+      continue
+    }
+    const place = { slug: decision.slug, name_zh: decision.name, name_en: s.name_en, name_en_source: 'source',
+      pinyin: pinyin(decision.name, { toneType: 'none' }), aliases: decision.aliases, province_zh: s.province_zh, province_en: s.province_en,
+      city_zh: s.city_zh, city_en: s.city_en, district_zh: s.district_zh, latitude: s.latitude, longitude: s.longitude,
+      scope: decision.scope, categories: [decision.category], grade: null, source_id: 'wikivoyage', coordinate_source: 'wikivoyage',
+      source_url: guide.url, source_revision: s.revision, source_snapshot: s.snapshot.slice(0, 10),
+      profile_url: '', guide_url: '', guide_links: { [s.language]: guide } }
+    voyage.push(place)
+    byId.set(place.slug, place)
+    continue
+  }
+  const place = byId.get(decision.slug)
+  assert.equal(place?.province_zh, s.province_zh)
+  assert(!place.city_zh || place.city_zh === s.city_zh, place.slug)
+  const detail = await details(place)
+  if (s.wikidata_id && (detail.wikidata_id || place.wikidata_id)) assert.equal(detail.wikidata_id || place.wikidata_id, s.wikidata_id)
+  const patch = patchFor(place.slug)
+  if (place.name_zh !== decision.name) patch.aliases = [...new Set([...(place.aliases ?? []), decision.name])]
+  if (!(detail.guide_links?.[s.language] || place.guide_links?.[s.language])) (patch.guide_links ??= {})[s.language] = guide
+}
+
+for (const entry of review.ratings) {
+  const matches = catalog.filter(row => row.name_zh === entry.name_zh && row.source_url === entry.source_url && row.snapshot === entry.snapshot)
+  assert.equal(matches.length, 1, 'Changed official record ' + entry.name_zh)
+  const row = matches[0]
+  assert.equal(row.grade, entry.grade)
+  assert.equal(row.province_zh, entry.province_zh)
+  assert.equal(row.city_zh, entry.city_zh)
+  assert.equal(row.district_zh, entry.district_zh)
+  if (entry.decision === 'pending') {
+    assert.equal(row.status, 'unresolved', row.name_zh)
+    assert.deepEqual(new Set(row.candidates), new Set(entry.candidates))
+    continue
+  }
+  if (entry.decision === 'withhold') {
+    assert(!row.slug || row.slug === entry.previousSlug)
+    if (row.candidates) assert.deepEqual(new Set(row.candidates), new Set(entry.candidates))
+    const old = grades[entry.previousSlug]
+    assert(!old || (old.grade_official_name === row.name_zh && old.grade_snapshot === row.snapshot))
+    delete grades[entry.previousSlug]
+    // Fresh imports may have withheld the feature before this manual review.
+    // Use the same field order as an upgrade from a previously matched row.
+    for (const key of ['slug', 'latitude', 'longitude', 'coordinate_source', 'match', 'candidates', 'reason']) delete row[key]
+    Object.assign(row, { status: 'unresolved', candidates: entry.candidates, reason: entry.reason })
+    continue
+  }
+  const place = byId.get(entry.slug)
+  if (row.candidates) assert.deepEqual(new Set(row.candidates), new Set(entry.candidates))
+  assert(place && place.province_zh === row.province_zh && adminName(place.city_zh) === adminName(row.city_zh), row.name_zh)
+  assert(entry.candidates.includes(place.slug))
+  assert(!row.slug || row.slug === place.slug)
+  assert(!['peak', 'pavilion', 'lake', 'cave_entrance', 'trail'].includes(place.subtype))
+  const patch = gradePatch(place, row, metadata.snapshot)
+  if (patch) grades[place.slug] = patch
+  Object.assign(row, { status: patch ? 'matched' : 'matched-newer-rating-preserved', slug: place.slug, latitude: place.latitude,
+    longitude: place.longitude, coordinate_source: place.coordinate_source, match: 'reviewed-designated-site', candidates: entry.candidates })
+  delete row.reason
+}
+
+const places = assembleCatalog(seed, extras)
+const unique = new Set(places.map(p => p.slug))
+assert.equal(unique.size, places.length)
+for (const place of original) assert(unique.has(place.slug))
+for (const entry of review.profiles) {
+  const place = places.find(p => p.slug === entry.slug)
+  assert(place.description_zh && place.description_en, entry.slug)
+}
+const matched = catalog.filter(row => row.status !== 'unresolved')
+assert.equal(new Set(matched.map(row => row.slug)).size, matched.length)
+metadata.totalCount = places.length
+metadata.expansionCount = additional.length + voyage.length
+metadata.ratingMatchCount = matched.length
+for (const group of metadata.ratingSnapshots) {
+  group.matched = matched.filter(row => row.province_zh === group.province && row.snapshot === group.date && (!group.city || row.city_zh === group.city)).length
+}
+for (const source of metadata.sources) {
+  if (source.role === 'ratings') source.matchedCount = matched.filter(row => row.source_url === source.url).length
+  if (source.id === 'wikivoyage') source.count = voyage.length
+}
+metadata.regionCounts = Object.fromEntries(REGIONS.map(region => [region.id, places.filter(p => p.province_zh === region.name_zh).length]))
+metadata.gradeCounts = Object.fromEntries(['5A', '4A', '3A', '2A', '1A'].map(grade => [grade, places.filter(p => p.grade === grade).length]))
+metadata.destinationReview = { date: review.release, profiles: review.profiles.length, ratingDecisions: review.ratings.length,
+  cityCandidates: review.cityCandidates.length, newPlaces: review.cityCandidates.filter(row => row.decision === 'add').length,
+  coordinateSources: review.coordinates.map(row => ({ slug: row.slug, identitySource: sourceById.get(row.evidenceId).url,
+    ...(row.osmSlug ? { coordinateSource: row.coordinateUrl, license: row.license, sourceSnapshot: row.coordinateSnapshot } : { status: 'unverified' }) })) }
+Object.assign(audit, { matchedRatings: matched.length, ratingPatches: Object.keys(grades).length, unresolvedRatings: catalog.length - matched.length,
+  ratingSnapshots: metadata.ratingSnapshots, addedPlaces: metadata.expansionCount + ratedOsm.length, totalPlaces: places.length,
+  gradeCounts: metadata.gradeCounts, destinationReview: metadata.destinationReview })
+audit.addedBySource.wikivoyage = voyage.length
+audit.guideEnrichmentCount = Object.values(voyagePatches).filter(p => p.guide_links && Object.keys(p.guide_links).length).length
+audit.categories = {}
+for (const place of places) { const key = getCategories(place)[0]; audit.categories[key] = (audit.categories[key] || 0) + 1 }
+
+const results = [['additional-enrichments', voyagePatches], ['grade-enrichments', grades], ['ratings-catalog', catalog], ['wikivoyage-places', voyage]]
+for (const [name, value] of results) {
+  const bytes = Buffer.from(JSON.stringify(value))
+  const gzip = gzipSync(bytes, { level: 9 })
+  audit.datasetSizes[name + '.json'] = { bytes: bytes.length, gzipBytes: gzip.length }
+  await recorder.atomic(directory + name + '.json', bytes)
+  await recorder.atomic(directory + name + '.json.gz', gzip)
+}
+for (const [name, value, indent] of [['enrichments', enrichments], ['metadata', metadata, 2], ['expansion-audit', audit, 2]]) {
+  await recorder.atomic(directory + name + '.json', JSON.stringify(value, null, indent))
+}
+const sourceNoticePath = directory + 'SOURCES-additional.txt'
+const priorNotice = await readFile(sourceNoticePath, 'utf8')
+const noticeMarker = 'Destination identity and profiles (2026-11-25):'
+if (!priorNotice.includes(noticeMarker)) {
+  const notice = [
+    noticeMarker,
+    'Wanfo Lake: Seekscape uses the WGS84 representative of OSM way 1512884359 in the enrichment overlay. © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/way/1512884359 and https://opendatacommons.org/licenses/odbl/1-0/. The original Lore Routes snapshot retains its original fields.',
+    'English adaptations of Taiwan Tourism Administration records: Government Data Open License 1.0, https://data.gov.tw/license . The attribution in each translated entry retains the official record and source snapshot. Wikipedia adaptations retain CC BY-SA 4.0 attribution and language-specific revisions.',
+    'The two Tianjin municipal accounts are Seekscape summaries of public facts. The local source pages and PDF retain their original rights. Added Wikivoyage records retain their language edition and revision, CC BY-SA 4.0.',
+    'Decisions on 50 profiles, 50 rating subjects and 20 city listings: scripts/data/destinations-2026-11.json in the source repository.',
+  ]
+  await recorder.atomic(sourceNoticePath, priorNotice.trimEnd() + '\n\n' + notice.join('\n') + '\n')
+}
+console.log('Reviewed', review.coordinates.length, 'coordinates,', review.profiles.length, 'profiles,',
+  review.ratings.length, 'rating subjects and', review.cityCandidates.length, 'city candidates;', places.length, 'places,', matched.length, 'official matches')

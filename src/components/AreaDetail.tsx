@@ -1,24 +1,38 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Compass, MapPin, Mountain, Share2, X } from 'lucide-react'
-import { chooseGuide, getCategories, getScope, locationName, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
+import { chooseGuide, hasVerifiedPosition, getCategories, getScope, locationName, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
 import './AreaDetail.css'
 
 import { nearbyLine, type NearbyPlace } from '../lib/nearby-discovery.ts'
 
+const ratingAuthorities: Record<string, Record<Language, string>> = {
+  'ct.zj.gov.cn': { zh: '浙江省文化广电和旅游厅', en: 'Zhejiang provincial tourism authority' },
+  'whly.ln.gov.cn': { zh: '辽宁省文化和旅游厅', en: 'Liaoning provincial tourism authority' },
+  'whhly.shandong.gov.cn': { zh: '山东省文化和旅游厅', en: 'Shandong provincial tourism authority' },
+  'wlt.fujian.gov.cn': { zh: '福建省文化和旅游厅', en: 'Fujian provincial tourism authority' },
+  'wlt.xizang.gov.cn': { zh: '西藏自治区文化和旅游厅', en: 'Tibet regional tourism authority' },
+  'wglj.sjz.gov.cn': { zh: '石家庄市文化广电和旅游局', en: 'Shijiazhuang municipal tourism authority' },
+}
+
 interface Props {
   highlights: NearbyPlace[]; onExploreAround: () => void
   area: ScenicArea; language: Language; saved: boolean; nearby: (ScenicArea & { distance_km: number })[]
-  detailsError: boolean; onRetryDetails: () => void; onSelect: (slug: string) => void
+  neighborError: boolean; onRetryNeighbors: () => void; detailsError: boolean; onRetryDetails: () => void; onSelect: (slug: string) => void
   onToggleFavorite: (slug: string) => void; onClose: () => void; onShare: () => void
   themeContext?: ReactNode; backLabel?: string; savedEditor?: ReactNode
 }
-export default function AreaDetail({ area, language, saved, nearby, highlights, onExploreAround, detailsError, onRetryDetails, onSelect, onToggleFavorite, onClose, onShare, backLabel, savedEditor, themeContext }: Props) {
+export default function AreaDetail({ area, language, saved, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onShare, backLabel, savedEditor, themeContext }: Props) {
   const container = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
   const guide = chooseGuide(area, language)
-  const ratingSource = ratingSourceUrl(area)
+  const officialSource = ratingSourceUrl(area)
+  const authorityHost = officialSource && new URL(officialSource).hostname
+  const authority = authorityHost && (ratingAuthorities[authorityHost]?.[language] ?? authorityHost)
+  const ratingSource = officialSource ?? (area.grade === '5A' && area.grade_snapshot ? 'https://github.com/tuansuwu/china-5a-scenic-areas' : undefined)
+  const ratingDateLabel = !officialSource ? 'compilationAsOf' : authorityHost === 'wglj.sjz.gov.cn' ? 'rosterPublished' : 'rosterAsOf'
+  const verified = hasVerifiedPosition(area)
   const name = placeName(area, language)
   const categories = getCategories(area)
   const subtype = subtypeName(area, language)
@@ -26,6 +40,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
   const descriptionLanguage = preferredDescription ? language : language === 'en' ? 'zh' : 'en'
   const description = descriptionLanguage === 'en' ? area.description_en : area.description_zh
   const descriptionSource = area.description_sources?.[descriptionLanguage]
+  const descriptionLicenseUrl = descriptionSource?.license_url || (descriptionSource?.license === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : undefined)
   const source = area.coordinate_source === 'taiwan-tourism' ? 'taiwanTourism' : area.coordinate_source === 'hong-kong-afcd' ? 'hongKongAfcd' : area.coordinate_source
 
   useEffect(() => {
@@ -51,7 +66,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
           {descriptionSource && <> <a className="rating-source-link" href={descriptionSource.url} target="_blank" rel="noreferrer">
             {descriptionSource.provider}{descriptionSource.source_language && descriptionSource.source_language !== language && (language === 'zh' ? '（英文来源）' : ' (Chinese source)')}
             <ArrowUpRight size={13}/>
-          </a>{descriptionSource.license && <> · <a className="rating-source-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">{descriptionSource.license}</a></>}</>}
+          </a>{descriptionSource.translation_by && <> · {language === 'zh' ? '译写' : 'Translated by'} {descriptionSource.translation_by}</>}{descriptionSource.license && <> · {descriptionLicenseUrl ? <a className="rating-source-link" href={descriptionLicenseUrl} target="_blank" rel="noreferrer">{descriptionSource.license}</a> : descriptionSource.license}</>}</>}
         </p>
 
   return (
@@ -66,6 +81,8 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
         <h2 id={headingId} ref={heading} tabIndex={-1}>{name}</h2>
         <p className="detail-location"><MapPin size={15} />{locationName(area, language)}</p>
         <div className="detail-actions"><button className={`primary-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleFavorite(area.slug)} aria-pressed={saved} aria-label={t(language, saved ? 'unsavePlace' : 'savePlace', { name })}>{saved ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}{t(language, saved ? 'alreadySaved' : 'addSaved')}</button><button className="secondary-button" onClick={onShare} aria-label={t(language, 'sharePlace')}><Share2 size={17} aria-hidden="true" />{t(language, 'share')}</button></div>
+        {(area.trail_kind || !verified) && <p className="detail-note">{!verified ? t(language, 'coordinatePending') : t(language, area.trail_kind === 'segment' ? 'segmentPreview' : 'routePreview')}</p>}
+        {area.duplicate_of && <button className="text-button" onClick={() => onSelect(area.duplicate_of!)}>{language === 'zh' ? '查看同一地点的主条目' : 'Open the main entry for this place'}<ArrowRight size={14}/></button>}
         {themeContext}
         {description && (preferredDescription ? descriptionBlock : <details key={area.slug + language}><summary>{language === 'zh' ? '查看英文原文' : 'Read original Chinese'}</summary>{descriptionBlock}</details>)}
         {language === 'en' && area.name_en_source === 'transliteration' && <p className="place-description">{area.name_zh} · {t(language, 'nameTransliteration')}</p>}
@@ -82,14 +99,14 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
             </button>)}
           </div>
         )}
-        <button className="text-button explore-around" onClick={onExploreAround}>
+        {verified && <button className="text-button explore-around" onClick={onExploreAround}>
           {t(language, 'exploreAround')}<ArrowRight size={15} />
-        </button>
+        </button>}
         {savedEditor}
         <dl className="detail-facts">
           <div><dt>{t(language, 'categoryFact')}</dt><dd>{categories.map((item) => t(language, item)).join(' · ')}{subtype && subtype !== t(language, categories[0]) && <span className="fact-note">{subtype}</span>}</dd></div>
           <div><dt>{t(language, 'scopeFact')}</dt><dd>{area.trail_kind ? t(language, area.trail_kind === 'segment' ? 'trailSegment' : 'trailRoute') : t(language, getScope(area))}</dd></div>
-          <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade && <span className="fact-note">{t(language, 'gradeNote', { date: area.grade_snapshot ?? t(language, 'notProvided') })}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{t(language, 'ratingSource')}<ArrowUpRight size={13} /></a>}</dd></div>
+          <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade && <span className="fact-note">{t(language, 'ratedEntity')} · {area.grade_official_name || area.name_zh}<br/>{t(language, ratingDateLabel)} · {area.grade_snapshot ?? t(language, 'notProvided')}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{authority ? t(language, 'ratingSource') + ' · ' + authority : t(language, 'ratingCompilation')}<ArrowUpRight size={13} /></a>}</dd></div>
           {area.elevation_m !== undefined && <div><dt>{t(language, 'elevation')}</dt><dd>{area.elevation_m.toLocaleString()} m</dd></div>}
           {area.trail_endpoints && <>
             <div><dt>{t(language, 'trailStart')}</dt><dd>{area.trail_endpoints.start[language]}</dd></div>
@@ -101,17 +118,18 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
           {['yes', 'no'].includes(area.fee ?? '') && <div><dt>{t(language, 'feeFact')}</dt><dd>{t(language, area.fee === 'yes' ? 'feeYes' : 'feeNo')}<span className="fact-note">{t(language, 'sourceFactsNote')}</span></dd></div>}
           {['yes', 'no', 'limited'].includes(area.wheelchair ?? '') && <div><dt>{t(language, 'wheelchairFact')}</dt><dd>{t(language, area.wheelchair === 'yes' ? 'wheelchairYes' : area.wheelchair === 'no' ? 'wheelchairNo' : 'wheelchairLimited')}<span className="fact-note">{t(language, 'sourceFactsNote')}</span></dd></div>}
         </dl>
+        {neighborError && <div className="detail-fetch-error" role="status"><p>{t(language, 'nearbyLoadError')}</p><button className="text-button" onClick={onRetryNeighbors}>{t(language, 'retry')}</button></div>}
         {detailsError && <div className="detail-fetch-error" role="status"><p>{t(language, 'dataDetailsError')}</p><button className="text-button" onClick={onRetryDetails}>{t(language, 'retry')}</button></div>}
-        <div className="detail-note"><MapPin size={16} /><p>{area.coordinate_source === 'manual' && <>{t(language, 'approximateNote')} </>}{t(language, 'representativeNote')}{categories.includes('mountain') && <> {t(language, 'mountainNote')}</>}{categories.includes('hiking') && <> {t(language, 'trailNote')}</>}</p></div>
+        {verified && <div className="detail-note"><MapPin size={16} /><p>{area.coordinate_source === 'manual' && <>{t(language, 'approximateNote')} </>}{t(language, 'representativeNote')}{categories.includes('mountain') && <> {t(language, 'mountainNote')}</>}{categories.includes('hiking') && <> {t(language, 'trailNote')}</>}</p></div>}
         <details key={area.slug} className="detail-source-record">
           <summary>{t(language, 'sourceDetails')}<ChevronDown size={16} /></summary>
           <dl className="detail-facts">
             <div><dt>{t(language, 'regionFact')}</dt><dd>{locationName(area, language)}{language === 'zh' && area.district_zh && <span className="fact-note">{area.district_zh}</span>}</dd></div>
-            <div><dt>{t(language, 'coordinateSource')}</dt><dd>{area.coordinate_source_url
+            <div><dt>{verified ? t(language, 'coordinateSource') : language === 'zh' ? '待核的原位置来源' : 'Original location source under review'}</dt><dd>{area.coordinate_source_url
               ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{t(language, source)}<ArrowUpRight size={13} /></a>
-              : t(language, source)}</dd></div>
+              : t(language, source)}{area.coordinate_review_url && <a href={area.coordinate_review_url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '核对景区身份的来源' : 'Source identifying the scenic area'}<ArrowUpRight size={13}/></a>}</dd></div>
             {area.source_snapshot && <div><dt>{t(language, 'sourceSnapshot')}</dt><dd>{area.source_snapshot}</dd></div>}
-            <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{area.longitude.toFixed(4)}° E · {area.latitude.toFixed(4)}° N</dd></div>
+            <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{verified ? area.longitude.toFixed(4) + '° E · ' + area.latitude.toFixed(4) + '° N' : t(language, 'coordinatePending')}</dd></div>
           </dl>
         </details>
 

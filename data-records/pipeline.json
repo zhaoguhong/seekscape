@@ -326,13 +326,15 @@
         "scripts/sync-extra-data.mjs",
         "src/lib/regions.ts",
         "scripts/lib/provenance.mjs",
-        "package-lock.json"
+        "package-lock.json",
+        "scripts/lib/base-enrichment.mjs"
       ],
       "rules": [
         "通过 Wikipedia / Wikidata 实体身份、坐标、真实语言链接核对",
         "排除消歧义页、已撤销机构、重复实体和范围外坐标",
         "繁体转简体，保留原名与别名；官方观光记录仅名称一致且距离小于 3 公里时合并",
-        "原有 5A 百科链接只在坐标距离小于 20 公里时补充；不推断 A 级或路线可达性"
+        "原有 5A 百科链接只在坐标距离小于 20 公里时补充；不推断 A 级或路线可达性",
+        "只替换本来源的百科链接和身份；已核实的景区坐标、其他发布方链接和其他来源署名独立保留。"
       ]
     },
     {
@@ -756,7 +758,7 @@
         "行政标签、普通住宅商业机构、错位坐标、名称与所在城市冲突隔离",
         "按实体、名称、类型、地点层级与距离去重，保留原有 slug 和独立内部地物",
         "宗教、博物馆、桥梁、喷泉、山峰和真实步道等分类结合原标签与名称核对",
-        "精确官方名称或已记录别名及省市县一致才匹配 A 级，不向山峰亭子步道继承评级",
+        "精确官方名称或已记录别名及省市县一致才匹配 A 级，不向山峰亭子步道继承评级；仅匹配到湖面或洞口时保留候选，核实获评对象后单独处理",
         "旧评级不覆盖较新 5A；不编造坐标，未匹配名录完整保留",
         "保留 Overture 上游来源/许可、来源 confidence 与原始 ID，保存去重映射、完整隔离表及评级歧义表",
         "全国城市候选保留已核对 ID；精确中文名或记录别名、唯一候选和近邻坐标均吻合才补链接；仅为点位审核清单生成新 ID。香港起终点仅匹配同名同段且在官方线位350米内、双向唯一的既有路线。",
@@ -904,6 +906,59 @@
       "rules": [
         "从完整 OSM 快照重建全国索引和 34 个地区详情，逐项比对 JSON 以及解压后的 gzip。每个独立输入只保存一份 Zstandard 快照，保留原字节、来源与时间。清单记录压缩包和还原内容的 SHA-256。",
         "在 data-snapshot/static/ 保存网站来源、许可、元数据与审核文件的明文副本。打包前核对最近一次同步的哈希，以保留本地编辑。"
+      ]
+    },
+    {
+      "id": "destination-review-evidence",
+      "script": "scripts/acquire-destination-review.mjs",
+      "inputs": [
+        "data-records/sources.json"
+      ],
+      "outputs": [
+        ".cache/data/review-*"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/acquire-destination-review.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "仅通过 recorder.acquire 获取或复用点名核对的发布方原页，保存 URL、响应时间和快照；政府网页仅取事实。"
+      ]
+    },
+    {
+      "id": "destination-review",
+      "script": "scripts/apply-destination-review.mjs",
+      "inputs": [
+        "scripts/data/destinations-2026-11.json",
+        "public/data/*.json",
+        "public/data/osm-details/*.json"
+      ],
+      "outputs": [
+        "public/data/enrichments.json",
+        "public/data/additional-enrichments.json*",
+        "public/data/grade-enrichments.json*",
+        "public/data/ratings-catalog.json*",
+        "public/data/wikivoyage-places.json*",
+        "public/data/metadata.json",
+        "public/data/expansion-audit.json",
+        "public/data/SOURCES-additional.txt"
+      ],
+      "reports": [
+        "scripts/data/destinations-2026-11.json",
+        "public/data/ratings-catalog.json",
+        "public/data/expansion-audit.json"
+      ],
+      "code": [
+        "scripts/apply-destination-review.mjs",
+        "scripts/data/destinations-2026-11.json",
+        "scripts/lib/rating-match.mjs",
+        "src/lib/catalog-assembly.ts",
+        "src/lib/regions.ts",
+        "src/lib/scenic.ts"
+      ],
+      "rules": [
+        "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。"
       ]
     }
   ]

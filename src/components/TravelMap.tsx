@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import type { ExpressionSpecification, GeoJSONSource, Map as MapInstance, StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { FeatureCollection, Point } from 'geojson'
 import { Check, Compass, Globe2, Hash, Layers, LocateFixed, MapPin, Minus, Plus, RotateCcw, Type, WifiOff } from 'lucide-react'
-import { makeGeoJSON, makeNameGroups, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
+import { hasVerifiedPosition, makeGeoJSON, makeNameGroups, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
 import type { Region } from '../lib/regions.ts'
 import { bufferedMapBounds, mapViewportIsCovered, MOBILE_LAYOUT_QUERY, mobileMapPadding, type MapCamera } from '../lib/map-layout.ts'
-import { requestLocation, type LocationError } from '../lib/geolocation.ts'
+import { requestLocation, type UserLocation, type LocationError } from '../lib/geolocation.ts'
 import { createMapFocusGuard } from '../lib/map-focus.ts'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
@@ -36,17 +36,19 @@ function mapCamera(map: MapInstance): MapCamera {
 }
 interface Props {
   themeMap?: boolean
+  scopeBounds?: Region['bounds']
   areas: ScenicArea[]; showAllDetails: boolean; favorites: Set<string>; selected: ScenicArea | undefined; language: Language; mode: DisplayMode
   onModeChange: (mode: DisplayMode) => void; focusAreas: ScenicArea[] | null; focusRegion: Region | null; focusVersion: number
   onSelect: (slug: string) => void; onReady: () => void; onBoundsChange: (bounds: MapBounds) => void
   onInteraction: () => void; sheetExpanded: boolean
   withinView?: boolean; onSearchView?: () => void; resultsScope?: string; visibleCount?: number
-  onLocated: (point: { longitude: number; latitude: number }) => void
+  onLocated: (point: { longitude: number; latitude: number }, accuracy?: number) => void
   onNationwide: () => void
+  onChooseCity?: () => void
   autoLocate: boolean
   onCameraChange?: (camera: MapCamera) => void; restoreCamera?: MapCamera
 }
-export default function TravelMap({ themeMap = false, onLocated, onNationwide, areas, showAllDetails, favorites, selected, language, mode, onModeChange, focusAreas, focusRegion, focusVersion, onSelect, onReady, onBoundsChange, onInteraction, sheetExpanded, withinView = false, onSearchView, resultsScope, visibleCount, onCameraChange, restoreCamera, autoLocate }: Props) {
+export default function TravelMap({ themeMap = false, scopeBounds, onLocated, onChooseCity, onNationwide, areas, showAllDetails, favorites, selected, language, mode, onModeChange, focusAreas, focusRegion, focusVersion, onSelect, onReady, onBoundsChange, onInteraction, sheetExpanded, withinView = false, onSearchView, resultsScope, visibleCount, onCameraChange, restoreCamera, autoLocate }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapInstance | null>(null)
   const basePois = useRef<string[]>([])
@@ -63,6 +65,8 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   const lastCamera = useRef<MapCamera | undefined>(undefined)
   const unrestrictedBounds = useRef(false)
   const updateSourcesRef = useRef<(() => void) | null>(null)
+  const initialView = useRef({ restoreCamera, focusRegion, focusAreas, scopeBounds })
+  initialView.current = { restoreCamera, focusRegion, focusAreas, scopeBounds }
   const current = useRef({ areas, favorites, selected, language, mode, sheetExpanded, showAllDetails })
   onSelectRef.current = onSelect
   onReadyRef.current = onReady
@@ -72,6 +76,7 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   current.current = { areas, favorites, selected, language, mode, sheetExpanded, showAllDetails }
   const locationMarker = useRef<maplibregl.Marker | null>(null)
   const cancelLocation = useRef<(() => void) | undefined>(undefined)
+  const [locatedPoint, setLocatedPoint] = useState<UserLocation>()
   const autoLocationAttempted = useRef(false)
   const [locationStatus, setLocationStatus] = useState<'idle' | 'locating' | 'located' | LocationError>('idle')
   const [locationAccuracy, setLocationAccuracy] = useState(0)
@@ -79,6 +84,7 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   const [retry, setRetry] = useState(0)
   const [zoom, setZoom] = useState(3)
   const ready = status === 'ready'
+  const mappedCount = useMemo(() => areas.reduce((n, area) => n + Number(hasVerifiedPosition(area)), 0), [areas])
   function padding(nation = false, expanded = current.current.sheetExpanded) {
     if (themeMap) return { top: 60, bottom: 52, left: 48, right: 56 }
     if (!window.matchMedia(MOBILE_LAYOUT_QUERY).matches) return nation ? 65 : 70
@@ -109,29 +115,33 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
     setRetry((value) => value + 1)
   }
   function locate() {
-    const map = mapRef.current
-    if (!map || !ready) return
     focusGuard.current.cancelInitial()
     cancelPendingLocation()
     autoLocationAttempted.current = true
     setLocationStatus('locating')
     cancelLocation.current = requestLocation(navigator.geolocation, window.isSecureContext, (position) => {
-      if (mapRef.current !== map) return
-      locationMarker.current?.remove()
-      const dot = document.createElement('div')
-      dot.className = 'user-location-dot'
-      dot.setAttribute('role', 'img')
-      dot.setAttribute('aria-label', t(current.current.language, 'myLocation'))
-      locationMarker.current = new maplibregl.Marker({ element: dot }).setLngLat([position.longitude, position.latitude]).addTo(map)
+      unrestrictedBounds.current = true
+      mapRef.current?.setMaxBounds(null)
+      setLocatedPoint(position)
       setLocationAccuracy(Math.ceil(position.accuracy))
       setLocationStatus('located')
-      // The original browsing bounds must not clamp a user located overseas.
-      unrestrictedBounds.current = true
-      map.setMaxBounds(null)
-      onLocated({ longitude: position.longitude, latitude: position.latitude })
-      map.easeTo({ center: [position.longitude, position.latitude], zoom: position.accuracy > 10000 ? 8 : position.accuracy > 1000 ? 10 : 12, duration: 650, offset: cameraOffset() })
+      onLocated({ longitude: position.longitude, latitude: position.latitude }, position.accuracy)
     }, setLocationStatus)
   }
+
+  useEffect(() => () => cancelLocation.current?.(), [])
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready || !locatedPoint) return
+    const { longitude, latitude } = locatedPoint
+    const dot = document.createElement('div')
+    dot.className = 'user-location-dot'
+    dot.setAttribute('role', 'img')
+    dot.setAttribute('aria-label', t(current.current.language, 'myLocation'))
+    const marker = new maplibregl.Marker({ element: dot }).setLngLat([longitude, latitude]).addTo(map)
+    locationMarker.current = marker
+    return () => { marker.remove(); locationMarker.current = null }
+  }, [locatedPoint, ready])
 
   useEffect(() => {
     if (!container.current) return
@@ -147,7 +157,6 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
     let appliedSelection: string | undefined
     let mobileAttributionCollapsed = false
     setStatus('loading')
-    setLocationStatus('idle')
     const timer = setTimeout(() => { if (!disposed) setStatus((value) => value === 'loading' ? 'slow' : value) }, 18000)
     const updateNames = () => {
       if (!map || !map.getSource('named-areas') || current.current.mode !== 'names') return
@@ -202,11 +211,19 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
             layer.layout = { ...layer.layout, visibility: 'none' }
           }
         }
+        const compact = window.matchMedia(MOBILE_LAYOUT_QUERY).matches
         baseLabels.current = []
         basePois.current = []
         for (const layer of style.layers) {
           if (layer.type === 'symbol' && layer.layout?.['text-field'] && !layer.id.includes('shield') && !layer.id.includes('one_way')) {
             baseLabels.current.push(layer.id)
+            // MapLibre caches locally drawn Chinese glyphs per font stack.
+            // Reuse the destination label stack on phones instead of drawing
+            // each character again for the basemap's italic and bold variants.
+            const fonts = layer.layout['text-font']
+            if (compact && Array.isArray(fonts) && fonts.length === 1 && (fonts[0] === 'Noto Sans Italic' || fonts[0] === 'Noto Sans Bold')) {
+              layer.layout['text-font'] = ['Noto Sans Regular']
+            }
             layer.layout['text-field'] = labelExpression(current.current.language) as NonNullable<typeof layer.layout>['text-field']
           }
           if (layer.type === 'symbol' && ((layer['source-layer'] === 'poi' && (themeMap || layer.id !== 'poi_transit')) || (themeMap && ['label_other', 'airport'].includes(layer.id)))) {
@@ -218,11 +235,21 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
           if (layer.id.startsWith('landcover') && layer.type === 'fill') layer.paint = { ...layer.paint, 'fill-opacity': 0.3 }
         }
         if (disposed || !container.current) return
-        const initialExtent = themeMap && current.current.areas.length
-          ? current.current.areas.reduce((bounds, place) => bounds.extend([place.longitude, place.latitude]), new maplibregl.LngLatBounds())
-          : CHINA_BOUNDS
-        map = new maplibregl.Map({ container: container.current, style, ...(lastCamera.current ?? { bounds: initialExtent, fitBoundsOptions: { padding: padding(true), maxZoom: 15 } }), minZoom: 1.7, maxZoom: 17,
-          pixelRatio: window.matchMedia(MOBILE_LAYOUT_QUERY).matches ? Math.min(window.devicePixelRatio, 2) : window.devicePixelRatio,
+        const { restoreCamera, focusRegion, focusAreas, scopeBounds } = initialView.current
+        const place = current.current.selected
+        const points = (themeMap ? current.current.areas : focusAreas ?? []).filter(hasVerifiedPosition)
+        const initialExtent = focusRegion?.bounds ?? (points.length
+          ? points.reduce((bounds, point) => bounds.extend([point.longitude, point.latitude]), new maplibregl.LngLatBounds())
+          : scopeBounds ?? CHINA_BOUNDS)
+        const initialCamera = lastCamera.current ?? restoreCamera ?? (place && hasVerifiedPosition(place)
+          ? { center: [place.longitude, place.latitude] as [number, number], zoom: 10.5 }
+          : { bounds: initialExtent, fitBoundsOptions: { padding: padding(true), maxZoom: themeMap ? 15 : 11 } })
+        if (restoreCamera) unrestrictedBounds.current = true
+        // Keep map labels crisp at rest while reducing the pixels and blending
+        // work on every mobile drag frame. The POI and basemap layers are shared.
+        map = new maplibregl.Map({ container: container.current, style, ...initialCamera, minZoom: 1.7, maxZoom: 17,
+          pixelRatio: compact ? Math.min(window.devicePixelRatio, 1.5) : window.devicePixelRatio,
+          fadeDuration: compact ? 0 : 300,
           maxBounds: unrestrictedBounds.current ? undefined : [[35, -60], [175, 80]], attributionControl: { compact: true }, dragRotate: false, touchPitch: false, pitchWithRotate: false, renderWorldCopies: false,
           locale: { 'AttributionControl.ToggleAttribution': t(current.current.language, 'mapAttribution'), 'AttributionControl.MapFeedback': t(current.current.language, 'mapFeedback') },
         })
@@ -321,7 +348,9 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
             }
             if (typeof properties?.slug === 'string') onSelectRef.current(properties.slug)
           })
+          const hoverInput = window.matchMedia('(any-hover: hover)')
           map.on('mousemove', (event) => {
+            if (!map || map.isMoving() || !hoverInput.matches) return
             if (hoverFrame !== undefined) cancelAnimationFrame(hoverFrame)
             hoverFrame = requestAnimationFrame(() => {
               hoverFrame = undefined
@@ -350,10 +379,6 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
     return () => {
       disposed = true
       updateSourcesRef.current = null
-      cancelLocation.current?.()
-      cancelLocation.current = undefined
-      locationMarker.current?.remove()
-      locationMarker.current = null
       controller.abort()
       clearTimeout(timer)
       clearTimeout(terrainTimer)
@@ -383,7 +408,7 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   }, [showAllDetails, ready])
   useEffect(() => {
     const map = mapRef.current
-    if (!selected) { lastSelection.current = { key: '', expanded: sheetExpanded }; return }
+    if (!selected || !hasVerifiedPosition(selected)) { lastSelection.current = { key: '', expanded: sheetExpanded }; return }
     focusGuard.current.cancelInitial()
     if (!map || !ready) return
     if (themeMap) {
@@ -397,7 +422,7 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
     if (alreadyVisible) return
     cancelPendingLocation()
     map.easeTo({ center: [selected.longitude, selected.latitude], zoom: Math.max(map.getZoom(), 10.5), duration: 650, offset: cameraOffset() })
-  }, [selected?.slug, selected?.latitude, selected?.longitude, sheetExpanded, ready])
+  }, [selected?.slug, selected?.latitude, selected?.longitude, selected?.coordinate_status, sheetExpanded, ready])
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || (!focusAreas?.length && !focusRegion)) return
@@ -408,7 +433,8 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
     cancelPendingLocation()
     if (focusRegion) { map.fitBounds(focusRegion.bounds, { padding: padding(), maxZoom: 11, duration: 650 }); return }
     const bounds = new maplibregl.LngLatBounds()
-    focusAreas?.forEach((area) => bounds.extend([area.longitude, area.latitude]))
+    focusAreas?.filter(hasVerifiedPosition).forEach((area) => bounds.extend([area.longitude, area.latitude]))
+    if (bounds.isEmpty()) return
     const inset = padding()
     const shortlist = focusAreas === areas && areas.length <= 5
     // Leave horizontal space for marker labels and the mobile map tools.
@@ -424,7 +450,6 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   }, [restoreCamera, ready])
 
   useEffect(() => {
-    if (!autoLocate) cancelPendingLocation()
     if (!ready || autoLocationAttempted.current) return
     autoLocationAttempted.current = true
     if (!autoLocate || selected || focusRegion || focusAreas?.length || restoreCamera) return
@@ -434,7 +459,7 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
   return (
     <section className="map-section" aria-label={t(language, 'mapLabel')} data-display-mode={mode} data-map-status={status}>
       <div ref={container} className="map-canvas" />
-      <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? areas.length : areas.length).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></div>
+      <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? mappedCount : mappedCount).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></div>
       {!themeMap && <details className="map-layers" onKeyDown={e => {
         if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus() }
       }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false }}>
@@ -450,8 +475,8 @@ export default function TravelMap({ themeMap = false, onLocated, onNationwide, a
         </div>
       </details>}
       {onSearchView && ready && <button className={`map-search-view ${withinView ? 'is-active' : ''}`} onClick={onSearchView}>{withinView ? <Check size={16} /> : <MapPin size={16} />}{t(language, withinView ? 'viewAreaResults' : 'searchThisArea')}</button>}
-      <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= 1.7} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={!ready || locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
-      {ready && locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</div>}
+      <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= 1.7} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
+      {locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{onChooseCity && locationStatus !== 'located' && locationStatus !== 'locating' && <button className="text-button" onClick={() => { setLocationStatus('idle'); onChooseCity() }}>{language === 'zh' ? '选择地区或城市' : 'Choose a region or city'}</button>}</div>}
       {!themeMap && <div className="map-legend"><span><i className="legend-dot" />{t(language, 'placeLegend')}</span><span><i className="legend-dot saved" />{t(language, 'savedLegend')}</span></div>}
       {status !== 'ready' && <div className={`map-status ${status === 'error' ? 'is-error' : ''}`} role="status">{status !== 'error' ? <Compass size={28} className="loading-compass" /> : <WifiOff size={28} />}<strong>{t(language, status === 'error' ? 'mapError' : status === 'slow' ? 'mapSlow' : 'mapLoading')}</strong><p>{t(language, status === 'error' ? 'mapErrorBody' : status === 'slow' ? 'mapSlowBody' : 'mapLoadingBody')}</p>{(status === 'error' || status === 'slow') && <button className="text-button" onClick={retryMap}><RotateCcw size={15} />{t(language, 'mapRetry')}</button>}</div>}
     </section>

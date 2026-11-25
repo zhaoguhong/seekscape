@@ -14,6 +14,12 @@ test('published data versions change with bytes and nested files, not timestamps
     const assets = [['metadata.json', '{"version":1}'], ['osm-details/zhejiang.json', '["lake"]'], ['osm-details/zhejiang.json.gz', 'gzip bytes']] as const
     for (const [name, bytes] of assets) await writeFile(join(first, name), bytes)
     for (const [name, bytes] of [...assets].reverse()) await writeFile(join(second, name), bytes)
+    const rule = join(root, 'rule.ts')
+    await writeFile(rule, 'rule v1')
+    const { pathToFileURL } = await import('node:url')
+    const beforeRule = await dataVersion(first, [pathToFileURL(rule)])
+    await writeFile(rule, 'rule v2')
+    assert.notEqual(await dataVersion(first, [pathToFileURL(rule)]), beforeRule)
     const initial = await dataVersion(first)
     assert.match(initial, /^[a-f0-9]{64}$/)
     assert.equal(await dataVersion(second), initial)

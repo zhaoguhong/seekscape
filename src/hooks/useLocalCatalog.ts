@@ -1,92 +1,179 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { loadDataset } from '../lib/datasets.ts'
 import { createCatalogLookup } from '../lib/catalog-lookup.ts'
-import { sortAreas, type ScenicArea } from '../lib/scenic.ts'
+import { hasVerifiedPosition, sortAreas, type ScenicArea } from '../lib/scenic.ts'
 import { readSavedPreviews } from '../lib/saved-preview.ts'
-import { lookupShard, filesNear, unpackPlaces, type CityFile, type LocalDirectory, type PlaceTable } from '../lib/local-catalog.ts'
-import { useCatalog } from './useCatalog.tsx'
+import { cityParts, type Center, type LocalDirectory, type PlaceFile } from '../lib/local-catalog.ts'
+import { checkActive, idFiles, spatialFiles, readRows } from '../lib/catalog-files.ts'
+import { useCatalog, useCompletedCatalog } from './useCatalog.tsx'
+import { useQueryPreview } from './useQueryPreview.ts'
+export { useExactPlaceSearch } from './useQueryPreview.ts'
+import type { CatalogLoadState } from './useCatalogLoader.ts'
 
 let directoryRequest: Promise<LocalDirectory> | undefined
 export function useCityDirectory(enabled: boolean) {
   const [directory, setDirectory] = useState<LocalDirectory>()
   const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const retry = useCallback(() => setAttempt(n => n + 1), [])
   useEffect(() => {
     if (!enabled || directory) return
     let active = true
     setFailed(false)
-    directoryRequest ??= loadDataset<LocalDirectory>('local/v1/directory.json').catch(error => {
+    directoryRequest ??= loadDataset<LocalDirectory>('local/v2/directory.json').then(value => {
+      if (!value?.metadata || !value.regions || !Array.isArray(value.spatial)) throw Error('Invalid local directory')
+      return value
+    }).catch(error => {
       directoryRequest = undefined
       throw error
     })
     void directoryRequest.then(value => { if (active) setDirectory(value) }, () => { if (active) setFailed(true) })
     return () => { active = false }
-  }, [enabled, directory])
-  return { directory, failed }
+  }, [enabled, directory, attempt])
+  return { directory, failed, retry }
 }
 
 const emptyAreas: ScenicArea[] = []
 const emptyLookup = createCatalogLookup()
-interface LocalResult { files: Set<string>; key: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup> }
-
-async function readFileRows(item: CityFile, signal: AbortSignal) {
-  const rows = unpackPlaces(await loadDataset<PlaceTable>(item.file, signal))
-  if (rows.length !== item.count) throw Error('Incomplete local catalog')
-  return rows
+interface LocalResult { key: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup>; files: Set<string>; state: CatalogLoadState }
+function localResult(key: string, areas: ScenicArea[], files: Set<string>, state: CatalogLoadState): LocalResult {
+  return { key, areas, lookup: createCatalogLookup(areas), files, state }
 }
 
-export function usePlaceCatalog(region: string, city: string, directory: LocalDirectory | undefined,
-  options: { active: boolean; enabled?: boolean; mapReady?: boolean; urgent: boolean; seedOnly?: boolean; selectedSlug?: string; ids?: string[] }) {
-  const ids = options.ids
-  const scoped = !!region || !!ids
-  const key = JSON.stringify([region, city, ids])
+interface Options {
+  active: boolean; enabled?: boolean; mapReady?: boolean; urgent: boolean; seedOnly?: boolean
+  selectedSlug?: string; ids?: string[]; center?: Center; query?: string
+  directoryFailed?: boolean; retryDirectory?: () => void
+}
+export function usePlaceCatalog(region: string, city: string, directory: LocalDirectory | undefined, options: Options) {
+  const { ids, center, selectedSlug, directoryFailed, retryDirectory } = options
+  const active = options.active && options.enabled !== false
+  const scoped = !!region || !!city || !!ids || !!center
+  const term = !scoped ? options.query?.trim() || '' : ''
+  const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude])
   const previews = useMemo(() => ids ? readSavedPreviews(ids) : emptyAreas, [ids])
   const previewLookup = useMemo(() => previews.length ? createCatalogLookup(previews) : emptyLookup, [previews])
-  const [local, setLocal] = useState<LocalResult>()
-  const [failedKey, setFailedKey] = useState('')
-  const result = local?.key === key ? local : undefined
-  const selected = options.selectedSlug && result ? result.lookup.byId.get(options.selectedSlug) : undefined
-  const missingSelection = !!(!ids && options.selectedSlug && result && !selected)
-  const [neighbors, setNeighbors] = useState<{ place: ScenicArea; areas: ScenicArea[] }>()
-  const localScope = scoped && !!directory && failedKey !== key
+  const allFiles = useMemo(() => directory ? Object.values(directory.regions).flat().flatMap(cityParts) : [], [directory])
+  const complete = useCompletedCatalog()
+  const residentAreas = useMemo(() => {
+    if (!active || !complete) return emptyAreas
+    if (ids) return ids.flatMap(id => { const area = complete.lookup.byId.get(id); return area ? [area] : [] })
+    const regional = region ? complete.lookup.byRegion.get(region) ?? emptyAreas : complete.areas
+    return city ? regional.filter(area => area.city_zh === city) : regional
+  }, [active, complete, ids, region, city])
+  const quick = useQueryPreview(term, active && !!term && !complete, directory)
   const national = useCatalog(!!options.mapReady, options.urgent, !!options.seedOnly,
-    options.active && options.enabled !== false && (!scoped || missingSelection || failedKey === key))
+    active && !scoped && (!!complete || !term || quick.released || !!directoryFailed))
+  const [local, setLocal] = useState<LocalResult>()
+  const [attempt, setAttempt] = useState(0)
+  const retryLocal = useCallback(() => { if (directoryFailed) retryDirectory?.(); setAttempt(n => n+1) }, [directoryFailed, retryDirectory])
+  const result = local?.key === key ? local : undefined
+  const [neighborAttempt, setNeighborAttempt] = useState(0)
+  const retryNeighbors = useCallback(() => setNeighborAttempt(n => n+1), [])
+  const [neighbors, setNeighbors] = useState<{ key: string; slug: string; areas: ScenicArea[]; failed: boolean }>()
   useEffect(() => {
-    if (!options.active || !scoped || !directory || national.loadState === 'ready' || local?.key === key) return
+    if (!active || complete || !scoped || !directory) return
     const controller = new AbortController()
+    const signal = controller.signal
+    const manifest = directory
     async function load() {
-      let files: CityFile[]
-      if (ids) {
-        const shards = [...new Set(ids.map(lookupShard))]
-        const indexes = await Promise.all(shards.map(i => loadDataset<Record<string,string>>('local/v1/ids-' + i + '.json', controller.signal)))
-        const index = new Map(shards.map((shard,i) => [shard,indexes[i]]))
-        const filenames = new Set(ids.map(id => index.get(lookupShard(id))?.[id]))
-        files = Object.values(directory!.regions).flat().filter(item => filenames.has(item.file))
+      let files: PlaceFile[]
+      if (ids || center) {
+        const filenames = ids ? await idFiles(ids, signal) : await spatialFiles(manifest, center!, signal)
+        files = allFiles.filter(item => filenames.has(item.file))
       } else {
-        files = (directory!.regions[region] ?? []).filter(item => !city || item.city === city)
+        const cities = region ? manifest.regions[region] ?? [] : Object.values(manifest.regions).flat()
+        files = cities.filter(item => !city || item.city === city).flatMap(cityParts)
       }
-      const batches = await Promise.all(files.map(item => readFileRows(item, controller.signal)))
-      const areas = batches.length === 1 ? batches[0] : sortAreas(batches.flat())
-      if (!controller.signal.aborted) {
-        setFailedKey('')
-        setLocal({ key, areas, files: new Set(files.map(f => f.file)), lookup: createCatalogLookup(areas) })
+      const batches = new Map<string, ScenicArea[]>()
+      const loaded = new Set<string>()
+      let failed = false
+      // Publish the first usable package immediately. Keep a small queue so a
+      // user selecting a city doesn't leave every province package in flight.
+      let next = 0
+      async function readNext() {
+        while (next < files.length) {
+          checkActive(signal)
+          const file = files[next++]
+          try {
+            const rows = await readRows(file, signal)
+            checkActive(signal)
+            batches.set(file.file, rows)
+            loaded.add(file.file)
+            if (batches.size === 1 && files.length > 1)
+              setLocal(localResult(key, rows, new Set(loaded), 'partial'))
+          } catch (error) {
+            if (signal.aborted) throw error
+            failed = true
+          }
+        }
       }
+      await Promise.all(Array.from({ length: Math.min(6, files.length) }, readNext))
+      const areas = sortAreas(files.flatMap(file => batches.get(file.file) ?? []))
+      if (!signal.aborted) setLocal(localResult(key, areas, loaded, failed ? (areas.length ? 'partial-error' : 'error') : 'ready'))
     }
-    void load().catch(() => { if (!controller.signal.aborted) setFailedKey(key) })
+    void load().catch(() => { if (!signal.aborted) setLocal(localResult(key, [], new Set(), 'error')) })
     return () => controller.abort()
-  }, [region, city, ids, scoped, key, directory, options.active, national.loadState === 'ready', local?.key])
+  }, [active, complete, scoped, directory, allFiles, key, ids, region, city, center?.latitude, center?.longitude, attempt])
+
+  const selected = selectedSlug && result?.lookup.byId.get(selectedSlug)
+  // A valid historical share can carry a stale city/region. Resolve its ID
+  // independently without downloading the national catalog or changing filters.
+  const [outside, setOutside] = useState<{key: string; slug: string; area?: ScenicArea; failed?: boolean}>()
+  const missing = selectedSlug && !ids && result?.state === 'ready' && !selected
   useEffect(() => {
-    if (!options.active || !selected || !result || !directory || national.loadState === 'ready') return
+    if (!active || complete || !missing || !selectedSlug) return
     const controller = new AbortController()
-    const extra = filesNear(directory, selected).filter(f => !result.files.has(f.file))
-    void Promise.all(extra.map(item => readFileRows(item, controller.signal))).then(batches => {
-      if (!controller.signal.aborted) setNeighbors({ place: selected, areas: result.areas.concat(...batches) })
-    }).catch(() => { if (!controller.signal.aborted) setFailedKey(key) })
+    const signal = controller.signal
+    void idFiles([selectedSlug], signal).then(async files => {
+      const rows = await Promise.all([...files].map(file => readRows({file}, signal)))
+      if (!signal.aborted) setOutside({key, slug: selectedSlug, area: rows.flat().find(p => p.slug === selectedSlug)})
+    }).catch(() => { if (!signal.aborted) setOutside({key, slug: selectedSlug, failed: true}) })
     return () => controller.abort()
-  }, [selected, result, directory, options.active, key, national.loadState === 'ready'])
-  if (!scoped || national.loadState === 'ready' || failedKey === key || missingSelection) return { ...national, nearbyAreas: national.areas }
-  const ready = localScope && result
-  return { areas: ready ? result.areas : previews, lookup: ready ? result.lookup : previewLookup,
-    nearbyAreas: selected && neighbors?.place === selected ? neighbors.areas : ready ? result.areas : emptyAreas,
-    metadata: directory?.metadata ?? national.metadata, loadState: ready ? 'ready' : 'loading',
-    receivedCount: 0, retryCatalog: national.retryCatalog }
+  }, [active, complete, missing, selectedSlug, key, attempt])
+  const external = missing && outside?.key === key && outside.slug === selectedSlug ? outside : undefined
+  const primary = selected || external?.area
+  const lookup = useMemo(() => {
+    if (!result || !external?.area) return result?.lookup ?? previewLookup
+    const byId = new Map(result.lookup.byId)
+    byId.set(external.area.slug, external.area)
+    return { ...result.lookup, byId }
+  }, [result, external, previewLookup])
+
+  useEffect(() => {
+    if (!active || complete || !primary || !hasVerifiedPosition(primary) || !result || !directory) return
+    const controller = new AbortController()
+    const signal = controller.signal
+    const manifest = directory, current = result, place = primary
+    async function load() {
+      const filenames = await spatialFiles(manifest, place, signal)
+      const files = allFiles.filter(f => filenames.has(f.file) && !current.files.has(f.file))
+      const responses = await Promise.allSettled(files.map(f => readRows(f, signal)))
+      if (signal.aborted) return
+      const areas = current.areas.concat(...responses.flatMap(r => r.status === 'fulfilled' ? [r.value] : []))
+      setNeighbors({key, slug: place.slug, areas, failed: responses.some(r => r.status === 'rejected')})
+    }
+    void load().catch(() => {
+      if (!signal.aborted) setNeighbors({key, slug: primary.slug, areas: result.areas, failed:true})
+    })
+    return () => controller.abort()
+  }, [active, complete, primary, result, directory, allFiles, key, neighborAttempt])
+
+  const currentNeighbors = primary && neighbors?.slug === primary.slug && neighbors.key === key ? neighbors : undefined
+  const nearby = { neighborError: !!currentNeighbors?.failed, retryNeighbors }
+  if (!active) return { ...national, areas: emptyAreas, lookup: emptyLookup, nearbyAreas: emptyAreas, ...nearby }
+  if (complete) return { ...complete, areas: residentAreas, nearbyAreas: complete.areas, neighborError: false, retryNeighbors }
+  if (!scoped) {
+    const early = quick.result
+    if (early?.areas.length && national.loadState !== 'ready') {
+      return { ...national, areas: early.areas, lookup: early.lookup, nearbyAreas: early.areas, ...nearby,
+        loadState: national.loadState.includes('error') ? 'partial-error' : 'partial' }
+    }
+    return { ...national, nearbyAreas: national.areas, ...nearby }
+  }
+  return { areas: result?.areas.length ? result.areas : previews, lookup,
+    nearbyAreas: currentNeighbors?.areas ?? result?.areas ?? emptyAreas, ...nearby,
+    metadata: directory?.metadata ?? national.metadata,
+    loadState: directoryFailed || external?.failed ? 'error' : missing && !external ? 'loading' : result?.state ?? 'loading',
+    receivedCount: 0, retryCatalog: retryLocal }
 }

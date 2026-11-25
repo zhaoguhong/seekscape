@@ -5,6 +5,7 @@ import { FAVORITES_KEY, PLACE_CATEGORIES, SCENIC_GRADES, getCategories, getScope
 import { loadOsmDetails } from './lib/datasets.ts'
 import { matchingCities } from './lib/local-catalog.ts'
 import { updateSavedPreview } from './lib/saved-preview.ts'
+import { useVisibleViewport } from './hooks/useVisibleViewport.ts'
 import { useCityDirectory, usePlaceCatalog } from './hooks/useLocalCatalog.ts'
 import { nearbyLine, recommendNearby, siteHighlights, type NearbyView } from './lib/nearby-discovery.ts'
 import { rememberView, siteView, switchSiteView } from './lib/site-navigation.ts'
@@ -17,8 +18,8 @@ import { LANGUAGE_KEY, readLanguage, t, type Language } from './lib/i18n.ts'
 import { getRegion, REGIONS, regionName, type Region } from './lib/regions.ts'
 import { DISCOVERY_KEY, readDiscoveryMode, visibleInDiscovery, type DiscoveryMode } from './lib/discovery.ts'
 import { MOBILE_LAYOUT_QUERY, type MapCamera } from './lib/map-layout.ts'
-import { emptyExplorerSnapshot, explorerUrl, readExplorerUrl, type ExplorerSnapshot } from './lib/navigation.ts'
-import { SAVED_PLANS_KEY, isInCollection, readSavedPlans, saveSavedPlans, type SavedPlans } from './lib/saved-plans.ts'
+import { emptyExplorerSnapshot, explorerUrl, readExplorerEntry, type ExplorerSnapshot } from './lib/navigation.ts'
+import { SAVED_PLANS_KEY, persistImportedBackup, isInCollection, readSavedPlans, saveSavedPlans, type SavedPlans } from './lib/saved-plans.ts'
 
 const TravelMap = lazy(() => import('./components/TravelMap.tsx'))
 const AreaDetail = lazy(() => import('./components/AreaDetail.tsx'))
@@ -37,7 +38,7 @@ function getInitialLanguage(): Language {
 
 
 export default function App({ active }: { active: boolean }) {
-  const [initialSnapshot] = useState(() => readExplorerUrl(new URL(window.location.href)))
+  const [initialSnapshot] = useState(() => readExplorerEntry(new URL(window.location.href), window.history.state))
   const params = new URLSearchParams(location.search)
   const themeId = params.get('fromTheme') ?? ''
   const member = params.get('fromMember')
@@ -53,25 +54,25 @@ export default function App({ active }: { active: boolean }) {
   const [discoveryMode, setDiscoveryMode] = useState<DiscoveryMode>(() => { try { return readDiscoveryMode(localStorage.getItem(DISCOVERY_KEY)) } catch { return 'travel' } })
   const pendingScopeFocus = useRef<{ province: string; city: string } | null>(null)
   const pendingNearbyFocus = useRef<NearbyView>(undefined)
-  const [nearbyView, setNearbyView] = useState<NearbyView>()
-  const [withinView, setWithinView] = useState(false)
+  const [nearbyView, setNearbyView] = useState<NearbyView | undefined>(initialSnapshot.nearbyView)
+  const [withinView, setWithinView] = useState(initialSnapshot.withinView)
   const [mapBounds, setMapBounds] = useState<MapBounds | null>(null)
   const [category, setCategory] = useState<PlaceCategory | ''>(initialSnapshot.category)
   const [grade, setGrade] = useState(initialSnapshot.grade)
   const [view, setView] = useState<'explore' | 'saved'>(initialSnapshot.view)
   const [favorites, setFavorites] = useState(getInitialFavorites)
   const [plans, setPlans] = useState(() => { try { return readSavedPlans(window.localStorage) } catch { return readSavedPlans({ getItem: () => null }) } })
-  const [selectedCollection, setSelectedCollection] = useState('')
+  const [selectedCollection, setSelectedCollection] = useState(initialSnapshot.selectedCollection)
   const [selectedSlug, setSelectedSlug] = useState<string | undefined>(initialSnapshot.selectedSlug)
   const [selectedDetails, setSelectedDetails] = useState<{ slug: string; fields: Partial<ScenicArea> } | null>(null)
   const [detailsError, setDetailsError] = useState(false)
   const [detailRetry, setDetailRetry] = useState(0)
   const [sourcesOpen, setSourcesOpen] = useState(false)
-  const [panelHidden, setPanelHidden] = useState(false)
+  const [panelHidden, setPanelHidden] = useState(!!initialSnapshot.panelHidden)
   const [sheetExpanded, setSheetExpanded] = useState(initialSnapshot.sheetExpanded || !!(origin && origin.slug === initialSnapshot.selectedSlug))
-  const [sheetFull, setSheetFull] = useState(false)
-  const [sheetTab, setSheetTab] = useState<'filters' | 'results'>('results')
-  const [visibleCount, setVisibleCount] = useState(30)
+  const [sheetFull, setSheetFull] = useState(!!initialSnapshot.sheetFull)
+  const [sheetTab, setSheetTab] = useState<'filters' | 'results'>(initialSnapshot.sheetTab)
+  const [visibleCount, setVisibleCount] = useState(initialSnapshot.visibleCount)
   const [toast, setToast] = useState<{ key: ToastKey; undoSlug?: string } | null>(null)
   const showToast = useCallback((key: ToastKey, undoSlug?: string) => setToast({ key, undoSlug }), [])
   const favoritesRef = useRef(favorites)
@@ -79,41 +80,43 @@ export default function App({ active }: { active: boolean }) {
   const desktopSearchRef = useRef<HTMLInputElement>(null)
   const mobileSearchRef = useRef<HTMLInputElement>(null)
   const [mapReady, setMapReady] = useState(false)
-  const [mapMode, setMapMode] = useState<'names' | 'numbers'>('names')
+  const [mapMode, setMapMode] = useState<'names' | 'numbers'>(initialSnapshot.mapMode ?? 'names')
   const [focusAreas, setFocusAreas] = useState<ScenicArea[] | null>(null)
   const [focusRegion, setFocusRegion] = useState<Region | null>(null)
   const [focusVersion, setFocusVersion] = useState(0)
-  const initialFocusPending = useRef(!initialSnapshot.selectedSlug && !!(initialSnapshot.query || initialSnapshot.province || initialSnapshot.city || initialSnapshot.category || initialSnapshot.grade || initialSnapshot.scope))
+  const initialFocusPending = useRef(!initialSnapshot.camera && !initialSnapshot.selectedSlug && !!(initialSnapshot.query || initialSnapshot.province || initialSnapshot.city || initialSnapshot.category || initialSnapshot.grade || initialSnapshot.scope))
   const listRef = useRef<HTMLDivElement>(null)
   const appShellRef = useRef<HTMLDivElement>(null)
-  const [restoreCamera, setRestoreCamera] = useState<MapCamera>()
-  const cameraRef = useRef<MapCamera>(undefined)
-  const listPositionRef = useRef({ scrollTop: 0, focusSlug: undefined as string | undefined })
-  const pendingRestoreRef = useRef<ExplorerSnapshot | null>(null)
+  const [restoreCamera, setRestoreCamera] = useState<MapCamera | undefined>(initialSnapshot.camera)
+  const cameraRef = useRef<MapCamera>(initialSnapshot.camera)
+  const listPositionRef = useRef({ scrollTop: initialSnapshot.scrollTop, focusSlug: initialSnapshot.focusSlug })
+  const pendingRestoreRef = useRef<ExplorerSnapshot | null>(initialSnapshot.scrollTop || initialSnapshot.focusSlug || initialSnapshot.visibleCount > 30 ? initialSnapshot : null)
   const historyTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const emptySavedView = view === 'saved' && favorites.size === 0 && !selectedSlug && !nearbyView
   const browsingRegion = view === 'explore' && !nearbyView
+  const savedScope = view === 'saved' ? favorites : undefined
   const lookupIds = useMemo(() => {
     if (nearbyView || emptySavedView) return undefined
-    if (view === 'saved') return [...new Set([...favorites, ...(selectedSlug ? [selectedSlug] : [])])]
+    if (savedScope) return [...new Set([...savedScope, ...(selectedSlug ? [selectedSlug] : [])])]
     if (selectedSlug && !province && !city) return [selectedSlug]
-  }, [nearbyView, emptySavedView, view, favorites, selectedSlug, province, city])
-  const { directory, failed: directoryFailed } = useCityDirectory(active && (!!lookupIds || (browsingRegion && !!(province || city || query))))
+  }, [nearbyView, emptySavedView, savedScope, selectedSlug, province, city])
+  const { directory, failed: directoryFailed, retry: retryDirectory } = useCityDirectory(active && (!!nearbyView || !!lookupIds || (browsingRegion && !!(province || city || query))))
   const localRegion = useMemo(() => {
-    if (!browsingRegion || directoryFailed) return ''
+    if (!browsingRegion) return ''
     if (province || !city || !directory) return province
     const regions = Object.keys(directory.regions).filter(id => directory.regions[id].some(item => item.city === city))
     return regions.length === 1 ? regions[0] : ''
-  }, [browsingRegion, directoryFailed, province, city, directory])
-  const { areas, nearbyAreas, lookup, metadata, loadState, receivedCount, retryCatalog } = usePlaceCatalog(
+  }, [browsingRegion, province, city, directory])
+  const { areas, nearbyAreas, neighborError, retryNeighbors, lookup, metadata, loadState, receivedCount, retryCatalog } = usePlaceCatalog(
     localRegion, city, directory, {
-      ids: directoryFailed ? undefined : lookupIds, active, mapReady, seedOnly: emptySavedView, selectedSlug,
+      ids: lookupIds, center: nearbyView, query: view === 'explore' ? deferredQuery : '', directoryFailed, retryDirectory,
+      active, mapReady, seedOnly: emptySavedView, selectedSlug,
       enabled: !browsingRegion || !city || !!directory || directoryFailed,
       urgent: !!(query || province || city || category || grade || scope || selectedSlug || sheetExpanded || view === 'saved' || discoveryMode === 'all' || withinView || nearbyView),
     })
   const snapshotRef = useRef<ExplorerSnapshot>(initialSnapshot)
   snapshotRef.current = { nearbyView, query, province, city, scope, category, grade, view, withinView, selectedSlug,
-    selectedCollection, visibleCount, sheetExpanded, sheetTab, ...listPositionRef.current, camera: cameraRef.current }
+    selectedCollection, visibleCount, sheetExpanded, sheetFull, sheetTab, panelHidden, mapMode, ...listPositionRef.current, camera: cameraRef.current }
 
   const captureSnapshot = useCallback((): ExplorerSnapshot => ({ ...snapshotRef.current,
     scrollTop: listRef.current?.getClientRects().length ? listRef.current.scrollTop : listPositionRef.current.scrollTop, camera: cameraRef.current }), [])
@@ -130,7 +133,9 @@ export default function App({ active }: { active: boolean }) {
     historyTimerRef.current = setTimeout(() => saveHistory(captureSnapshot()), 400)
   }, [captureSnapshot, saveHistory])
   const restoreSnapshot = useCallback((snapshot: ExplorerSnapshot) => {
-    setPanelHidden(false)
+    setPanelHidden(!!snapshot.panelHidden)
+    setSheetFull(!!snapshot.sheetFull)
+    if (snapshot.mapMode) setMapMode(snapshot.mapMode)
     pendingRestoreRef.current = snapshot
     listPositionRef.current = { scrollTop: snapshot.scrollTop, focusSlug: snapshot.focusSlug }
     setNearbyView(snapshot.nearbyView)
@@ -151,18 +156,19 @@ export default function App({ active }: { active: boolean }) {
       if (siteView(url) === 'themes') return
       restoreVisitLanguage(url)
       setLanguage(getInitialLanguage())
-      const snapshot = event.state?.seekscape?.snapshot as ExplorerSnapshot | undefined
-      const next = snapshot ?? readExplorerUrl(url)
-      if (!snapshot && url.searchParams.get('fromMember') === next.selectedSlug) next.sheetExpanded = true
+      const next = readExplorerEntry(url, event.state)
+      if (!event.state?.seekscape && url.searchParams.get('fromMember') === next.selectedSlug) next.sheetExpanded = true
       restoreSnapshot(next)
       if (next.view === 'saved' && !next.camera) {
         setFocusAreas(areas.filter(area => favoritesRef.current.has(area.slug)))
         setFocusVersion(version => version + 1)
       }
     }
+    window.addEventListener('pagehide', flush)
     window.addEventListener('seekscape:before-navigation', flush)
     window.addEventListener('popstate', onPopState)
     return () => {
+      window.removeEventListener('pagehide', flush)
       window.removeEventListener('seekscape:before-navigation', flush)
       window.removeEventListener('popstate', onPopState)
     }
@@ -170,7 +176,7 @@ export default function App({ active }: { active: boolean }) {
   useEffect(() => {
     if (active) setFavorites(getInitialFavorites())
   }, [active])
-  useEffect(() => { scheduleHistory() }, [query, province, city, scope, category, grade, view, withinView, nearbyView, selectedSlug, selectedCollection, visibleCount, sheetExpanded, sheetTab, scheduleHistory])
+  useEffect(() => { scheduleHistory() }, [query, province, city, scope, category, grade, view, withinView, nearbyView, selectedSlug, selectedCollection, visibleCount, sheetExpanded, sheetFull, sheetTab, panelHidden, mapMode, scheduleHistory])
   useEffect(() => () => clearTimeout(historyTimerRef.current), [])
   useLayoutEffect(() => {
     const pending = pendingRestoreRef.current
@@ -178,7 +184,7 @@ export default function App({ active }: { active: boolean }) {
       if (!selectedSlug && listRef.current?.getClientRects().length) listRef.current.scrollTop = listPositionRef.current.scrollTop
       return
     }
-    if (query !== deferredQuery) return
+    if (query !== deferredQuery || (!selectedSlug && (loadState === 'loading' || (pending.focusSlug && !lookup.byId.has(pending.focusSlug) && loadState === 'partial')))) return
     // Run after filter effects and layout. A restored search must not be reset
     // by the pagination effect or by deferred-query rendering.
     const frame = requestAnimationFrame(() => {
@@ -190,24 +196,12 @@ export default function App({ active }: { active: boolean }) {
       pendingRestoreRef.current = null
     })
     return () => cancelAnimationFrame(frame)
-  }, [selectedSlug, query, deferredQuery, view, visibleCount, sheetExpanded, sheetTab, province, city, category, grade, scope, selectedCollection, nearbyView])
+  }, [loadState, lookup, selectedSlug, query, deferredQuery, view, visibleCount, sheetExpanded, sheetTab, province, city, category, grade, scope, selectedCollection, nearbyView])
   useEffect(() => {
     if (selectedCollection && !plans.collections.some(collection => collection.id === selectedCollection)) setSelectedCollection('')
   }, [plans, selectedCollection])
 
-  useEffect(() => {
-    const viewport = window.visualViewport
-    const resize = () => {
-      // Safari may shrink only the visual viewport when its keyboard opens.
-      // Keep the sheet above it; page zoom must retain the normal document size.
-      if (viewport && viewport.scale === 1 && window.matchMedia(MOBILE_LAYOUT_QUERY).matches) appShellRef.current?.style.setProperty('--visible-height', `${Math.min(viewport.height, window.innerHeight)}px`)
-      else appShellRef.current?.style.removeProperty('--visible-height')
-    }
-    resize()
-    viewport?.addEventListener('resize', resize)
-    window.addEventListener('resize', resize)
-    return () => { viewport?.removeEventListener('resize', resize); window.removeEventListener('resize', resize) }
-  }, [])
+  useVisibleViewport(appShellRef)
 
   useEffect(() => {
     if (!active) return
@@ -277,6 +271,9 @@ export default function App({ active }: { active: boolean }) {
   const matched = useMemo(() => !province && !city && !scope && !category && !grade && view === 'explore' && !deferredQuery.trim() ? areas : candidates.filter((area) => matchesFilters(area)), [areas, candidates, matchesFilters, province, city, scope, category, grade, view, deferredQuery])
   const filtered = useMemo(() => view === 'saved' || discoveryMode === 'all' ? matched : matched === areas && !favorites.size && !deferredQuery.trim() ? travelAreas : matched.filter(area => visibleInDiscovery(area, discoveryMode, deferredQuery, favorites.has(area.slug))), [matched, areas, travelAreas, view, discoveryMode, deferredQuery, favorites])
   const hiddenCount = useMemo(() => view === 'saved' || discoveryMode === 'all' ? 0 : withinView && mapBounds ? matched.reduce((n, area) => n + Number(inBounds(area, mapBounds) && !visibleInDiscovery(area, discoveryMode, deferredQuery, favorites.has(area.slug))), 0) : matched.length - filtered.length, [view, discoveryMode, withinView, mapBounds, matched, filtered, deferredQuery, favorites])
+  const hiddenExample = useMemo(() => hiddenCount && deferredQuery.trim() ? matched.find(area =>
+    (!withinView || !mapBounds || inBounds(area, mapBounds)) && !visibleInDiscovery(area, discoveryMode, deferredQuery, favorites.has(area.slug))) : undefined,
+    [hiddenCount, deferredQuery, matched, withinView, mapBounds, discoveryMode, favorites])
   const listed = useMemo(() => {
     if (nearbyView) return nearbyResults
     const places = withinView && mapBounds ? filtered.filter((area) => inBounds(area, mapBounds)) : filtered
@@ -287,6 +284,11 @@ export default function App({ active }: { active: boolean }) {
     ? detailMapPlaces : nearbyView ? nearbyResults : filtered
   const searchRegion = city ? undefined : getRegion(province || query)
   const regionHasNoData = !!searchRegion && !lookup.byRegion.has(searchRegion.id)
+  const scopeBounds = useMemo((): Region['bounds'] | undefined => {
+    if (!localRegion) return undefined
+    const bounds = city && directory?.regions[localRegion]?.find(row => row.city === city)?.bounds
+    return bounds ? [[bounds[0], bounds[1]], [bounds[2], bounds[3]]] : getRegion(localRegion)?.bounds
+  }, [localRegion, city, directory])
   const availableCities = useMemo(() => {
     const files = directory?.regions[province]
     const cities = files ? files.filter(row => row.city).map(row => [row.city, row.en]) : [...(lookup.citiesByRegion.get(province) ?? [])]
@@ -325,7 +327,7 @@ export default function App({ active }: { active: boolean }) {
       listPositionRef.current = { scrollTop: current.scrollTop, focusSlug: slug }
     }
     saveHistory(current)
-    const next = { ...current, selectedSlug: slug, sheetExpanded: slug ? false : current.sheetExpanded }
+    const next = { ...current, selectedSlug: slug, panelHidden: slug ? false : current.panelHidden, sheetExpanded: slug ? false : current.sheetExpanded }
     saveHistory(next, !!slug)
     setSelectedSlug(slug)
     if (slug) {
@@ -398,7 +400,7 @@ export default function App({ active }: { active: boolean }) {
     next.add(toast.undoSlug)
     showToast(persistFavorites(next) ? 'restoredToast' : 'storageToast')
   }
-  function focusResults(results: ScenicArea[] | undefined = undefined, region: Region | null | undefined = searchRegion) {
+  function focusResults(results: ScenicArea[] | undefined = undefined, region: Region | null | undefined = !category && !grade && !scope && (!query.trim() || getRegion(query)?.id === searchRegion?.id) ? searchRegion : undefined) {
     results ??= nearbyView ? nearbyResults : query === deferredQuery ? filtered : areas.filter(area => matchesFilters(area, province, query, city) && (view === 'saved' || visibleInDiscovery(area, discoveryMode, query, favorites.has(area.slug))))
     if (!results.length && !region) return
     setPlace(undefined)
@@ -406,16 +408,20 @@ export default function App({ active }: { active: boolean }) {
     setFocusRegion(region ?? null)
     setFocusVersion((value) => value + 1)
   }
-  function startNearby(point: NearbyView) {
+  function submitMobileSearch() {
+    if (mapReady && (filtered.length || searchRegion) && deferredQuery === query) {
+      focusResults()
+      collapseSheet()
+    } else openSheet('results')
+  }
+  function startNearby(point: NearbyView, accuracy = 0) {
     const current = captureSnapshot()
     saveHistory(current)
-    const next = { ...emptyExplorerSnapshot(), nearbyView: point, sheetExpanded: true }
+    const camera: MapCamera = { center: [point.longitude, point.latitude], zoom: point.originSlug ? 11 : accuracy > 10000 ? 8 : accuracy > 1000 ? 10 : 12, pitch: 0, bearing: 0 }
+    const next = { ...emptyExplorerSnapshot(), nearbyView: point, sheetExpanded: true, camera }
     saveHistory(next, true)
     pendingNearbyFocus.current = point
     restoreSnapshot(next)
-    if (point.originSlug) {
-      setRestoreCamera({ center: [point.longitude, point.latitude], zoom: 11, pitch: 0, bearing: 0 })
-    }
   }
   function changeNearbyChoices(next: NearbyView) {
     pendingNearbyFocus.current = next
@@ -441,8 +447,13 @@ export default function App({ active }: { active: boolean }) {
     setPlans(next)
     try { saveSavedPlans(window.localStorage, next); return true } catch { showToast('savedStorageError'); return false }
   }
-  function importFavorites(slugs: string[]): boolean {
-    return persistFavorites(new Set([...favoritesRef.current, ...slugs]))
+  function importBackup(slugs: string[], merged: SavedPlans): boolean {
+    const next = new Set([...favoritesRef.current, ...slugs])
+    try { persistImportedBackup(window.localStorage, next, merged) } catch { return false }
+    favoritesRef.current = next
+    setFavorites(next)
+    setPlans(merged)
+    return true
   }
   function searchMapView() {
     setNearbyView(undefined)
@@ -508,8 +519,11 @@ export default function App({ active }: { active: boolean }) {
   const countLabel = loadState === 'ready' || areas.length ? `${listed.length.toLocaleString(language === 'zh' ? 'zh-CN' : 'en')}${loadState === 'ready' || emptySavedView ? '' : '+'}` : '…'
 
 
+  const leadResult = query.trim() && view === 'explore' && !nearbyView ? listed[0] : undefined
+  const renderCard = (area: ScenicArea) => <AreaCard key={area.slug} area={area} summary={nearbyView ? nearbyLine(area, language) : undefined} distance={'distance_km' in area ? Number(area.distance_km) : undefined} language={language} saved={favorites.has(area.slug)} onSelect={setPlace} onSave={toggleFavorite} />
+
   return (
-    <div ref={appShellRef} className="app-shell" data-language={language} data-catalog-state={loadState} data-discovery-mode={discoveryMode}>
+    <div ref={appShellRef} className="app-shell" data-has-query={!!query.trim()} data-language={language} data-catalog-state={loadState} data-discovery-mode={discoveryMode}>
       <a className="skip-link" href="#place-results" onClick={() => { setPanelHidden(false); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true); requestAnimationFrame(() => listRef.current?.focus()) }}>{t(language, 'skipToResults')}</a>
       <SiteHeader view={view} language={language} toggleLanguage={toggleLanguage} onAbout={() => setSourcesOpen(true)}/>
       <main className="workspace" data-panel-hidden={panelHidden} data-sheet-full={sheetFull && sheetExpanded} data-empty-saved={emptySavedView}>
@@ -520,9 +534,10 @@ export default function App({ active }: { active: boolean }) {
           {selected ? <>
             <div className="mobile-place-preview">
               <div className="preview-heading"><div><h2>{placeName(selected, language)}</h2><p><MapPin size={13} /><span className="preview-location">{locationName(selected, language)}</span>{selected.grade && <span className="area-grade">{selected.grade}</span>}</p></div><button className="icon-button" aria-label={t(language, 'closeDetail')} onClick={closeDetail}><X size={19} /></button></div>
+              {(selected.trail_kind || selected.coordinate_status === 'unverified') && <small className="preview-caution">{selected.coordinate_status === 'unverified' ? t(language, 'coordinatePending') : t(language, selected.trail_kind === 'segment' ? 'segmentPreview' : 'routePreview')}</small>}
               <div className="preview-actions"><button className={`secondary-button ${favorites.has(selected.slug) ? 'is-saved' : ''}`} onClick={() => toggleFavorite(selected.slug)} aria-pressed={favorites.has(selected.slug)}><Bookmark size={17} fill={favorites.has(selected.slug) ? 'currentColor' : 'none'} />{t(language, favorites.has(selected.slug) ? 'alreadySaved' : 'addSaved')}</button><button className="primary-button" onClick={() => setSheetExpanded(true)}>{t(language, 'viewDetails')}<ArrowRight size={16} /></button></div>
             </div>
-            <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><AreaDetail themeContext={origin?.slug === selected.slug && <ThemeContext key={selected.slug} id={origin.id} slug={selected.slug} language={language}/>} area={selected} nearby={nearby} highlights={highlights} onExploreAround={() => startNearby({ latitude: selected.latitude, longitude: selected.longitude, originSlug: selected.slug })} detailsError={detailsError} onRetryDetails={() => setDetailRetry((n) => n + 1)} onSelect={selectNearby} language={language} saved={favorites.has(selected.slug)} onToggleFavorite={toggleFavorite} onClose={closeDetail} backLabel={t(language, 'backPrevious')} savedEditor={favorites.has(selected.slug) ? <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedPlaceEditor slug={selected.slug} plans={plans} language={language} onPlansChange={changePlans} /></Suspense> : undefined} onShare={() => void sharePlace()} /></Suspense>
+            <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><AreaDetail themeContext={origin?.slug === selected.slug && <ThemeContext key={selected.slug} id={origin.id} slug={selected.slug} language={language}/>} area={selected} nearby={nearby} neighborError={neighborError} onRetryNeighbors={retryNeighbors} highlights={highlights} onExploreAround={() => startNearby({ latitude: selected.latitude, longitude: selected.longitude, originSlug: selected.slug })} detailsError={detailsError} onRetryDetails={() => setDetailRetry((n) => n + 1)} onSelect={selectNearby} language={language} saved={favorites.has(selected.slug)} onToggleFavorite={toggleFavorite} onClose={closeDetail} backLabel={t(language, 'backPrevious')} savedEditor={favorites.has(selected.slug) ? <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedPlaceEditor slug={selected.slug} plans={plans} language={language} onPlansChange={changePlans} /></Suspense> : undefined} onShare={() => void sharePlace()} /></Suspense>
           </> : <>
             <div className="mobile-sheet-actions" role="group" aria-label={t(language, 'destinations')}>
               <button className={`sheet-tab ${sheetExpanded && sheetTab === 'filters' ? 'active' : ''}`} aria-expanded={sheetExpanded && sheetTab === 'filters'} aria-controls="place-filters" onClick={() => { if (sheetExpanded && sheetTab === 'filters') collapseSheet(); else openSheet('filters') }}><SlidersHorizontal size={18} /><span>{t(language, 'filters')}</span>{filterCount > 0 && <span className="sheet-count">{filterCount}</span>}</button>
@@ -545,11 +560,12 @@ export default function App({ active }: { active: boolean }) {
               {view === 'explore' && !query && !province && <div className="suggestions"><span>{t(language, 'startingPoints')}</span>{(language === 'zh' ? ['杭州', '宁波', '成都'] : ['Hangzhou', 'Ningbo', 'Chengdu']).map((value) => <button key={value} onClick={() => pickSuggestion(value)}>{value}<ArrowRight size={11} /></button>)}</div>}
               </div>
             </div>
-            <div className="mobile-filter-footer"><button className="primary-button" onClick={() => { if (!withinView) focusResults(); collapseSheet() }}><MapPin size={17} />{t(language, 'showMap')}<span>{countLabel}</span></button></div>
+            <div className="mobile-filter-footer"><button className="primary-button" onClick={() => { if (!mapReady) openSheet('results'); else { if (!withinView) focusResults(); collapseSheet() } }}><MapPin size={17} />{t(language, mapReady ? 'showMap' : 'placesList')}<span>{countLabel}</span></button></div>
             {activeFilters.length > 0 && <div className="active-filters" aria-label={t(language, 'activeFilters')}>{activeFilters.map(filter => <button key={filter.id} type="button" onClick={filter.clear} aria-label={t(language, 'removeFilter', { name: filter.name })}>{filter.name}<X size={12} aria-hidden="true" /></button>)}</div>}
             {query !== deferredQuery && <p className="search-progress" role="status">{t(language, 'searchingPlaces')}</p>}
             <div className="results-heading"><h2 aria-live="polite" aria-atomic="true">{t(language, nearbyView ? nearbyView.all ? 'nearbyAll' : 'nearbyPicks' : withinView ? 'inView' : view === 'saved' ? 'savedList' : query || province || city || scope || category || grade ? 'found' : 'worthVisiting')}<span>{countLabel}</span></h2><button className="text-button results-map-button" disabled={!mapReady || (nearbyView ? !listed.length : !filtered.length && !searchRegion)} onClick={() => { focusResults(); collapseSheet() }}>{t(language, 'mapResults')}<ArrowUpRightIcon /></button></div>
             <div id="place-results" ref={listRef} tabIndex={-1} aria-busy={query !== deferredQuery} className={`results-scroll ${query !== deferredQuery ? 'is-updating' : ''}`} onScroll={(event) => { if (!event.currentTarget.getClientRects().length) return; listPositionRef.current.scrollTop = event.currentTarget.scrollTop; scheduleHistory() }}>
+              {leadResult && renderCard(leadResult)}
               {!nearbyView && view === 'explore' && !query && !filterCount && lookup.byId.has('west-lake') && <button className="text-button nearby-preview" onClick={() => {
                 const lake = lookup.byId.get('west-lake')!
                 startNearby({ latitude: lake.latitude, longitude: lake.longitude, originSlug: lake.slug })
@@ -566,16 +582,16 @@ export default function App({ active }: { active: boolean }) {
               {view === 'explore' && province && query.trim() && <button className="text-button" onClick={() => {
                 pendingScopeFocus.current = { province: '', city: '' }; clearFilters(); setQuery(query)
               }}>{language === 'zh' ? '在全国搜索「' + query.trim() + '」' : 'Search nationwide for “' + query.trim() + '”'}</button>}
-              {view === 'saved' && <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedTools favorites={favorites} plans={plans} language={language} selectedCollection={selectedCollection} onSelectCollection={setSelectedCollection} onPlansChange={changePlans} onImportFavorites={importFavorites} /></Suspense>}
+              {view === 'saved' && <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedTools favorites={favorites} plans={plans} language={language} selectedCollection={selectedCollection} onSelectCollection={setSelectedCollection} onPlansChange={changePlans} onImportBackup={importBackup} /></Suspense>}
               {selectedSlug && !selected && (loadState === 'partial' || loadState === 'loading') && <p className="catalog-notice" role="status">{t(language, 'openingSharedPlace')}</p>}
               {view === 'saved' && loadState === 'ready' && favorites.size > savedAreas.length && <p className="catalog-notice" role="status">{t(language, 'missingSavedPlaces', { count: favorites.size - savedAreas.length })}</p>}
               {selectedSlug && !selected && loadState === 'ready' && <div className="catalog-notice" role="status"><strong>{t(language, 'placeUnavailableTitle')}</strong><p>{t(language, 'placeUnavailableBody')}</p><button className="text-button" onClick={() => setPlace(undefined)}>{t(language, 'dismissNotice')}</button></div>}
               {loadState === 'loading' && !areas.length && <div className="empty-state"><span className="skeleton-line" /><span className="skeleton-line" /><p>{t(language, 'loadingPlaces')}</p></div>}
               {!emptySavedView && (loadState === 'partial' || loadState === 'partial-error') && <div className="catalog-notice" role="status"><p>{loadState === 'partial' && receivedCount > 0 ? t(language, 'preparingCatalog', { count: receivedCount.toLocaleString(), total: (metadata?.totalCount ?? areas.length).toLocaleString() }) : t(language, loadState === 'partial' ? 'loadingMore' : 'moreDataError')}</p>{loadState === 'partial-error' && <button className="text-button" onClick={retryCatalog}>{t(language, 'retry')}</button>}</div>}
               {loadState === 'error' && <div className="empty-state"><Info size={28} /><h3>{t(language, 'dataErrorTitle')}</h3><p>{t(language, 'dataErrorBody')}</p><button className="primary-button" onClick={retryCatalog}>{t(language, 'retry')}</button></div>}
-              {!nearbyView && hiddenCount > 0 && <div className={`discovery-notice ${!query && !filterCount ? 'is-overview' : ''}`}><span>{t(language, 'hiddenDetails', { count: hiddenCount.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span><button className="text-button" onClick={() => changeDiscoveryMode('all')}>{t(language, 'showAllDetails')}<ArrowRight size={13} /></button></div>}
+              {!nearbyView && hiddenCount > 0 && <div className={`discovery-notice ${!query && !filterCount ? 'is-overview' : ''}`}><span>{t(language, 'hiddenDetails', { count: hiddenCount.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{hiddenExample && (language === 'zh' ? ' 例如' : ' For example, ') + placeName(hiddenExample, language)}</span><button className="text-button" onClick={() => changeDiscoveryMode('all')}>{t(language, 'showAllDetails')}<ArrowRight size={13} /></button></div>}
               {(loadState === 'ready' || (emptySavedView && loadState === 'partial')) && !listed.length && <div className="empty-state">{nearbyView ? <><MapPin size={28} /><h3>{t(language, 'nearbyEmpty')}</h3></> : collectionEmpty ? <><Bookmark size={30} /><h3>{t(language, 'collectionEmptyTitle')}</h3><p>{t(language, 'collectionEmptyBody')}</p><button className="text-button" onClick={() => setSelectedCollection('')}>{t(language, 'viewAllSaved')}</button></> : view === 'saved' && savedCount === 0 ? <><Heart size={32} strokeWidth={1.3} /><h3>{t(language, 'savedEmptyTitle')}</h3><p>{t(language, 'savedEmptyBody')}</p><button className="primary-button" onClick={() => switchSiteView('explore', language)}>{t(language, 'exploreAction')}<ArrowRight size={15} /></button></> : <><Search size={30} strokeWidth={1.4} /><h3>{t(language, withinView && filtered.length ? 'outsideView' : regionHasNoData ? 'regionEmpty' : 'noResults')}</h3><p>{t(language, withinView && filtered.length ? 'outsideViewBody' : regionHasNoData ? 'regionEmptyBody' : 'noResultsBody')}</p><button className="text-button" onClick={withinView && filtered.length ? () => setWithinView(false) : clearFilters}>{t(language, withinView && filtered.length ? 'showOutsideView' : 'clearFilters')}</button></>}</div>}
-              {listed.slice(0, visibleCount).map((area) => <AreaCard key={area.slug} area={area} summary={nearbyView ? nearbyLine(area, language) : undefined} distance={'distance_km' in area ? Number(area.distance_km) : undefined} language={language} saved={favorites.has(area.slug)} onSelect={setPlace} onSave={toggleFavorite} />)}
+              {listed.slice(leadResult ? 1 : 0, visibleCount).map(renderCard)}
               {listed.length > 0 && <p className="results-progress">{t(language, 'resultsShown', { shown: Math.min(listed.length, visibleCount).toLocaleString(), total: listed.length.toLocaleString() })}</p>}
               {listed.length > visibleCount && <button className="load-more" onClick={() => setVisibleCount((value) => value + 30)}>{t(language, 'morePlaces')}<ChevronDown size={15} /></button>}
               {loadState === 'ready' && listed.length > 0 && listed.length <= visibleCount && <p className="list-end"><Sparkles size={13} />{t(language, 'listEnd')}</p>}
@@ -585,9 +601,14 @@ export default function App({ active }: { active: boolean }) {
         </aside>
         <PanelEdge hidden={panelHidden} controls="explorer-panel" language={language} onToggle={() => setPanelHidden(hidden => !hidden)}/>
         <Suspense fallback={<section className="map-section" aria-label={t(language, 'mapLabel')}><div className="map-status" role="status"><Compass size={28} className="loading-compass" /><strong>{t(language, 'mapLoading')}</strong><p>{t(language, 'mapLoadingBody')}</p></div></section>}>
-          <TravelMap autoLocate={false} onLocated={startNearby} onNationwide={() => { setNearbyView(undefined); if (selected) setPlace(undefined) }} areas={mapPlaces} showAllDetails={nearbyView ? !!nearbyView.all : discoveryMode === 'all'} favorites={favorites} selected={selected} language={language} mode={mapMode} onModeChange={setMapMode} focusAreas={focusAreas} focusRegion={focusRegion} focusVersion={focusVersion} onSelect={setPlace} onReady={handleMapReady} onBoundsChange={handleBounds} onInteraction={() => { pendingScopeFocus.current = null; pendingNearbyFocus.current = undefined; collapseSheet() }} sheetExpanded={sheetExpanded} withinView={withinView} onSearchView={searchMapView} visibleCount={listed.length} resultsScope={nearbyView ? t(language, nearbyView.all ? 'nearbyAll' : 'nearbyPicks') : view === 'saved' ? t(language, 'savedList') : city || (province ? regionName(getRegion(province)!, language) : t(language, 'allRegions'))} onCameraChange={handleCamera} restoreCamera={restoreCamera} />
+          <TravelMap scopeBounds={scopeBounds} onChooseCity={() => {
+            setPlace(undefined)
+            openSheet('filters')
+            setDesktopFiltersExpanded(true)
+            requestAnimationFrame(() => appShellRef.current?.querySelector<HTMLSelectElement>('.region-select select')?.focus())
+          }} autoLocate={false} onLocated={startNearby} onNationwide={() => { setNearbyView(undefined); if (selected) setPlace(undefined) }} areas={mapPlaces} showAllDetails={nearbyView ? !!nearbyView.all : discoveryMode === 'all'} favorites={favorites} selected={selected} language={language} mode={mapMode} onModeChange={setMapMode} focusAreas={focusAreas} focusRegion={focusRegion} focusVersion={focusVersion} onSelect={setPlace} onReady={handleMapReady} onBoundsChange={handleBounds} onInteraction={() => { pendingScopeFocus.current = null; pendingNearbyFocus.current = undefined; collapseSheet() }} sheetExpanded={sheetExpanded} withinView={withinView} onSearchView={searchMapView} visibleCount={listed.length} resultsScope={nearbyView ? t(language, nearbyView.all ? 'nearbyAll' : 'nearbyPicks') : view === 'saved' ? t(language, 'savedList') : city || (province ? regionName(getRegion(province)!, language) : t(language, 'allRegions'))} onCameraChange={handleCamera} restoreCamera={restoreCamera} />
         </Suspense>
-        <div className="mobile-search"><Search size={17} /><form role="search" onSubmit={(event) => { event.preventDefault(); focusResults(); collapseSheet() }}><input ref={mobileSearchRef} type="search" autoComplete="off" spellCheck={false} onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault() }} aria-label={t(language, view === 'saved' ? 'savedSearch' : 'mobileSearch')} placeholder={t(language, view === 'saved' ? 'savedSearch' : 'mobilePlaceholder')} value={query} enterKeyHint="search" onFocus={() => { setPanelHidden(false); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true) }} onChange={(event) => { setNearbyView(undefined); setQuery(event.target.value); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true) }} /></form>{query ? <button onClick={() => { setQuery(''); setPlace(undefined) }} aria-label={t(language, 'clearSearch')}><X size={17} /></button> : <Compass size={17} />}</div>
+        <div className="mobile-search"><Search size={17} /><form role="search" onSubmit={(event) => { event.preventDefault(); submitMobileSearch() }}><input ref={mobileSearchRef} type="search" autoComplete="off" spellCheck={false} onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault() }} aria-label={t(language, view === 'saved' ? 'savedSearch' : 'mobileSearch')} placeholder={t(language, view === 'saved' ? 'savedSearch' : 'mobilePlaceholder')} value={query} enterKeyHint="search" onFocus={() => { setPanelHidden(false); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true) }} onChange={(event) => { setNearbyView(undefined); setQuery(event.target.value); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true) }} /></form>{query ? <button onClick={() => { setQuery(''); setPlace(undefined) }} aria-label={t(language, 'clearSearch')}><X size={17} /></button> : <Compass size={17} />}</div>
       </main>
       {toast && <div className="toast" role="status"><Check size={16} aria-hidden="true" /><span>{t(language, toast.key)}</span>{toast.undoSlug && <button type="button" onClick={undoFavorite}>{t(language, 'undoAction')}</button>}</div>}
       {sourcesOpen && <Suspense fallback={<div className="toast" role="status">{t(language, 'loadingInterface')}</div>}><SourcesDialog metadata={metadata} language={language} onClose={() => setSourcesOpen(false)} /></Suspense>}

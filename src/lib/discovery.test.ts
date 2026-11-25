@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { assembleCatalog } from './datasets.ts'
+import { rankPlaceSuggestions } from './home-search.ts'
+import { searchCard } from './local-catalog.ts'
 import { REGIONS, getRegion } from './regions.ts'
 import { isTravelPlace, matchesExactPlaceName, readDiscoveryMode, visibleInDiscovery } from './discovery.ts'
 import { matchesSearch, sortSearchResults } from './scenic.ts'
@@ -52,6 +54,31 @@ test('bundled catalog returns the Hangzhou West Lake destination first for joine
   for (const query of ['杭州西湖', '杭州市西湖', '杭州 西湖']) {
     const found = places.filter(place => matchesSearch(place, query) && visibleInDiscovery(place, 'travel', query))
     assert.equal(sortSearchResults(found, query)[0]?.slug, 'west-lake', query)
+  }
+})
+
+test('home suggestions merge local and exact candidates with the national ranking', () => {
+  const hangzhou = places.filter(p => p.city_zh === '杭州市')
+  const elsewhere = places.filter(p => p.name_zh === '杭州西湖' && p.city_zh !== '杭州市').map(p => searchCard(p))
+  const city = { region: 'zhejiang', city: '杭州市' }
+  for (const term of ['杭州西湖', '杭州市西湖', '杭州 西湖', 'Hangzhou West Lake']) {
+    const exact = term === '杭州西湖' || term === '杭州 西湖' ? elsewhere : []
+    const results = rankPlaceSuggestions(term, hangzhou, exact, '', city)
+    assert.equal(results[0].slug, 'west-lake', term)
+    assert.equal(new Set(results.map(p => p.slug)).size, results.length)
+    const nation = places.filter(p => matchesSearch(p, term) && visibleInDiscovery(p, 'travel', term))
+    assert.equal(sortSearchResults(nation, term)[0].slug, results[0].slug)
+    for (const card of exact) assert.ok(results.some(p => p.slug === card[0]))
+  }
+  for (const [id, term, cityName] of [
+    ['huizhou-west-lake-tourist-scenic-area', '惠州西湖', '惠州市'],
+    ['slender-west-lake', '瘦西湖', '扬州市'],
+    ['wd-q998042', '苏州博物馆', '苏州市'],
+    ['osm-r17918221', '苏州博物馆西馆', '苏州市'],
+  ]) {
+    const local = places.filter(p => p.city_zh === cityName)
+    const cards = local.filter(p => p.name_zh === term || p.aliases?.includes(term)).map(p => searchCard(p))
+    assert.equal(rankPlaceSuggestions(term, local, cards, '')[0]?.slug, id, term)
   }
 })
 

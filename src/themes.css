@@ -117,3 +117,9 @@
   .atlas-layout > .atlas-map { grid-area: 1 / 1; overflow: hidden; }
   .atlas-layout[data-reading="true"]:not([data-panel-hidden="true"]):not([style*="--drag-height"]) > .atlas-map { visibility: hidden; }
 }
+
+.atlas-shortcuts { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px 12px; }
+.atlas-shortcuts button { padding: 5px 9px; border: 1px solid currentColor; border-radius: 7px; color: var(--ink-muted); background: transparent; font-size: 12px; }
+.atlas-directory > button[aria-current="true"] { border-inline-start: 3px solid currentColor; padding-inline-start: 8px; }
+.home-places a:focus-visible, .atlas-shortcuts button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.atlas-no-points { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); padding: 8px 12px; max-width: 90%; border-radius: 8px; color: var(--ink-muted); background: var(--paper, white); font-size: 13px; text-align: center; pointer-events: none; }

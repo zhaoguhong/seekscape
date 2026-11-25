@@ -22,6 +22,7 @@
     "data:pack": "node scripts/run-data.mjs pack",
     "data:sync": "node --use-env-proxy scripts/run-data.mjs sync",
     "data:landmarks": "node --use-env-proxy scripts/run-data.mjs landmarks",
+    "data:review": "node scripts/run-data.mjs review",
     "data:coverage": "node --use-env-proxy scripts/run-data.mjs coverage",
     "data:themes": "node scripts/run-data.mjs themes",
     "data:base": "node --use-env-proxy scripts/run-data.mjs base",

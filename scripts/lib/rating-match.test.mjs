@@ -2,10 +2,18 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { ratingNameVariants, selectRatingMatch, gradePatch } from './rating-match.mjs'
 const record={name_zh:'杭州市西湖景区',province_zh:'浙江省',city_zh:'杭州市',district_zh:'西湖区',grade:'5A',snapshot:'2024-12-31',source_url:'https://ct.zj.gov.cn/list'}
-const lake={slug:'west-lake',name_zh:'西湖',province_zh:'浙江省',city_zh:'杭州市',district_zh:'西湖区',latitude:30.25,longitude:120.15,scope:'site',subtype:'lake',grade:null}
+const lake={slug:'west-lake',name_zh:'西湖风景名胜区',province_zh:'浙江省',city_zh:'杭州市',district_zh:'西湖区',latitude:30.25,longitude:120.15,scope:'site',subtype:'attraction',grade:null}
 test('a scenic designation cannot be assigned to a same-named peak, trail or another city',()=>{
   for(const p of [{...lake,subtype:'peak'},{...lake,subtype:'range'},{...lake,scope:'trail'},{...lake,city_zh:'宁波市'},{...lake,district_zh:'上城区'},{...lake,city_zh:'',district_zh:''}])assert.equal(selectRatingMatch(record,[p]).place,undefined)
   assert.equal(selectRatingMatch(record,[lake]).place.slug,lake.slug)
+})
+test('a named water body or cave entrance remains a review candidate without a site designation', () => {
+  for (const subtype of ['lake', 'cave_entrance']) {
+    const candidate = { ...lake, subtype, slug: 'component' }
+    assert.deepEqual(selectRatingMatch(record, [candidate]), {
+      reason: 'designation-scope-unverified', candidates: ['component'],
+    })
+  }
 })
 test('official city suffix variations match, while distant namesakes remain unresolved',()=>{
   assert.equal(selectRatingMatch({...record,city_zh:'杭州'},[lake]).place.slug,lake.slug)

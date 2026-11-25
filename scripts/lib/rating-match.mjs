@@ -45,13 +45,19 @@ export function selectRatingMatch(record, candidates) {
     return Boolean(p.city_zh && cities.includes(adminName(p.city_zh)) || p.district_zh && normalizeName(p.district_zh) === normalizeName(record.district_zh))
   })
   if (!usable.length) return { reason: 'no-verified-entity-match', candidates: [] }
-  const certified=usable.filter(p=>p.grade && p.profile_url)
+  const partOfSite = p => ['lake', 'cave_entrance'].includes(p.subtype)
+  const certified=usable.filter(p=>p.grade && p.profile_url && !partOfSite(p))
   if(certified.length===1 && usable.every(p=>geographicDistance(p,certified[0])<5)) return {place:certified[0],reason:'certified-entity-with-nearby-source-points',candidates:usable.map(p=>p.slug)}
   // Identically named nodes/polygons near each other can represent one entity.
   // Distant or incompatible namesakes remain ambiguous for manual review.
   if (usable.length > 1 && usable.some(a => usable.some(b => geographicDistance(a,b) > .4))) return { reason: 'ambiguous-name', candidates: usable.map(p=>p.slug) }
   const order = p => (p.grade ? 20 : 0) + (p.scope==='site' ? 10 : 0) + (p.source_id==='lore-routes' || p.profile_url ? 8 : 0) + (p.city_zh ? 3 : 0) + (p.osm_id?.startsWith('relation/') ? 2 : p.osm_id?.startsWith('node/') ? 1 : 0)
   usable.sort((a,b)=>order(b)-order(a)||a.slug.localeCompare(b.slug))
+  // A shoreline/water polygon or cave opening can share the attraction's
+  // exact name and district while representing only part of the rated site.
+  if (partOfSite(usable[0])) {
+    return { reason: 'designation-scope-unverified', candidates: usable.map(p => p.slug) }
+  }
   return { place:usable[0], reason: 'name-and-administrative-identity', candidates:usable.map(p=>p.slug) }
 }
 

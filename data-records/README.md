@@ -1,15 +1,15 @@
 # 本地数据台账
 
-生成于 2026-11-20T16:08:28.333Z；当前网站 200,132 个地点。此命令只读本地数据并写台账，不请求外部数据。
+生成于 2026-11-25T04:50:25.560Z；当前网站 200,134 个地点。此命令只读本地数据并写台账，不请求外部数据。
 
-- [完整逐文件记录](./inventory.json)：846 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
+- [完整逐文件记录](./inventory.json)：854 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
 - [来源配置](./sources.json)、[清洗规则与输入输出](./pipeline.json)。
 - 追加的抓取与处理历史 `history/` 和每次处理的完整日志 `logs/` 仅在本机保留，不随 Git 分发；原始响应/审核表版本保存在 `.cache/provenance/snapshots/<SHA-256>/`。
 - 完整去重、排除、评级状态表的具体路径与哈希在台账中，审核摘要在 inventory.processing。
 
 ## 时间的含义
 
-当前 392 个文件具有已留存的实际抓取时间证据；其余不编造时间。
+当前 398 个文件具有已留存的实际抓取时间证据；其余不编造时间。
 `downloadedAt: null` 表示历史抓取时未记录。`lastLocalWriteAt` 只是文件修改时间，可能来自下载、复制或清洗。`metadata.retrievedAt` 与旧 extraction.retrievedAt 是处理/发布时间，不能表示全部来源刚刚重新抓取。来源的 snapshot/version 又是独立的名单截止日期或发布版本。所有机器时间使用 UTC；北京时间加 8 小时。
 
 ## 来源与清洗
@@ -37,6 +37,12 @@
 | 苏州市政府、文旅局及园林局 · 场馆、公园和文物名录 | 各条记录/来源快照 | 13 | 2026-11-20T01:26:17.542Z<br>2026-11-20T01:26:18.081Z<br>2026-11-20T01:26:17.821Z<br>2026-11-20T01:22:16.341Z<br>2026-11-20T01:26:17.944Z<br>2026-11-20T01:22:15.807Z<br>2026-11-20T01:22:16.845Z<br>2026-11-20T01:22:16.685Z<br>2026-11-20T01:26:17.671Z | ordinary-profiles、additional-import |
 | 国务院 · 第八批全国重点文物保护单位 | 国发〔2019〕22号 | 4 | 2026-11-20T01:28:08.849Z | national-heritage-profiles、additional-import |
 | 苏州地方志、水务局及市级部门地点资料 | Dated municipal articles and lake registers at the recorded URLs | 11 | 2026-11-20T03:43:22.521Z<br>2026-11-20T03:46:06.290Z<br>2026-11-20T03:43:22.090Z<br>2026-11-20T03:43:23.002Z<br>2026-11-20T03:43:22.680Z<br>2026-11-20T03:43:22.319Z<br>2026-11-20T03:43:21.084Z<br>2026-11-20T03:43:22.860Z<br>2026-11-20T03:46:06.454Z<br>2026-11-20T03:46:06.021Z<br>2026-11-20T03:46:06.595Z | ordinary-profiles、additional-import |
+| 文化和旅游部 · 国家5A级旅游景区名录 | 2025-03-11 (national list cutoff) | 1 | 2026-11-25T04:33:35.802Z | destination-review-evidence、destination-review |
+| 重庆市政府景区简介 | 2026-06-04 (page publication) | 1 | 2026-11-25T04:33:36.114Z | destination-review-evidence、destination-review |
+| 天津市财政局 · 南翠屏公园养管报告 | 2019 municipal final accounts, Nancuiping Park project performance report | 1 | 2026-11-25T04:33:40.707Z | destination-review-evidence、destination-review |
+| 天津市政府英文网 · 天津科学技术馆 | 2024-01-01 (article date) | 1 | 2026-11-25T04:33:40.956Z | destination-review-evidence、destination-review |
+| 海口市公共资源交易中心 · 冯白驹故居 | 2024-05-15 (notice publication) | 1 | 2026-11-25T04:33:41.233Z | destination-review-evidence、destination-review |
+| 国家民委 · 中国少数民族特色村寨 | 2017-03-24 (published notice) | 1 | 2026-11-25T04:33:41.639Z | destination-review-evidence、destination-review |
 
 原文件在 `.cache/data/`、`.cache/osm/`、`.cache/additional/` 与 `.cache/data-research-2026-10-04/`；网站产物在 `public/data/`。Overture 缓存是按类别/范围筛选后的远程查询结果，并非全球原始 Parquet 全量文件。研究页面/样本、未导入候选、QA 产物已分别标记，原始政府附件仅本地保留。
 

@@ -87,12 +87,19 @@ test('natural namesakes do not displace famous scenic entities and source links 
 test('city guide additions, date precision and verified trail aliases survive catalog assembly', async () => {
   const { visibleInDiscovery } = await import('./discovery.ts')
   const extraInfo = await read('additional-enrichments.json') as Record<string, Partial<ScenicArea>>
+  const seedInfo = await read('enrichments.json') as Record<string, Partial<ScenicArea>>
   for (const [slug, patch] of Object.entries(extraInfo)) {
     assert.ok(byId.has(slug), 'Unresolved enrichment '+slug)
     if (patch.duplicate_of) {
       const segment = {...byId.get(slug)!, ...patch}
-      const route = byId.get(patch.duplicate_of)!
-      assert.equal(segment.name_zh, route.name_zh)
+      const canonical = byId.get(patch.duplicate_of)!
+      const route = { ...canonical, ...seedInfo[canonical.slug] }
+      if (patch.duplicate_kind === 'scenic-area') {
+        assert.equal(segment.city_zh, route.city_zh)
+        assert.equal(route.coordinate_source_url, 'https://www.openstreetmap.org/' + segment.osm_id)
+      } else {
+        assert.equal(segment.name_zh, route.name_zh)
+      }
       if (patch.duplicate_kind === 'garden') {
         assert.equal(segment.city_zh, '苏州市')
         assert.ok(Math.abs(segment.latitude - route.latitude) < .001 && Math.abs(segment.longitude - route.longitude) < .001)
@@ -140,11 +147,21 @@ test('ordinary place descriptions carry language-specific evidence in both local
   assert.equal(scholar.description_sources?.en?.source_language, 'en')
   assert.equal(new URL(scholar.description_sources!.en!.url).hostname, 'english.suzhou.gov.cn')
   const sources = Object.values(info).flatMap(p => Object.values(p.description_sources ?? {}))
-  const excerpts = sources.filter(s => s.license)
+  const excerpts = sources.filter(s => s.license === 'CC BY-SA 4.0')
   assert.ok(excerpts.length > 100)
   for (const s of excerpts) {
     assert.equal(s.license, 'CC BY-SA 4.0')
     assert.match(s.url, /^https:\/\/(?:zh|en)\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/)
+  }
+  const officialTranslations = sources.filter(s => s.license === 'Government Data Open License 1.0')
+  assert.ok(officialTranslations.length >= 25)
+  for (const s of officialTranslations) {
+    assert.equal(s.source_language, 'zh')
+    assert.equal(s.url, 'https://data.gov.tw/dataset/7777')
+    assert.equal(s.license_url, 'https://data.gov.tw/license')
+  }
+  for (const s of sources.filter(s => s.license)) {
+    assert.ok(s.license === 'CC BY-SA 4.0' || s.license === 'Government Data Open License 1.0')
   }
   const register = Object.entries(info).filter(([,p]) => p.description_sources?.en?.provider === 'State Council')
   assert.ok(register.length > 0)

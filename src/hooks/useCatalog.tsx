@@ -16,6 +16,13 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   return <CatalogContext.Provider value={{ catalog, request }}>{children}</CatalogContext.Provider>
 }
 
+// Reuse a completed national catalog for subsequent local views without a
+// second fetch, decode or lookup rebuild. Reading it does not create demand.
+export function useCompletedCatalog() {
+  const shared = useContext(CatalogContext)
+  return shared?.catalog.loadState === 'ready' ? shared.catalog : undefined
+}
+
 export function useCatalog(mapReady: boolean, urgent: boolean, seedOnly: boolean, enabled = true) {
   const context = useContext(CatalogContext)
   if (!context) throw new Error('Missing catalog provider')

@@ -1,6 +1,6 @@
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { lookupShardCount } from '../src/lib/local-catalog.ts'
+import { lookupShardCount, cityParts } from '../src/lib/local-catalog.ts'
 import assert from 'node:assert/strict'
 
 const root = path.resolve('dist')
@@ -27,12 +27,19 @@ for (const file of ['catalog-seed', 'theme-directory', ...directory.themes.map(t
     assert((await lstat(asset)).size > 0, `Empty asset: ${asset}`)
   }
 }
-const local = JSON.parse(await readFile(path.join(root, 'data/local/v1/directory.json'), 'utf8'))
+const local = JSON.parse(await readFile(path.join(root, 'data/local/v2/directory.json'), 'utf8'))
 const cities = Object.values(local.regions).flat()
 assert.equal(Object.keys(local.regions).length, 34)
 assert.equal(cities.reduce((n, item) => n + item.count, 0), local.metadata.totalCount)
-const lookupFiles = Array.from({length:lookupShardCount}, (_,i) => ['ids','names'].map(kind => ({file:'local/v1/'+kind+'-'+i+'.json'}))).flat()
-for (const { file } of [...cities,...lookupFiles]) {
+const lookupFiles = Array.from({length:lookupShardCount}, (_,i) => ['ids','names'].map(kind => ({file:'local/v2/'+kind+'-'+i+'.json'}))).flat()
+for (const { file } of [...cities.flatMap(cityParts), ...local.spatial.map(file => ({file})), ...lookupFiles]) {
   for (const suffix of ['', '.gz']) assert((await lstat(path.join(root, 'data', file + suffix))).size > 0)
+}
+const legacy = JSON.parse(await readFile(path.join(root,'data/local/v1/directory.json'),'utf8'))
+for (const city of Object.values(legacy.regions).flat()) {
+  assert((await lstat(path.join(root, 'data', city.file + '.gz'))).size > 0)
+}
+for(let n = 0; n < 128; n++) for(const kind of ['ids','names']) {
+  assert((await lstat(path.join(root, 'data', `local/v1/${kind}-${n}.json.gz`))).size > 0)
 }
 console.log('构建目录与首页资源检查通过。')

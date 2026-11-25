@@ -4,15 +4,22 @@ const mode = process.argv[2]
 const argumentsForScript = process.argv.slice(3)
 const modes = {
   pack: [],
-  sync: ['base-5a', 'base-coordinate-review', 'extra-places', 'publisher-links', 'osm-pipeline', 'expansion-pipeline', 'theme-landmarks', 'theme-atlas', 'coverage-audit'],
-  coverage: ['coverage-import','theme-atlas','coverage-audit'],
-  themes: ['theme-atlas'], landmarks: ['theme-landmarks'], extra: ['extra-places', 'theme-landmarks'], links: ['publisher-links'], osm: ['osm-pipeline'], expand: ['expansion-pipeline'],
-  base: ['base-5a', 'base-coordinate-review', 'theme-atlas'],
+  review: ['destination-review', 'theme-atlas', 'coverage-audit'],
+  sync: ['base-5a', 'base-coordinate-review', 'extra-places', 'publisher-links', 'osm-pipeline', 'expansion-pipeline', 'theme-landmarks', 'destination-review', 'theme-atlas', 'coverage-audit'],
+  coverage: ['coverage-import','destination-review','theme-atlas','coverage-audit'],
+  themes: ['theme-atlas'], landmarks: ['theme-landmarks'],
+  extra: ['extra-places', 'theme-landmarks', 'destination-review', 'theme-atlas'],
+  links: ['publisher-links', 'destination-review', 'theme-atlas'],
+  osm: ['osm-pipeline', 'destination-review', 'theme-atlas'],
+  expand: ['expansion-pipeline', 'destination-review', 'theme-atlas'],
+  base: ['base-5a', 'base-coordinate-review', 'destination-review', 'theme-atlas'],
 }
 if (!modes[mode]) throw new Error(`Unknown data mode: ${mode}`)
 const steps = mode === 'base' && argumentsForScript.includes('--review-coordinates')
-  ? ['base-coordinate-review', 'theme-atlas']
-  : modes[mode]
+  ? ['base-coordinate-review', 'destination-review', 'theme-atlas']
+  : mode === 'review' && argumentsForScript.some(arg => arg === '--sources' || arg === '--refresh')
+    ? ['destination-review-evidence', ...modes.review]
+    : modes[mode]
 const definitions = await recorder.json('data-records/pipeline.json')
 if (mode !== 'pack') {
   const { restoreSnapshot } = await import('./data-snapshot.mjs')

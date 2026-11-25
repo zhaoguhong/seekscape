@@ -1,39 +1,39 @@
 {
   "retrievedAt": "2026-11-20T03:48:36.478Z",
   "officialRecords": 3615,
-  "matchedRatings": 491,
-  "ratingPatches": 443,
-  "unresolvedRatings": 3124,
+  "matchedRatings": 485,
+  "ratingPatches": 434,
+  "unresolvedRatings": 3130,
   "ratingSnapshots": [
     {
       "province": "浙江省",
       "date": "2024-12-31",
       "total": 940,
-      "matched": 159
+      "matched": 160
     },
     {
       "province": "辽宁省",
       "date": "2025-12-31",
       "total": 600,
-      "matched": 72
+      "matched": 70
     },
     {
       "province": "山东省",
       "date": "2025-12-31",
       "total": 1271,
-      "matched": 145
+      "matched": 143
     },
     {
       "province": "福建省",
       "date": "2025-12-31",
       "total": 554,
-      "matched": 62
+      "matched": 61
     },
     {
       "province": "西藏自治区",
       "date": "2026-08",
       "total": 209,
-      "matched": 39
+      "matched": 37
     },
     {
       "province": "河北省",
@@ -43,21 +43,21 @@
       "matched": 14
     }
   ],
-  "addedPlaces": 29807,
+  "addedPlaces": 29809,
   "addedBySource": {
     "geonames": 6225,
     "overture": 23366,
-    "wikivoyage": 193,
+    "wikivoyage": 195,
     "openstreetmap-rated": 23
   },
-  "guideEnrichmentCount": 1018,
-  "totalPlaces": 200132,
+  "guideEnrichmentCount": 1020,
+  "totalPlaces": 200134,
   "zhejiang": 11118,
   "gradeCounts": {
     "5A": 373,
-    "4A": 203,
-    "3A": 202,
-    "2A": 32,
+    "4A": 202,
+    "3A": 197,
+    "2A": 29,
     "1A": 6
   },
   "duplicateCount": 7310,
@@ -103,33 +103,34 @@
       "gzipBytes": 2314
     },
     "wikivoyage-places.json": {
-      "bytes": 139807,
-      "gzipBytes": 14916
+      "bytes": 141319,
+      "gzipBytes": 15175
     },
     "additional-enrichments.json": {
-      "bytes": 1869874,
-      "gzipBytes": 467872
+      "bytes": 1891234,
+      "gzipBytes": 475221
     },
     "grade-enrichments.json": {
-      "bytes": 91327,
-      "gzipBytes": 10314
+      "bytes": 89522,
+      "gzipBytes": 10173
     },
     "ratings-catalog.json": {
-      "bytes": 1242215,
-      "gzipBytes": 80333
+      "bytes": 1242238,
+      "gzipBytes": 80752
     }
   },
   "datasetSizeNote": "Static UTF-8 JSON / gzip bytes, not runtime RAM usage",
   "categories": {
-    "attraction": 13753,
-    "culture": 27246,
-    "hiking": 7763,
+    "water": 17976,
     "mountain": 50294,
     "museum": 8833,
-    "park": 40886,
+    "culture": 27248,
+    "attraction": 13753,
+    "park": 40885,
     "religious": 29009,
+    "hiking": 7763,
     "viewpoint": 4372,
-    "water": 17976
+    "transport": 1
   },
   "zhejiangCategories": {
     "attraction": 760,
@@ -252,6 +253,27 @@
         "latitude": 30.47512,
         "longitude": 106.35177,
         "reason": "listing-outside-Zhejiang"
+      }
+    ]
+  },
+  "destinationReview": {
+    "date": "2026-11-25",
+    "profiles": 50,
+    "ratingDecisions": 50,
+    "cityCandidates": 20,
+    "newPlaces": 2,
+    "coordinateSources": [
+      {
+        "slug": "wan-fo-lake-scenic-area",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1512884359",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "wuling-mountains",
+        "identitySource": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+        "status": "unverified"
       }
     ]
   }

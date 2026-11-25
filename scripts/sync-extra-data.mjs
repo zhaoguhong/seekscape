@@ -4,6 +4,7 @@ import { unzipSync, strFromU8 } from 'fflate'
 import * as OpenCC from 'opencc-js'
 import { getRegion } from '../src/lib/regions.ts'
 import { recorder } from './lib/provenance.mjs'
+import { mergeWikidataEnrichment } from './lib/base-enrichment.mjs'
 
 const destination = new URL('../public/data/', import.meta.url)
 const cache = new URL('../.cache/data/', import.meta.url)
@@ -100,7 +101,7 @@ for (let i = 0; i < ids.length; i += 40) {
 function entityPoint(entity) { const claim = entity?.claims?.P625?.find((item) => item.mainsnak?.datavalue?.value && item.rank !== 'deprecated'); const point = claim?.mainsnak.datavalue.value; return point ? [point.longitude, point.latitude] : null }
 function links(entity) { const result = {}; if (entity.sitelinks?.zhwiki) result.zh = wikiLink(entity.sitelinks.zhwiki.title, 'zh'); if (entity.sitelinks?.enwiki) result.en = wikiLink(entity.sitelinks.enwiki.title, 'en'); return result }
 const cityEnglish = { 北京市: 'Beijing', 上海市: 'Shanghai', 天津市: 'Tianjin', 重庆市: 'Chongqing', 杭州市: 'Hangzhou', 苏州市: 'Suzhou', 南京市: 'Nanjing', 扬州市: 'Yangzhou', 宁波市: 'Ningbo', 绍兴市: 'Shaoxing', 成都市: 'Chengdu', 绵阳市: 'Mianyang', 武汉市: 'Wuhan', 广州市: 'Guangzhou', 深圳市: 'Shenzhen', 西安市: "Xi’an", 昆明市: 'Kunming', 大理白族自治州: 'Dali', 丽江市: 'Lijiang', 黄山市: 'Huangshan', 厦门市: 'Xiamen', 泉州市: 'Quanzhou', 桂林市: 'Guilin', 青岛市: 'Qingdao', 济南市: 'Jinan', 长沙市: 'Changsha', 张家界市: 'Zhangjiajie', 洛阳市: 'Luoyang', 郑州市: 'Zhengzhou', 拉萨市: 'Lhasa', 承德市: 'Chengde', 泰安市: 'Tai’an', 乐山市: 'Leshan', 贵阳市: 'Guiyang', 福州市: 'Fuzhou', 南昌市: 'Nanchang', 合肥市: 'Hefei', 南宁市: 'Nanning', 海口市: 'Haikou', 三亚市: 'Sanya', 太原市: 'Taiyuan', 银川市: 'Yinchuan', 兰州市: 'Lanzhou', 西宁市: 'Xining', 乌鲁木齐市: 'Urumqi', 石家庄市: 'Shijiazhuang', 呼和浩特市: 'Hohhot', 哈尔滨市: 'Harbin', 长春市: 'Changchun', 沈阳市: 'Shenyang', 大连市: 'Dalian', 台北市: 'Taipei', 新北市: 'New Taipei', 台中市: 'Taichung', 台南市: 'Tainan', 高雄市: 'Kaohsiung', 南投县: 'Nantou', 嘉义县: 'Chiayi', 花莲县: 'Hualien', 宜兰县: 'Yilan', 屏东县: 'Pingtung', 基隆市: 'Keelung', 桃园市: 'Taoyuan', 新竹市: 'Hsinchu' }
-const enrichments = {}
+const enrichments = await recorder.json('public/data/enrichments.json') ?? {}
 const baseIds = new Set()
 for (const area of base) {
   const enrichment = {}
@@ -118,7 +119,9 @@ for (const area of base) {
     baseIds.add(entity.id)
     break
   }
-  if (Object.keys(enrichment).length) enrichments[area.slug] = enrichment
+  const current = mergeWikidataEnrichment(enrichments[area.slug], enrichment)
+  if (Object.keys(current).length) enrichments[area.slug] = current
+  else delete enrichments[area.slug]
 }
 const officialZip = await download('taiwan-official.zip', 'https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Attraction-json.zip', true)
 const official = JSON.parse(strFromU8(unzipSync(officialZip)['AttractionList.json']).replace(/^\uFEFF/, ''))
@@ -154,7 +157,7 @@ if (!extra.length || ['hong-kong', 'macao', 'taiwan'].some((id) => !extra.some((
 const seen = new Set(base.map((area) => area.slug))
 for (const row of extra) { if (seen.has(row.slug) || !Number.isFinite(row.latitude) || !Number.isFinite(row.longitude)) throw new Error(`Invalid extra record: ${row.slug}`); seen.add(row.slug) }
 const metadata = JSON.parse(await readFile(new URL('metadata.json', destination), 'utf8'))
-const osmSource = metadata.sources?.find((source) => source.id === 'openstreetmap')
+const otherSources = (metadata.sources ?? []).filter(source => !['lore-routes', 'wikidata', 'taiwan-tourism'].includes(source.id))
 metadata.additionalCount = extra.length
 metadata.retrievedAt = new Date().toISOString()
 metadata.additionalSnapshot = official.UpdateTime
@@ -162,7 +165,7 @@ metadata.sources = [
   { id: 'lore-routes', name: 'Lore Routes', url: 'https://github.com/tuansuwu/china-5a-scenic-areas', license: 'CC BY-SA 4.0', count: base.length },
   { id: 'wikidata', name: 'Wikidata', url: 'https://www.wikidata.org/wiki/Wikidata:Data_access', license: 'CC0', count: extra.filter((row) => row.source_id === 'wikidata').length },
   { id: 'taiwan-tourism', name: 'Taiwan tourism open data', url: 'https://data.gov.tw/dataset/7777', license: 'Government Data Open License 1.0', licenseUrl: 'https://data.gov.tw/license', count: extra.filter((row) => row.source_id === 'taiwan-tourism').length },
-  ...(osmSource ? [osmSource] : []),
+  ...otherSources,
 ]
 metadata.totalCount = base.length + extra.length + (metadata.osmCount ?? 0)
 await writeFile(new URL('open-places.json', destination), JSON.stringify(extra))

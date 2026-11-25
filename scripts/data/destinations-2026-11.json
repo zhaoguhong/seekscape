@@ -1,0 +1,2177 @@
+{
+  "release": "2026-11-25",
+  "baselineCommit": "86da28b",
+  "coordinates": [
+    {
+      "slug": "wan-fo-lake-scenic-area",
+      "name": "万佛湖景区",
+      "previous": [
+        31.303889,
+        114.760278
+      ],
+      "osmSlug": "osm-w1512884359",
+      "osmName": "万佛湖风景区",
+      "representative": [
+        31.3016072,
+        116.7612461
+      ],
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+      "coordinateUrl": "https://www.openstreetmap.org/way/1512884359",
+      "coordinateSnapshot": "2026-10-02",
+      "license": "ODbL 1.0",
+      "note": "现有景区面与全国名录六安市万佛湖风景区相符。使用发布的 OSM WGS84 几何代表坐标，只引用在原 ID 的补充字段中。"
+    },
+    {
+      "slug": "wuling-mountains",
+      "name": "武陵山大裂谷景区",
+      "previous": [
+        27.9025,
+        108.742778
+      ],
+      "evidenceId": "review-wuling",
+      "identityUrl": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+      "note": "重庆市政府确认涪陵景区；旧点落在贵州。现有原始 OSM 快照及全国各来源中无同一景区可靠坐标，暂缓地图位置。"
+    }
+  ],
+  "ratings": [
+    {
+      "name_zh": "杭州西湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "district_zh": "市辖区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "5A",
+      "candidates": [
+        "west-lake",
+        "osm-r2308774",
+        "osm-w765145034"
+      ],
+      "decision": "match",
+      "slug": "west-lake",
+      "note": "市内获评景区主实体已在全国5A名录，两个湖面对象分别位于西湖区和建德市。"
+    },
+    {
+      "name_zh": "杭州市临安区青山湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "district_zh": "临安区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w1095303329",
+        "overture-f0358577-3c1d-4ec4-81b1-84d48b53d847"
+      ],
+      "decision": "match",
+      "slug": "osm-w1095303329",
+      "note": "主名青山湖景区、临安区、管理范围面与名录相符；另一候选是水体。"
+    },
+    {
+      "name_zh": "杭州宋城景区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "district_zh": "西湖区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-n6205292385",
+        "osm-w525670492"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同名旅游区点与主题公园面都可能属于获评范围，缺少管理方边界。"
+    },
+    {
+      "name_zh": "浙江省宁波市海曙区五龙潭景区",
+      "province_zh": "浙江省",
+      "city_zh": "宁波市",
+      "district_zh": "海曙区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w1256190065",
+        "wikivoyage-ca1fd14a2f3bd7a3",
+        "overture-1f9073df-3dbe-4bfa-847f-8e24d2ad8534"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个带景区名的场所相距超过一公里，指南单点没有说明管理范围。"
+    },
+    {
+      "name_zh": "浙江省宁波市镇海区九龙湖旅游区",
+      "province_zh": "浙江省",
+      "city_zh": "宁波市",
+      "district_zh": "镇海区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r17376093",
+        "overture-9b18d5fb-4416-458a-90c0-574128e5eb70"
+      ],
+      "decision": "match",
+      "slug": "overture-9b18d5fb-4416-458a-90c0-574128e5eb70",
+      "note": "该处主名及范围指镇海区九龙湖风景区，另一候选是十字路水库。"
+    },
+    {
+      "name_zh": "浙江省宁波市余姚市王阳明故居",
+      "province_zh": "浙江省",
+      "city_zh": "宁波市",
+      "district_zh": "余姚市",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-w884521589",
+        "overture-eac68caa-47c8-48c5-85fb-483fa4ad2c92"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "馆舍与遗址的同名点位不同，未能确定哪一处是名单所指的故居。"
+    },
+    {
+      "name_zh": "浙江省温州市永嘉县楠溪江风景区",
+      "province_zh": "浙江省",
+      "city_zh": "温州市",
+      "district_zh": "永嘉县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w1052875950",
+        "osm-w1052875951"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个候选都标注河流水域，缺少覆盖楠溪江景区的整体实体。"
+    },
+    {
+      "name_zh": "浙江省温州市鹿城区江心屿景区",
+      "province_zh": "浙江省",
+      "city_zh": "温州市",
+      "district_zh": "鹿城区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r20249420",
+        "wikivoyage-c3e8a957fff5aa67"
+      ],
+      "decision": "match",
+      "slug": "osm-r20249420",
+      "note": "景区主名、鹿城区和景区面吻合，指南点仅指岛屿。"
+    },
+    {
+      "name_zh": "浙江省湖州市长兴县仙山湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "湖州市",
+      "district_zh": "长兴县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "overture-fc451d53-0c31-4c0f-91bc-ab01741c8fd8"
+      ],
+      "decision": "withhold",
+      "previousSlug": "overture-fc451d53-0c31-4c0f-91bc-ab01741c8fd8",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "浙江省嘉兴市海盐县南北湖风景区",
+      "province_zh": "浙江省",
+      "city_zh": "嘉兴市",
+      "district_zh": "海盐县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r2308836"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r2308836",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "东湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "嘉兴市",
+      "district_zh": "平湖市",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r11562835"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r11562835",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "浙江省绍兴市东湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "绍兴市",
+      "district_zh": "市辖区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "overture-3cd437c6-2e8e-4ea3-acbb-9b60829cee2d",
+        "osm-r10123511",
+        "osm-r17971763"
+      ],
+      "decision": "match",
+      "slug": "osm-r10123511",
+      "note": "绍兴东湖风景区面与名称、市区和范围吻合；另两条是湖水对象。"
+    },
+    {
+      "name_zh": "绍兴市大禹陵景区",
+      "province_zh": "浙江省",
+      "city_zh": "绍兴市",
+      "district_zh": "市辖区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w732307941",
+        "osm-n2503547616"
+      ],
+      "decision": "match",
+      "slug": "osm-w732307941",
+      "note": "景区边界面与越城区名录相符；另一候选是大禹陵单点。"
+    },
+    {
+      "name_zh": "绍兴迪荡湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "绍兴市",
+      "district_zh": "越城区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-r6039798"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r6039798",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "绍兴市上虞博物馆",
+      "province_zh": "浙江省",
+      "city_zh": "绍兴市",
+      "district_zh": "上虞区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-w1268371809",
+        "osm-w560313167"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个博物馆面处在不同位置，需要确认旧、新馆与获评名单版本。"
+    },
+    {
+      "name_zh": "浙江省金华市永康市方岩风景区",
+      "province_zh": "浙江省",
+      "city_zh": "金华市",
+      "district_zh": "永康市",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w992603874",
+        "overture-1cbb9ea3-1522-4682-86a1-eb7fce6a58fb"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个跨源记录都用风景名胜区全称，未核实两者是否表达同一整体。"
+    },
+    {
+      "name_zh": "仙华山景区",
+      "province_zh": "浙江省",
+      "city_zh": "金华市",
+      "district_zh": "浦江县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r11206743",
+        "osm-n7523050741"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "第二个候选未作为独立地点发布，单凭仍在库的 ID 不能确认范围。"
+    },
+    {
+      "name_zh": "浙江省金华市市辖区九峰山风景区",
+      "province_zh": "浙江省",
+      "city_zh": "金华市",
+      "district_zh": "市辖区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "2A",
+      "candidates": [
+        "wikivoyage-3c46b3dcf9603124",
+        "wikivoyage-11cee3f44f2b619a"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两条九峰山指南点缺少可区分对应景区的地址或范围。"
+    },
+    {
+      "name_zh": "三衢石林风景区",
+      "province_zh": "浙江省",
+      "city_zh": "衢州市",
+      "district_zh": "常山县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-n5263557298",
+        "overture-7510833e-d3bf-4f33-a965-c738f4fefd96"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "公园面和景点记录均为三衢石林，需核管理边界。"
+    },
+    {
+      "name_zh": "天脊龙门景区",
+      "province_zh": "浙江省",
+      "city_zh": "衢州市",
+      "district_zh": "衢江区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-n5430674504",
+        "osm-n6565624050"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个同名点都无获评范围证明。"
+    },
+    {
+      "name_zh": "浙江省台州市椒江区台州海洋世界",
+      "province_zh": "浙江省",
+      "city_zh": "台州市",
+      "district_zh": "椒江区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-w325388356",
+        "wikivoyage-8585c54a535f8d69",
+        "wikivoyage-a262b10f781bae53",
+        "osm-w456929094"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "馆舍、指南及一个未发布候选同名，需要馆方确认对应馆区。"
+    },
+    {
+      "name_zh": "浙江省台州市临海市灵湖景区",
+      "province_zh": "浙江省",
+      "city_zh": "台州市",
+      "district_zh": "临海市",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-r10013610"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r10013610",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "下叶旅游区",
+      "province_zh": "浙江省",
+      "city_zh": "台州市",
+      "district_zh": "仙居县",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-n4275035810",
+        "osm-w552629544"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两项候选都未作为独立地点发布，缺少可靠旅游区主体。"
+    },
+    {
+      "name_zh": "浙江省丽水市莲都区东西岩景区",
+      "province_zh": "浙江省",
+      "city_zh": "丽水市",
+      "district_zh": "莲都区",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "grade": "4A",
+      "candidates": [
+        "wikivoyage-12c79c48107463ae",
+        "wikivoyage-053c23b1b08ebb4d"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个指南点处在不同位置，尚未核实管理范围。"
+    },
+    {
+      "name_zh": "沈阳故宫",
+      "province_zh": "辽宁省",
+      "city_zh": "沈阳市",
+      "district_zh": "沈河区",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "grade": "4A",
+      "candidates": [
+        "osm-r13632122",
+        "overture-5d16c85e-7d4c-4f9c-8e0c-bac0412e543c"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同名 OSM 与 Overture 景点位置不一致，需用博物院范围核对。"
+    },
+    {
+      "name_zh": "大连森林动物园",
+      "province_zh": "辽宁省",
+      "city_zh": "大连市",
+      "district_zh": "西岗区",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "grade": "4A",
+      "candidates": [
+        "osm-n11114408105",
+        "osm-w1339413922"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同名动物园在不同位置，尚缺两个候选与园区关系证据。"
+    },
+    {
+      "name_zh": "凤城市凤凰山风景区",
+      "province_zh": "辽宁省",
+      "city_zh": "丹东市",
+      "district_zh": "凤城市",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "grade": "4A",
+      "candidates": [
+        "osm-n4575752154",
+        "osm-w971385169"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两项同名凤凰山点均非明确景区面。"
+    },
+    {
+      "name_zh": "白山水库景区",
+      "province_zh": "辽宁省",
+      "city_zh": "朝阳市",
+      "district_zh": "建平县",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "grade": "2A",
+      "candidates": [
+        "osm-w325114682"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-w325114682",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "慕容湖风景区",
+      "province_zh": "辽宁省",
+      "city_zh": "朝阳市",
+      "district_zh": "北票市",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "grade": "2A",
+      "candidates": [
+        "osm-w1467734129"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-w1467734129",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "东平县东平湖景区",
+      "province_zh": "山东省",
+      "city_zh": "泰安",
+      "district_zh": "东平县",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "4A",
+      "candidates": [
+        "overture-aa716080-4057-4a06-ac18-b054349b1780"
+      ],
+      "decision": "withhold",
+      "previousSlug": "overture-aa716080-4057-4a06-ac18-b054349b1780",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "威海荣成市那香海景区",
+      "province_zh": "山东省",
+      "city_zh": "威海",
+      "district_zh": "荣成市",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "4A",
+      "candidates": [
+        "osm-w1284927907",
+        "osm-w1284927908"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同名滨海旅游地点相距较远，未取得统一管理边界。"
+    },
+    {
+      "name_zh": "兰陵国家农业公园旅游区",
+      "province_zh": "山东省",
+      "city_zh": "临沂",
+      "district_zh": "兰陵县",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "4A",
+      "candidates": [
+        "osm-n8812530547",
+        "osm-n8812530597",
+        "osm-w952102371"
+      ],
+      "decision": "match",
+      "slug": "osm-w952102371",
+      "note": "在兰陵县使用同名公园的区域面；保留两条同名内部点独立。"
+    },
+    {
+      "name_zh": "平阴县书院泉景区",
+      "province_zh": "山东省",
+      "city_zh": "济南",
+      "district_zh": "平阴县",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "3A",
+      "candidates": [
+        "osm-w776844851"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-w776844851",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "金水湖旅游区",
+      "province_zh": "山东省",
+      "city_zh": "济宁",
+      "district_zh": "金乡县",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "3A",
+      "candidates": [
+        "osm-r17654997"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r17654997",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "竹洞天风景区",
+      "province_zh": "山东省",
+      "city_zh": "日照",
+      "district_zh": "东港区",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "grade": "3A",
+      "candidates": [
+        "osm-n9529822023",
+        "osm-w421779477"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "另一候选未发布；需要核实景区在售票点和景区边界之间的关系。"
+    },
+    {
+      "name_zh": "南平市武夷山风景名胜区",
+      "province_zh": "福建省",
+      "city_zh": "南平市",
+      "district_zh": "武夷山市",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "5A",
+      "candidates": [
+        "wuyi-mountains",
+        "osm-w363560421"
+      ],
+      "decision": "match",
+      "slug": "wuyi-mountains",
+      "note": "全国5A景区实体名称、地市与官方名录相符；自然保护区域对象单独保留。"
+    },
+    {
+      "name_zh": "古田县翠屏湖景区",
+      "province_zh": "福建省",
+      "city_zh": "宁德市",
+      "district_zh": "古田县",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "4A",
+      "candidates": [
+        "overture-ce06c3c6-db0e-4642-bc9a-0d081df212f4"
+      ],
+      "decision": "withhold",
+      "previousSlug": "overture-ce06c3c6-db0e-4642-bc9a-0d081df212f4",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "九仙山景区",
+      "province_zh": "福建省",
+      "city_zh": "泉州市",
+      "district_zh": "德化县",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "4A",
+      "candidates": [
+        "osm-w1492977027",
+        "osm-w457855993"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同县两个名为九仙山风景区的面，缺少判定边界的依据。"
+    },
+    {
+      "name_zh": "福州西湖景区",
+      "province_zh": "福建省",
+      "city_zh": "福州市",
+      "district_zh": "鼓楼区",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "3A",
+      "candidates": [
+        "osm-r11519210",
+        "osm-w481562223"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两项均为湖面，无证据支持其作为西湖景区的管理主体。"
+    },
+    {
+      "name_zh": "龙岩洞景区",
+      "province_zh": "福建省",
+      "city_zh": "龙岩市",
+      "district_zh": "新罗区",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "3A",
+      "candidates": [
+        "osm-n11825035878"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-n11825035878",
+      "reason": "designation-scope-unverified",
+      "note": "发布实体的原始类型是洞口；名录授予整个景区。"
+    },
+    {
+      "name_zh": "武夷山市玉龙谷景区",
+      "province_zh": "福建省",
+      "city_zh": "南平市",
+      "district_zh": "武夷山市",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "grade": "3A",
+      "candidates": [
+        "osm-n3524776876",
+        "overture-fdb400bd-dc29-4425-9750-98f80e13996f"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两候选相距数公里以上；仅凭名称无法排除管理主体或错位。"
+    },
+    {
+      "name_zh": "雅鲁藏布大峡谷景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "林芝市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "5A",
+      "candidates": [
+        "yarlung-tsangpo-grand-canyon-tourist-scenic-area",
+        "osm-w1416761535"
+      ],
+      "decision": "match",
+      "slug": "yarlung-tsangpo-grand-canyon-tourist-scenic-area",
+      "note": "全国5A旅游景区主实体，林芝市和正式名相符，峡谷自然地物保留原身份。"
+    },
+    {
+      "name_zh": "哲蚌寺",
+      "province_zh": "西藏自治区",
+      "city_zh": "拉萨市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-n345009556",
+        "geonames-8067087",
+        "overture-29dc2106-4fe5-4de2-bc5b-c9a319f30432"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同名宗教地点分属不同位置与区县，需要管理方地址。"
+    },
+    {
+      "name_zh": "昌珠寺旅游景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "山南市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "4A",
+      "candidates": [
+        "osm-n298097279",
+        "geonames-7928853"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个同名寺院位置不同，需核对景区管理范围。"
+    },
+    {
+      "name_zh": "羊卓雍措",
+      "province_zh": "西藏自治区",
+      "city_zh": "山南市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "4A",
+      "candidates": [
+        "overture-91e42ec8-6a86-43ce-81c6-9adf120e0dc1"
+      ],
+      "decision": "withhold",
+      "previousSlug": "overture-91e42ec8-6a86-43ce-81c6-9adf120e0dc1",
+      "reason": "designation-scope-unverified",
+      "note": "名录主名与湖名相符；来源仅标作水域，缺少被评对象范围。"
+    },
+    {
+      "name_zh": "帕巴寺景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "日喀则市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-n13798688469",
+        "geonames-8048160"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "同县的两个帕巴寺记录相距较远，无法通过区县排除一个。"
+    },
+    {
+      "name_zh": "敏珠林寺",
+      "province_zh": "西藏自治区",
+      "city_zh": "山南市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-n4070122335",
+        "geonames-8045796"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "两个寺院候选处于不同位置，需核实名称、寺址和评级对象。"
+    },
+    {
+      "name_zh": "拉姆拉错景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "山南市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-w27173677"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-w27173677",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    },
+    {
+      "name_zh": "然乌湖旅游景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "昌都市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "3A",
+      "candidates": [
+        "osm-r5986519",
+        "overture-3e0e78b8-13d5-4304-bb37-16eba5c2bcd3"
+      ],
+      "decision": "pending",
+      "reason": "ambiguous-name",
+      "note": "湖面与同名公园均无法单凭名称对应整个旅游景区。"
+    },
+    {
+      "name_zh": "莽措湖景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "昌都市",
+      "district_zh": "",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "grade": "2A",
+      "candidates": [
+        "osm-r13467"
+      ],
+      "decision": "withhold",
+      "previousSlug": "osm-r13467",
+      "reason": "designation-scope-unverified",
+      "note": "名录所指为景区/旅游区；原始地点的类型是湖泊或水库，缺少该水体对应整个获评范围的证据。"
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "wd-q20706255",
+      "name": "热兰遮城",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "b355fb62a531c5c853a8656185cf8f51e6ee80bc2bc0d5ffce2dc630507ebf0a",
+      "text": "The Dutch began building Fort Zeelandia in Anping in 1624. Construction of the fort took ten years.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_395000000A_000671",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w708442772",
+      "name": "白沙岬灯塔",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "91b527f925979f6ac717ed18b120e1a77bc89abeb7298e10907216066ab9b978",
+      "text": "The lighthouse stands on the Guanyin coast. Before the construction of Guosheng Lighthouse in Tainan, Baishajia was the westernmost lighthouse on the main island.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376430000A_000276",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w557132353",
+      "name": "白沙屯拱天宫",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "1ac085b35c22f5fbe45273968d470dcc047f880fe844ef0298619ced52695518",
+      "text": "The Mazu statue was originally kept in a private home. In the second year of the Tongzhi reign, the community built Gongtian Temple to house it.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376450000A_000063",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-r7946164",
+      "name": "报恩堂",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "54e83bf202f6e661a51a9b3c2a825b120d7f6c8d92b6e1b0cef7cb371c3206be",
+      "text": "Built in 1861, Baoen Hall served as an ancestral hall of the Xiantiandao religious tradition.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_395000000A_000704",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w197993473",
+      "name": "高雄都会公园",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "ba37bcd94b446dac92a067f84a8cd18d64fa718169754d0c6c565c12f0b3ac6d",
+      "text": "This wooded metropolitan park covers about 95 hectares in Kaohsiung.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_397000000A_000607",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w87243043",
+      "name": "高雄市立美术馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "7d40f7660ca2e86adc206130588a810f14759e83c0e7d4f58ac7899bdfb29f0b",
+      "text": "Founded in 1994, the museum stands in the Neiweipi Cultural Park in northwestern Kaohsiung, on land that was once wetland.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_397000000A_000158",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w628820204",
+      "name": "鼓山公园",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "e7578f756c359cfb3de6e267686e6d6c78f235ce7549349adf5fc8c8d87cf70e",
+      "text": "The park occupies the site of the former Qishan shrine. A Confucian temple was built in the grounds in 1983.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_397000000A_000171",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w456206409",
+      "name": "国家档案馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "8434f1c87e7ef5a8a828b6185f8d38fb39673f6384e31601a10636da4490dbbf",
+      "text": "The National Archives in Linkou, New Taipei, occupies a ten-storey green building with two additional levels below ground.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_382000000A_403765",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-r20372537",
+      "name": "国立故宫博物院南部院区",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "0b5dcc08e1515926a6ff64d1efd1368a72404b83b7344623568df1ea9554cf04",
+      "text": "The southern branch of the National Palace Museum in Taibao, Chiayi County, was conceived as a museum of Asian art and culture.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376500000A_000025",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w253279213",
+      "name": "国立台湾史前文化博物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "535c54fb2ed6b3b42701411256c3b5fb16fb3fe6b39cdc5d2886cd90cd07352f",
+      "text": "The discovery of the Beinan archaeological site led to the founding of this museum of prehistory.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376540000A_000309",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w367904335",
+      "name": "基隆市原住民文化会馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "e41c67db9b30bd32659b1b97e361e45fa0f7a1033c3b9c8034bba8a8f505c139",
+      "text": "In the Bachimen neighbourhood of Keelung, the centre brings together a performance space, a collection of Indigenous material culture and an area devoted to Indigenous languages.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376570000A_000396",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w321233585",
+      "name": "嘉义市立博物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "5a9a36b728721b55b407e816efac7ebb4bba9a01a3dc20cec2bdd6df51654478",
+      "text": "Beside the former Chiayi sawmill, the museum uses geology and fossils to introduce the natural history of the area.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376600000A_000019",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w298787433",
+      "name": "角板山行馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "e5f44c956958684e08d22926da752c0a79858f93f643e5220ef69dc99b3000fa",
+      "text": "The grounds along the Northern Cross-Island Highway bring together the former residence, a plum orchard and a building once used in the camphor trade.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376430000A_000050",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-r12038586",
+      "name": "林家花园",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "5aff2bc8b1868acf0c9e44adf502aed13d71f77415e9acf33a2739aac6668087",
+      "text": "The Lin family expanded its Qing-era estate over generations. The restored buildings still display the elaborate detailing of the family residence.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_382000000A_109673",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w478868210",
+      "name": "马祖民俗文物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "8ca32fe43fd75c1fd1f8845fa48c3cd74de8550497308504d462f18e10515c4b",
+      "text": "This museum in Jieshou Village on Nangan explores the history, religious traditions and everyday life of the Matsu islands.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_A15010500H_002793",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w335195679",
+      "name": "美浓客家文物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "6989570fd94777da122418ba57cf3a2dfb6038d12c46b8f9bb3a1bdbb95c7026",
+      "text": "Founded in 2001, the museum takes a community approach to telling the history of Meinong and its Hakka culture.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_397000000A_000214",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w336068190",
+      "name": "明志书院",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "9c2622d2a99eeda048d435e8569f2be7856df5d5bb8fc4c2ad53a9468a10c19e",
+      "text": "Hu Zhuoyou, a scholar from Yongding in Fujian, donated the Qing-era academy. The building continued as a local school after the academy moved to Hsinchu.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_382000000A_109870",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w292419013",
+      "name": "木生昆虫博物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "eeb5d3045936f04a18b3f643f8babcee15d3ef26d976868873a207e3c0db1c32",
+      "text": "The private museum in Puli, Nantou, houses an extensive insect collection.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_A15010600H_000002",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w267208915",
+      "name": "坪林森林公园",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "9211e119bd65949cd6e8ff00328f1432cd117c202de1fb3b99293dd5bca672a8",
+      "text": "At this park in Taiping, Taichung, woodland recreation areas share the grounds with an ecological flood-retention area.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_387000000A_000969",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w310021041",
+      "name": "屏东美术馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "7c2819238490771fa27a2b5a3f34209c01f21f0f99f90e99b0467c3aded28f5b",
+      "text": "The art museum occupies a former municipal office. Its west-facing building illustrates the design of local government offices from the early post-war years.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376530000A_000006",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w652543730",
+      "name": "旗山车站-糖铁故事馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "7c5f4ca90aaf410ad5b4087f087538840e641a0940950ec7afe9f045e47e3a7e",
+      "text": "Qishan station was built between 1913 and 1915. Japanese, Victorian and Gothic design details meet in the former railway building.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_397000000A_000614",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w712411693",
+      "name": "松园别馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "a04a87465f4e3cce615f44354cbf3896301fffc3fc0db224f3abfded829c1b34",
+      "text": "Ryukyu pines surround the grey concrete building. From its elevated site, it overlooks the mouth of the Meilun River and Hualien Harbour.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376550000A_000012",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w344628977",
+      "name": "永成戏院",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "70f3803ab55fd9603a45218c22ff816619920c440271b57b60c325fedafccf31",
+      "text": "The building began as a rice mill. Its owner converted it into Yongcheng Theatre, which opened in 1945.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_395000000A_004251",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w498039302",
+      "name": "朱玖莹故居",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "61ef2d2c4ccc621019cd1058a1f42b4b6009336743dd32e048ef0e478b155f58",
+      "text": "Calligrapher Zhu Jiuying lived in this former salt-company residence in Anping. His work in the Yan style is displayed in the house.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_395000000A_000786",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w993715100",
+      "name": "竹南蛇窑古窑生态博物馆",
+      "region": "台湾省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "d453df4c9566e47dbc9c6def962e9e0bc3353de01bca11a525ce3b1b3ec78e55",
+      "text": "A snake kiln has a single long, undivided firing chamber. Kilns of this kind once produced everyday pottery across Taiwan.",
+      "source": {
+        "provider": "交通部观光署",
+        "url": "https://data.gov.tw/dataset/7777",
+        "record": "Attraction_376450000A_000045",
+        "snapshot": "2026-10-03T14:30:03+08:00",
+        "license": "Government Data Open License 1.0",
+        "license_url": "https://data.gov.tw/license"
+      }
+    },
+    {
+      "slug": "osm-w1098977979",
+      "name": "阿庐古洞",
+      "region": "云南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "4ee44e74641a535acd857bac784d904263bd3da6214be1b6a10b9a0f05fcc657",
+      "text": "A group of underground karst caves lies beneath Luxi County in Yunnan. The cave system includes an underground river and springs.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=92474978",
+        "license": "CC BY-SA 4.0",
+        "revision": 92474978
+      }
+    },
+    {
+      "slug": "osm-w1409745338",
+      "name": "艾思奇纪念馆",
+      "region": "云南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "ca36d4cc70c7acb87915a46e6a5cde347644a133a1694df260b16b323c808cb4",
+      "text": "The former home of philosopher Ai Siqi in Heshun has a brick-and-timber courtyard house that brings together Chinese and Western architectural features.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94048217",
+        "license": "CC BY-SA 4.0",
+        "revision": 94048217
+      }
+    },
+    {
+      "slug": "osm-n10777920140",
+      "name": "安丙家族墓地",
+      "region": "四川省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "783bc2d0ba61a1ce47d6176f5356b8862553ba4715c2e4a1a46884fe704e5d73",
+      "text": "This family burial ground in Huaying, Sichuan, dates to the Song dynasty. It was listed for national heritage protection in 2001.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=93084985",
+        "license": "CC BY-SA 4.0",
+        "revision": 93084985
+      }
+    },
+    {
+      "slug": "osm-w274501640",
+      "name": "八大山人纪念馆‎",
+      "region": "江西省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "eff8ae2fb8864744b8cb96dd2ab035a97ba2befa94581fae1c62e4307ce5f127",
+      "text": "The memorial museum occupies the former Qingyunpu Taoist temple in Nanchang. It commemorates the painter Zhu Da, known as Bada Shanren.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94159250",
+        "license": "CC BY-SA 4.0",
+        "revision": 94159250
+      }
+    },
+    {
+      "slug": "osm-n10038449850",
+      "name": "百牙山塔",
+      "region": "安徽省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "9d47b5a4c01170d37f93efabbfb2554273691817a063dfc7e2e5c81d2ee0aac3",
+      "text": "Built in 1538, this grey-brick pagoda in Chizhou has a hexagonal base and rises about 34 metres.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=85382203",
+        "license": "CC BY-SA 4.0",
+        "revision": 85382203
+      }
+    },
+    {
+      "slug": "osm-w1449721494",
+      "name": "保山博物馆",
+      "region": "云南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "e6e31ff79ef3507b0ef4712897949ec854e20ca47e9d4534f89f6c7f4997e606",
+      "text": "This regional museum in Longyang District introduces the history and geography of Baoshan. It was established in 1999.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94448236",
+        "license": "CC BY-SA 4.0",
+        "revision": 94448236
+      }
+    },
+    {
+      "slug": "osm-w1447834245",
+      "name": "北海子塔",
+      "region": "甘肃省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "989b6272bfd6c38fa4e5f8e6be7cd9c487df705eaf22924d4b74df24a3e62d22",
+      "text": "This historic pagoda in Yongchang County, Gansu, was placed on the national heritage register in 2019.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=88033785",
+        "license": "CC BY-SA 4.0",
+        "revision": 88033785
+      }
+    },
+    {
+      "slug": "osm-w550815353",
+      "name": "北京冬奥公园（永定河河岸公园）",
+      "region": "北京市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "8b0cfeb13f350864d29763b1471a876f32711bf1e652d0494fd216aa475d5dd1",
+      "text": "Along the Yongding River in Shijingshan, the park brings together Lianshihu Park, the riverside forest park and other green spaces in western Beijing.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=79710370",
+        "license": "CC BY-SA 4.0",
+        "revision": 79710370
+      }
+    },
+    {
+      "slug": "osm-w42416783",
+      "name": "北京国际雕塑公园",
+      "region": "北京市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "c0b44588602a7bea96abb6a0dce99ec3c0b69fb46d079345f2bfc16a8ad46d28",
+      "text": "The park on Shijingshan Road in western Beijing is devoted to sculpture.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94230943",
+        "license": "CC BY-SA 4.0",
+        "revision": 94230943
+      }
+    },
+    {
+      "slug": "osm-w891420295",
+      "name": "北平图书馆旧址",
+      "region": "北京市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "1d808cd1660e81567232460b5d36867e73b12cb79cf1bfded49c061448f10e71",
+      "text": "The former library on Wenjin Street now houses the National Library of China’s ancient-books collection.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=95668160",
+        "license": "CC BY-SA 4.0",
+        "revision": 95668160
+      }
+    },
+    {
+      "slug": "osm-w1054378440",
+      "name": "宾兴馆",
+      "region": "广东省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "b6c5db60fa318899658f2fedeb593b7a32fcd16a10b77d8fb9c0f7411e2154cd",
+      "text": "This courtyard compound in Huicheng, Huizhou, was built between 1826 and 1828 and covers about 2,150 square metres.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=91793625",
+        "license": "CC BY-SA 4.0",
+        "revision": 91793625
+      }
+    },
+    {
+      "slug": "osm-w1447815955",
+      "name": "蔡家宅",
+      "region": "海南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "e5fc822dfd59710a54d0c1e0e363e9fbcbf4d1a4cc4c9cb2c976ac0f9ef283ea",
+      "text": "Four brothers from a Chinese merchant family in Indonesia built the Cai residence in Boao between 1924 and 1934. Four courtyard buildings form the rectangular compound.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=91813675",
+        "license": "CC BY-SA 4.0",
+        "revision": 91813675
+      }
+    },
+    {
+      "slug": "osm-n8458137610",
+      "name": "常德铁幢",
+      "region": "湖南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "1499e0c9a24157b010a58df1bca4c40d04b7848c221dede248d19f339323e8ba",
+      "text": "The hollow iron pillar in Changde’s Binhu Park bears reliefs and inscriptions. First erected during the Northern Song dynasty, it was moved to the park in 1979.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=85826710",
+        "license": "CC BY-SA 4.0",
+        "revision": 85826710
+      }
+    },
+    {
+      "slug": "osm-n6632973970",
+      "name": "常山郡故城",
+      "region": "河北省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "1b66dbf57b1cda3da4c94d524ac32a3d5f2c3ad45848ece30c0f54a27408a310",
+      "text": "The ruins in Yuanshi County mark a city founded in 255 BCE. The city was destroyed in 619, early in the Tang dynasty.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=95383210",
+        "license": "CC BY-SA 4.0",
+        "revision": 95383210
+      }
+    },
+    {
+      "slug": "osm-n10722862403",
+      "name": "城坝遗址",
+      "region": "四川省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "26d025ae656ddb6d1cc813027bc79c34db489ee6a287d893a5f4aafb086d87a4",
+      "text": "Chengba is a Han-dynasty archaeological site in Quxian, Sichuan. It was added to the national heritage register in 2006.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=76638997",
+        "license": "CC BY-SA 4.0",
+        "revision": 76638997
+      }
+    },
+    {
+      "slug": "osm-w664834801",
+      "name": "重庆东温泉",
+      "region": "重庆市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "f014b0d63096534609bd93850d0742a21c21ad1a67267b5c2963de1f54ecae91",
+      "text": "The hot-spring area follows the Wubu River in Dongquan, Banan District, east of central Chongqing.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94432119",
+        "license": "CC BY-SA 4.0",
+        "revision": 94432119
+      }
+    },
+    {
+      "slug": "osm-n4817326236",
+      "name": "川北道贡院",
+      "region": "四川省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "4a8a160e27ce039e1a628e37d834a3522a57c5c93ca017db38ead7c161d2d4b0",
+      "text": "This former imperial examination compound in Langzhong dates to the Qing dynasty. It was listed for national heritage protection in 2013.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=86590002",
+        "license": "CC BY-SA 4.0",
+        "revision": 86590002
+      }
+    },
+    {
+      "slug": "osm-w696847071",
+      "name": "大理农村电影历史博物馆",
+      "region": "云南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "8d4eeec6620b918b7d5bf5210765731ccd02812f622f24bf3650af9f7e59c890",
+      "text": "A former cinema in Dali’s old town now houses a museum devoted to the history of rural film exhibition.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=88556267",
+        "license": "CC BY-SA 4.0",
+        "revision": 88556267
+      }
+    },
+    {
+      "slug": "osm-w52054809",
+      "name": "大理市博物馆",
+      "region": "云南省",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "df9a2e165470e40e4ec08cfd95f1e2cab8bfdb811414d23cd6e2203f0899c2e8",
+      "text": "Dali’s local history museum occupies the former provincial military commander’s headquarters on Fuxing Road in the old town.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=92032201",
+        "license": "CC BY-SA 4.0",
+        "revision": 92032201
+      }
+    },
+    {
+      "slug": "wd-q1514687",
+      "name": "中国茶叶博物馆",
+      "region": "浙江省",
+      "language": "zh",
+      "sourceLanguage": "en",
+      "sourceTextSha256": "a09a3e0f2c8bd0bed7e67619f0cad50c6de62dd3ab3fd43ccd1bc8b616cd2961",
+      "text": "杭州的中国茶叶博物馆展出不同品类的茶，也介绍茶叶的生产过程。",
+      "source": {
+        "provider": "Wikipedia contributors",
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1363277011",
+        "license": "CC BY-SA 4.0",
+        "revision": 1363277011
+      }
+    },
+    {
+      "slug": "osm-n12805317343",
+      "name": "津蓟铁路展览馆",
+      "region": "天津市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "a64f5df3ae0a0cab09eb80fa7b90c37273a10089a9689a0684a02047e3c12d14",
+      "text": "The exhibition occupies a former baggage room at Jizhou North Station. Photographs and objects tell the history of the Tianjin–Jizhou railway and the lives of its workers.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=86492787",
+        "license": "CC BY-SA 4.0",
+        "revision": 86492787
+      }
+    },
+    {
+      "slug": "osm-w842783294",
+      "name": "原天津工商学院主楼",
+      "region": "天津市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "15c48380b160f6d7b40f2989cd94e4b90fa52ec37e56c4dbc2271021b7da9dc7",
+      "text": "Construction of this former teaching building on Machang Road began in 1920. It opened in 1926 as the main building of the university founded by the French Jesuit mission.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=89527762",
+        "license": "CC BY-SA 4.0",
+        "revision": 89527762
+      }
+    },
+    {
+      "slug": "osm-n3810555238",
+      "name": "意大利兵营",
+      "region": "天津市",
+      "language": "en",
+      "sourceLanguage": "zh",
+      "sourceTextSha256": "4225a0af3048154649361d6466884d959a51cae87db36bdf96cc8b1182590eb2",
+      "text": "The former barracks of the Italian concession were built in 1916 on what is now Guangming Road, in Tianjin’s Hebei District.",
+      "source": {
+        "provider": "维基百科编者",
+        "url": "https://zh.wikipedia.org/w/index.php?oldid=94495449",
+        "license": "CC BY-SA 4.0",
+        "revision": 94495449
+      }
+    },
+    {
+      "slug": "osm-w300164765",
+      "name": "南翠屏公园",
+      "region": "天津市",
+      "sourceLanguage": "zh",
+      "textByLanguage": {
+        "zh": "南翠屏公园由建筑垃圾填埋场改建而来。堆筑的山体与水面相邻，山顶有亭，山下分布着桥和广场。",
+        "en": "A former construction-waste landfill was landscaped into this hill park. Water, bridges and squares surround the hill, which has a pavilion at its summit."
+      },
+      "source": {
+        "provider": "天津市财政局 · 南翠屏公园养管报告",
+        "url": "https://cz.tj.gov.cn/zwgk_53713/ysgk_59783/ysjs/202008/W020200821537785032309.pdf",
+        "source_language": "zh",
+        "snapshot": "2019 municipal final accounts, Nancuiping Park project performance report"
+      },
+      "evidenceId": "review-nancuiping"
+    },
+    {
+      "slug": "osm-w468639199",
+      "name": "天津科学技术馆",
+      "region": "天津市",
+      "sourceLanguage": "en",
+      "textByLanguage": {
+        "zh": "天津科学技术馆位于天津文化中心。常设展览分布在两层展厅，主楼上方的圆顶内设有播放科学影片和天文节目的宇宙剧场。",
+        "en": "The museum in Tianjin’s Cultural Center has two floors of permanent exhibits. The dome above the main building houses a theatre for science films and astronomy programmes."
+      },
+      "source": {
+        "provider": "天津市政府英文网 · 天津科学技术馆",
+        "url": "https://en.tj.gov.cn/Life/Culture/202312/t20231226_6490635.html",
+        "source_language": "en",
+        "snapshot": "2024-01-01 (article date)"
+      },
+      "evidenceId": "review-tianjin-science"
+    }
+  ],
+  "cityCandidates": [
+    {
+      "name": "观山湖公园",
+      "region": "guizhou",
+      "source": {
+        "pageid": 13646,
+        "revision": 5432128,
+        "language": "en",
+        "article": "Guiyang",
+        "snapshot": "2026-11-16T14:08:20Z",
+        "province_zh": "贵州省",
+        "province_en": "Guizhou",
+        "city_zh": "贵阳市",
+        "city_en": "Guiyang",
+        "district_zh": "观山湖区",
+        "name_en": "Guanshan Lake Park",
+        "latitude": 26.6374150359,
+        "longitude": 106.6312022714
+      },
+      "candidates": [
+        "overture-ab25efbc-9a98-4a4e-9b15-e9316411dcb4"
+      ],
+      "decision": "pending",
+      "note": "指南点周围是园内亭园，尚无同名公园边界证据。"
+    },
+    {
+      "name": "弘福寺",
+      "region": "guizhou",
+      "source": {
+        "pageid": 13646,
+        "revision": 5432128,
+        "language": "en",
+        "article": "Guiyang",
+        "snapshot": "2026-11-16T14:08:20Z",
+        "province_zh": "贵州省",
+        "province_en": "Guizhou",
+        "city_zh": "贵阳市",
+        "city_en": "Guiyang",
+        "district_zh": "云岩区",
+        "name_en": "Hongfu Temple",
+        "latitude": 26.599982,
+        "longitude": 106.698677,
+        "wikidata_id": "Q10948026"
+      },
+      "candidates": [
+        "osm-w1060180330"
+      ],
+      "decision": "pending",
+      "note": "指南与现有寺院位置偏差，已有记录缺相同 Wikidata 身份。"
+    },
+    {
+      "name": "镇山民族文化村",
+      "region": "guizhou",
+      "source": {
+        "pageid": 13646,
+        "revision": 5432128,
+        "language": "en",
+        "article": "Guiyang",
+        "snapshot": "2026-11-16T14:08:20Z",
+        "province_zh": "贵州省",
+        "province_en": "Guizhou",
+        "city_zh": "贵阳市",
+        "city_en": "Guiyang",
+        "district_zh": "花溪区",
+        "name_en": "Zhenshan Village",
+        "latitude": 26.4502120801,
+        "longitude": 106.6066165479
+      },
+      "candidates": [],
+      "decision": "add",
+      "slug": "wikivoyage-zhenshan-village",
+      "aliases": [
+        "镇山村"
+      ],
+      "category": "culture",
+      "scope": "site",
+      "evidenceId": "review-zhenshan",
+      "note": "国家民委名单明确到贵阳花溪区石板镇镇山村。指南坐标和行政区一致；村内武庙是独立地物。"
+    },
+    {
+      "name": "南江大峡谷",
+      "region": "guizhou",
+      "source": {
+        "pageid": 13646,
+        "revision": 5432128,
+        "language": "en",
+        "article": "Guiyang",
+        "snapshot": "2026-11-16T14:08:20Z",
+        "province_zh": "贵州省",
+        "province_en": "Guizhou",
+        "city_zh": "贵阳市",
+        "city_en": "Guiyang",
+        "district_zh": "开阳县",
+        "name_en": "South River Grand Canyon",
+        "latitude": 26.95441,
+        "longitude": 106.9935
+      },
+      "candidates": [
+        "osm-n5346753448"
+      ],
+      "decision": "pending",
+      "note": "同名峡谷点约相距2.8公里；缺少范围与接待点关系的证据。"
+    },
+    {
+      "name": "西天庙",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "龙华区",
+        "name_en": "Xitian Temple",
+        "latitude": 20.04307213662348,
+        "longitude": 110.33551481789172
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "附近存在另一名称的庙宇，缺少正式名称与地址的交叉核实。"
+    },
+    {
+      "name": "冯白驹故居",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Former Residence of Feng Baiju",
+        "latitude": 19.835174880338368,
+        "longitude": 110.47294191547938
+      },
+      "candidates": [],
+      "decision": "add",
+      "slug": "wikivoyage-feng-baiju-residence",
+      "aliases": [
+        "冯白驹将军故居"
+      ],
+      "category": "culture",
+      "scope": "site",
+      "evidenceId": "review-feng-baiju",
+      "note": "海口市公开文件把故居定位到琼山区云龙镇长泰村，指南坐标经行政多边形复核。"
+    },
+    {
+      "name": "丘浚故居",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Former Residence of Qiu Jun",
+        "latitude": 20.0023642796,
+        "longitude": 110.3441217024
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "近邻有其他人物故居；保留待核，需具名地址比对导览坐标。"
+    },
+    {
+      "name": "琼崖红军云龙改编旧址",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Qiongya Red Army Yunlong Reorganization Site",
+        "latitude": 19.875956555322034,
+        "longitude": 110.46907767091844
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "点位目前只由旅行指南模板给出；尚缺具名管理方地址核对。"
+    },
+    {
+      "name": "东寨港国家级自然保护区",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "美兰区",
+        "name_en": "Dongzhai Harbor National Nature Reserve",
+        "latitude": 19.9517206347,
+        "longitude": 110.5762716423,
+        "wikidata_id": "Q5296078"
+      },
+      "candidates": [
+        "osm-n1877863572"
+      ],
+      "decision": "link",
+      "slug": "osm-n1877863572",
+      "note": "来源与现有记录同为 Q5296078，名称及美兰区一致。"
+    },
+    {
+      "name": "美舍河凤翔湿地公园",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Fengxiang Wetlands Park",
+        "latitude": 19.983754648,
+        "longitude": 110.3506610171
+      },
+      "candidates": [],
+      "decision": "link",
+      "slug": "osm-w1236221937",
+      "note": "凤翔湿地公园位于同一区县，指南全称包含河流名，与公园坐标相距约130米。"
+    },
+    {
+      "name": "海口人民公园",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "龙华区",
+        "name_en": "Haikou People's Park",
+        "latitude": 20.0361661198,
+        "longitude": 110.3391689435,
+        "wikidata_id": "Q5639142"
+      },
+      "candidates": [
+        "osm-w724833611"
+      ],
+      "decision": "link",
+      "slug": "osm-w724833611",
+      "note": "Q5639142 一致，相距约55米，主名省略城市前缀。"
+    },
+    {
+      "name": "红城湖公园",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Hongcheng Lake Park",
+        "latitude": 20.008105446686756,
+        "longitude": 110.34466463924011,
+        "wikidata_id": "Q55613922"
+      },
+      "candidates": [
+        "osm-w1128438192",
+        "osm-r4200027"
+      ],
+      "decision": "link",
+      "slug": "osm-w1128438192",
+      "note": "本条记录是同名公园边界，约80米；另一候选仅为同名水体。"
+    },
+    {
+      "name": "西海岸带状公园",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "秀英区",
+        "name_en": "West Coast Linear Park",
+        "latitude": 20.0314149267,
+        "longitude": 110.2463075795
+      },
+      "candidates": [
+        "osm-w1235194359"
+      ],
+      "decision": "pending",
+      "note": "现有同名公园点相距约1.5公里，需分清长条绿地与单个观景点。"
+    },
+    {
+      "name": "海南省规划展览馆",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "美兰区",
+        "name_en": "Hainan Province Planning Exhibition Hall",
+        "latitude": 20.02049539,
+        "longitude": 110.34588754
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "未确认指南里的馆址与另一个地点来源相符。"
+    },
+    {
+      "name": "海南科技馆",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "秀英区",
+        "name_en": "Hainan Science and Technology Museum",
+        "latitude": 20.021576,
+        "longitude": 110.215132,
+        "wikidata_id": "Q126895365"
+      },
+      "candidates": [
+        "osm-w1516161108"
+      ],
+      "decision": "link",
+      "slug": "osm-w1516161108",
+      "note": "馆舍同为 Q126895365，英文名相符，相距约40米。"
+    },
+    {
+      "name": "海口泰迪熊博物馆",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "龙华区",
+        "name_en": "Teddy Bear Museum Haikou",
+        "latitude": 19.91887421,
+        "longitude": 110.3256697
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "指南单一坐标尚不能确认馆址或当前场馆身份。"
+    },
+    {
+      "name": "海南省图书馆",
+      "region": "hainan",
+      "source": {
+        "pageid": 13860,
+        "revision": 5403545,
+        "language": "en",
+        "article": "Haikou",
+        "snapshot": "2026-10-26T12:16:34Z",
+        "province_zh": "海南省",
+        "province_en": "Hainan",
+        "city_zh": "海口市",
+        "city_en": "Haikou",
+        "district_zh": "琼山区",
+        "name_en": "Hainan Provincial Library",
+        "latitude": 20.017238,
+        "longitude": 110.36737,
+        "wikidata_id": "Q5639375"
+      },
+      "candidates": [],
+      "decision": "pending",
+      "note": "实体有编号但为图书馆，缺少可作为旅游目的地的独立展区证据。"
+    },
+    {
+      "name": "贺兰山岩画",
+      "region": "ningxia",
+      "source": {
+        "pageid": 40071,
+        "revision": 5424961,
+        "language": "en",
+        "article": "Yinchuan",
+        "snapshot": "2026-11-09T00:37:00Z",
+        "province_zh": "宁夏回族自治区",
+        "province_en": "Ningxia",
+        "city_zh": "银川市",
+        "city_en": "Yinchuan",
+        "district_zh": "贺兰县",
+        "name_en": "Helan Mountain Rock Art",
+        "latitude": 38.7448,
+        "longitude": 106.0209,
+        "wikidata_id": "Q20064097"
+      },
+      "candidates": [
+        "overture-ee112a72-6e15-49cb-8b12-32bc91b99b0a"
+      ],
+      "decision": "pending",
+      "note": "同名 Overture 候选在兴庆区；另有近邻遗址公园，需核岩画遗址、管理方和公园范围。"
+    },
+    {
+      "name": "宁夏博物馆",
+      "region": "ningxia",
+      "source": {
+        "pageid": 40071,
+        "revision": 5424961,
+        "language": "en",
+        "article": "Yinchuan",
+        "snapshot": "2026-11-09T00:37:00Z",
+        "province_zh": "宁夏回族自治区",
+        "province_en": "Ningxia",
+        "city_zh": "银川市",
+        "city_en": "Yinchuan",
+        "district_zh": "金凤区",
+        "name_en": "Ningxia Museum",
+        "latitude": 38.485166,
+        "longitude": 106.235146,
+        "wikidata_id": "Q27490888"
+      },
+      "candidates": [
+        "wd-q27490888"
+      ],
+      "decision": "link",
+      "slug": "wd-q27490888",
+      "note": "双侧同为 Q27490888，金凤区地址和全称匹配。"
+    },
+    {
+      "name": "鸣翠湖国家湿地公园",
+      "region": "ningxia",
+      "source": {
+        "pageid": 40071,
+        "revision": 5424961,
+        "language": "en",
+        "article": "Yinchuan",
+        "snapshot": "2026-11-09T00:37:00Z",
+        "province_zh": "宁夏回族自治区",
+        "province_en": "Ningxia",
+        "city_zh": "银川市",
+        "city_en": "Yinchuan",
+        "district_zh": "兴庆区",
+        "name_en": "Mingcui Lake National Wetland Park",
+        "latitude": 38.38897311124133,
+        "longitude": 106.37159276884618
+      },
+      "candidates": [
+        "overture-3b37a9ce-037f-40ff-8c5e-3ef9a106fd0a"
+      ],
+      "decision": "pending",
+      "note": "指南与同名候选相距约650米，附近还收录水体，待核湿地公园范围。"
+    }
+  ],
+  "officialEvidence": {
+    "review-wanfo": {
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+      "sourceVersion": "2025-03-11 (national list cutoff)",
+      "sha256": "b6fb30aeccb43563edaf5f2cf840b194fb55f553800cffe13be5874ab44c3214"
+    },
+    "review-wuling": {
+      "url": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+      "sourceVersion": "2026-06-04 (page publication)",
+      "sha256": "09114f9747bf207a4f73ccb280a71747b1e9e2523b71fe3e88df7b287bf1aa1b"
+    },
+    "review-nancuiping": {
+      "url": "https://cz.tj.gov.cn/zwgk_53713/ysgk_59783/ysjs/202008/W020200821537785032309.pdf",
+      "sourceVersion": "2019 municipal final accounts, Nancuiping Park project performance report",
+      "sha256": "c6e1a5466a73403bb07313997506e3da3986a951f94f4061366783926f471c22"
+    },
+    "review-tianjin-science": {
+      "url": "https://en.tj.gov.cn/Life/Culture/202312/t20231226_6490635.html",
+      "sourceVersion": "2024-01-01 (article date)",
+      "sha256": "28126ae40fe50c0b14467da7b235eccef3ef14558d50e84c0b9f8a42d841ee34"
+    },
+    "review-feng-baiju": {
+      "url": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_79538",
+      "sourceVersion": "2024-05-15 (notice publication)",
+      "sha256": "eae119157eecd5dea5975e390345783988e1172d2fc5c76d811e731335688543"
+    },
+    "review-zhenshan": {
+      "url": "https://www.neac.gov.cn/seac/xxgk/201703/1072709.shtml",
+      "sourceVersion": "2017-03-24 (published notice)",
+      "sha256": "5551c4e98671652114f71c84fd5ebc89a3b6f014f4b4138b44045d8c7323a80f"
+    }
+  }
+}

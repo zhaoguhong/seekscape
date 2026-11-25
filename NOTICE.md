@@ -20,6 +20,8 @@
 | 省级文旅部门 A 级名录 | 记录事实名称、评级、日期与官方出处；不对原政府附件声称开放授权 | [ratings-catalog.json](data-snapshot/ratings-catalog.json.zst)、[清洗用事实表](scripts/data/official-ratings.json) |
 | geoBoundaries CHN ADM1 | 当前所用快照声明 Public Domain；仅用于行政归属回退 | [SOURCES-osm.txt](data-snapshot/static/SOURCES-osm.txt) |
 
+万佛湖独立补充字段使用 OpenStreetMap 景区面的代表坐标，保留 ODbL 来源和修改说明。台湾观光署地方介绍的英文译写保留原记录、版本、原文语言及开放政府资料许可链接。天津公园与科技馆的短文由寻境据政务公开资料中的事实撰写，原始文件保留原有权利。[万佛湖原始对象](https://www.openstreetmap.org/way/1512884359) · [逐项核查记录](scripts/data/destinations-2026-11.json) · [台湾政府资料开放授权条款](https://data.gov.tw/license)
+
 基础署名：
 
 > China 5A Scenic Areas dataset by Lore Routes, CC BY-SA 4.0. Coordinates derived from Chinese Wikipedia, Wikidata and OpenStreetMap contributors.

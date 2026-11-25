@@ -1,12 +1,16 @@
 import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
-import { readdir } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
 // Hash published bytes, including compressed alternatives and regional details.
 // Names are part of the identity; timestamps and directory ordering are not.
 // Streaming avoids loading the national catalog into the build process at once.
-export async function dataVersion(directory: string): Promise<string> {
+const derivedRules = [
+  './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
+  '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
+]
+export async function dataVersion(directory: string, rules = derivedRules.map(file => new URL(file, import.meta.url))): Promise<string> {
   const version = createHash('sha256')
   async function visit(relative = ''): Promise<void> {
     const entries = await readdir(join(directory, relative), { withFileTypes: true })
@@ -21,6 +25,7 @@ export async function dataVersion(directory: string): Promise<string> {
       }
     }
   }
+  for (const file of rules) version.update(await readFile(file)).update('\0')
   await visit()
   return version.digest('hex')
 }

@@ -536,6 +536,114 @@
         "ordinary-profiles",
         "additional-import"
       ]
+    },
+    {
+      "id": "review-wanfo",
+      "name": "文化和旅游部 · 国家5A级旅游景区名录",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+      "downloadUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2025-03-11 (national list cutoff)",
+      "rawPatterns": [
+        ".cache/data/review-wanfo.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "review-wuling",
+      "name": "重庆市政府景区简介",
+      "url": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+      "downloadUrls": [
+        "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2026-06-04 (page publication)",
+      "rawPatterns": [
+        ".cache/data/review-wuling.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "review-nancuiping",
+      "name": "天津市财政局 · 南翠屏公园养管报告",
+      "url": "https://cz.tj.gov.cn/zwgk_53713/ysgk_59783/ysjs/202008/W020200821537785032309.pdf",
+      "downloadUrls": [
+        "https://cz.tj.gov.cn/zwgk_53713/ysgk_59783/ysjs/202008/W020200821537785032309.pdf"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2019 municipal final accounts, Nancuiping Park project performance report",
+      "rawPatterns": [
+        ".cache/data/review-nancuiping.pdf"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "review-tianjin-science",
+      "name": "天津市政府英文网 · 天津科学技术馆",
+      "url": "https://en.tj.gov.cn/Life/Culture/202312/t20231226_6490635.html",
+      "downloadUrls": [
+        "https://en.tj.gov.cn/Life/Culture/202312/t20231226_6490635.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2024-01-01 (article date)",
+      "rawPatterns": [
+        ".cache/data/review-tianjin-science.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "review-feng-baiju",
+      "name": "海口市公共资源交易中心 · 冯白驹故居",
+      "url": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_79538",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_79538"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2024-05-15 (notice publication)",
+      "rawPatterns": [
+        ".cache/data/review-feng-baiju.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "review-zhenshan",
+      "name": "国家民委 · 中国少数民族特色村寨",
+      "url": "https://www.neac.gov.cn/seac/xxgk/201703/1072709.shtml",
+      "downloadUrls": [
+        "https://www.neac.gov.cn/seac/xxgk/201703/1072709.shtml"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "2017-03-24 (published notice)",
+      "rawPatterns": [
+        ".cache/data/review-zhenshan.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
     }
   ]
 }

@@ -76,7 +76,7 @@
       "name": "Wikivoyage / 维基导游",
       "url": "https://www.wikivoyage.org/",
       "license": "CC BY-SA 4.0",
-      "count": 193
+      "count": 195
     },
     {
       "id": "official-a-zhejiang",
@@ -85,7 +85,7 @@
       "url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
       "license": "Public factual designations; source rights retained",
       "count": 940,
-      "matchedCount": 159,
+      "matchedCount": 160,
       "role": "ratings",
       "snapshot": "2024-12-31"
     },
@@ -96,7 +96,7 @@
       "url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
       "license": "Public factual designations; source rights retained",
       "count": 600,
-      "matchedCount": 72,
+      "matchedCount": 70,
       "role": "ratings",
       "snapshot": "2025-12-31"
     },
@@ -107,7 +107,7 @@
       "url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
       "license": "Public factual designations; source rights retained",
       "count": 1271,
-      "matchedCount": 145,
+      "matchedCount": 143,
       "role": "ratings",
       "snapshot": "2025-12-31"
     },
@@ -118,7 +118,7 @@
       "url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
       "license": "Public factual designations; source rights retained",
       "count": 554,
-      "matchedCount": 62,
+      "matchedCount": 61,
       "role": "ratings",
       "snapshot": "2025-12-31"
     },
@@ -129,7 +129,7 @@
       "url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
       "license": "Public factual designations; source rights retained",
       "count": 209,
-      "matchedCount": 39,
+      "matchedCount": 37,
       "role": "ratings",
       "snapshot": "2026-08"
     },
@@ -147,7 +147,7 @@
   ],
   "osmCount": 169664,
   "osmSnapshot": "2026-10-02T20:21:34Z",
-  "totalCount": 200132,
+  "totalCount": 200134,
   "regionCounts": {
     "beijing": 9035,
     "tianjin": 840,
@@ -169,10 +169,10 @@
     "hunan": 2869,
     "guangdong": 14495,
     "guangxi": 3483,
-    "hainan": 815,
+    "hainan": 816,
     "chongqing": 1803,
     "sichuan": 6887,
-    "guizhou": 1099,
+    "guizhou": 1100,
     "yunnan": 10861,
     "tibet": 7003,
     "shaanxi": 1966,
@@ -184,40 +184,40 @@
     "hong-kong": 8220,
     "macao": 681
   },
-  "expansionCount": 29784,
+  "expansionCount": 29786,
   "ratedOsmCount": 23,
-  "ratingMatchCount": 491,
+  "ratingMatchCount": 485,
   "ratingCatalogCount": 3615,
   "ratingSnapshots": [
     {
       "province": "浙江省",
       "date": "2024-12-31",
       "total": 940,
-      "matched": 159
+      "matched": 160
     },
     {
       "province": "辽宁省",
       "date": "2025-12-31",
       "total": 600,
-      "matched": 72
+      "matched": 70
     },
     {
       "province": "山东省",
       "date": "2025-12-31",
       "total": 1271,
-      "matched": 145
+      "matched": 143
     },
     {
       "province": "福建省",
       "date": "2025-12-31",
       "total": 554,
-      "matched": 62
+      "matched": 61
     },
     {
       "province": "西藏自治区",
       "date": "2026-08",
       "total": 209,
-      "matched": 39
+      "matched": 37
     },
     {
       "province": "河北省",
@@ -229,9 +229,9 @@
   ],
   "gradeCounts": {
     "5A": 373,
-    "4A": 203,
-    "3A": 202,
-    "2A": 32,
+    "4A": 202,
+    "3A": 197,
+    "2A": 29,
     "1A": 6
   },
   "baseCoordinateReview": {
@@ -527,6 +527,27 @@
       {
         "slug": "tai-zhou-fu-city-cultural-tourism-area",
         "reason": "scope-mismatch"
+      }
+    ]
+  },
+  "destinationReview": {
+    "date": "2026-11-25",
+    "profiles": 50,
+    "ratingDecisions": 50,
+    "cityCandidates": 20,
+    "newPlaces": 2,
+    "coordinateSources": [
+      {
+        "slug": "wan-fo-lake-scenic-area",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1512884359",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "wuling-mountains",
+        "identitySource": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+        "status": "unverified"
       }
     ]
   }

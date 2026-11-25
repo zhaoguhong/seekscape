@@ -1,3 +1,5 @@
+import { FAVORITES_KEY } from './scenic.ts'
+
 export const SAVED_PLANS_KEY = 'seekscape:plans:v1'
 export const MAX_BACKUP_BYTES = 8 * 1024 * 1024
 export const MAX_COLLECTIONS = 100
@@ -107,4 +109,22 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
     }
   }
   return validateSavedPlans({ version: 1, collections, places })
+}
+
+// The legacy favorites and plans keys also serve old tabs and backup tools.
+// If the larger plans write exhausts storage, restore the original ID array.
+export function persistImportedBackup(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, favorites: Set<string>, plans: SavedPlans) {
+  const previous = storage.getItem(FAVORITES_KEY)
+  const next = JSON.stringify([...favorites])
+  const encodedPlans = JSON.stringify(plans)
+  if (next !== previous) storage.setItem(FAVORITES_KEY, next)
+  try {
+    storage.setItem(SAVED_PLANS_KEY, encodedPlans)
+  } catch (error) {
+    if (previous !== next && storage.getItem(FAVORITES_KEY) === next) {
+      if (previous === null) storage.removeItem(FAVORITES_KEY)
+      else storage.setItem(FAVORITES_KEY, previous)
+    }
+    throw error
+  }
 }

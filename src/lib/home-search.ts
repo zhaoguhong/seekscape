@@ -1,0 +1,24 @@
+import { visibleInDiscovery, type DiscoveryMode } from './discovery.ts'
+import { previewFromCard, type SearchCard } from './local-catalog.ts'
+import { getRegion } from './regions.ts'
+import { matchesSearch, searchResultRank, type ScenicArea } from './scenic.ts'
+
+const collator = new Intl.Collator('zh-CN')
+type CityScope = { region: string; city: string }
+
+export function rankPlaceSuggestions(term: string, areas: ScenicArea[], exact: SearchCard[], region: string, city?: CityScope, mode: DiscoveryMode = 'travel', favorites?: Set<string>): ScenicArea[] {
+  const candidates = new Map<string, { area: ScenicArea; rank: number }>()
+  for (const card of exact) {
+    if (region && card[3] !== region) continue
+    const area = previewFromCard(card)
+    candidates.set(area.slug, { area, rank: searchResultRank(area, term, card[8], true) })
+  }
+  for (const area of areas) {
+    if (region && getRegion(area.province_zh)?.id !== region) continue
+    if (city && (city.city !== area.city_zh || city.region !== getRegion(area.province_zh)?.id)) continue
+    if (!matchesSearch(area, term) || !visibleInDiscovery(area, mode, term, favorites?.has(area.slug))) continue
+    candidates.set(area.slug, { area, rank: searchResultRank(area, term) })
+  }
+  return [...candidates.values()].sort((a, b) => a.rank - b.rank || collator.compare(a.area.name_zh, b.area.name_zh) || a.area.slug.localeCompare(b.area.slug))
+    .slice(0, 5).map(row => row.area)
+}

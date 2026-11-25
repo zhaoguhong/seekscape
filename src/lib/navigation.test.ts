@@ -24,3 +24,27 @@ test('invalid shared filters cannot hide the catalog behind unsupported values',
     assert.equal(parsed.province, region)
   }
 })
+
+test('only this history entry restores nearby filters, list and camera after reload', async () => {
+  const { readExplorerEntry } = await import('./navigation.ts')
+  const snapshot = { ...emptyExplorerSnapshot(), query: '苏', visibleCount: 90, scrollTop: 301, focusSlug: 'saved-id', mapMode: 'numbers' as const, sheetFull: true, panelHidden: false,
+    camera: { center: [120, 31] as [number, number], zoom: 12, bearing: 0, pitch: 0 }, withinView: true,
+    nearbyView: { latitude: 31, longitude: 120, interest: 'museum' as const, all: false, originSlug: 'saved-id' } }
+  const url = explorerUrl(new URL('https://seekscape.test'), snapshot)
+  const state = { seekscape: { version: 1, snapshot } }
+  assert.deepEqual(readExplorerEntry(url, state), snapshot)
+  assert.equal(readExplorerEntry(url, null).nearbyView, undefined)
+  assert.equal(readExplorerEntry(new URL(url + '&place=other'), state).camera, undefined)
+  const invalid = { ...snapshot, nearbyView: { ...snapshot.nearbyView, longitude: 400 }, camera: { center: [] }, scrollTop: -1 }
+  const next = readExplorerEntry(url, { seekscape: { version: 1, snapshot: invalid } })
+  assert.equal(next.nearbyView, undefined)
+  assert.equal(next.camera, undefined)
+  assert.equal(next.withinView, false)
+  assert.equal(next.scrollTop, 0)
+})
+
+test('fresh query and city links open their results on a phone, and history can restore a collapsed sheet', () => {
+  const url = new URL('https://seekscape.test/?view=explore&city=杭州市')
+  assert.equal(readExplorerUrl(url).sheetExpanded, true)
+  assert.equal(readExplorerUrl(new URL(url + '&place=west-lake')).sheetExpanded, false)
+})

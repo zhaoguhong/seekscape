@@ -71,6 +71,7 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
       try {
         worker = new Worker(new URL('../lib/catalog.worker.ts', import.meta.url), { type: 'module' })
         worker.onmessage = (event: MessageEvent<{ type: string; areas?: ScenicArea[]; count?: number }>) => {
+          if (event.data.type === 'complete') { worker?.terminate(); worker = undefined; return }
           if (controller.signal.aborted || fallbackStarted) return
           if (event.data.type === 'chunk' && Array.isArray(event.data.areas)) {
             receivedChunk = true
@@ -81,8 +82,7 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
               complete(([] as ScenicArea[]).concat(...batches), lookup)
               batches.length = 0
             } else fail()
-          } else if (event.data.type === 'complete') { worker?.terminate(); worker = undefined }
-          else fail()
+          } else fail()
         }
         worker.onerror = event => {
           event.preventDefault()
@@ -105,7 +105,15 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
       setLoadState('partial')
       loadNational.current = () => start(seed)
     }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
-    return () => { controller.abort(); scheduleRef.current?.cancel(); scheduleRef.current = null; loadNational.current = undefined; worker?.terminate() }
+    return () => {
+      controller.abort()
+      scheduleRef.current?.cancel()
+      scheduleRef.current = null
+      loadNational.current = undefined
+      // A published catalog may still be finishing its atomic IndexedDB write.
+      // Its final message terminates that worker even after the view changes.
+      if (!completed) worker?.terminate()
+    }
   }, [attempt, enabled])
   useEffect(() => {
     if (seedOnly || loadState !== 'partial' || !loadNational.current) return

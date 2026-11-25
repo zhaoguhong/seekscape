@@ -10,11 +10,11 @@ interface SavedToolsProps extends SharedProps {
   favorites: Set<string>
   selectedCollection: string
   onSelectCollection: (id: string) => void
-  onImportFavorites: (slugs: string[]) => boolean
+  onImportBackup: (slugs: string[], merged: SavedPlans) => boolean
 }
-type SavedStatus = 'savedStorageError' | 'savedImportError' | 'savedImportSuccess' | 'savedExportError' | 'collectionDuplicate' | 'savedCollectionLimit' | 'collectionRenamed' | 'collectionRestored'
+type SavedStatus = 'savedImportStorageError' | 'savedStorageError' | 'savedImportError' | 'savedImportSuccess' | 'savedExportError' | 'collectionDuplicate' | 'savedCollectionLimit' | 'collectionRenamed' | 'collectionRestored'
 
-export default function SavedTools({ favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportFavorites }: SavedToolsProps) {
+export default function SavedTools({ favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
   const [name, setName] = useState('')
   const [status, setStatus] = useState<SavedStatus | ''>('')
   const [importing, setImporting] = useState(false)
@@ -27,9 +27,9 @@ export default function SavedTools({ favorites, plans, language, selectedCollect
   const undoButton = useRef<HTMLButtonElement>(null)
   const pendingFocus = useRef<'collection' | 'rename' | 'undo' | null>(null)
   const mounted = useRef(true)
-  const latest = useRef({ plans, onPlansChange, onImportFavorites })
+  const latest = useRef({ plans, onPlansChange, onImportBackup })
   const id = useId()
-  useLayoutEffect(() => { latest.current = { plans, onPlansChange, onImportFavorites } })
+  useLayoutEffect(() => { latest.current = { plans, onPlansChange, onImportBackup } })
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => { setEditingName(null) }, [selectedCollection])
   useEffect(() => { if (editingName !== null) renameInput.current?.focus() }, [editingName !== null])
@@ -122,9 +122,7 @@ export default function SavedTools({ favorites, plans, language, selectedCollect
       // including edits and cross-tab storage updates made while it was read.
       const current = latest.current
       const merged = mergeSavedPlans(current.plans, backup.plans)
-      const favoritesPersisted = current.onImportFavorites(backup.favorites)
-      const plansPersisted = current.onPlansChange(merged)
-      setStatus(favoritesPersisted && plansPersisted ? 'savedImportSuccess' : 'savedStorageError')
+      setStatus(current.onImportBackup(backup.favorites, merged) ? 'savedImportSuccess' : 'savedImportStorageError')
     } catch { if (mounted.current) setStatus('savedImportError') }
     finally { if (mounted.current) setImporting(false) }
   }

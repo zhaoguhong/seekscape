@@ -1,7 +1,32 @@
-import type { DatasetMetadata, MapBounds, ScenicArea } from './scenic.ts'
+import { distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
+import { getRegion } from './regions.ts'
 
-export interface CityFile { city: string; en: string; file: string; count: number; bounds: MapBounds }
-export interface LocalDirectory { metadata: DatasetMetadata; regions: Record<string, CityFile[]> }
+export interface PlaceFile { file: string; count: number; bounds: MapBounds }
+export interface CityFile extends PlaceFile { city: string; en: string; parts?: PlaceFile[] }
+export interface LocalDirectory { metadata: DatasetMetadata; regions: Record<string, CityFile[]>; spatial: string[] }
+export type Center = Pick<ScenicArea, 'latitude' | 'longitude'>
+export type SpatialTile = Record<string, [longitude: number, latitude: number][]>
+export function cityParts(city: CityFile): PlaceFile[] { return city.parts ?? [city] }
+
+// Tiles contain only coordinates and references to the existing place packages.
+// Their keys are public geographic cells, independent of the visitor's location.
+export function spatialTile(x: number, y: number) { return 'local/v2/near-' + x + '-' + y + '.json' }
+export function nearbyTiles(available: string[], center: Center) {
+  const dy = .091
+  const dx = dy / Math.max(.0001, Math.cos((Math.abs(center.latitude) + dy) * Math.PI / 180))
+  return available.filter(tile => {
+    const [x, y] = tile.slice('local/v2/near-'.length, -5).split('-').map(Number)
+    return x >= Math.floor(center.longitude - dx) && x <= Math.floor(center.longitude + dx) &&
+      y >= Math.floor(center.latitude - dy) && y <= Math.floor(center.latitude + dy)
+  })
+}
+export function nearbyFileNames(tiles: SpatialTile[], center: Center) {
+  const files = new Set<string>()
+  for (const tile of tiles) for (const [file, points] of Object.entries(tile)) {
+    if (!files.has(file) && points.some(([longitude, latitude]) => distanceKm(center, { longitude, latitude }) <= 10)) files.add(file)
+  }
+  return files
+}
 export interface PlaceTable { schemas: string[][]; rows: [number, ...unknown[]][] }
 
 // Records from the same source usually have identical keys. Store those keys
@@ -33,21 +58,34 @@ export function matchingCities(directory: LocalDirectory, query: string, region 
       .map(city => ({ ...city, region: id })))
 }
 
-export function filesNear(directory: LocalDirectory, place: ScenicArea) {
-  // Conservative envelope for the same 10 km great-circle radius used by nearbyPlaces.
-  const dy = 0.091
-  const dx = dy / Math.cos((Math.abs(place.latitude) + dy) * Math.PI / 180)
-  return Object.values(directory.regions).flat().filter(({ bounds: [west, south, east, north] }) =>
-    east >= place.longitude - dx && west <= place.longitude + dx &&
-    north >= place.latitude - dy && south <= place.latitude + dy)
-}
-
 // A saved ID or a complete search term needs only one small, deterministic shard.
-export const lookupShardCount = 128
-export function lookupShard(value: string) {
+export const lookupShardCount = 512
+export function lookupShard(value: string, count = lookupShardCount) {
   let hash = 2166136261
   for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619)
-  return (hash >>> 0) % lookupShardCount
+  return (hash >>> 0) % count
 }
-export type SearchCard = [slug: string, zh: string, en: string, region: string, city: string, englishCity: string]
+export type SearchCard = [slug: string, zh: string, en: string, region: string, city: string, englishCity: string,
+  longitude: number, latitude: number, rank: number, coordinateSource: ScenicArea['coordinate_source'],
+  grade: ScenicArea['grade'], file: string, coordinateStatus: 'unverified' | null,
+  categories: ScenicArea['categories'] | null, subtype: string | null, scope: ScenicArea['scope'] | null,
+  source: string | null, importance: number | null, guide: boolean]
+export function searchCard(place: ScenicArea, file = ''): SearchCard {
+  return [place.slug, place.name_zh, place.name_en, getRegion(place.province_zh)!.id, place.city_zh, place.city_en || place.city_zh,
+    place.longitude, place.latitude, placeRank(place), place.coordinate_source, place.grade, file, place.coordinate_status ?? null,
+    place.categories ?? null, place.subtype ?? null, place.scope ?? null, place.source_id ?? null,
+    place.importance ?? null, !!place.has_guide]
+}
+
+// Exact name hits carry the source fields used by result cards, sorting and
+// filters. The full row is still loaded by stable ID before opening details.
+export function previewFromCard(card: SearchCard): ScenicArea {
+  const [slug, name_zh, name_en, regionId, city_zh, city_en, longitude, latitude, , coordinate_source, grade, ,
+    status, categories, subtype, scope, source, importance, has_guide] = card
+  const region = getRegion(regionId)!
+  return { slug, name_zh, name_en, province_zh: region.name_zh, province_en: region.name_en, city_zh, city_en,
+    longitude, latitude, coordinate_source, coordinate_status: status ?? undefined, grade, pinyin: '', profile_url: '', guide_url: '',
+    categories: categories ?? undefined, subtype: subtype ?? undefined, scope: scope ?? undefined,
+    source_id: source ?? undefined, importance: importance ?? undefined, has_guide }
+}
 export type ExactNames = Record<string, SearchCard[]>

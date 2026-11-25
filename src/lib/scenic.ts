@@ -15,7 +15,7 @@ export interface GuideLink { url: string; language: Language; provider: string; 
 
 export interface ScenicArea {
   slug: string
-  duplicate_kind?: 'garden'
+  duplicate_kind?: 'garden' | 'scenic-area'
   duplicate_of?: string
   name_zh: string
   name_en: string
@@ -27,6 +27,8 @@ export interface ScenicArea {
   grade: ScenicGrade | null
   latitude: number
   longitude: number
+  coordinate_status?: 'unverified'
+  coordinate_review_url?: string
   coordinate_source: CoordinateSource
   coordinate_source_url?: string
   coordinate_precision?: number
@@ -36,7 +38,7 @@ export interface ScenicArea {
   aliases?: string[]
   description_zh?: string
   description_en?: string
-  description_sources?: Partial<Record<Language, { provider: string; url: string; license?: 'CC BY-SA 4.0'; source_language?: Language }>>
+  description_sources?: Partial<Record<Language, { provider: string; url: string; license?: string; license_url?: string; translation_by?: string; source_language?: Language }>>
   guide_links?: Partial<Record<Language, GuideLink>>
   source_id?: string
   source_url?: string
@@ -214,24 +216,28 @@ function nameMatchRank(names: string, terms: SearchTerms): number {
 
 // Call after filtering. Compute relevance once per result, not in every sort
 // comparison, and retain the established featured order for equal relevance.
-export function sortSearchResults(areas: ScenicArea[], query: string): ScenicArea[] {
+export function searchResultRank(area: ScenicArea, query: string, rank = placeRank(area), exact = false): number {
   const terms = searchQuery(query)
-  if (!terms.compact) return sortAreas(areas)
-  const ranks = new Map<ScenicArea, number>()
-  for (const area of areas) {
-    const index = searchIndex(area)
-    const directRank = nameMatchRank(index.names, terms) * 2 + 1
-    let localRank = 9
-    for (const local of localNameTerms(terms, index.locations)) localRank = Math.min(localRank, nameMatchRank(index.names, local) * 2)
-    ranks.set(area, Math.min(directRank, localRank) * 10000 + placeRank(area))
-  }
-  return [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh))
+  if (!terms.compact) return rank
+  const index = searchIndex(area)
+  const localTerms = localNameTerms(terms, index.locations)
+  const nameRank = exact ? 0 : nameMatchRank(index.names, terms)
+  // A full official name may itself include its recorded city. Treat it as
+  // equally local as an exact short name after stripping that city prefix.
+  const directRank = nameRank === 0 && localTerms.length ? 0 : nameRank * 2 + 1
+  let localRank = 9
+  for (const local of localTerms) localRank = Math.min(localRank, nameMatchRank(index.names, local) * 2)
+  return Math.min(directRank, localRank) * 10000 + rank
+}
+
+export function sortSearchResults(areas: ScenicArea[], query: string): ScenicArea[] {
+  const ranks = new Map(areas.map(area => [area, searchResultRank(area, query)]))
+  return [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh) || a.slug.localeCompare(b.slug))
 }
 
 export function placeRank(area: ScenicArea): number {
-  if (area.name_zh.includes('西湖') && !area.city_zh.includes('杭州')) return 1000
   const curated = !area.source_id || ['wikidata', 'taiwan-tourism'].includes(area.source_id) || area.grade === '5A'
-  const index = curated ? featuredNames.findIndex((name) => area.grade === '5A' ? area.name_zh.includes(name) : area.name_zh === name) : -1
+  const index = curated ? featuredNames.findIndex(name => area.grade === '5A' ? area.name_zh.startsWith(name) : area.name_zh === name) : -1
   const ratedRank = area.grade ? 100 + SCENIC_GRADES.indexOf(area.grade) * 15 : 200
   return index < 0 ? ratedRank - Math.min(area.importance ?? (area.has_guide ? 15 : 0), 80) : index
 }
@@ -286,8 +292,22 @@ export function subtypeName(area: ScenicArea, language: Language): string | unde
   return area.subtype && subtypeLabels[area.subtype]?.[language === 'zh' ? 0 : 1]
 }
 
+type Position = Pick<ScenicArea, 'latitude' | 'longitude' | 'coordinate_status'>
+
+export function hasVerifiedPosition(area: Position) {
+  return area.coordinate_status !== 'unverified' && Number.isFinite(area.latitude) && Math.abs(area.latitude) <= 90 && Number.isFinite(area.longitude) && Math.abs(area.longitude) <= 180
+}
+
+export function distanceKm(a: Position, b: Position): number {
+  if (!hasVerifiedPosition(a) || !hasVerifiedPosition(b)) return Infinity
+  const rad = Math.PI / 180
+  const haversine = Math.sin((b.latitude - a.latitude) * rad / 2) ** 2 +
+    Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin((b.longitude - a.longitude) * rad / 2) ** 2
+  return 12742 * Math.asin(Math.min(1, Math.sqrt(haversine)))
+}
+
 export function inBounds(area: ScenicArea, bounds: MapBounds): boolean {
-  return area.longitude >= bounds[0] && area.longitude <= bounds[2] && area.latitude >= bounds[1] && area.latitude <= bounds[3]
+  return hasVerifiedPosition(area) && area.longitude >= bounds[0] && area.longitude <= bounds[2] && area.latitude >= bounds[1] && area.latitude <= bounds[3]
 }
 
 const nearbyIndexes = new WeakMap<readonly ScenicArea[], Map<number, number[]>>()
@@ -298,6 +318,7 @@ function nearbyIndex(areas: readonly ScenicArea[]): Map<number, number[]> {
   const cells = new Map<number, number[]>()
   for (let index = 0; index < areas.length; index++) {
     const area = areas[index]
+    if (!hasVerifiedPosition(area)) continue
     // One tenth of a degree; 3601 distinct longitude cells cover the globe.
     const key = Math.floor(area.latitude * 10) * 3601 + Math.floor(area.longitude * 10)
     let cell = cells.get(key)
@@ -308,12 +329,11 @@ function nearbyIndex(areas: readonly ScenicArea[]): Map<number, number[]> {
   return cells
 }
 
-export function nearbyPlaces(area: Pick<ScenicArea, 'latitude' | 'longitude'> & { slug?: string; duplicate_of?: string }, areas: ScenicArea[], limit = 6): (ScenicArea & { distance_km: number })[] {
+export function nearbyPlaces(area: Position & { slug?: string; duplicate_of?: string }, areas: ScenicArea[], limit = 6): (ScenicArea & { distance_km: number })[] {
   const count = Math.max(0, Math.floor(limit))
-  if (!count || !areas.length) return []
+  if (!count || !areas.length || !hasVerifiedPosition(area)) return []
   const cells = nearbyIndex(areas)
   const rad = Math.PI / 180
-  const cosine = Math.cos(area.latitude * rad)
   const nearest: { index: number; distance: number }[] = []
   const south = Math.floor((area.latitude - .12) * 10)
   const north = Math.floor((area.latitude + .12) * 10)
@@ -327,8 +347,7 @@ export function nearbyPlaces(area: Pick<ScenicArea, 'latitude' | 'longitude'> & 
     for (const index of cell) {
       const place = areas[index]
       if (place.duplicate_of || place.slug === area.slug || place.slug === area.duplicate_of) continue
-      const a = Math.sin((place.latitude - area.latitude) * rad / 2) ** 2 + Math.cos(place.latitude * rad) * cosine * Math.sin((place.longitude - area.longitude) * rad / 2) ** 2
-      const distance = 12742 * Math.asin(Math.min(1, Math.sqrt(a)))
+      const distance = distanceKm(area, place)
       if (distance > 10) continue
       nearest.push({ index, distance })
     }
@@ -350,7 +369,7 @@ export function readFavorites(storage: Pick<Storage, 'getItem'>): Set<string> {
 export function makeGeoJSON(areas: ScenicArea[], favorites: Set<string>, language: Language = 'zh'): FeatureCollection<Point> {
   return {
     type: 'FeatureCollection',
-    features: areas.map((area) => ({
+    features: areas.filter(hasVerifiedPosition).map((area) => ({
       type: 'Feature',
       id: area.slug,
       geometry: { type: 'Point', coordinates: [area.longitude, area.latitude] },
@@ -405,6 +424,7 @@ export function makeNameGroups(areas: ScenicArea[], favorites: Set<string>, lang
   const cellSize = zoom < 7 ? 90 : zoom < 11 ? 72 : zoom < 14 ? 56 : 38
   const groups = new Map<string, { representative: ScenicArea; rank: number; count: number; bounds: MapBounds; slugs?: string[] }>()
   for (const area of areas) {
+    if (!hasVerifiedPosition(area)) continue
     if (bounds && !inBounds(area, bounds) && area.slug !== selectedSlug) continue
     const sin = Math.sin(area.latitude * Math.PI / 180)
     const x = (area.longitude + 180) / 360 * size

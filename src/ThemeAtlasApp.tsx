@@ -8,9 +8,11 @@ import SiteHeader from './components/SiteHeader.tsx'
 import { loadDataset } from './lib/datasets.ts'
 import { LANGUAGE_KEY, readLanguage, t, type Language } from './lib/i18n.ts'
 import { REGIONS, regionName } from './lib/regions.ts'
-import { chooseGuide, FAVORITES_KEY, locationName, placeName, readFavorites, type ScenicArea } from './lib/scenic.ts'
+import { chooseGuide, FAVORITES_KEY, hasVerifiedPosition, locationName, placeName, readFavorites, type ScenicArea } from './lib/scenic.ts'
 import { findThemes, TOPICS, themeRoute, type Theme, type ThemeAtlas } from './lib/themes.ts'
 import SheetHandle from './components/SheetHandle.tsx'
+import { useVisibleViewport } from './hooks/useVisibleViewport.ts'
+import type { SearchPreview } from './components/HomePlaceSearch.tsx'
 import type { MapCamera } from './lib/map-layout.ts'
 import './themes.css'
 
@@ -19,6 +21,10 @@ const HomePlaceSearch = lazy(() => import('./components/HomePlaceSearch.tsx'))
 const emptyPlaces: ScenicArea[] = []
 const noop = () => {}
 type Notes = Record<string, Pick<ScenicArea, 'description_zh' | 'description_en' | 'guide_links'>>
+type AtlasVisit = {
+  query: string; region: string; scope: string; topic: keyof typeof TOPICS | ''; reading: boolean
+  filtersOpen: boolean; top: number; directoryTop: number; camera?: MapCamera; focusPlace?: string
+}
 const copy = {
   zh: { title: '主题地图', all: '全部主题', browse: '自由探索', saved: '想去', region: '全部地区', local: '本地主题', related: '含本地景点的跨省主题', interest: '全部兴趣', search: '搜主题、城市或景点', national: '全国与跨省', city: '城市主题', regionScope: '省域主题', scope: '全部范围', places: '处', documented: '名录主题', editorial: '寻境选编', fit: '查看整组', reference: '主题参考', further: '地点资料', details: '地点详情', empty: '没有找到相符的主题', reset: '清除筛选', unavailable: '这个主题链接暂不可用', members: '主题地点', count: '个主题', license: '数据来源与许可', intro: '从全国的山岳，到一座城的十处风景。' },
   en: { title: 'Theme maps', all: 'All themes', browse: 'Explore', saved: 'Saved', region: 'All regions', local: 'Local themes', related: 'Across regions, with places here', interest: 'All interests', search: 'Search themes, cities or places', national: 'Across China', city: 'City themes', regionScope: 'Regional themes', scope: 'All scales', places: ' places', documented: 'Documented group', editorial: 'Seekscape selection', fit: 'Fit theme', reference: 'Theme reference', further: 'Place reference', details: 'Place details', empty: 'No matching themes', reset: 'Clear filters', unavailable: 'This theme link is unavailable', members: 'Places in this theme', count: ' themes', license: 'Sources and licenses', intro: 'Explore a mountain tradition or the named scenes of a single lake.' },
@@ -34,10 +40,10 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [route, setRoute] = useState(() => themeRoute(new URL(location.href)))
-  const [resume] = useState(() => history.state?.atlasReturn as {
-    query: string; region: string; scope: string; topic: keyof typeof TOPICS | ''; reading: boolean
-    filtersOpen: boolean; top: number; directoryTop: number; camera?: MapCamera
-  } | undefined)
+  const [resume] = useState(() => history.state?.atlasReturn as AtlasVisit | undefined)
+  const [returnPlace, setReturnPlace] = useState(resume?.focusPlace)
+  const [preview, setPreview] = useState<SearchPreview>()
+  const lastPlace = useRef<string | undefined>(undefined)
   const restored = useRef(false)
   const camera = useRef<MapCamera | undefined>(resume?.camera)
   const [query, setQuery] = useState(resume?.query ?? '')
@@ -51,13 +57,43 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
   const [focusVersion, setFocusVersion] = useState(1)
   const [favorites, setFavorites] = useState(() => { try { return readFavorites(localStorage) } catch { return new Set<string>() } })
   const [storageError, setStorageError] = useState(false)
+  const shell = useRef<HTMLDivElement>(null)
+  useVisibleViewport(shell)
   const panel = useRef<HTMLDivElement>(null)
   const directoryScroll = useRef(resume?.directoryTop ?? 0)
   const current = atlas?.themes.find(theme => theme.id === route.themeId)
   const results = useMemo(() => atlas ? findThemes(atlas, query, region, scope, topic) : [], [atlas, query, region, scope, topic])
-  const shown = current ?? results[0]
-  const places = useMemo(() => shown && atlas ? shown.members.map(id => atlas.places[id]) : emptyPlaces, [shown, atlas])
+  const searching = !route.themeId && !!query.trim()
+  const currentPreview = preview?.term === query.trim() && preview.region === region ? preview : undefined
+  const showingPlaces = searching && (!!currentPreview?.areas.length || !results.length || !currentPreview || currentPreview.loading)
+  const shown = current ?? (showingPlaces ? undefined : results[0])
+  const themePlaces = useMemo(() => shown && atlas ? shown.members.map(id => atlas.places[id]) : emptyPlaces, [shown, atlas])
+  const places = showingPlaces ? currentPreview?.areas ?? emptyPlaces : themePlaces
+  const mapPlaces = useMemo(() => places.filter(hasVerifiedPosition), [places])
   const selected = current ? places.find(place => place.slug === route.member) : undefined
+  const snapshot = useRef<AtlasVisit>({ query, region, scope, topic, reading, filtersOpen, top: 0, directoryTop: 0 })
+  snapshot.current = { query, region, scope, topic, reading, filtersOpen, top: 0, directoryTop: 0 }
+  function saveVisit() {
+    if (siteView(new URL(location.href)) !== 'themes') return
+    const visit = { ...snapshot.current, top: panel.current?.scrollTop ?? 0, directoryTop: directoryScroll.current,
+      camera: camera.current, focusPlace: lastPlace.current }
+    history.replaceState({ ...history.state, atlasReturn: visit }, '')
+  }
+  useEffect(() => {
+    if (!active) return
+    saveVisit()
+    window.addEventListener('seekscape:before-navigation', saveVisit)
+    window.addEventListener('pagehide', saveVisit)
+    return () => {
+      window.removeEventListener('seekscape:before-navigation', saveVisit)
+      window.removeEventListener('pagehide', saveVisit)
+    }
+  }, [active, query, region, scope, topic, reading, filtersOpen, route])
+  useEffect(() => {
+    if (!active || !returnPlace || !currentPreview) return
+    const link = panel.current?.querySelector<HTMLAnchorElement>(`[data-search-place="${CSS.escape(returnPlace)}"]`)
+    if (link) { link.focus(); setReturnPlace(undefined) }
+  }, [active, returnPlace, currentPreview])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -90,6 +126,12 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
       if (siteView(url) !== 'themes') return
       const lang = restoreVisitLanguage(url)
       if (lang === 'zh' || lang === 'en') setLanguage(lang)
+      const visit = history.state?.atlasReturn as AtlasVisit | undefined
+      if (visit) {
+        setQuery(visit.query); setRegion(visit.region); setScope(visit.scope); setTopic(visit.topic)
+        setReading(visit.reading); setFiltersOpen(visit.filtersOpen); setReturnPlace(visit.focusPlace)
+        directoryScroll.current = visit.directoryTop
+      }
       const next = themeRoute(url)
       if (next.themeId !== route.themeId || next.member !== route.member) {
         setPanelHidden(false)
@@ -134,6 +176,8 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
       if (value) url.searchParams.set(key, value)
       else url.searchParams.delete(key)
     }
+    saveVisit()
+    lastPlace.current = undefined
     history.pushState(null, '', url)
     rememberView()
     setRoute({ themeId, member })
@@ -162,13 +206,20 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
     return label || first[language === 'zh' ? 'province_zh' : 'province_en']
   }
 
-  return <div className="app-shell atlas-shell" data-language={language}>
+  return <div ref={shell} className="app-shell atlas-shell" data-language={language}>
     <SiteHeader view="themes" language={language} toggleLanguage={switchLanguage}/>
     <main className="atlas-layout" data-panel-hidden={panelHidden} data-reading={reading}>
       <aside id="theme-panel" className="atlas-panel" aria-label={c.title}>
         <SheetHandle controls="atlas-content" size={panelHidden ? 'peek' : reading ? 'full' : 'default'} language={language}
           onChange={size => { setPanelHidden(size === 'peek'); setReading(size === 'full') }} />
-        <div id="atlas-content" className="atlas-scroll" ref={panel}>
+        <div id="atlas-content" className="atlas-scroll" ref={panel} onKeyDown={event => {
+          if (!['ArrowDown', 'ArrowUp'].includes(event.key) || !(event.target instanceof HTMLAnchorElement) || !event.target.hasAttribute('data-search-place')) return
+          const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>('[data-search-place]')]
+          const index = links.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1)
+          event.preventDefault()
+          if (index < 0) panel.current?.querySelector<HTMLInputElement>('input[type=search]')?.focus()
+          else links[Math.min(index, links.length - 1)]?.focus()
+        }}>
           {current ? <>
             <button className="atlas-back" onClick={() => navigate()}><ArrowLeft size={16}/>{c.all}</button>
             <div className="atlas-meta">{scopeName(current)} · {current.kind === 'documented' ? c.documented : c.editorial}</div>
@@ -190,17 +241,20 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
                   <div className="atlas-member-actions">
                     <button onClick={() => savePlace(place.slug)} aria-pressed={favorites.has(place.slug)}><Bookmark size={14} fill={favorites.has(place.slug) ? 'currentColor' : 'none'}/>{t(language, favorites.has(place.slug) ? 'alreadySaved' : 'addSaved')}</button>
                     {guide && <a href={guide.url} hrefLang={guide.language} target="_blank" rel="noreferrer">{c.further}{guide.isFallback && ` · ${guide.language.toUpperCase()}`}<ArrowUpRight size={13}/></a>}
-                    <a onClick={event => { history.replaceState({ ...history.state, atlasReturn: {
-                      query, region, scope, topic, reading, filtersOpen, top: panel.current?.scrollTop ?? 0,
-                      directoryTop: directoryScroll.current, camera: camera.current,
-                    } }, ''); followSiteLink(event) }} href={`?place=${encodeURIComponent(place.slug)}&fromTheme=${current.id}&fromMember=${encodeURIComponent(place.slug)}&lang=${language}`}>{c.details}<ArrowRight size={13}/></a>
+                    <a onClick={followSiteLink} href={`?place=${encodeURIComponent(place.slug)}&fromTheme=${current.id}&fromMember=${encodeURIComponent(place.slug)}&lang=${language}`}>{c.details}<ArrowRight size={13}/></a>
                   </div>{storageError && <small role="status">{t(language, 'storageToast')}</small>}
                 </div>}
               </article>
             })}</div>
           </> : <>
             <h1 className="sr-only">{c.title}</h1>
-            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" placeholder={c.search} aria-label={c.search} value={query} onChange={e => setQuery(e.target.value)}/></label>
+            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" placeholder={c.search} aria-label={c.search} value={query} onChange={e => { lastPlace.current = undefined; setQuery(e.target.value) }} onKeyDown={event => {
+                if (!query.trim() || event.nativeEvent.isComposing || !['ArrowDown', 'Enter'].includes(event.key)) return
+                event.preventDefault()
+                const next = panel.current?.querySelector<HTMLElement>('[data-search-place]') ??
+                  (!currentPreview?.loading && currentPreview && panel.current?.querySelector<HTMLElement>('[data-theme]'))
+                if (next) { if (event.key === 'Enter') next.click(); else next.focus() }
+              }}/></label>
               <button className="atlas-filter-toggle" aria-controls="atlas-filter-options" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
                 <SlidersHorizontal size={15}/>{language === 'zh' ? '筛选' : 'Filters'}{filterCount > 0 && <b>{filterCount}</b>}
               </button></div>
@@ -209,15 +263,18 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
               <div><select aria-label={c.scope} value={scope} onChange={e => setScope(e.target.value)}><option value="">{c.scope}</option><option value="national">{c.national}</option><option value="region">{c.regionScope}</option><option value="city">{c.city}</option></select>
               <select aria-label={c.region} value={region} onChange={e => setRegion(e.target.value)}><option value="">{c.region}</option>{REGIONS.map(r => <option key={r.id} value={r.id}>{regionName(r, language)}</option>)}</select></div></div>
             </div>
+            {!query && !filterCount && !filtersOpen && <div className="atlas-shortcuts" aria-label={c.interest}>
+              {(['hiking', 'garden', 'museum'] as const).map(id => <button key={id} onClick={() => setTopic(id)}>{TOPICS[id][language]}</button>)}
+            </div>}
             {filterCount > 0 && <div className="atlas-active"><span>{[topic && TOPICS[topic][language], region && regionName(REGIONS.find(r => r.id === region)!, language), scope && (scope === 'national' ? c.national : scope === 'city' ? c.city : c.regionScope)].filter(Boolean).join(' · ')}</span><button onClick={() => { setRegion(''); setTopic(''); setScope('') }}>{c.reset}</button></div>}
             {query.trim() && <Suspense fallback={<small>{t(language, 'loadingPlaces')}</small>}>
-              <HomePlaceSearch active={active} query={query} region={region} language={language}/>
+              <HomePlaceSearch active={active} query={query} region={region} language={language} favorites={favorites} onPreview={setPreview} onLeave={slug => { lastPlace.current = slug }}/>
             </Suspense>}
             {atlas && route.themeId && !current && <p role="status">{c.unavailable}</p>}
-            {atlas && <div className="atlas-list-heading"><h2>{region ? regionName(REGIONS.find(r => r.id === region)!, language) : c.all}</h2><span>{results.length}{c.count}</span></div>}
+            {atlas && <div className="atlas-list-heading"><h2>{searching ? (language === 'zh' ? '相关主题' : 'Related themes') : region ? regionName(REGIONS.find(r => r.id === region)!, language) : c.all}</h2><span>{results.length}{c.count}</span></div>}
             <div className="atlas-directory">{results.map((theme, i) => <Fragment key={theme.id}>
               {region && (!i || (theme.scope === 'national' && results[i - 1].scope !== 'national')) && <h3 className="atlas-group-title">{theme.scope === 'national' ? c.related : c.local}</h3>}
-              <button data-theme={theme.id} onClick={() => navigate(theme.id)}>
+              <button data-theme={theme.id} aria-current={shown?.id === theme.id ? 'true' : undefined} onClick={() => navigate(theme.id)}>
               <span className="atlas-card-body"><strong>{theme.name[language]}</strong>
                 <span>{scopeName(theme)} · {theme.members.slice(0, 2).map(id => placeName(atlas!.places[id], language)).join(' · ')}</span></span>
               <span className="atlas-card-count">{theme.members.length}{c.places}<ChevronRight size={15}/></span>
@@ -231,12 +288,17 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
       <div className="atlas-map">
         <PanelEdge hidden={panelHidden} controls="theme-panel" language={language} onToggle={() => setPanelHidden(hidden => !hidden)}/>
         <Suspense fallback={<div role="status" className="atlas-loading">{t(language, 'mapLoading')}</div>}>
-          {shown && <TravelMap themeMap areas={places} selected={selected} favorites={favorites} language={language} mode="names" onModeChange={noop} showAllDetails={false}
-            focusAreas={places} focusVersion={focusVersion} focusRegion={null} onSelect={slug => { if (shown.members.includes(slug)) navigate(shown.id, slug) }}
-            onCameraChange={value => { camera.current = value }} restoreCamera={resume?.camera} autoLocate={false} onLocated={noop} onNationwide={noop} onReady={noop} onBoundsChange={noop} onInteraction={noop} sheetExpanded={false} resultsScope={shown.name[language]}/>}
+          {atlas && <TravelMap themeMap areas={mapPlaces} selected={selected} favorites={favorites} language={language} mode="names" onModeChange={noop} showAllDetails={false}
+            focusAreas={mapPlaces} focusVersion={focusVersion} focusRegion={null} onSelect={slug => {
+              if (showingPlaces) panel.current?.querySelector<HTMLAnchorElement>(`[data-search-place="${CSS.escape(slug)}"]`)?.click()
+              else if (shown?.members.includes(slug)) navigate(shown.id, slug)
+            }}
+            onCameraChange={value => { camera.current = value }} restoreCamera={resume?.camera} autoLocate={false} onLocated={noop} onNationwide={noop} onReady={noop} onBoundsChange={noop} onInteraction={noop} sheetExpanded={false} resultsScope={shown?.name[language] ?? (language === 'zh' ? '地点搜索结果' : 'Place search results')}/>}
         </Suspense>
-        {atlas && !shown && <div className="atlas-loading">{c.empty}</div>}
-        {shown && <button className="atlas-fit" onClick={() => setFocusVersion(n => n + 1)}><LocateFixed size={15}/>{c.fit}</button>}
+        {atlas && !mapPlaces.length && <div className="atlas-no-points" role="status">{places.length ? t(language, 'coordinatePending') : searching
+          ? !currentPreview || currentPreview.loading ? t(language, 'loadingPlaces') : (language === 'zh' ? '没有可在地图上显示的匹配地点' : 'No matching places to show on the map')
+          : c.empty}</div>}
+        {mapPlaces.length > 0 && <button className="atlas-fit" onClick={() => setFocusVersion(n => n + 1)}><LocateFixed size={15}/>{showingPlaces ? (language === 'zh' ? '查看结果' : 'Fit results') : c.fit}</button>}
       </div>
     </main>
   </div>
