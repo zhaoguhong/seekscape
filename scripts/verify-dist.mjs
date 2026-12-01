@@ -21,7 +21,7 @@ for (const match of html.matchAll(/(?:src|href)="(\/[^"?#]+)(?:[?#][^"]*)?"/g)) 
 }
 const directory = JSON.parse(await readFile(path.join(root, 'data/theme-directory.json'), 'utf8'))
 assert(directory.themes.length > 0, 'Empty theme directory')
-for (const file of ['catalog-seed', 'theme-directory', ...directory.themes.map(theme => 'theme-notes/' + theme.id)]) {
+for (const file of ['catalog-seed', 'theme-directory', 'theme-memberships', ...directory.themes.map(theme => 'theme-notes/' + theme.id)]) {
   for (const ext of ['.json', '.json.gz']) {
     const asset = path.join(root, 'data', file + ext)
     assert((await lstat(asset)).size > 0, `Empty asset: ${asset}`)

@@ -59,7 +59,7 @@ export function useQueryPreview(term: string, active: boolean, directory?: Local
     return files
   }, [active, key, exact.resolved, exact.cards, city])
   const fileKey = JSON.stringify(files)
-  const enabled = active && !!key && exact.resolved && (!!directory || !!exact.cards.length)
+  const enabled = active && !!key && exact.resolved && !!directory
   useEffect(() => {
     if (!enabled) return
     const controller = new AbortController()

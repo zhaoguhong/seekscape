@@ -20,7 +20,7 @@ export interface CatalogExtras {
 }
 
 export function seedPlaces(seed: CatalogSeed): ScenicArea[] {
-  return [...seed.base, ...seed.extra].map(area => ({ ...area, ...seed.enrichments[area.slug], grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined }))
+  return [...seed.base, ...seed.extra].map(area => ({ ...area, grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined, ...seed.enrichments[area.slug] }))
 }
 
 export function assembleCatalog(seed: CatalogSeed, extras: CatalogExtras): ScenicArea[] {

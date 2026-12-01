@@ -204,12 +204,6 @@ export default function App({ active }: { active: boolean }) {
   useVisibleViewport(appShellRef)
 
   useEffect(() => {
-    if (!active) return
-    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
-    document.title = t(language, 'siteTitle')
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t(language, 'siteDescription'))
-  }, [language, active])
-  useEffect(() => {
     const listen = (event: StorageEvent) => {
       if (event.key === FAVORITES_KEY || event.key === null) setFavorites(getInitialFavorites())
       if (event.key === SAVED_PLANS_KEY || event.key === null) {
@@ -239,6 +233,12 @@ export default function App({ active }: { active: boolean }) {
     const details = selectedDetails?.slug === selectedBase.slug ? selectedDetails.fields : {}
     return { ...selectedBase, ...details, guide_links: { ...selectedBase.guide_links, ...details.guide_links } }
   }, [selectedBase, selectedDetails])
+  useEffect(() => {
+    if (!active) return
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
+    document.title = selected ? [placeName(selected, language), locationName(selected, language), language === 'zh' ? '寻境' : 'Seekscape'].filter(Boolean).join(' · ') : t(language, 'siteTitle')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t(language, 'siteDescription'))
+  }, [language, active, selected])
   useEffect(() => {
     setDetailsError(false)
     if (selectedBase?.source_id !== 'openstreetmap') return
@@ -537,7 +537,7 @@ export default function App({ active }: { active: boolean }) {
               {(selected.trail_kind || selected.coordinate_status === 'unverified') && <small className="preview-caution">{selected.coordinate_status === 'unverified' ? t(language, 'coordinatePending') : t(language, selected.trail_kind === 'segment' ? 'segmentPreview' : 'routePreview')}</small>}
               <div className="preview-actions"><button className={`secondary-button ${favorites.has(selected.slug) ? 'is-saved' : ''}`} onClick={() => toggleFavorite(selected.slug)} aria-pressed={favorites.has(selected.slug)}><Bookmark size={17} fill={favorites.has(selected.slug) ? 'currentColor' : 'none'} />{t(language, favorites.has(selected.slug) ? 'alreadySaved' : 'addSaved')}</button><button className="primary-button" onClick={() => setSheetExpanded(true)}>{t(language, 'viewDetails')}<ArrowRight size={16} /></button></div>
             </div>
-            <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><AreaDetail themeContext={origin?.slug === selected.slug && <ThemeContext key={selected.slug} id={origin.id} slug={selected.slug} language={language}/>} area={selected} nearby={nearby} neighborError={neighborError} onRetryNeighbors={retryNeighbors} highlights={highlights} onExploreAround={() => startNearby({ latitude: selected.latitude, longitude: selected.longitude, originSlug: selected.slug })} detailsError={detailsError} onRetryDetails={() => setDetailRetry((n) => n + 1)} onSelect={selectNearby} language={language} saved={favorites.has(selected.slug)} onToggleFavorite={toggleFavorite} onClose={closeDetail} backLabel={t(language, 'backPrevious')} savedEditor={favorites.has(selected.slug) ? <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedPlaceEditor slug={selected.slug} plans={plans} language={language} onPlansChange={changePlans} /></Suspense> : undefined} onShare={() => void sharePlace()} /></Suspense>
+            <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><AreaDetail themeContext={<ThemeContext key={selected.slug} id={origin?.slug === selected.slug ? origin.id : undefined} slug={selected.slug} language={language}/>} area={selected} nearby={nearby} neighborError={neighborError} onRetryNeighbors={retryNeighbors} highlights={highlights} onExploreAround={() => startNearby({ latitude: selected.latitude, longitude: selected.longitude, originSlug: selected.slug })} detailsError={detailsError} onRetryDetails={() => setDetailRetry((n) => n + 1)} onSelect={selectNearby} language={language} saved={favorites.has(selected.slug)} onToggleFavorite={toggleFavorite} onClose={closeDetail} backLabel={t(language, 'backPrevious')} savedEditor={favorites.has(selected.slug) ? <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedPlaceEditor slug={selected.slug} plans={plans} language={language} onPlansChange={changePlans} /></Suspense> : undefined} onShare={() => void sharePlace()} /></Suspense>
           </> : <>
             <div className="mobile-sheet-actions" role="group" aria-label={t(language, 'destinations')}>
               <button className={`sheet-tab ${sheetExpanded && sheetTab === 'filters' ? 'active' : ''}`} aria-expanded={sheetExpanded && sheetTab === 'filters'} aria-controls="place-filters" onClick={() => { if (sheetExpanded && sheetTab === 'filters') collapseSheet(); else openSheet('filters') }}><SlidersHorizontal size={18} /><span>{t(language, 'filters')}</span>{filterCount > 0 && <span className="sheet-count">{filterCount}</span>}</button>

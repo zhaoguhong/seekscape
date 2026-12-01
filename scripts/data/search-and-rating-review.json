@@ -1,0 +1,28 @@
+{
+  "aliases": [
+    {
+      "slug": "mausoleum-of-qin-shi-huang",
+      "name": "秦始皇兵马俑博物馆",
+      "aliases": [
+        "兵马俑",
+        "西安兵马俑"
+      ]
+    },
+    {
+      "slug": "wd-q1151210",
+      "name": "陕西历史博物馆",
+      "aliases": [
+        "陕历博"
+      ]
+    }
+  ],
+  "proposal": {
+    "slug": "guan-gong-hometown-cultural-tourism-scenic-area",
+    "name": "运城关公故里文化旅游景区",
+    "compiledGrade": "5A",
+    "compilationDate": "2026-08-04",
+    "sourceId": "review-guan-gong",
+    "date": "2026-11-05",
+    "sha256": "91e2ddab74d4ccd8f404454d08c7c3eef301cb83d3bc77b8709f7bb0cd6ea691"
+  }
+}

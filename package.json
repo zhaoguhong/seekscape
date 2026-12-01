@@ -38,6 +38,7 @@
   "dependencies": {
     "lucide-react": "^1.51.0",
     "maplibre-gl": "^6.11.2",
+    "opencc-js": "^1.4.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -49,7 +50,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
     "fflate": "^0.8.3",
-    "opencc-js": "^1.4.2",
     "pinyin-pro": "^3.29.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",

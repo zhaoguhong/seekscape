@@ -19,3 +19,4 @@
   .area-detail .detail-topline { margin-bottom: 0; }
   .area-detail .detail-back { min-height: 44px; }
 }
+.theme-context-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }

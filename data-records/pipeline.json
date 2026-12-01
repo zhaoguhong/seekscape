@@ -932,7 +932,8 @@
       "inputs": [
         "scripts/data/destinations-2026-11.json",
         "public/data/*.json",
-        "public/data/osm-details/*.json"
+        "public/data/osm-details/*.json",
+        "scripts/data/search-and-rating-review.json"
       ],
       "outputs": [
         "public/data/enrichments.json",
@@ -955,10 +956,12 @@
         "scripts/lib/rating-match.mjs",
         "src/lib/catalog-assembly.ts",
         "src/lib/regions.ts",
-        "src/lib/scenic.ts"
+        "src/lib/scenic.ts",
+        "scripts/data/search-and-rating-review.json"
       ],
       "rules": [
-        "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。"
+        "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。",
+        "按稳定 ID 合入已核对的搜索别名；上游汇编评级与后发官方拟评公示冲突时保留原始快照，在展示补丁中暂缓该评级，并保留公示日期和来源。"
       ]
     }
   ]

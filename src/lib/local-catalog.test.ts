@@ -20,6 +20,8 @@ test('local packages reproduce the national catalog, including unknown cities an
   const assets = await createLocalCatalogAssets(fileURLToPath(root))
   const directory: LocalDirectory = JSON.parse(assets.get('local/v2/directory.json')!.source)
   assert.equal(Object.keys(directory.regions).length, 34)
+  const yuncheng = directory.regions.shanxi.find(row => row.city === '运城市')!
+  assert.equal(yuncheng.file, 'local/v2/shanxi-7.json')
   const bySlug = new Map<string, string>()
   for (const [region, cities] of Object.entries(directory.regions)) {
     for (const city of cities) for (const item of cityParts(city)) {

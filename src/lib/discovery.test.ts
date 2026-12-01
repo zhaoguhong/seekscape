@@ -160,3 +160,14 @@ test('Potala Palace recommends distinct outings and retains the original nearby 
   assert.ok(!picks.some(place => ['Jokhang Monastery', '布达拉宫'].includes(place.name_zh)))
   assert.ok(records.some(place => place.slug === 'osm-w226201282'))
 })
+
+test('city-qualified landmarks, traditional names and short names resolve in both search views', () => {
+  for (const [term, id] of [['西安兵马俑', 'mausoleum-of-qin-shi-huang'], ['陝歷博', 'wd-q1151210']]) {
+    const matches = places.filter(p => matchesSearch(p, term) && visibleInDiscovery(p, 'travel', term))
+    assert.equal(sortSearchResults(matches, term)[0]?.slug, id)
+    assert.equal(rankPlaceSuggestions(term, matches, [], '')[0]?.slug, id)
+  }
+  const ids = (term: string) => places.filter(p => matchesSearch(p, term)).map(p => p.slug)
+  assert.ok(ids('台北故宫').length)
+  assert.deepEqual(ids('臺北故宮'), ids('台北故宫'))
+})

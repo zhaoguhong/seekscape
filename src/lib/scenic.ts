@@ -1,3 +1,4 @@
+import traditionalCharacters from 'opencc-js/dict/TSCharacters'
 import type { FeatureCollection, Point } from 'geojson'
 import type { Language } from './i18n.ts'
 import { getRegion, regionName, shortProvince } from './regions.ts'
@@ -58,7 +59,8 @@ export interface ScenicArea {
   access?: string
   fee?: string
   wheelchair?: string
-  grade_snapshot?: string
+  grade_proposal?: { grade: ScenicGrade; date: string; url: string }
+  grade_snapshot?: string | null
   grade_source_url?: string
   grade_official_name?: string
   source_snapshot?: string
@@ -89,8 +91,19 @@ export const FAVORITES_KEY = 'seekscape:favorites:v1'
 export const featuredNames = ['西湖', '黄山', '九寨沟', '故宫', '张家界', '桂林漓江', '丽江古城', '鼓浪屿', '武夷山', '泰山', '峨眉山', '秦始皇兵马俑', '太平山', '大三巴', '日月潭', '台北101', '臺北101', '外滩', '外灘']
 const nameCollator = new Intl.Collator('zh-CN')
 
-export function normalizeSearch(value: string): string {
+// Fold spelling only for lookup. Keep source names and editorial labels intact.
+const simplified = new Map(traditionalCharacters.split('|').map(pair => {
+  const [from, to] = pair.split(' ')
+  return [from, to] as const
+}))
+const traditional = new RegExp('[' + [...simplified.keys()].join('') + ']', 'gu')
+
+export function normalizeSearchSpelling(value: string): string {
   return value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·—\-_'’]/g, '')
+}
+
+export function normalizeSearch(value: string): string {
+  return normalizeSearchSpelling(value).replace(traditional, char => simplified.get(char)!)
 }
 
 interface SearchTerms { words: string[]; compact: string }
@@ -230,9 +243,24 @@ export function searchResultRank(area: ScenicArea, query: string, rank = placeRa
   return Math.min(directRank, localRank) * 10000 + rank
 }
 
+// A city plus a partial landmark name can also be the exact name of a
+// distant venue. Promote the best local hit while preserving the alternatives.
+export function preferLocalSearchResult(sorted: ScenicArea[], query: string): ScenicArea[] {
+  const terms = searchQuery(query)
+  const index = sorted.findIndex(area => {
+    const item = searchIndex(area)
+    return localNameTerms(terms, item.locations).some(local => nameMatchRank(item.names, local) <= 2)
+  })
+  if (index <= 0) return sorted
+  const [local] = sorted.splice(index, 1)
+  sorted.unshift(local)
+  return sorted
+}
+
 export function sortSearchResults(areas: ScenicArea[], query: string): ScenicArea[] {
   const ranks = new Map(areas.map(area => [area, searchResultRank(area, query)]))
-  return [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh) || a.slug.localeCompare(b.slug))
+  const sorted = [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh) || a.slug.localeCompare(b.slug))
+  return preferLocalSearchResult(sorted, query)
 }
 
 export function placeRank(area: ScenicArea): number {

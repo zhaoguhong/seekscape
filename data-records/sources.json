@@ -644,6 +644,24 @@
         "destination-review-evidence",
         "destination-review"
       ]
+    },
+    {
+      "id": "review-guan-gong",
+      "name": "文化和旅游部 · 拟确定国家5A级旅游景区公示",
+      "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html",
+      "downloadUrls": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html"
+      ],
+      "license": "Public designation facts only. Source rights retained.",
+      "version": "2026-11-05 (proposed designations)",
+      "rawPatterns": [
+        ".cache/data/review-guan-gong.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ]
     }
   ]
 }

@@ -37,6 +37,9 @@ export interface Theme {
   members: string[]
   source?: string
 }
+export type ThemeMembership = Pick<Theme, 'id' | 'name' | 'members' | 'source'>
+export type ThemeMemberNote = Pick<ScenicArea, 'name_zh' | 'name_en' | 'description_zh' | 'description_en'>
+
 export interface ThemeAtlas {
   themes: Theme[]
   places: Record<string, ScenicArea>

@@ -1,7 +1,7 @@
 import { visibleInDiscovery, type DiscoveryMode } from './discovery.ts'
 import { previewFromCard, type SearchCard } from './local-catalog.ts'
 import { getRegion } from './regions.ts'
-import { matchesSearch, searchResultRank, type ScenicArea } from './scenic.ts'
+import { matchesSearch, preferLocalSearchResult, searchResultRank, type ScenicArea } from './scenic.ts'
 
 const collator = new Intl.Collator('zh-CN')
 type CityScope = { region: string; city: string }
@@ -22,6 +22,7 @@ export function rankPlaceSuggestions(term: string, areas: ScenicArea[], exact: S
     if (!matchesSearch(area, term) || !visibleInDiscovery(area, mode, term, favorites?.has(area.slug))) continue
     candidates.set(area.slug, { area, rank: searchResultRank(area, term) })
   }
-  return [...candidates.values()].sort((a, b) => a.rank - b.rank || collator.compare(a.area.name_zh, b.area.name_zh) || a.area.slug.localeCompare(b.area.slug))
-    .slice(0, 5).map(row => row.area)
+  const ranked = [...candidates.values()].sort((a, b) => a.rank - b.rank || collator.compare(a.area.name_zh, b.area.name_zh) || a.area.slug.localeCompare(b.area.slug))
+    .map(row => row.area)
+  return preferLocalSearchResult(ranked, term).slice(0, 5)
 }

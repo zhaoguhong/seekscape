@@ -7,7 +7,7 @@ import { join } from 'node:path'
 // Names are part of the identity; timestamps and directory ordering are not.
 // Streaming avoids loading the national catalog into the build process at once.
 const derivedRules = [
-  './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
+  '../../package-lock.json', '../data/published-city-slots.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
   '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
 ]
 export async function dataVersion(directory: string, rules = derivedRules.map(file => new URL(file, import.meta.url))): Promise<string> {

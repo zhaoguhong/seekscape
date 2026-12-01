@@ -61,6 +61,17 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
     return () => { cancelAnimationFrame(frame); observer.disconnect() }
   }, [area.slug])
 
+  const correction = new URL('https://github.com/zhaoguhong/seekscape/issues/new')
+  const placeLink = new URL(location.pathname, location.origin)
+  placeLink.searchParams.set('place', area.slug)
+  correction.search = new URLSearchParams({
+    template: 'data_correction.md',
+    title: (language === 'zh' ? '地点纠错 · ' : 'Place correction · ') + name,
+    body: [name + ' · ' + locationName(area, language), placeLink.href,
+      language === 'zh' ? '问题与建议' : 'Suggested correction', '',
+      language === 'zh' ? '来源网址与日期' : 'Source URL and date', ''].join('\n\n'),
+  }).toString()
+
   const descriptionBlock = <p className="place-description" lang={descriptionLanguage}>
           {description}
           {descriptionSource && <> <a className="rating-source-link" href={descriptionSource.url} target="_blank" rel="noreferrer">
@@ -106,7 +117,10 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
         <dl className="detail-facts">
           <div><dt>{t(language, 'categoryFact')}</dt><dd>{categories.map((item) => t(language, item)).join(' · ')}{subtype && subtype !== t(language, categories[0]) && <span className="fact-note">{subtype}</span>}</dd></div>
           <div><dt>{t(language, 'scopeFact')}</dt><dd>{area.trail_kind ? t(language, area.trail_kind === 'segment' ? 'trailSegment' : 'trailRoute') : t(language, getScope(area))}</dd></div>
-          <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade && <span className="fact-note">{t(language, 'ratedEntity')} · {area.grade_official_name || area.name_zh}<br/>{t(language, ratingDateLabel)} · {area.grade_snapshot ?? t(language, 'notProvided')}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{authority ? t(language, 'ratingSource') + ' · ' + authority : t(language, 'ratingCompilation')}<ArrowUpRight size={13} /></a>}</dd></div>
+          <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade_proposal && <span className="fact-note">
+            {language === 'zh' ? '拟评 ' + area.grade_proposal.grade + '，正式认定待核' : 'Proposed ' + area.grade_proposal.grade + ' designation, pending confirmation'} · {area.grade_proposal.date}
+            <a className="rating-source-link" href={area.grade_proposal.url} target="_blank" rel="noreferrer">{language === 'zh' ? '文旅部公示' : 'Ministry notice'}<ArrowUpRight size={13}/></a>
+          </span>}{area.grade && <span className="fact-note">{t(language, 'ratedEntity')} · {area.grade_official_name || area.name_zh}<br/>{t(language, ratingDateLabel)} · {area.grade_snapshot ?? t(language, 'notProvided')}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{authority ? t(language, 'ratingSource') + ' · ' + authority : t(language, 'ratingCompilation')}<ArrowUpRight size={13} /></a>}</dd></div>
           {area.elevation_m !== undefined && <div><dt>{t(language, 'elevation')}</dt><dd>{area.elevation_m.toLocaleString()} m</dd></div>}
           {area.trail_endpoints && <>
             <div><dt>{t(language, 'trailStart')}</dt><dd>{area.trail_endpoints.start[language]}</dd></div>
@@ -131,6 +145,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
             {area.source_snapshot && <div><dt>{t(language, 'sourceSnapshot')}</dt><dd>{area.source_snapshot}</dd></div>}
             <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{verified ? area.longitude.toFixed(4) + '° E · ' + area.latitude.toFixed(4) + '° N' : t(language, 'coordinatePending')}</dd></div>
           </dl>
+          <a className="rating-source-link" href={correction.href} target="_blank" rel="noreferrer">{language === 'zh' ? '报告地点问题' : 'Report a place issue'}<ArrowUpRight size={13}/></a>
         </details>
 
         <p className="detail-footer">{t(language, 'favoriteNote')}</p>

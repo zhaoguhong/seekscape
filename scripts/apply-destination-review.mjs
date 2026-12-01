@@ -175,6 +175,27 @@ for (const entry of review.ratings) {
   delete row.reason
 }
 
+const currentReview = await recorder.json('scripts/data/search-and-rating-review.json')
+for (const entry of currentReview.aliases) {
+  const place = byId.get(entry.slug)
+  assert.equal(place?.name_zh, entry.name)
+  const patch = enrichments[entry.slug] ??= {}
+  patch.aliases = [...new Set([...(place.aliases ?? []), ...entry.aliases])]
+}
+const proposal = currentReview.proposal
+const compiled = base.find(place => place.slug === proposal.slug)
+assert.equal(compiled?.name_zh, proposal.name)
+assert.equal(compiled.grade, proposal.compiledGrade)
+assert.equal(metadata.snapshot, proposal.compilationDate, 'Recheck proposal against the new compilation')
+assert(!grades[proposal.slug], 'Reconcile with the new official rating')
+const notice = sourceById.get(proposal.sourceId)
+const evidence = await readFile(notice.rawPatterns[0]).catch(error => {
+  if (error.code !== 'ENOENT') throw error
+})
+if (evidence) assert.equal(sha(evidence), proposal.sha256)
+Object.assign(enrichments[proposal.slug] ??= {}, {
+  grade: null, grade_snapshot: null, grade_proposal: { grade: proposal.compiledGrade, date: proposal.date, url: notice.url },
+})
 const places = assembleCatalog(seed, extras)
 const unique = new Set(places.map(p => p.slug))
 assert.equal(unique.size, places.length)

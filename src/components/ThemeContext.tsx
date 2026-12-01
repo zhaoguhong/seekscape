@@ -1,34 +1,48 @@
 import { useEffect, useState } from 'react'
 import { loadDataset } from '../lib/datasets.ts'
-import { placeName, type ScenicArea } from '../lib/scenic.ts'
-import type { ThemeAtlas } from '../lib/themes.ts'
-import { t, type Language } from '../lib/i18n.ts'
+import { followSiteLink } from '../lib/site-navigation.ts'
+import type { ThemeMembership, ThemeMemberNote } from '../lib/themes.ts'
+import type { Language } from '../lib/i18n.ts'
 
-export default function ThemeContext({ id, slug, language }: { id: string; slug: string; language: Language }) {
-  const [context, setContext] = useState<{ title: Record<Language, string>; place: ScenicArea; index: number }>()
+let membershipRequest: Promise<ThemeMembership[]> | undefined
+function loadMemberships() {
+  membershipRequest ??= loadDataset<ThemeMembership[]>('theme-memberships.json').catch(error => {
+    membershipRequest = undefined
+    throw error
+  })
+  return membershipRequest
+}
+
+export default function ThemeContext({ id, slug, language }: { id?: string; slug: string; language: Language }) {
+  const [context, setContext] = useState<{ primary: ThemeMembership; themes: ThemeMembership[]; note: ThemeMemberNote }>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
     async function load() {
-      const [atlas, notes] = await Promise.all([
-        loadDataset<ThemeAtlas>('theme-directory.json', controller.signal),
-        loadDataset<Record<string, Partial<ScenicArea>>>(`theme-notes/${id}.json`, controller.signal),
-      ])
-      const theme = atlas.themes.find(item => item.id === id && item.members.includes(slug))
-      if (theme && notes[slug] && !controller.signal.aborted) {
-        setContext({ title: theme.name, place: { ...atlas.places[slug], ...notes[slug] }, index: theme.members.indexOf(slug) + 1 })
-      }
+      const themes = (await loadMemberships()).filter(theme => theme.members.includes(slug))
+      if (!themes.length || controller.signal.aborted) return
+      const primary = themes.find(theme => theme.id === id) ?? themes[0]
+      const notes = await loadDataset<Record<string, ThemeMemberNote>>('theme-notes/' + primary.id + '.json', controller.signal)
+      if (!notes[slug]) throw Error('Missing theme member note')
+      if (!controller.signal.aborted) setContext({ primary, themes, note: notes[slug] })
     }
     setFailed(false)
+    setContext(undefined)
     void load().catch(() => { if (!controller.signal.aborted) setFailed(true) })
     return () => controller.abort()
   }, [id, slug, attempt])
-  if (failed) return <button onClick={() => setAttempt(n => n + 1)}>{t(language, 'dataErrorTitle')} · {t(language, 'retry')}</button>
+  if (failed) return <button className="text-button" onClick={() => setAttempt(n => n + 1)}>{language === 'zh' ? '重新加载相关主题' : 'Retry related themes'}</button>
   if (!context) return null
+  const { primary, themes, note } = context
   return <section className="theme-context">
-    <small>{context.title[language]} · {context.index}</small>
-    <h3>{placeName(context.place, language)}</h3>
-    <p>{context.place[language === 'zh' ? 'description_zh' : 'description_en']}</p>
+    <small>{primary.name[language]} · {primary.members.indexOf(slug) + 1}</small>
+    <h3>{language === 'en' ? note.name_en : note.name_zh}</h3>
+    <p>{language === 'en' ? note.description_en : note.description_zh}</p>
+    <div className="theme-context-links">
+      {themes.map(theme => <a className="text-button" key={theme.id} onClick={followSiteLink}
+        href={'?' + new URLSearchParams({ theme: theme.id, member: slug, lang: language })}>{theme.name[language]} →</a>)}
+      {primary.source && <a className="text-button" href={primary.source} target="_blank" rel="noreferrer">{language === 'zh' ? '主题参考资料' : 'Theme reference'} ↗</a>}
+    </div>
   </section>
 }

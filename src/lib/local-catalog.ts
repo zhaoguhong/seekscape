@@ -1,4 +1,4 @@
-import { distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
+import { normalizeSearch, distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
 import { getRegion } from './regions.ts'
 
 export interface PlaceFile { file: string; count: number; bounds: MapBounds }
@@ -52,9 +52,10 @@ export function unpackPlaces(table: PlaceTable): ScenicArea[] {
 export function matchingCities(directory: LocalDirectory, query: string, region = '') {
   const term = query.trim().toLowerCase()
   if (term.length < 2) return []
+  const spelling = normalizeSearch(term)
   return Object.entries(directory.regions).flatMap(([id, cities]) =>
     region && id !== region ? [] : cities.filter(({city, en}) =>
-      city && (term.startsWith(city.replace(/市$/, '')) || (en && (term === en.toLowerCase() || term.startsWith(en.toLowerCase() + ' ')))))
+      city && (spelling.startsWith(normalizeSearch(city.replace(/市$/, ''))) || (en && (term === en.toLowerCase() || term.startsWith(en.toLowerCase() + ' ')))))
       .map(city => ({ ...city, region: id })))
 }
 

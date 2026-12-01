@@ -52,6 +52,9 @@ test('small theme packages reconstruct every member note and use the same IDs as
   const atlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
   const assets = await createThemeAssets(directory)
   const summary = JSON.parse(assets.get('theme-directory.json')!.source)
+  const memberships = JSON.parse(assets.get('theme-memberships.json')!.source)
+  assert.deepEqual(memberships, atlas.themes.map(({ id, name, members, source }: typeof atlas.themes[number]) =>
+    JSON.parse(JSON.stringify({ id, name, members, source }))))
   assert.deepEqual(summary.themes, atlas.themes)
   assert.equal(summary.preview, undefined)
   for (const theme of atlas.themes) {

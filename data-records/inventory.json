@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-25T04:50:25.560Z",
+  "generatedAt": "2026-12-01T16:04:42.494Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
@@ -1721,6 +1721,27 @@
       "files": [
         ".cache/data/review-zhenshan.html"
       ]
+    },
+    {
+      "id": "review-guan-gong",
+      "name": "文化和旅游部 · 拟确定国家5A级旅游景区公示",
+      "url": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html",
+      "downloadUrls": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html"
+      ],
+      "license": "Public designation facts only. Source rights retained.",
+      "version": "2026-11-05 (proposed designations)",
+      "rawPatterns": [
+        ".cache/data/review-guan-gong.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "files": [
+        ".cache/data/review-guan-gong.html"
+      ]
     }
   ],
   "processing": {
@@ -1784,7 +1805,7 @@
   },
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
-    "curated-rules-or-catalog": 10,
+    "curated-rules-or-catalog": 12,
     "derived-or-audit-cache": 55,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
@@ -1796,10 +1817,10 @@
     "research-sample": 2,
     "selected-remote-query-result": 17,
     "source-distribution-snapshot": 26,
-    "source-response": 449,
+    "source-response": 450,
     "verification-artifact": 59
   },
-  "fileCount": 854,
+  "fileCount": 857,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -2199,10 +2220,10 @@
     {
       "path": ".cache/additional/coverage-audit.json",
       "bytes": 49496,
-      "mtimeNs": "1795582172426126158",
-      "ctimeNs": "1795582172426633157",
-      "sha256": "b747f2aa7f06312af3f02fd891ee9063dec24012a6f66fb16510d0c36adc33c4",
-      "modifiedAt": "2026-11-25T04:49:32.426Z",
+      "mtimeNs": "1796140825105313005",
+      "ctimeNs": "1796140825105551920",
+      "sha256": "d6744cec15e935205b57fecd8bcb45971dd6590b0262cc86ff6bbb4b17cd0b13",
+      "modifiedAt": "2026-12-01T16:00:25.105Z",
       "role": "derived-or-audit-cache",
       "sourceIds": [],
       "sourceUrls": [],
@@ -2210,14 +2231,14 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:32.426Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:25.105Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-audit"
       ],
       "usedByCleaningSteps": [],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/b747f2aa7f06312af3f02fd891ee9063dec24012a6f66fb16510d0c36adc33c4/coverage-audit.json"
+      "storedPath": ".cache/provenance/snapshots/d6744cec15e935205b57fecd8bcb45971dd6590b0262cc86ff6bbb4b17cd0b13/coverage-audit.json"
     },
     {
       "path": ".cache/additional/coverage-matches.json",
@@ -8665,9 +8686,39 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-41.235Z-d0c6477b-eaad-463f-a3a2-aaa94c22f021",
-        "2026-11-25T04-41-02.600Z-7ae1a95e-1d8f-43dc-8cb4-f4b31b532d3d"
+        "2026-11-25T04-41-02.600Z-7ae1a95e-1d8f-43dc-8cb4-f4b31b532d3d",
+        "2026-12-01T15-59-11.781Z-9526d328-d3d3-4b3c-a61a-22f9e8af1c78"
       ],
       "storedPath": ".cache/provenance/snapshots/eae119157eecd5dea5975e390345783988e1172d2fc5c76d811e731335688543/review-feng-baiju.html"
+    },
+    {
+      "path": ".cache/data/review-guan-gong.html",
+      "bytes": 26274,
+      "mtimeNs": "1796140751748182873",
+      "ctimeNs": "1796140751748312372",
+      "sha256": "91e2ddab74d4ccd8f404454d08c7c3eef301cb83d3bc77b8709f7bb0cd6ea691",
+      "modifiedAt": "2026-12-01T15:59:11.748Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-guan-gong"
+      ],
+      "sourceUrls": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html"
+      ],
+      "requestUrl": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202611/t20261105_967575.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-01T15:59:11.748Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-01T15:59:11.748Z",
+      "sourceVersion": "2026-11-05 (proposed designations)",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-01T15-59-11.750Z-0ba5b09b-3aec-4f0d-ae40-4d398d1883be"
+      ],
+      "storedPath": ".cache/provenance/snapshots/91e2ddab74d4ccd8f404454d08c7c3eef301cb83d3bc77b8709f7bb0cd6ea691/review-guan-gong.html"
     },
     {
       "path": ".cache/data/review-nancuiping.pdf",
@@ -8695,7 +8746,8 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-40.712Z-37bb4f86-88fc-484e-b9e0-cbd8b64353b2",
-        "2026-11-25T04-41-02.595Z-d81ab160-be55-47c4-97bd-118511a2da37"
+        "2026-11-25T04-41-02.595Z-d81ab160-be55-47c4-97bd-118511a2da37",
+        "2026-12-01T15-59-11.774Z-e0576d99-d408-4bc8-a53d-0af5287edb67"
       ],
       "storedPath": ".cache/provenance/snapshots/c6e1a5466a73403bb07313997506e3da3986a951f94f4061366783926f471c22/review-nancuiping.pdf"
     },
@@ -8725,7 +8777,8 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-40.957Z-9d2bd64a-191d-4f21-b456-a8dbd58958f8",
-        "2026-11-25T04-41-02.598Z-24818af5-e113-448f-b1d3-c76c8f8770ef"
+        "2026-11-25T04-41-02.598Z-24818af5-e113-448f-b1d3-c76c8f8770ef",
+        "2026-12-01T15-59-11.777Z-391a803c-c9c9-4d6c-be12-778ecf64340d"
       ],
       "storedPath": ".cache/provenance/snapshots/28126ae40fe50c0b14467da7b235eccef3ef14558d50e84c0b9f8a42d841ee34/review-tianjin-science.html"
     },
@@ -8755,7 +8808,8 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-35.804Z-fdecac70-9afc-4541-8dc1-b03a0046b70d",
-        "2026-11-25T04-41-02.573Z-57ebd637-76f6-412d-a482-f1b3cbd85135"
+        "2026-11-25T04-41-02.573Z-57ebd637-76f6-412d-a482-f1b3cbd85135",
+        "2026-12-01T15-59-11.753Z-c28b5ec9-d284-410f-8085-7da209cc5b8f"
       ],
       "storedPath": ".cache/provenance/snapshots/b6fb30aeccb43563edaf5f2cf840b194fb55f553800cffe13be5874ab44c3214/review-wanfo.html"
     },
@@ -8785,7 +8839,8 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-36.118Z-d2fcb7b2-b1ff-4ab5-acd2-179d686e775a",
-        "2026-11-25T04-41-02.576Z-6f005c69-a43e-4b12-a2c6-f0bffe1d162b"
+        "2026-11-25T04-41-02.576Z-6f005c69-a43e-4b12-a2c6-f0bffe1d162b",
+        "2026-12-01T15-59-11.755Z-42df795a-d08b-4216-949b-03475cff65b7"
       ],
       "storedPath": ".cache/provenance/snapshots/09114f9747bf207a4f73ccb280a71747b1e9e2523b71fe3e88df7b287bf1aa1b/review-wuling.html"
     },
@@ -8815,7 +8870,8 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [
         "2026-11-25T04-33-41.642Z-e1398246-1db7-477c-91b1-166ac33f0d35",
-        "2026-11-25T04-41-02.602Z-9c866d80-8502-4acb-9e47-599b565a0770"
+        "2026-11-25T04-41-02.602Z-9c866d80-8502-4acb-9e47-599b565a0770",
+        "2026-12-01T15-59-11.783Z-eb75de88-89a4-403a-af6a-047d64c56a2f"
       ],
       "storedPath": ".cache/provenance/snapshots/5551c4e98671652114f71c84fd5ebc89a3b6f014f4b4138b44045d8c7323a80f/review-zhenshan.html"
     },
@@ -24272,11 +24328,11 @@
     },
     {
       "path": "data-snapshot/enrichments.json.zst",
-      "bytes": 15053,
-      "mtimeNs": "1795581464711236372",
-      "ctimeNs": "1795581464711631578",
-      "sha256": "eb11d5b2861c9cef63cad00dc945abb98103d35c8b0158527a282eb863ea1363",
-      "modifiedAt": "2026-11-25T04:37:44.711Z",
+      "bytes": 15190,
+      "mtimeNs": "1796140827284307505",
+      "ctimeNs": "1796140827284453587",
+      "sha256": "d4e32b156d4e95245919cf020e08adc94480282bcc49f00d0db150af7d4dcb30",
+      "modifiedAt": "2026-12-01T16:00:27.284Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "wikidata",
@@ -24290,7 +24346,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:37:44.711Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:27.284Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -24346,10 +24402,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10193,
-      "mtimeNs": "1795582187125420270",
-      "ctimeNs": "1795582187146893118",
-      "sha256": "40323870e80a6896261aed882cadca8cb25bbdf8a3c49d7607a83d864bd27f90",
-      "modifiedAt": "2026-11-25T04:49:47.125Z",
+      "mtimeNs": "1796140827285886866",
+      "ctimeNs": "1796140827285976282",
+      "sha256": "cbc1e0636c40f6d3abc8d57f93747cb0d99800825d81208afeee335949d5a310",
+      "modifiedAt": "2026-12-01T16:00:27.285Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -24357,7 +24413,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:47.125Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:27.285Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -24786,10 +24842,10 @@
     {
       "path": "data-snapshot/static/expansion-audit.json",
       "bytes": 6633,
-      "mtimeNs": "1795581674546978515",
-      "ctimeNs": "1795581674547162764",
-      "sha256": "7a9fc0a6fedd9f3a1f9a531ce0259ca7d6fa3c274d063ae27d97f3883549cfee",
-      "modifiedAt": "2026-11-25T04:41:14.546Z",
+      "mtimeNs": "1796140827284689293",
+      "ctimeNs": "1796140827284784751",
+      "sha256": "3911521924cd5d4ad504bf2526c1fa1fcecd2b4017467c8a9fd19baeba677776",
+      "modifiedAt": "2026-12-01T16:00:27.284Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -24797,22 +24853,22 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:41:14.546Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:27.284Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
       ],
       "usedByCleaningSteps": [],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/7a9fc0a6fedd9f3a1f9a531ce0259ca7d6fa3c274d063ae27d97f3883549cfee/expansion-audit.json"
+      "storedPath": ".cache/provenance/snapshots/3911521924cd5d4ad504bf2526c1fa1fcecd2b4017467c8a9fd19baeba677776/expansion-audit.json"
     },
     {
       "path": "data-snapshot/static/metadata.json",
       "bytes": 15893,
-      "mtimeNs": "1795581464714868436",
-      "ctimeNs": "1795581464714992061",
-      "sha256": "23b06beca00c52261acafb84f6cf4e7ecf35f759b7678300f5db8594cbae6630",
-      "modifiedAt": "2026-11-25T04:37:44.714Z",
+      "mtimeNs": "1796140827285205205",
+      "ctimeNs": "1796140827285359746",
+      "sha256": "c73a53e34428809b98a8c263639590563cd434e75448337ccb9a4a47f0a05a8b",
+      "modifiedAt": "2026-12-01T16:00:27.285Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -24820,7 +24876,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:37:44.714Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:27.285Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -25126,10 +25182,10 @@
     {
       "path": "public/data/additional-enrichments.json",
       "bytes": 1891234,
-      "mtimeNs": "1795582145440048715",
-      "ctimeNs": "1795582145441475461",
+      "mtimeNs": "1796140821135255131",
+      "ctimeNs": "1796140821135718794",
       "sha256": "2f61a1a2679cb0e763ed6f5d7dd31d287b258e4a5bb0d4b0ec1061631aa63285",
-      "modifiedAt": "2026-11-25T04:49:05.440Z",
+      "modifiedAt": "2026-12-01T16:00:21.135Z",
       "role": "published-data",
       "sourceIds": [
         "wikipedia",
@@ -25151,7 +25207,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.440Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.135Z",
       "sourceVersion": [
         "国发〔2019〕22号",
         "Dated municipal articles and lake registers at the recorded URLs"
@@ -25172,10 +25228,10 @@
     {
       "path": "public/data/additional-enrichments.json.gz",
       "bytes": 475221,
-      "mtimeNs": "1795582145444732909",
-      "ctimeNs": "1795582145449526227",
+      "mtimeNs": "1796140821137961274",
+      "ctimeNs": "1796140821138094023",
       "sha256": "716b75b77bb21687bdd440fbbac9f9230bc7ace5a2d7ffd1d4c2ab354d8d1c5a",
-      "modifiedAt": "2026-11-25T04:49:05.444Z",
+      "modifiedAt": "2026-12-01T16:00:21.137Z",
       "role": "published-data",
       "sourceIds": [
         "wikipedia",
@@ -25197,7 +25253,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.444Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.137Z",
       "sourceVersion": [
         "国发〔2019〕22号",
         "Dated municipal articles and lake registers at the recorded URLs"
@@ -25311,11 +25367,11 @@
     },
     {
       "path": "public/data/enrichments.json",
-      "bytes": 146364,
-      "mtimeNs": "1795582145552826606",
-      "ctimeNs": "1795582145553342771",
-      "sha256": "d6e5b42ecb63a0c8d5cae169c10bdca72e82fe8f0ccb67baf9f02cffa9d70cbf",
-      "modifiedAt": "2026-11-25T04:49:05.552Z",
+      "bytes": 146583,
+      "mtimeNs": "1796140821156594273",
+      "ctimeNs": "1796140821156724856",
+      "sha256": "e2960796de2744d0a673caa9308b431ba1de57919d66e90b4fc23a23bee20384",
+      "modifiedAt": "2026-12-01T16:00:21.156Z",
       "role": "published-data",
       "sourceIds": [
         "wikidata",
@@ -25329,7 +25385,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.552Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.156Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "extra-places",
@@ -25356,10 +25412,10 @@
     {
       "path": "public/data/expansion-audit.json",
       "bytes": 6633,
-      "mtimeNs": "1795582145554725683",
-      "ctimeNs": "1795582145555056266",
-      "sha256": "7a9fc0a6fedd9f3a1f9a531ce0259ca7d6fa3c274d063ae27d97f3883549cfee",
-      "modifiedAt": "2026-11-25T04:49:05.554Z",
+      "mtimeNs": "1796140821157321350",
+      "ctimeNs": "1796140821157431474",
+      "sha256": "3911521924cd5d4ad504bf2526c1fa1fcecd2b4017467c8a9fd19baeba677776",
+      "modifiedAt": "2026-12-01T16:00:21.157Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -25367,7 +25423,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.554Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.157Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "expansion-pipeline",
@@ -25379,15 +25435,15 @@
         "destination-review"
       ],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/7a9fc0a6fedd9f3a1f9a531ce0259ca7d6fa3c274d063ae27d97f3883549cfee/expansion-audit.json"
+      "storedPath": ".cache/provenance/snapshots/3911521924cd5d4ad504bf2526c1fa1fcecd2b4017467c8a9fd19baeba677776/expansion-audit.json"
     },
     {
       "path": "public/data/grade-enrichments.json",
       "bytes": 89522,
-      "mtimeNs": "1795582145457233286",
-      "ctimeNs": "1795582145458467865",
+      "mtimeNs": "1796140821139541635",
+      "ctimeNs": "1796140821139641134",
       "sha256": "13385de04827b916bc9f8f71be588325ef918d947d85a182185e134f251f6bc1",
-      "modifiedAt": "2026-11-25T04:49:05.457Z",
+      "modifiedAt": "2026-12-01T16:00:21.139Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -25409,7 +25465,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.457Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.139Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -25435,10 +25491,10 @@
     {
       "path": "public/data/grade-enrichments.json.gz",
       "bytes": 10173,
-      "mtimeNs": "1795582145462245978",
-      "ctimeNs": "1795582145463372558",
+      "mtimeNs": "1796140821140119088",
+      "ctimeNs": "1796140821140205254",
       "sha256": "0331c48683e42064a92c48d7604e022d7699e4b9339698818d67738e5ab39f87",
-      "modifiedAt": "2026-11-25T04:49:05.462Z",
+      "modifiedAt": "2026-12-01T16:00:21.140Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -25460,7 +25516,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.462Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.140Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -25481,10 +25537,10 @@
     {
       "path": "public/data/metadata.json",
       "bytes": 15893,
-      "mtimeNs": "1795582145553975353",
-      "ctimeNs": "1795582145554169269",
-      "sha256": "23b06beca00c52261acafb84f6cf4e7ecf35f759b7678300f5db8594cbae6630",
-      "modifiedAt": "2026-11-25T04:49:05.553Z",
+      "mtimeNs": "1796140821156994062",
+      "ctimeNs": "1796140821157085352",
+      "sha256": "c73a53e34428809b98a8c263639590563cd434e75448337ccb9a4a47f0a05a8b",
+      "modifiedAt": "2026-12-01T16:00:21.156Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -25492,7 +25548,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.553Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.156Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-import",
@@ -27836,10 +27892,10 @@
     {
       "path": "public/data/ratings-catalog.json",
       "bytes": 1242238,
-      "mtimeNs": "1795582145523446283",
-      "ctimeNs": "1795582145523864198",
+      "mtimeNs": "1796140821151655068",
+      "ctimeNs": "1796140821151967565",
       "sha256": "dde85c5bc6437841130508f3b0e9081ef163ab7e2e9a0943ba067d4260fce2fa",
-      "modifiedAt": "2026-11-25T04:49:05.523Z",
+      "modifiedAt": "2026-12-01T16:00:21.151Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -27861,7 +27917,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.523Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.151Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -27884,10 +27940,10 @@
     {
       "path": "public/data/ratings-catalog.json.gz",
       "bytes": 80752,
-      "mtimeNs": "1795582145525252152",
-      "ctimeNs": "1795582145535010288",
+      "mtimeNs": "1796140821152575143",
+      "ctimeNs": "1796140821152777433",
       "sha256": "78cff26f61aea70a17142a50ae44d6b411f206fec6b269459372341870202e62",
-      "modifiedAt": "2026-11-25T04:49:05.525Z",
+      "modifiedAt": "2026-12-01T16:00:21.152Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -27909,7 +27965,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.525Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.152Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -27978,10 +28034,10 @@
     {
       "path": "public/data/theme-atlas.json",
       "bytes": 673713,
-      "mtimeNs": "1795582153690212860",
-      "ctimeNs": "1795582153695706009",
+      "mtimeNs": "1796140822532323513",
+      "ctimeNs": "1796140822532596761",
       "sha256": "ae5fa580b9f5e572fd8bb9708b67bc983020a9a4835456c30e31b405719df7b1",
-      "modifiedAt": "2026-11-25T04:49:13.690Z",
+      "modifiedAt": "2026-12-01T16:00:22.532Z",
       "role": "published-data",
       "sourceIds": [
         "theme-editorial"
@@ -27993,7 +28049,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:13.690Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:22.532Z",
       "sourceVersion": [
         "2026-11-19"
       ],
@@ -28010,10 +28066,10 @@
     {
       "path": "public/data/wikivoyage-places.json",
       "bytes": 141319,
-      "mtimeNs": "1795582145548783744",
-      "ctimeNs": "1795582145549160910",
+      "mtimeNs": "1796140821154922788",
+      "ctimeNs": "1796140821155077079",
       "sha256": "c0839993d164b02ff383d8673fe2a848d6540b12cb48ffc9a9aedd6ac528a798",
-      "modifiedAt": "2026-11-25T04:49:05.548Z",
+      "modifiedAt": "2026-12-01T16:00:21.154Z",
       "role": "published-data",
       "sourceIds": [
         "wikivoyage"
@@ -28025,7 +28081,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.548Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.154Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "additional-import",
@@ -28046,10 +28102,10 @@
     {
       "path": "public/data/wikivoyage-places.json.gz",
       "bytes": 15175,
-      "mtimeNs": "1795582145550349489",
-      "ctimeNs": "1795582145550605697",
+      "mtimeNs": "1796140821155317035",
+      "ctimeNs": "1796140821155444200",
       "sha256": "e3ea948506dc7bbec72df4cab151f6cb3d627443424a89e28d794c830189cb98",
-      "modifiedAt": "2026-11-25T04:49:05.550Z",
+      "modifiedAt": "2026-12-01T16:00:21.155Z",
       "role": "published-data",
       "sourceIds": [
         "wikivoyage"
@@ -28061,7 +28117,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:49:05.550Z",
+      "lastLocalWriteAt": "2026-12-01T16:00:21.155Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "additional-import",
@@ -28184,6 +28240,27 @@
       "storedPath": ".cache/provenance/snapshots/0ec3d3df36ab43719c408450229f36c406821ececb6661c67827817ae2b5c715/place-exclusions.json"
     },
     {
+      "path": "scripts/data/published-city-slots.json",
+      "bytes": 6061,
+      "mtimeNs": "1796141046921338157",
+      "ctimeNs": "1796141046921338157",
+      "sha256": "21788777625d0a50b99818edfae9f5bcda65eded09eca8e3a3b5d9908c84db95",
+      "modifiedAt": "2026-12-01T16:04:06.921Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-01T16:04:06.921Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/21788777625d0a50b99818edfae9f5bcda65eded09eca8e3a3b5d9908c84db95/published-city-slots.json"
+    },
+    {
       "path": "scripts/data/reviewed-city-places.json",
       "bytes": 2594,
       "mtimeNs": "1795099476069610163",
@@ -28233,6 +28310,29 @@
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/ad380a85b81c085585ea77b2aae6204686b1cf2ed31f6c5842990004a2a271c3/reviewed-profile-translations.json"
+    },
+    {
+      "path": "scripts/data/search-and-rating-review.json",
+      "bytes": 669,
+      "mtimeNs": "1796140816526278094",
+      "ctimeNs": "1796140816526278094",
+      "sha256": "bced3c0a4d1091b1af267ffa9b1fbb8b23d6582680ddc26c79c9b95d1219609f",
+      "modifiedAt": "2026-12-01T16:00:16.526Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-01T16:00:16.526Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/bced3c0a4d1091b1af267ffa9b1fbb8b23d6582680ddc26c79c9b95d1219609f/search-and-rating-review.json"
     },
     {
       "path": "scripts/data/suzhou-garden-duplicates.json",
@@ -28340,10 +28440,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 2309,
-    "acquisitionCount": 2008,
-    "networkAttempts": 441,
-    "reuseCount": 1567,
-    "processingRuns": 149
+    "eventCount": 2326,
+    "acquisitionCount": 2015,
+    "networkAttempts": 442,
+    "reuseCount": 1573,
+    "processingRuns": 154
   }
 }

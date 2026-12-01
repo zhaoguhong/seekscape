@@ -20,6 +20,9 @@ for (const [directory, locked] of entries) {
   const names = (await readdir(folder)).filter(name => /^(licen[cs]e|copying|notice)(?:$|[.-])/i.test(name)).sort()
   const texts = []
   for (const name of names) texts.push(`${name}\n\n${(await readFile(path.join(folder, name), 'utf8')).trim()}`)
+  if (pkg.name === 'opencc-js') {
+    texts.push(await readFile(path.join(folder, 'THIRD_PARTY_LICENSES.md'), 'utf8'))
+  }
   // murmurhash-js 1.0.0 publishes its complete MIT grant in its README.
   if (!texts.length && pkg.name === 'murmurhash-js' && pkg.version === '1.0.0') {
     const readme = await readFile(path.join(folder, 'README.md'), 'utf8')

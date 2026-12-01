@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { gunzipSync } from 'node:zlib'
-import { applyGradeEnrichments, decodeOsmIndex } from './datasets.ts'
+import { applyGradeEnrichments, decodeOsmIndex, seedPlaces } from './datasets.ts'
 import { getRegion, REGIONS } from './regions.ts'
 import { chooseGuide, getCategories, matchesGrade, placeRank, ratingSourceUrl, SCENIC_GRADES, type ScenicArea } from './scenic.ts'
 
@@ -12,7 +12,7 @@ const added: ScenicArea[] = [...await read('additional-places.json'),...await re
 const patches = await read('grade-enrichments.json')
 const meta = await read('metadata.json')
 const catalog = await read('ratings-catalog.json')
-const all = applyGradeEnrichments([...base,...await read('open-places.json'),...decodeOsmIndex(await read('osm-index.json')),...added],patches)
+const all = applyGradeEnrichments([...seedPlaces({base,extra:await read('open-places.json'),enrichments:await read('enrichments.json'),metadata:meta}),...decodeOsmIndex(await read('osm-index.json')),...added],patches)
 const byId = new Map(all.map(p=>[p.slug,p]))
 const exclusions = JSON.parse((await readFile(new URL('../../scripts/data/place-exclusions.json',import.meta.url))).toString())
 
@@ -37,7 +37,7 @@ test('expanded catalog preserves identities, counts and all 34 regional entries'
   }
 })
 
-test('all recorded grades trace to a named, dated official entity and do not downgrade the original 5A catalog',()=>{
+test('all recorded grades trace to a named, dated official entity and distinguish a later proposal from a confirmed designation',()=>{
   const resolved=catalog.filter((r:{status:string})=>r.status!=='unresolved')
   assert.equal(resolved.length,meta.ratingMatchCount)
   assert.equal(catalog.length,meta.ratingCatalogCount)
@@ -51,7 +51,14 @@ test('all recorded grades trace to a named, dated official entity and do not dow
     assert.ok(resolved.some((r:{slug:string;grade:string;name_zh:string})=>r.slug===slug&&r.grade===patch.grade&&r.name_zh===patch.grade_official_name),slug)
     assert.equal(getCategories(p).includes('hiking'),false,slug)
   }
-  for(const p of base)assert.equal(byId.get(p.slug)?.grade,'5A',p.slug)
+  for(const p of base) {
+    const published = byId.get(p.slug)!
+    if (p.slug === 'guan-gong-hometown-cultural-tourism-scenic-area') {
+      assert.equal(published.grade, null)
+      assert.equal(published.grade_proposal?.date, '2026-11-05')
+      assert.equal(matchesGrade(published, '5A'), false)
+    } else assert.equal(published.grade, '5A', p.slug)
+  }
   for(const g of SCENIC_GRADES)assert.equal(all.filter(p=>matchesGrade(p,g)).length,meta.gradeCounts[g])
   assert.equal(all.filter(p=>matchesGrade(p,'rated')).length,all.filter(p=>p.grade).length)
   assert.equal(all.filter(p=>matchesGrade(p,'unrated')).length,all.filter(p=>!p.grade).length)

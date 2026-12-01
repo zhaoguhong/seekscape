@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
 import { assembleCatalog } from '../../src/lib/catalog-assembly.ts'
 import { lookupShard, lookupShardCount, packPlaces, searchCard, spatialTile, type PlaceFile, type SpatialTile, type ExactNames, type LocalDirectory } from '../../src/lib/local-catalog.ts'
 import { getRegion } from '../../src/lib/regions.ts'
-import { normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
+import { normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
 import type { Plugin } from 'vite'
 
 const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json']
@@ -33,10 +34,11 @@ export async function createThemeAssets(directory: string) {
     return [id, summary]
   }))
   const assets = new Map([['theme-directory.json', packJson({ themes: atlas.themes, places: summaries })]])
+  assets.set('theme-memberships.json', packJson(atlas.themes.map(({ id, name, members, source }) => ({ id, name, members, source }))))
   for (const theme of atlas.themes) {
     const notes = Object.fromEntries(theme.members.map(id => {
-      const { description_en, description_zh, guide_links } = atlas.places[id]
-      return [id, { description_en, description_zh, guide_links }]
+      const { name_zh, name_en, description_en, description_zh, guide_links } = atlas.places[id]
+      return [id, { name_zh, name_en, description_en, description_zh, guide_links }]
     }))
     assets.set('theme-notes/' + theme.id + '.json', packJson(notes))
   }
@@ -60,6 +62,14 @@ function partitionCity(rows: ScenicArea[]): ScenicArea[][] {
   return [...partitionCity(sorted.slice(0, mid)), ...partitionCity(sorted.slice(mid))]
 }
 
+// Old ID shards and browser history can refer to a file across releases.
+// Keep the assigned filenames even when a rating changes the city sort order.
+function cityFileSlot(region: string, city: string) {
+  const slots: Record<string, string[]> = publishedSlots
+  const index = slots[region]?.indexOf(city) ?? -1
+  return index >= 0 ? String(index) : 'c-' + [...city].map(char => char.codePointAt(0)!.toString(16)).join('-')
+}
+
 // Existing v1 clients address an entire city by its file and hash names/IDs
 // into 128 buckets. Keep their published format available through the rollout.
 function legacyLocalAssets(groups: Map<string, Map<string, ScenicArea[]>>, metadata: LocalDirectory['metadata']) {
@@ -68,14 +78,14 @@ function legacyLocalAssets(groups: Map<string, Map<string, ScenicArea[]>>, metad
   const regions: LocalDirectory['regions'] = {}
   const assets = new Map<string, ReturnType<typeof packJson>>()
   for (const [region, cities] of groups) {
-    regions[region] = [...cities].map(([city, rows], i) => {
-      const file = `local/v1/${region}-${i}.json`
+    regions[region] = [...cities].map(([city, rows]) => {
+      const file = `local/v1/${region}-${cityFileSlot(region, city)}.json`
       assets.set(file, packJson(packPlaces(rows)))
       for (const place of rows) {
         ids[lookupShard(place.slug, 128)][place.slug] = file
         if (place.duplicate_of) continue
         const card = [place.slug, place.name_zh, place.name_en, region, city, place.city_en || city]
-        const keys = new Set([place.name_zh, place.name_en, place.pinyin, ...(place.aliases ?? [])].filter(Boolean).map(normalizeSearch))
+        const keys = new Set([place.name_zh, place.name_en, place.pinyin, ...(place.aliases ?? [])].filter(Boolean).map(normalizeSearchSpelling))
         for (const key of keys) if (key) (names[lookupShard(key, 128)][key] ??= []).push(card)
       }
       return {city, en: rows.find(p => p.city_en)?.city_en || city, file, count: rows.length, bounds: placeBounds(rows)}
@@ -108,8 +118,8 @@ export async function createLocalCatalogAssets(directory: string) {
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   for (const [region, cities] of groups) {
-    manifest.regions[region] = [...cities].map(([city, rows], i) => {
-      const stem = `local/v2/${region}-${i}`
+    manifest.regions[region] = [...cities].map(([city, rows]) => {
+      const stem = `local/v2/${region}-${cityFileSlot(region, city)}`
       const parts: PlaceFile[] = []
       // Group geographically before splitting larger cities, so a single ID or
       // a 10 km search can decode fewer records. City order is restored at read.
@@ -127,7 +137,7 @@ export async function createLocalCatalogAssets(directory: string) {
             ;(entries[file] ??= []).push([p.longitude, p.latitude])
           }
           const card = searchCard(p, file)
-          const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? [])].filter(Boolean).map(normalizeSearch))
+          const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? [])].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
           for (const key of keys) if (key) (names[lookupShard(key)][key] ??= []).push(card)
         }
       }
@@ -161,7 +171,7 @@ export function startupAssets(directory: string): Plugin {
       server.watcher.on('all', (_event, file) => { if (inputs.has(file)) { seed = undefined; themes = undefined } })
       server.middlewares.use((request, response, next) => {
         const path = new URL(request.url ?? '/', 'http://localhost').pathname
-        const match = path.match(/\/data\/(catalog-seed\.json|theme-directory\.json|theme-notes\/[a-z0-9-]+\.json|local\/v[12]\/[a-z0-9-]+\.json)(?:\.gz)?$/)
+        const match = path.match(/\/data\/(catalog-seed\.json|theme-(?:directory|memberships)\.json|theme-notes\/[a-z0-9-]+\.json|local\/v[12]\/[a-z0-9-]+\.json)(?:\.gz)?$/)
         if (!match) { next(); return }
         const name = match[1]
         const assetRequest = name.startsWith('local/')
