@@ -1,3 +1,4 @@
+import { REGIONS } from '../src/lib/regions.ts'
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { lookupShardCount, cityParts } from '../src/lib/local-catalog.ts'
@@ -29,7 +30,7 @@ for (const file of ['catalog-seed', 'theme-directory', 'theme-memberships', ...d
 }
 const local = JSON.parse(await readFile(path.join(root, 'data/local/v2/directory.json'), 'utf8'))
 const cities = Object.values(local.regions).flat()
-assert.equal(Object.keys(local.regions).length, 34)
+assert.deepEqual(Object.keys(local.regions).sort(), [...REGIONS.map(r => r.id), 'world'].sort())
 assert.equal(cities.reduce((n, item) => n + item.count, 0), local.metadata.totalCount)
 const lookupFiles = Array.from({length:lookupShardCount}, (_,i) => ['ids','names'].map(kind => ({file:'local/v2/'+kind+'-'+i+'.json'}))).flat()
 for (const { file } of [...cities.flatMap(cityParts), ...local.spatial.map(file => ({file})), ...lookupFiles]) {

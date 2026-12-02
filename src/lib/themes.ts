@@ -1,4 +1,4 @@
-import { getRegion } from './regions.ts'
+import { countryLabels, placeRegion } from './regions.ts'
 import { normalizeSearch, type ScenicArea } from './scenic.ts'
 import type { Language } from './i18n.ts'
 
@@ -30,7 +30,7 @@ export interface Theme {
   id: string
   name: Text
   description: Text
-  scope: 'national' | 'region' | 'city'
+  scope: 'world' | 'national' | 'region' | 'city'
   kind: 'documented' | 'editorial'
   topics: Topic[]
   aliases?: string[]
@@ -54,7 +54,7 @@ export function usesExplorer(url: URL) {
 }
 
 export function regionIds(theme: Theme, atlas: ThemeAtlas) {
-  return [...new Set(theme.members.map(id => getRegion(atlas.places[id].province_zh)!.id))]
+  return [...new Set(theme.members.map(id => placeRegion(atlas.places[id])!.id))]
 }
 
 const searchCache = new WeakMap<ThemeAtlas, Map<Theme, string[]>>()
@@ -69,7 +69,7 @@ function searchableWords(theme: Theme, atlas: ThemeAtlas) {
   const words = new Set(labels)
   for (const id of theme.members) {
     const p = atlas.places[id]
-    for (const name of [p.name_zh, p.name_en, p.pinyin, p.city_zh, p.city_en ?? '', p.province_zh, p.province_en]) words.add(normalizeSearch(name))
+    for (const name of [p.name_zh, p.name_en, p.pinyin, p.city_zh, p.city_en ?? '', p.province_zh, p.province_en, ...(p.aliases ?? []), ...countryLabels(p.country_codes, 'zh'), ...countryLabels(p.country_codes, 'en')]) words.add(normalizeSearch(name))
     for (const location of [p.city_zh.replace(/市$/, ''), p.province_zh.replace(/特别行政区|维吾尔自治区|壮族自治区|回族自治区|自治区|省|市|特别行政區/g, '')]) {
       if (location) for (const label of labels) words.add(normalizeSearch(location) + label)
     }
@@ -78,6 +78,8 @@ function searchableWords(theme: Theme, atlas: ThemeAtlas) {
   cache.set(theme, entries)
   return entries
 }
+
+export function isWideTheme(theme: Theme) { return theme.scope === 'world' || theme.scope === 'national' }
 
 export function findThemes(atlas: ThemeAtlas, query: string, region: string, scope: string, topic = '') {
   const terms = query.trim().split(/\s+/).map(normalizeSearch).filter(Boolean)
@@ -89,6 +91,6 @@ export function findThemes(atlas: ThemeAtlas, query: string, region: string, sco
     const words = searchableWords(theme, atlas)
     return terms.every(term => words.some(word => word.includes(term)))
   })
-  if (region) results.sort((a, b) => Number(a.scope === 'national') - Number(b.scope === 'national'))
+  if (region) results.sort((a, b) => Number(isWideTheme(a)) - Number(isWideTheme(b)))
   return results
 }

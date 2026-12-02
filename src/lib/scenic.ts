@@ -1,7 +1,7 @@
 import traditionalCharacters from 'opencc-js/dict/TSCharacters'
 import type { FeatureCollection, Point } from 'geojson'
 import type { Language } from './i18n.ts'
-import { getRegion, regionName, shortProvince } from './regions.ts'
+import { countryLabels, getRegion, regionName, shortProvince } from './regions.ts'
 
 export { shortProvince } from './regions.ts'
 
@@ -21,6 +21,7 @@ export interface ScenicArea {
   name_zh: string
   name_en: string
   pinyin: string
+  country_codes?: string[]
   province_zh: string
   province_en: string
   city_zh: string
@@ -136,12 +137,13 @@ function searchIndex(area: ScenicArea): SearchIndex {
   const region = getRegion(area.province_zh)
   // Share location terms across records in the same city/district. Search and
   // discovery use the same index, normalized only once per immutable record.
-  const locationKey = [area.province_zh, area.province_en, area.city_zh, area.city_en ?? '', area.district_zh ?? ''].join('\0')
+  const locationKey = [area.country_codes?.join(','), area.province_zh, area.province_en, area.city_zh, area.city_en ?? '', area.district_zh ?? ''].join('\0')
   let locations = locationCache.get(locationKey)
   if (!locations) {
     const city = area.city_zh.replace(/市$|地区$|盟$/, '')
     const district = (area.district_zh ?? '').replace(/[区區县縣]$/, '')
     const regional = new Set([
+      ...countryLabels(area.country_codes, 'zh'), ...countryLabels(area.country_codes, 'en'),
       area.province_zh, shortProvince(area.province_zh), area.province_en,
       area.city_zh, city, area.city_en ?? '',
       ...(region ? [region.name_zh, shortProvince(region.name_zh), region.name_en, region.pinyin, ...region.aliases] : []),
@@ -281,7 +283,7 @@ export function placeName(area: ScenicArea, language: Language): string {
 
 export function locationName(area: ScenicArea, language: Language): string {
   const region = getRegion(area.province_zh)
-  const province = region ? regionName(region, language) : language === 'en' ? area.province_en : shortProvince(area.province_zh)
+  const province = area.country_codes?.length ? countryLabels(area.country_codes, language).join(' / ') : region ? regionName(region, language) : language === 'en' ? area.province_en : shortProvince(area.province_zh)
   const city = language === 'en' ? area.city_en : area.city_zh
   return city && city !== province && shortProvince(city) !== province ? `${province} · ${city}` : province
 }
@@ -304,7 +306,7 @@ export function getScope(area: ScenicArea): PlaceScope {
 }
 
 export function matchesGrade(area: ScenicArea, filter: string): boolean {
-  return !filter || (filter === 'rated' ? Boolean(area.grade) : filter === 'unrated' ? !area.grade : area.grade === filter)
+  return !filter || (filter === 'rated' ? Boolean(area.grade) : filter === 'unrated' ? !area.grade && !area.country_codes?.length : area.grade === filter)
 }
 
 const subtypeLabels: Record<string, [string, string]> = {

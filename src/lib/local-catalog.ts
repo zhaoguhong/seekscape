@@ -1,5 +1,5 @@
 import { normalizeSearch, distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
-import { getRegion } from './regions.ts'
+import { getRegion, placeRegion } from './regions.ts'
 
 export interface PlaceFile { file: string; count: number; bounds: MapBounds }
 export interface CityFile extends PlaceFile { city: string; en: string; parts?: PlaceFile[] }
@@ -15,7 +15,9 @@ export function nearbyTiles(available: string[], center: Center) {
   const dy = .091
   const dx = dy / Math.max(.0001, Math.cos((Math.abs(center.latitude) + dy) * Math.PI / 180))
   return available.filter(tile => {
-    const [x, y] = tile.slice('local/v2/near-'.length, -5).split('-').map(Number)
+    const match = /near-(-?\d+)-(-?\d+)\.json$/.exec(tile)
+    if (!match) return false
+    const x = Number(match[1]), y = Number(match[2])
     return x >= Math.floor(center.longitude - dx) && x <= Math.floor(center.longitude + dx) &&
       y >= Math.floor(center.latitude - dy) && y <= Math.floor(center.latitude + dy)
   })
@@ -70,21 +72,23 @@ export type SearchCard = [slug: string, zh: string, en: string, region: string, 
   longitude: number, latitude: number, rank: number, coordinateSource: ScenicArea['coordinate_source'],
   grade: ScenicArea['grade'], file: string, coordinateStatus: 'unverified' | null,
   categories: ScenicArea['categories'] | null, subtype: string | null, scope: ScenicArea['scope'] | null,
-  source: string | null, importance: number | null, guide: boolean]
+  source: string | null, importance: number | null, guide: boolean, countries?: string[]]
 export function searchCard(place: ScenicArea, file = ''): SearchCard {
-  return [place.slug, place.name_zh, place.name_en, getRegion(place.province_zh)!.id, place.city_zh, place.city_en || place.city_zh,
+  const card: SearchCard = [place.slug, place.name_zh, place.name_en, placeRegion(place)!.id, place.city_zh, place.city_en || place.city_zh,
     place.longitude, place.latitude, placeRank(place), place.coordinate_source, place.grade, file, place.coordinate_status ?? null,
     place.categories ?? null, place.subtype ?? null, place.scope ?? null, place.source_id ?? null,
     place.importance ?? null, !!place.has_guide]
+  if (place.country_codes) card.push(place.country_codes)
+  return card
 }
 
 // Exact name hits carry the source fields used by result cards, sorting and
 // filters. The full row is still loaded by stable ID before opening details.
 export function previewFromCard(card: SearchCard): ScenicArea {
   const [slug, name_zh, name_en, regionId, city_zh, city_en, longitude, latitude, , coordinate_source, grade, ,
-    status, categories, subtype, scope, source, importance, has_guide] = card
+    status, categories, subtype, scope, source, importance, has_guide, country_codes] = card
   const region = getRegion(regionId)!
-  return { slug, name_zh, name_en, province_zh: region.name_zh, province_en: region.name_en, city_zh, city_en,
+  return { slug, name_zh, name_en, country_codes, province_zh: country_codes ? '' : region.name_zh, province_en: country_codes ? '' : region.name_en, city_zh, city_en,
     longitude, latitude, coordinate_source, coordinate_status: status ?? undefined, grade, pinyin: '', profile_url: '', guide_url: '',
     categories: categories ?? undefined, subtype: subtype ?? undefined, scope: scope ?? undefined,
     source_id: source ?? undefined, importance: importance ?? undefined, has_guide }

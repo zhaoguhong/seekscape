@@ -1,6 +1,6 @@
 import { visibleInDiscovery, type DiscoveryMode } from './discovery.ts'
 import { previewFromCard, type SearchCard } from './local-catalog.ts'
-import { getRegion } from './regions.ts'
+import { placeRegion } from './regions.ts'
 import { matchesSearch, preferLocalSearchResult, searchResultRank, type ScenicArea } from './scenic.ts'
 
 const collator = new Intl.Collator('zh-CN')
@@ -17,8 +17,8 @@ export function rankPlaceSuggestions(term: string, areas: ScenicArea[], exact: S
   // A partial city may contain only a low-ranking namesake. Its position
   // changes when the package containing the designated site arrives.
   for (const area of city && cityLoading ? [] : areas) {
-    if (region && getRegion(area.province_zh)?.id !== region) continue
-    if (city && (city.city !== area.city_zh || city.region !== getRegion(area.province_zh)?.id)) continue
+    if (region && placeRegion(area)?.id !== region) continue
+    if (city && (city.city !== area.city_zh || city.region !== placeRegion(area)?.id)) continue
     if (!matchesSearch(area, term) || !visibleInDiscovery(area, mode, term, favorites?.has(area.slug))) continue
     candidates.set(area.slug, { area, rank: searchResultRank(area, term) })
   }

@@ -1,0 +1,1521 @@
+{
+  "icons": {
+    "topic": "architecture",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Taj Mahal",
+        "zh": "泰姬陵",
+        "countries": [
+          "IN"
+        ],
+        "city": "阿格拉",
+        "cityEn": "Agra",
+        "position": [
+          27.18,
+          78.04
+        ],
+        "aliases": [
+          "泰姬玛哈陵"
+        ],
+        "note": {
+          "zh": "亚穆纳河畔的白色大理石陵墓位于花园中轴线的尽头，中央圆顶周围立着四座细长的宣礼塔。",
+          "en": "A white marble mausoleum closes the garden axis beside the Yamuna. Four slender minarets stand around the central domed building."
+        },
+        "qid": "Q9141",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/252/"
+        }
+      },
+      {
+        "title": "Colosseum",
+        "zh": "罗马斗兽场",
+        "countries": [
+          "IT"
+        ],
+        "city": "罗马",
+        "cityEn": "Rome",
+        "position": [
+          41.89,
+          12.49
+        ],
+        "aliases": [
+          "罗马竞技场",
+          "Colosseo"
+        ],
+        "note": {
+          "zh": "椭圆形竞技场位于罗马古城中心，外墙层层叠起的拱门仍勾出看台的高度，场地之下可见地下通道。",
+          "en": "Tiered arches outline this oval amphitheatre in central Rome. Below the arena floor are the passages that once served its spectacles."
+        },
+        "qid": "Q10285"
+      },
+      {
+        "title": "Christ the Redeemer (statue)",
+        "zh": "里约基督像",
+        "countries": [
+          "BR"
+        ],
+        "city": "里约热内卢",
+        "cityEn": "Rio de Janeiro",
+        "position": [
+          -22.95,
+          -43.21
+        ],
+        "aliases": [
+          "救世基督像",
+          "基督像",
+          "Cristo Redentor"
+        ],
+        "note": {
+          "zh": "基督像在科尔科瓦多山顶伸开双臂。山脚下，瓜纳巴拉湾、城市街区和大西洋沿岸围成一片。",
+          "en": "The statue extends its arms over the summit of Corcovado. Far below lie Guanabara Bay, the city neighbourhoods and the Atlantic shore."
+        },
+        "qid": "Q79961",
+        "en": "Christ the Redeemer"
+      },
+      {
+        "title": "Statue of Liberty",
+        "zh": "自由女神像",
+        "countries": [
+          "US"
+        ],
+        "city": "纽约",
+        "cityEn": "New York City",
+        "position": [
+          40.69,
+          -74.04
+        ],
+        "aliases": [
+          "自由女神",
+          "自由神像"
+        ],
+        "note": {
+          "zh": "铜像举着火炬立在纽约港的自由岛上。隔水向东北，能看到曼哈顿南端的高楼。",
+          "en": "The copper figure raises a torch above Liberty Island in New York Harbor. Across the water to the northeast lies the skyline of Lower Manhattan."
+        },
+        "qid": "Q9202"
+      }
+    ],
+    "name": {
+      "zh": "世界经典地标",
+      "en": "World landmarks"
+    },
+    "description": {
+      "zh": "在巴黎找铁塔，在吉萨找金字塔，再把地图拉远，看看这些熟悉的轮廓分别坐落在哪条河、哪座山或哪片海湾旁。",
+      "en": "Find the tower in Paris and the pyramid at Giza, then zoom out to see the rivers, mountains and harbours beside these familiar landmarks."
+    },
+    "include": [
+      "Q243",
+      "Q37200",
+      "Q45178",
+      "jinshanling-great-wall-scenic-area"
+    ]
+  },
+  "towers": {
+    "topic": "architecture",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Eiffel Tower",
+        "zh": "埃菲尔铁塔",
+        "countries": [
+          "FR"
+        ],
+        "city": "巴黎",
+        "cityEn": "Paris",
+        "position": [
+          48.86,
+          2.29
+        ],
+        "aliases": [
+          "巴黎铁塔",
+          "艾菲尔铁塔"
+        ],
+        "note": {
+          "zh": "四座弧形塔脚跨在战神广场上方，铁格架向上收拢，连成巴黎最容易辨认的轮廓。",
+          "en": "Four curved legs straddle the Champ de Mars. Their open iron lattice narrows into a single spire above Paris."
+        },
+        "qid": "Q243",
+        "reference": {
+          "provider": "Tour Eiffel",
+          "url": "https://www.toureiffel.paris/en/news/history-and-culture/15-essential-things-know-about-eiffel-tower"
+        }
+      },
+      {
+        "title": "Tokyo Tower",
+        "zh": "东京塔",
+        "countries": [
+          "JP"
+        ],
+        "city": "东京",
+        "cityEn": "Tokyo",
+        "position": [
+          35.66,
+          139.75
+        ],
+        "aliases": [
+          "东京铁塔",
+          "東京タワー"
+        ],
+        "note": {
+          "zh": "红白相间的格架塔立在芝公园一带，塔身中段可以认出向外挑出的观景层。",
+          "en": "The red-and-white lattice rises above Shiba Park. A projecting observation deck interrupts the taper of the tower."
+        },
+        "qid": "Q183536"
+      },
+      {
+        "title": "Leaning Tower of Pisa",
+        "zh": "比萨斜塔",
+        "countries": [
+          "IT"
+        ],
+        "city": "比萨",
+        "cityEn": "Pisa",
+        "position": [
+          43.72,
+          10.4
+        ],
+        "aliases": [
+          "比萨钟楼"
+        ],
+        "note": {
+          "zh": "这座倾斜的钟楼独立于比萨主教座堂旁，一圈圈白色拱廊沿塔身向上叠起。",
+          "en": "The tilted bell tower stands apart from Pisa Cathedral. Rings of pale arcades rise one above another around its shaft."
+        },
+        "qid": "Q39054"
+      },
+      {
+        "title": "Burj Khalifa",
+        "zh": "哈利法塔",
+        "countries": [
+          "AE"
+        ],
+        "city": "迪拜",
+        "cityEn": "Dubai",
+        "position": [
+          25.2,
+          55.27
+        ],
+        "aliases": [
+          "迪拜塔"
+        ],
+        "note": {
+          "zh": "从迪拜市中心抬头看，塔身分成几翼，随着高度增加逐级收进，最后只剩细长的尖顶。",
+          "en": "Above downtown Dubai, the wings of the tower step back at different heights until only the slender spire remains."
+        },
+        "qid": "Q12495"
+      },
+      {
+        "title": "CN Tower",
+        "zh": "加拿大国家电视塔",
+        "countries": [
+          "CA"
+        ],
+        "city": "多伦多",
+        "cityEn": "Toronto",
+        "position": [
+          43.64,
+          -79.39
+        ],
+        "aliases": [
+          "西恩塔",
+          "加拿大国家塔",
+          "多伦多电视塔"
+        ],
+        "note": {
+          "zh": "圆盘状的观景层围住混凝土塔身，从安大略湖一侧望向多伦多，很容易在天际线里找到它。",
+          "en": "A disc-shaped observation level wraps around the concrete shaft. It is easy to pick out on Toronto’s skyline from Lake Ontario."
+        },
+        "qid": "Q134883"
+      }
+    ],
+    "name": {
+      "zh": "世界名塔",
+      "en": "Landmark towers"
+    },
+    "description": {
+      "zh": "从比萨的石造钟楼到迪拜的摩天大楼，沿着各座城市的天际线，看看塔身怎样一层层向上收拢。",
+      "en": "From Pisa’s stone bell tower to a Dubai skyscraper, trace the different forms that towers give to a city skyline."
+    },
+    "include": [
+      "osm-w92223044"
+    ]
+  },
+  "pyramids": {
+    "topic": "archaeology",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Great Pyramid of Giza",
+        "zh": "胡夫金字塔",
+        "countries": [
+          "EG"
+        ],
+        "city": "吉萨",
+        "cityEn": "Giza",
+        "position": [
+          29.98,
+          31.13
+        ],
+        "aliases": [
+          "吉萨大金字塔",
+          "埃及金字塔",
+          "金字塔"
+        ],
+        "note": {
+          "zh": "吉萨高原上的胡夫金字塔由层层石块垒起。地图标出这一座金字塔，旁边还可以辨认另外两座大金字塔的位置。",
+          "en": "Courses of stone rise from the Giza plateau to form Khufu’s pyramid. Its marker singles it out from the two other large pyramids nearby."
+        },
+        "qid": "Q37200"
+      },
+      {
+        "title": "Pyramid of Djoser",
+        "zh": "左塞尔阶梯金字塔",
+        "countries": [
+          "EG"
+        ],
+        "city": "萨卡拉",
+        "cityEn": "Saqqara",
+        "position": [
+          29.87,
+          31.22
+        ],
+        "aliases": [
+          "昭塞尔金字塔",
+          "阶梯金字塔"
+        ],
+        "note": {
+          "zh": "在萨卡拉，左塞尔的陵墓以逐层缩小的平台向上叠起，外轮廓保留着清楚的台阶。",
+          "en": "At Saqqara, Djoser’s tomb rises in a stack of shrinking platforms. Their edges give the pyramid its distinctive stepped outline."
+        },
+        "qid": "Q192418"
+      },
+      {
+        "title": "El Castillo, Chichen Itza",
+        "zh": "库库尔坎金字塔",
+        "countries": [
+          "MX"
+        ],
+        "position": [
+          20.68,
+          -88.57
+        ],
+        "aliases": [
+          "羽蛇神金字塔",
+          "奇琴伊察金字塔"
+        ],
+        "note": {
+          "zh": "奇琴伊察的广场中央，四面的石阶通向塔顶神庙。阶梯两边是逐层收进的台基。",
+          "en": "At the centre of the Chichen Itza plaza, four stairways rise between stepped terraces to a temple at the top."
+        },
+        "qid": "Q1128327",
+        "en": "Temple of Kukulcan (El Castillo)"
+      },
+      {
+        "title": "Pyramid of the Sun",
+        "zh": "太阳金字塔",
+        "countries": [
+          "MX"
+        ],
+        "city": "特奥蒂瓦坎",
+        "cityEn": "Teotihuacan",
+        "position": [
+          19.69,
+          -98.84
+        ],
+        "aliases": [
+          "墨西哥太阳金字塔"
+        ],
+        "note": {
+          "zh": "太阳金字塔立在特奥蒂瓦坎亡灵大道东侧。沿遗址的轴线看过去，它宽阔的基座格外醒目。",
+          "en": "The Pyramid of the Sun rises east of Teotihuacan’s Avenue of the Dead. Its broad base stands out along the city’s ceremonial axis."
+        },
+        "qid": "Q29238",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/414/"
+        }
+      }
+    ],
+    "name": {
+      "zh": "埃及与墨西哥的金字塔",
+      "en": "Pyramids of Egypt and Mexico"
+    },
+    "description": {
+      "zh": "萨卡拉的阶梯、吉萨的斜面、尤卡坦通向塔顶神庙的石阶，留下了几种形似而用途迥异的建筑。",
+      "en": "Compare the steps at Saqqara and the slopes at Giza with the stairways to temples in ancient Mexican cities."
+    }
+  },
+  "ancient-cities": {
+    "topic": "archaeology",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Machu Picchu",
+        "zh": "马丘比丘",
+        "countries": [
+          "PE"
+        ],
+        "position": [
+          -13.16,
+          -72.55
+        ],
+        "aliases": [
+          "马楚比丘"
+        ],
+        "note": {
+          "zh": "乌鲁班巴河上方的山脊托住了印加石屋和神庙，两侧陡坡上是一道道贴着山势铺开的梯田。",
+          "en": "Stone houses and temples occupy a ridge above the Urubamba River. Agricultural terraces follow the steep slopes below."
+        },
+        "qid": "Q676203",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/274/"
+        }
+      },
+      {
+        "title": "Petra",
+        "zh": "佩特拉古城",
+        "countries": [
+          "JO"
+        ],
+        "city": "瓦迪穆萨",
+        "cityEn": "Wadi Musa",
+        "position": [
+          30.33,
+          35.44
+        ],
+        "aliases": [
+          "佩特拉"
+        ],
+        "note": {
+          "zh": "纳巴泰人沿峡谷开凿墓室，把柱廊和山花直接刻进红色砂岩。出了狭窄的蛇道，卡兹尼神殿的石立面就在前方。",
+          "en": "Nabataean builders cut tomb chambers and elaborate façades into red sandstone. At the end of the narrow Siq, the rock face opens onto the Treasury."
+        },
+        "qid": "Q5788",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/326/"
+        }
+      },
+      {
+        "title": "Pompeii",
+        "zh": "庞贝古城",
+        "countries": [
+          "IT"
+        ],
+        "city": "庞贝",
+        "cityEn": "Pompei",
+        "position": [
+          40.75,
+          14.49
+        ],
+        "aliases": [
+          "庞贝遗址"
+        ],
+        "note": {
+          "zh": "维苏威火山喷发掩埋了这座罗马城市。街道、庭院和商铺一直保存到今天，有些路口还留着行人过街的踏脚石。",
+          "en": "Volcanic deposits buried this Roman city below Vesuvius. Streets still meet at crossings with raised stepping stones beside shops and courtyard houses."
+        },
+        "qid": "Q43332"
+      },
+      {
+        "title": "Chichen Itza",
+        "zh": "奇琴伊察",
+        "countries": [
+          "MX"
+        ],
+        "position": [
+          20.68,
+          -88.57
+        ],
+        "aliases": [
+          "奇琴伊察古城"
+        ],
+        "note": {
+          "zh": "在尤卡坦半岛这座玛雅古城里，金字塔、球场和柱廊围出不同的活动空间。金字塔也可以在地图上单独找到。",
+          "en": "A pyramid, a great ball court and rows of columns occupy different parts of this Maya city on the Yucatán Peninsula."
+        },
+        "qid": "Q5859",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/483/"
+        }
+      },
+      {
+        "title": "Acropolis of Athens",
+        "zh": "雅典卫城",
+        "countries": [
+          "GR"
+        ],
+        "city": "雅典",
+        "cityEn": "Athens",
+        "position": [
+          37.97,
+          23.73
+        ],
+        "aliases": [
+          "卫城"
+        ],
+        "note": {
+          "zh": "雅典市中心的石灰岩高地上，帕特农神庙的多立克柱廊与伊瑞克提翁神庙的女像柱廊相距不远。",
+          "en": "On a limestone hill above central Athens, the Doric colonnade of the Parthenon stands close to the Caryatid porch of the Erechtheion."
+        },
+        "qid": "Q131013",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/404/"
+        }
+      }
+    ],
+    "name": {
+      "zh": "世界古城遗址",
+      "en": "Ancient cities and citadels"
+    },
+    "description": {
+      "zh": "有些古城占据山脊，有些藏在河谷。顺着地图找出广场、神庙和街道与周围地形的关系。",
+      "en": "Find the ridge lines, river valleys and plateaus that shaped these cities and their temples, squares and streets."
+    }
+  },
+  "palaces": {
+    "topic": "architecture",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Palace of Versailles",
+        "zh": "凡尔赛宫",
+        "countries": [
+          "FR"
+        ],
+        "city": "凡尔赛",
+        "cityEn": "Versailles",
+        "position": [
+          48.8,
+          2.12
+        ],
+        "aliases": [
+          "凡尔赛"
+        ],
+        "note": {
+          "zh": "宫殿面向沿中轴展开的花园。镜厅朝花园的一排窗户，对面正是一排与之呼应的镜拱。",
+          "en": "The palace faces gardens laid out on a long central axis. In the Hall of Mirrors, mirrored arches echo the windows overlooking the grounds."
+        },
+        "qid": "Q2946",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/83/"
+        }
+      },
+      {
+        "title": "Schönbrunn Palace",
+        "zh": "美泉宫",
+        "countries": [
+          "AT"
+        ],
+        "city": "维也纳",
+        "cityEn": "Vienna",
+        "position": [
+          48.18,
+          16.31
+        ],
+        "aliases": [
+          "申布伦宫",
+          "Schonbrunn Palace"
+        ],
+        "note": {
+          "zh": "黄色的宫殿横在庭院尽头，花园里的长轴从宫殿一直延伸到山坡上的凯旋门式凉廊。",
+          "en": "A long yellow façade closes the palace forecourt. Behind it, the garden axis climbs to the arcaded Gloriette on the hill."
+        },
+        "qid": "Q131330",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/786/"
+        }
+      },
+      {
+        "title": "Alhambra",
+        "zh": "阿尔罕布拉宫",
+        "countries": [
+          "ES"
+        ],
+        "city": "格拉纳达",
+        "cityEn": "Granada",
+        "position": [
+          37.18,
+          -3.59
+        ],
+        "aliases": [
+          "阿兰布拉宫"
+        ],
+        "note": {
+          "zh": "红色城墙围住格拉纳达山丘上的宫城。纳斯里德宫殿把庭院、水池和细密的灰泥雕饰连在一起。",
+          "en": "Reddish walls enclose a palace city above Granada. In the Nasrid palaces, pools and courtyards sit beside finely worked stucco."
+        },
+        "qid": "Q47476"
+      },
+      {
+        "title": "Neuschwanstein Castle",
+        "zh": "新天鹅堡",
+        "countries": [
+          "DE"
+        ],
+        "city": "施万高",
+        "cityEn": "Schwangau",
+        "position": [
+          47.56,
+          10.75
+        ],
+        "aliases": [
+          "新天鹅石城堡"
+        ],
+        "note": {
+          "zh": "路德维希二世的山中城堡建在巴伐利亚的岩脊上，白色高墙、尖塔和周围的森林一起构成它的轮廓。",
+          "en": "Ludwig II’s castle occupies a rocky ridge in Bavaria. White walls and slender turrets rise above the surrounding forest."
+        },
+        "qid": "Q4152"
+      },
+      {
+        "title": "Himeji Castle",
+        "zh": "姬路城",
+        "countries": [
+          "JP"
+        ],
+        "city": "姬路",
+        "cityEn": "Himeji",
+        "position": [
+          34.84,
+          134.69
+        ],
+        "aliases": [
+          "白鹭城"
+        ],
+        "note": {
+          "zh": "白色天守建在高大的石垣上，屋顶一层层错开。城门之间的通道多次折返，仍能看出城堡的防御布局。",
+          "en": "A white keep with overlapping rooflines crowns high stone ramparts. The winding passages between gates reveal the castle’s defensive plan."
+        },
+        "qid": "Q188754"
+      }
+    ],
+    "name": {
+      "zh": "世界宫殿与城堡",
+      "en": "Palaces and castles"
+    },
+    "description": {
+      "zh": "从凡尔赛的花园轴线到姬路城折返的城门，看看宫廷生活和城防怎样改变一座建筑的格局。",
+      "en": "Follow a garden axis at Versailles and a winding defensive approach at Himeji to see how court life and fortifications shaped these buildings."
+    },
+    "include": [
+      "forbidden-city-palace-museum"
+    ]
+  },
+  "museums": {
+    "topic": "museum",
+    "category": "museum",
+    "places": [
+      {
+        "title": "Louvre",
+        "zh": "卢浮宫博物馆",
+        "countries": [
+          "FR"
+        ],
+        "city": "巴黎",
+        "cityEn": "Paris",
+        "position": [
+          48.86,
+          2.34
+        ],
+        "aliases": [
+          "卢浮宫",
+          "罗浮宫",
+          "Musée du Louvre"
+        ],
+        "note": {
+          "zh": "博物馆占据塞纳河畔的旧王宫，玻璃金字塔立在庭院中央。馆内收藏从古埃及文物延伸到欧洲绘画。",
+          "en": "The museum occupies a former royal palace on the Seine, with a glass pyramid in its courtyard. Its collections range from Egyptian antiquities to European painting."
+        },
+        "qid": "Q19675",
+        "en": "Louvre Museum"
+      },
+      {
+        "title": "British Museum",
+        "zh": "大英博物馆",
+        "countries": [
+          "GB"
+        ],
+        "city": "伦敦",
+        "cityEn": "London",
+        "position": [
+          51.52,
+          -0.13
+        ],
+        "aliases": [
+          "不列颠博物馆"
+        ],
+        "note": {
+          "zh": "走进布卢姆斯伯里的馆舍，大中庭的玻璃顶环绕圆形阅览室。罗塞塔石碑是馆内的古埃及藏品之一。",
+          "en": "In Bloomsbury, a glass canopy spans the Great Court around the circular Reading Room. The Egyptian collection includes the Rosetta Stone."
+        },
+        "qid": "Q6373"
+      },
+      {
+        "title": "Metropolitan Museum of Art",
+        "zh": "大都会艺术博物馆",
+        "countries": [
+          "US"
+        ],
+        "city": "纽约",
+        "cityEn": "New York City",
+        "position": [
+          40.78,
+          -73.96
+        ],
+        "aliases": [
+          "纽约大都会博物馆",
+          "The Met"
+        ],
+        "note": {
+          "zh": "第五大道主馆靠着中央公园。埃及展厅中的丹铎神庙占据一座临窗大厅，建筑本身就成了展品。",
+          "en": "The Fifth Avenue building borders Central Park. In a windowed hall, the Egyptian Temple of Dendur forms an exhibit on the scale of a building."
+        },
+        "qid": "Q160236",
+        "reference": {
+          "provider": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/art/collection/search/547802"
+        }
+      },
+      {
+        "title": "Rijksmuseum",
+        "zh": "荷兰国立博物馆",
+        "countries": [
+          "NL"
+        ],
+        "city": "阿姆斯特丹",
+        "cityEn": "Amsterdam",
+        "position": [
+          52.36,
+          4.89
+        ],
+        "aliases": [
+          "阿姆斯特丹国立博物馆"
+        ],
+        "note": {
+          "zh": "双塔之间的通道穿过博物馆大楼。楼上的荣誉画廊通向伦勃朗的《夜巡》。",
+          "en": "A passageway cuts through the building between its towers. Upstairs, the Gallery of Honour leads towards Rembrandt’s The Night Watch."
+        },
+        "qid": "Q190804",
+        "reference": {
+          "provider": "Rijksmuseum",
+          "url": "https://www.rijksmuseum.nl/en/visit/inside-the-museum/gallery-of-honour"
+        }
+      },
+      {
+        "title": "Museo del Prado",
+        "zh": "普拉多博物馆",
+        "countries": [
+          "ES"
+        ],
+        "city": "马德里",
+        "cityEn": "Madrid",
+        "position": [
+          40.41,
+          -3.69
+        ],
+        "aliases": [
+          "普拉多美术馆",
+          "Prado Museum"
+        ],
+        "note": {
+          "zh": "普拉多大道旁的美术馆保存了大量西班牙宫廷绘画，委拉斯开兹的《宫娥》与戈雅的作品都在馆藏之中。",
+          "en": "The collection beside Madrid’s Paseo del Prado traces Spanish court painting through works by Goya and Velázquez, including Las Meninas."
+        },
+        "qid": "Q160112"
+      }
+    ],
+    "name": {
+      "zh": "世界著名博物馆",
+      "en": "Great museums of the world"
+    },
+    "description": {
+      "zh": "在巴黎的旧王宫里看绘画，在纽约中央公园旁找一座埃及神庙。先认出馆舍，再从一件藏品开始逛。",
+      "en": "Find paintings in a Parisian palace and an Egyptian temple beside Central Park. Each collection has a building and neighbourhood of its own."
+    },
+    "include": [
+      "wd-q540668"
+    ]
+  },
+  "sacred-sites": {
+    "topic": "faith",
+    "category": "religious",
+    "places": [
+      {
+        "title": "Sagrada Família",
+        "zh": "圣家堂",
+        "countries": [
+          "ES"
+        ],
+        "city": "巴塞罗那",
+        "cityEn": "Barcelona",
+        "position": [
+          41.4,
+          2.17
+        ],
+        "aliases": [
+          "圣家族大教堂",
+          "Sagrada Familia"
+        ],
+        "note": {
+          "zh": "巴塞罗那街区之上，圣家堂的尖塔成组升起。诞生立面布满动植物雕刻，堂内的柱子在高处分叉如树冠。",
+          "en": "Groups of spires rise above Barcelona’s street grid. Plants and animals crowd the Nativity façade, while columns branch like trees inside."
+        },
+        "qid": "Q48435"
+      },
+      {
+        "title": "Angkor Wat",
+        "zh": "吴哥窟",
+        "countries": [
+          "KH"
+        ],
+        "city": "暹粒",
+        "cityEn": "Siem Reap",
+        "position": [
+          13.41,
+          103.87
+        ],
+        "aliases": [
+          "小吴哥"
+        ],
+        "note": {
+          "zh": "护城河围出近乎方正的寺院，长堤通向层层回廊和中央塔群。外层回廊的墙面刻有连贯的叙事浮雕。",
+          "en": "A broad moat encloses the temple. A causeway leads towards galleries and central towers, past walls bearing long narrative reliefs."
+        },
+        "qid": "Q43473"
+      },
+      {
+        "title": "Hagia Sophia",
+        "zh": "圣索菲亚大教堂",
+        "countries": [
+          "TR"
+        ],
+        "city": "伊斯坦布尔",
+        "cityEn": "Istanbul",
+        "position": [
+          41.01,
+          28.98
+        ],
+        "aliases": [
+          "圣索菲亚清真寺",
+          "Ayasofya"
+        ],
+        "note": {
+          "zh": "圣索菲亚的大圆顶由半穹顶层层承接，外侧的宣礼塔高出周围街区，构成伊斯坦布尔老城的天际线。",
+          "en": "Half-domes step down from Hagia Sophia’s great central dome. Outside, minarets rise above the surrounding streets of Istanbul’s old city."
+        },
+        "qid": "Q12506"
+      },
+      {
+        "title": "Borobudur",
+        "zh": "婆罗浮屠",
+        "countries": [
+          "ID"
+        ],
+        "city": "马格朗县",
+        "cityEn": "Magelang Regency",
+        "position": [
+          -7.61,
+          110.2
+        ],
+        "aliases": [
+          "婆罗浮屠寺"
+        ],
+        "note": {
+          "zh": "爪哇岛上的佛教遗迹由多层平台叠成，下层回廊布满浮雕，上层圆台排列着钟形佛塔。",
+          "en": "The Buddhist monument in Java rises through a series of terraces. Reliefs line the lower galleries, and bell-shaped stupas ring the circular upper levels."
+        },
+        "qid": "Q42798",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/592/"
+        }
+      },
+      {
+        "title": "St. Peter's Basilica",
+        "zh": "圣彼得大教堂",
+        "countries": [
+          "VA"
+        ],
+        "city": "梵蒂冈城",
+        "cityEn": "Vatican City",
+        "position": [
+          41.9,
+          12.45
+        ],
+        "aliases": [
+          "圣伯多禄大殿"
+        ],
+        "note": {
+          "zh": "教堂的穹顶从圣彼得广场后方升起，大殿内部的青铜华盖立在穹顶正下方。",
+          "en": "The dome rises behind St Peter’s Square. Inside the basilica, a bronze baldachin stands beneath the dome above the main altar."
+        },
+        "qid": "Q12512"
+      }
+    ],
+    "name": {
+      "zh": "世界寺庙与教堂",
+      "en": "Temples, churches and mosques"
+    },
+    "description": {
+      "zh": "回廊、穹顶、佛塔和分叉的石柱，分别出现在这些宗教建筑里。放大地图，还能看清它们和城市、河流的距离。",
+      "en": "Trace galleries at Angkor, domes in Istanbul and tiers of stupas in Java, then see where each building sits in its surroundings."
+    }
+  },
+  "bridges": {
+    "topic": "engineering",
+    "category": "transport",
+    "places": [
+      {
+        "title": "Golden Gate Bridge",
+        "zh": "金门大桥",
+        "countries": [
+          "US"
+        ],
+        "city": "旧金山",
+        "cityEn": "San Francisco",
+        "position": [
+          37.82,
+          -122.48
+        ],
+        "aliases": [
+          "金门桥"
+        ],
+        "note": {
+          "zh": "橙红色桥塔从金门海峡两侧升起，主缆在塔间划出弧线，海湾与太平洋在桥下相接。",
+          "en": "Orange-red towers carry the sweeping main cables across the Golden Gate, where San Francisco Bay opens onto the Pacific."
+        },
+        "qid": "Q44440"
+      },
+      {
+        "title": "Tower Bridge",
+        "zh": "伦敦塔桥",
+        "countries": [
+          "GB"
+        ],
+        "city": "伦敦",
+        "cityEn": "London",
+        "position": [
+          51.51,
+          -0.08
+        ],
+        "aliases": [
+          "塔桥"
+        ],
+        "note": {
+          "zh": "泰晤士河上的两座桥塔由高层步道相连。下方桥面中央分成两扇，可以抬起让船通过。",
+          "en": "High-level walkways link the towers over the Thames. Below them, the central roadway divides into two leaves that can rise for shipping."
+        },
+        "qid": "Q83125"
+      },
+      {
+        "title": "Sydney Harbour Bridge",
+        "zh": "悉尼海港大桥",
+        "countries": [
+          "AU"
+        ],
+        "city": "悉尼",
+        "cityEn": "Sydney",
+        "position": [
+          -33.85,
+          151.21
+        ],
+        "aliases": [
+          "悉尼大桥"
+        ],
+        "note": {
+          "zh": "钢拱横跨悉尼港，竖向吊杆从拱上垂到桥面。站在环形码头一带，大桥和歌剧院分列港湾两侧。",
+          "en": "A steel arch spans Sydney Harbour, with vertical hangers descending to the deck. From Circular Quay, the bridge and Opera House frame the water."
+        },
+        "qid": "Q54495"
+      },
+      {
+        "title": "Ponte Vecchio",
+        "zh": "佛罗伦萨老桥",
+        "countries": [
+          "IT"
+        ],
+        "city": "佛罗伦萨",
+        "cityEn": "Florence",
+        "position": [
+          43.77,
+          11.25
+        ],
+        "aliases": [
+          "老桥",
+          "维琪奥桥"
+        ],
+        "note": {
+          "zh": "阿尔诺河上，商铺沿桥面排成两列，从河岸望去，店铺的后墙直接悬在石拱上方。",
+          "en": "Rows of shops line the bridge across the Arno. From the riverbank, their rear walls appear to hang over the stone arches."
+        },
+        "qid": "Q208633"
+      },
+      {
+        "title": "Rialto Bridge",
+        "zh": "里亚托桥",
+        "countries": [
+          "IT"
+        ],
+        "city": "威尼斯",
+        "cityEn": "Venice",
+        "position": [
+          45.44,
+          12.34
+        ],
+        "aliases": [
+          "里阿尔托桥"
+        ],
+        "note": {
+          "zh": "石拱跨过威尼斯大运河，桥面两侧的阶梯沿着成排商铺上升，在拱顶处会合。",
+          "en": "A single stone arch crosses Venice’s Grand Canal. Stepped paths climb alongside rows of shops to the crest of the bridge."
+        },
+        "qid": "Q52505"
+      }
+    ],
+    "name": {
+      "zh": "世界名桥",
+      "en": "Bridges around the world"
+    },
+    "description": {
+      "zh": "有的桥横跨通海的水道，有的桥面上开着商铺。沿两岸看一看，每座桥接起了哪两片地方。",
+      "en": "Some span the entrance to a bay, while others carry rows of shops. Follow the banks to see what each crossing connects."
+    },
+    "include": [
+      "osm-w564558214"
+    ]
+  },
+  "theatres": {
+    "topic": "art",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Sydney Opera House",
+        "zh": "悉尼歌剧院",
+        "countries": [
+          "AU"
+        ],
+        "city": "悉尼",
+        "cityEn": "Sydney",
+        "position": [
+          -33.86,
+          151.22
+        ],
+        "aliases": [
+          "雪梨歌剧院"
+        ],
+        "note": {
+          "zh": "贝壳形屋顶从贝尼朗角的台基上升起。几组白色屋面朝向不同，绕着港湾看，轮廓也会改变。",
+          "en": "Groups of tiled roof shells rise from the podium on Bennelong Point. Their silhouettes shift as the building is seen from different parts of the harbour."
+        },
+        "qid": "Q45178",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/166/"
+        }
+      },
+      {
+        "title": "Palais Garnier",
+        "zh": "巴黎加尼叶歌剧院",
+        "countries": [
+          "FR"
+        ],
+        "city": "巴黎",
+        "cityEn": "Paris",
+        "position": [
+          48.87,
+          2.33
+        ],
+        "aliases": [
+          "巴黎歌剧院",
+          "加尼叶宫",
+          "Opéra Garnier"
+        ],
+        "note": {
+          "zh": "歌剧院让巴黎歌剧院大街有了明确的尽头。外立面雕塑密集，内部的大理石楼梯分向两侧的楼廊。",
+          "en": "The opera house closes the vista along the Avenue de l’Opéra. Beyond its sculpted façade, a marble staircase divides towards the galleries."
+        },
+        "qid": "Q187840"
+      },
+      {
+        "title": "La Scala",
+        "zh": "斯卡拉歌剧院",
+        "countries": [
+          "IT"
+        ],
+        "city": "米兰",
+        "cityEn": "Milan",
+        "position": [
+          45.47,
+          9.19
+        ],
+        "aliases": [
+          "米兰斯卡拉歌剧院",
+          "Teatro alla Scala"
+        ],
+        "note": {
+          "zh": "广场一侧的新古典主义门面后面，是马蹄形观众厅，层层包厢沿弧线环绕舞台前方。",
+          "en": "Behind the neoclassical frontage on Milan’s Piazza della Scala, tiers of boxes curve around a horseshoe-shaped auditorium."
+        },
+        "qid": "Q5471"
+      },
+      {
+        "title": "Vienna State Opera",
+        "zh": "维也纳国家歌剧院",
+        "countries": [
+          "AT"
+        ],
+        "city": "维也纳",
+        "cityEn": "Vienna",
+        "position": [
+          48.2,
+          16.37
+        ],
+        "aliases": [
+          "维也纳歌剧院",
+          "Wiener Staatsoper"
+        ],
+        "note": {
+          "zh": "歌剧院坐落在环城大道边，朝向大道的一面有连拱门廊，上层敞廊可以俯看街道。",
+          "en": "The opera house fronts Vienna’s Ringstrasse. An arcaded entrance and the loggia above it face the boulevard."
+        },
+        "qid": "Q209937"
+      },
+      {
+        "title": "Teatro Colón",
+        "zh": "科隆剧院",
+        "countries": [
+          "AR"
+        ],
+        "city": "布宜诺斯艾利斯",
+        "cityEn": "Buenos Aires",
+        "position": [
+          -34.6,
+          -58.38
+        ],
+        "aliases": [
+          "科隆大剧院",
+          "Teatro Colon"
+        ],
+        "note": {
+          "zh": "布宜诺斯艾利斯的科隆剧院内，马蹄形观众厅被多层包厢环绕，绘有壁画的圆顶覆盖着观众席。",
+          "en": "In Buenos Aires, tiers of boxes surround the horseshoe auditorium of the Teatro Colón, beneath a painted dome."
+        },
+        "qid": "Q827401"
+      }
+    ],
+    "name": {
+      "zh": "世界歌剧院",
+      "en": "Opera houses of the world"
+    },
+    "description": {
+      "zh": "悉尼的屋顶从港湾里就能望见，巴黎的歌剧院站在大道尽头。看看一座剧院怎样成为城市里的路标。",
+      "en": "In Sydney the roof is visible across the harbour. In Paris the façade closes a boulevard. Find the place each theatre occupies in its city."
+    }
+  },
+  "waterfalls": {
+    "topic": "water",
+    "category": "water",
+    "places": [
+      {
+        "title": "Niagara Falls",
+        "zh": "尼亚加拉瀑布",
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "position": [
+          43.08,
+          -79.07
+        ],
+        "aliases": [
+          "尼亚加拉大瀑布"
+        ],
+        "note": {
+          "zh": "尼亚加拉河在美加边界附近越过陡崖，分成马蹄瀑布、美国瀑布和新娘面纱瀑布三部分。",
+          "en": "Along the Niagara River, the Horseshoe, American and Bridal Veil falls form a group beside the US–Canada border."
+        },
+        "qid": "Q34221"
+      },
+      {
+        "title": "Iguazu Falls",
+        "zh": "伊瓜苏瀑布",
+        "countries": [
+          "AR",
+          "BR"
+        ],
+        "position": [
+          -25.69,
+          -54.44
+        ],
+        "aliases": [
+          "伊瓜苏大瀑布",
+          "Cataratas del Iguazú",
+          "Cataratas do Iguaçu"
+        ],
+        "note": {
+          "zh": "伊瓜苏河在阿根廷与巴西之间跌下宽阔的岩阶。瀑布分成许多股，在魔鬼咽喉一带汇入深槽。",
+          "en": "Between Argentina and Brazil, the Iguazu River spills over a wide ledge in many separate streams. At the Devil’s Throat, water plunges into a narrow chasm."
+        },
+        "qid": "Q36332",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/303/"
+        }
+      },
+      {
+        "title": "Victoria Falls",
+        "zh": "维多利亚瀑布",
+        "countries": [
+          "ZM",
+          "ZW"
+        ],
+        "position": [
+          -17.92,
+          25.86
+        ],
+        "aliases": [
+          "莫西奥图尼亚",
+          "Mosi-oa-Tunya"
+        ],
+        "note": {
+          "zh": "赞比西河在赞比亚和津巴布韦之间整道跌入狭长的峡谷，对岸崖壁与水幕之间只隔着一道深缝。",
+          "en": "The Zambezi drops across a broad front into a narrow gorge between Zambia and Zimbabwe. The opposite cliff faces the curtain of water across the chasm."
+        },
+        "qid": "Q43278",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/509/"
+        }
+      },
+      {
+        "title": "Gullfoss",
+        "zh": "黄金瀑布",
+        "countries": [
+          "IS"
+        ],
+        "position": [
+          64.33,
+          -20.12
+        ],
+        "aliases": [
+          "冰岛黄金瀑布"
+        ],
+        "note": {
+          "zh": "冰岛赫维塔河在这里分两级跌落，水流第二次转折后没入狭深的峡谷。",
+          "en": "Iceland’s Hvítá descends in two steps here. After the second drop the river disappears into a narrow gorge."
+        },
+        "qid": "Q38519"
+      }
+    ],
+    "name": {
+      "zh": "世界大瀑布",
+      "en": "Great waterfalls"
+    },
+    "description": {
+      "zh": "尼亚加拉、伊瓜苏和维多利亚瀑布都坐落在国界水域。再找到黄金瀑布和黄果树，比较它们所在的河谷。",
+      "en": "Find Niagara, Iguazu and Victoria Falls along international borders, then compare their river settings with Gullfoss and Huangguoshu."
+    },
+    "include": [
+      "huangguoshu-waterfall"
+    ]
+  },
+  "peaks": {
+    "topic": "mountain",
+    "category": "mountain",
+    "places": [
+      {
+        "title": "Mount Fuji",
+        "zh": "富士山",
+        "countries": [
+          "JP"
+        ],
+        "position": [
+          35.36,
+          138.73
+        ],
+        "aliases": [
+          "富士山峰"
+        ],
+        "note": {
+          "zh": "富士山的火山锥从本州中部拔起，山顶有环形火口，北侧山麓的湖泊与山体隔野相望。",
+          "en": "The volcanic cone rises over central Honshu. A crater cuts into its summit, and lakes dot the foothills to the north."
+        },
+        "qid": "Q39231"
+      },
+      {
+        "title": "Mount Kilimanjaro",
+        "zh": "乞力马扎罗山",
+        "countries": [
+          "TZ"
+        ],
+        "position": [
+          -3.07,
+          37.36
+        ],
+        "aliases": [
+          "乞力马扎罗",
+          "非洲屋脊"
+        ],
+        "note": {
+          "zh": "乞力马扎罗的火山体高出坦桑尼亚北部平原，最高处在基博峰的火山口边缘。",
+          "en": "Kilimanjaro rises from the plains of northern Tanzania. Its highest point lies on the crater rim of Kibo."
+        },
+        "qid": "Q7296"
+      },
+      {
+        "title": "Matterhorn",
+        "zh": "马特洪峰",
+        "countries": [
+          "CH",
+          "IT"
+        ],
+        "position": [
+          45.98,
+          7.66
+        ],
+        "aliases": [
+          "马特宏峰",
+          "Monte Cervino"
+        ],
+        "note": {
+          "zh": "马特洪峰横跨瑞士与意大利边界，陡峭的岩面向峰顶收拢，形成阿尔卑斯山里辨识度极高的角峰。",
+          "en": "On the Swiss–Italian border, steep rock faces converge in the Matterhorn’s sharp pyramidal summit."
+        },
+        "qid": "Q1374"
+      },
+      {
+        "title": "Mount Vesuvius",
+        "zh": "维苏威火山",
+        "countries": [
+          "IT"
+        ],
+        "position": [
+          40.82,
+          14.43
+        ],
+        "aliases": [
+          "维苏威山",
+          "Vesuvio"
+        ],
+        "note": {
+          "zh": "维苏威临近那不勒斯湾，现代火山锥位于更古老的索马山残壁之内，庞贝遗址就在它的东南麓。",
+          "en": "Above the Bay of Naples, the cone of Vesuvius sits within the remnants of the older Mount Somma. Pompeii lies on its southeastern flank."
+        },
+        "qid": "Q524"
+      }
+    ],
+    "name": {
+      "zh": "世界名山与火山",
+      "en": "Famous peaks and volcanoes"
+    },
+    "description": {
+      "zh": "从富士山的火山锥到马特洪峰陡直的岩面，山峰的轮廓提供了辨认地貌的线索。",
+      "en": "Compare the volcanic cone of Fuji with the steep faces of the Matterhorn and the granite peaks of Huangshan."
+    },
+    "include": [
+      "huangshan-scenic-area"
+    ]
+  },
+  "rock-landscapes": {
+    "topic": "geology",
+    "category": "viewpoint",
+    "places": [
+      {
+        "title": "Grand Canyon",
+        "zh": "科罗拉多大峡谷",
+        "countries": [
+          "US"
+        ],
+        "position": [
+          36.1,
+          -112.1
+        ],
+        "aliases": [
+          "美国大峡谷",
+          "大峡谷"
+        ],
+        "note": {
+          "zh": "科罗拉多河切开亚利桑那州高原，峡壁显出成层的岩石。地图上的点位代表峡谷，南北两缘隔河相望。",
+          "en": "The Colorado River cuts through the Arizona plateau, exposing bands of rock in the canyon walls. Its north and south rims face one another across the gorge."
+        },
+        "qid": "Q118841",
+        "reference": {
+          "provider": "National Park Service",
+          "url": "https://www.nps.gov/grca/faqs.htm"
+        }
+      },
+      {
+        "title": "Uluru",
+        "zh": "乌鲁鲁",
+        "countries": [
+          "AU"
+        ],
+        "position": [
+          -25.34,
+          131.04
+        ],
+        "aliases": [
+          "艾尔斯岩",
+          "Ayers Rock"
+        ],
+        "note": {
+          "zh": "乌鲁鲁从澳大利亚中部平原上独立隆起。远看像一整块平滑的巨石，近处岩面上可以辨认沟槽和凹穴。",
+          "en": "Uluru rises abruptly from the plains of central Australia. Its seemingly smooth outline gives way to grooves and hollows in the sandstone face."
+        },
+        "qid": "Q33910",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/447/"
+        }
+      },
+      {
+        "title": "Giant's Causeway",
+        "zh": "巨人之路",
+        "countries": [
+          "GB"
+        ],
+        "position": [
+          55.24,
+          -6.51
+        ],
+        "aliases": [
+          "巨人堤道"
+        ],
+        "note": {
+          "zh": "北爱尔兰海岸的玄武岩柱紧密相接，柱顶像多边形铺石，一层层向海水中延伸。",
+          "en": "Tightly packed basalt columns step into the sea on the coast of Northern Ireland. Their polygonal tops resemble paving stones."
+        },
+        "qid": "Q106187",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/369/"
+        }
+      },
+      {
+        "title": "Delicate Arch",
+        "zh": "精致拱门",
+        "countries": [
+          "US"
+        ],
+        "position": [
+          38.74,
+          -109.5
+        ],
+        "aliases": [
+          "纤细拱门"
+        ],
+        "note": {
+          "zh": "犹他州拱门国家公园内，这道独立的砂岩拱门立在岩坡边缘，透过拱洞能看到后方开阔的地平线。",
+          "en": "This freestanding sandstone arch stands near the edge of a rock slope in Utah’s Arches National Park, framing open country beyond."
+        },
+        "qid": "Q2300616"
+      }
+    ],
+    "name": {
+      "zh": "大峡谷与岩石奇观",
+      "en": "Canyons, arches and monoliths"
+    },
+    "description": {
+      "zh": "在同一张图上找到峡谷、独石、石拱与玄武岩柱，再放大看它们分别处在河流、平原还是海岸。",
+      "en": "Locate a canyon, a monolith, an arch and a field of basalt columns. Zoom in to see their settings in river country, plains and coastlines."
+    }
+  },
+  "rock-cut": {
+    "topic": "archaeology",
+    "category": "culture",
+    "places": [
+      {
+        "title": "Abu Simbel",
+        "zh": "阿布辛贝神庙",
+        "countries": [
+          "EG"
+        ],
+        "city": "阿布辛贝",
+        "cityEn": "Abu Simbel",
+        "position": [
+          22.34,
+          31.63
+        ],
+        "aliases": [
+          "阿布辛贝勒神庙"
+        ],
+        "note": {
+          "zh": "大神庙入口前排列着拉美西斯二世的坐像。两座神庙曾被分块迁到高处，重新组装在纳赛尔湖岸边。",
+          "en": "Seated figures of Ramesses II flank the entrance to the Great Temple. Both temples were cut into blocks and reassembled higher above Lake Nasser."
+        },
+        "qid": "Q134140",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/88/"
+        },
+        "en": "Abu Simbel temples"
+      },
+      {
+        "title": "Ajanta Caves",
+        "zh": "阿旃陀石窟",
+        "countries": [
+          "IN"
+        ],
+        "position": [
+          20.55,
+          75.7
+        ],
+        "aliases": [
+          "阿姜塔石窟"
+        ],
+        "note": {
+          "zh": "石窟沿河谷弯曲的崖壁排开，有佛教礼拜堂，也有僧房。部分洞窟保存着讲述佛教故事的壁画。",
+          "en": "The caves follow a bend in the river cliffs. They include Buddhist prayer halls and monasteries, some with painted narrative scenes."
+        },
+        "qid": "Q184427",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/242/"
+        }
+      },
+      {
+        "title": "Ellora Caves",
+        "zh": "埃洛拉石窟",
+        "countries": [
+          "IN"
+        ],
+        "position": [
+          20.03,
+          75.18
+        ],
+        "aliases": [
+          "埃罗拉石窟"
+        ],
+        "note": {
+          "zh": "佛教、印度教和耆那教洞窟沿山崖分布。凯拉萨神庙由整块山岩开凿，四周留出庭院。",
+          "en": "Buddhist, Hindu and Jain caves line the escarpment. The Kailasa temple was carved from the living rock, leaving an open court around it."
+        },
+        "qid": "Q189616",
+        "reference": {
+          "provider": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/243/"
+        }
+      }
+    ],
+    "name": {
+      "zh": "岩壁上的古迹",
+      "en": "Monuments carved in rock"
+    },
+    "description": {
+      "zh": "从佩特拉的砂岩墓室到龙门的佛龛，沿着崖壁寻找人从山体里直接凿出的建筑与造像。",
+      "en": "From sandstone tombs at Petra to Buddhist niches at Longmen, find chambers, façades and sculptures cut directly into cliffs."
+    },
+    "include": [
+      "Q5788",
+      "longmen-grottoes"
+    ]
+  }
+}

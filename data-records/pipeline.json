@@ -226,7 +226,9 @@
         "public/data/rated-osm-places.json",
         "public/data/grade-enrichments.json",
         "public/data/wikivoyage-places.json",
-        "public/data/additional-enrichments.json"
+        "public/data/additional-enrichments.json",
+        "scripts/data/world-landmarks.json",
+        "public/data/world-places.json"
       ],
       "outputs": [
         "public/data/theme-atlas.json"
@@ -962,6 +964,30 @@
       "rules": [
         "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。",
         "按稳定 ID 合入已核对的搜索别名；上游汇编评级与后发官方拟评公示冲突时保留原始快照，在展示补丁中暂缓该评级，并保留公示日期和来源。"
+      ]
+    },
+    {
+      "id": "world-landmarks",
+      "script": "scripts/import-world-landmarks.mjs",
+      "inputs": [
+        "scripts/data/world-landmarks.json",
+        ".cache/data/world-entities-*.json",
+        ".cache/data/world-articles-*.json"
+      ],
+      "outputs": [
+        "public/data/world-places.json"
+      ],
+      "reports": [
+        ".cache/data/world-landmark-review.json"
+      ],
+      "code": [
+        "scripts/import-world-landmarks.mjs",
+        "scripts/acquire-world-landmarks.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "核对英文条目、固定 Wikidata ID、地球坐标、预审位置与国家。通过条目 ID 复用跨主题记录，多国地标仅占一条。未解决的身份和坐标冲突留在本地审核记录并阻止发布。",
+        "保留来源修订与获取历史。简介为双语原创，维基百科仅用于核对，逐地点链接到实存语言条目；不附加景区评级。"
       ]
     }
   ]

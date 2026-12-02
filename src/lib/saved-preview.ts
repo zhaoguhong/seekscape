@@ -8,7 +8,7 @@ const release = import.meta.env?.VITE_DATA_VERSION
 function card(place: ScenicArea): ScenicArea {
   return {
     slug: place.slug, name_zh: place.name_zh, name_en: place.name_en,
-    province_zh: place.province_zh, province_en: place.province_en,
+    country_codes: place.country_codes, province_zh: place.province_zh, province_en: place.province_en,
     city_zh: place.city_zh, city_en: place.city_en, pinyin: place.pinyin,
     latitude: place.latitude, longitude: place.longitude,
     grade: place.grade && SCENIC_GRADES.includes(place.grade) ? place.grade : null,

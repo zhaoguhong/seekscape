@@ -13,7 +13,7 @@ const previousPath = '.cache/seekscape-snapshot.json'
 const paired = ['additional-places', 'additional-enrichments', 'grade-enrichments',
   'rated-osm-places', 'ratings-catalog', 'wikivoyage-places']
 const sources = [...paired, 'additional-deduplication', 'enrichments', 'open-places',
-  'osm-deduplication', 'osm-places', 'scenic-areas', 'theme-atlas'].sort()
+  'osm-deduplication', 'osm-places', 'scenic-areas', 'theme-atlas', 'world-places'].sort()
 const views = ['osm-index.json', ...REGIONS.map(region => `osm-details/${region.id}.json`)]
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const json = value => JSON.stringify(value, null, 2) + '\n'

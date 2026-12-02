@@ -63,7 +63,6 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
   const lastFocus = useRef<{ areas: ScenicArea[] | null; region: Region | null; version: number } | undefined>(undefined)
   const focusGuard = useRef(createMapFocusGuard())
   const lastCamera = useRef<MapCamera | undefined>(undefined)
-  const unrestrictedBounds = useRef(false)
   const updateSourcesRef = useRef<(() => void) | null>(null)
   const initialView = useRef({ restoreCamera, focusRegion, focusAreas, scopeBounds })
   initialView.current = { restoreCamera, focusRegion, focusAreas, scopeBounds }
@@ -84,6 +83,7 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
   const [retry, setRetry] = useState(0)
   const [zoom, setZoom] = useState(3)
   const ready = status === 'ready'
+  const worldTheme = themeMap && areas.some(area => area.country_codes?.length)
   const mappedCount = useMemo(() => areas.reduce((n, area) => n + Number(hasVerifiedPosition(area)), 0), [areas])
   function padding(nation = false, expanded = current.current.sheetExpanded) {
     if (themeMap) return { top: 60, bottom: 52, left: 48, right: 56 }
@@ -120,8 +120,6 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
     autoLocationAttempted.current = true
     setLocationStatus('locating')
     cancelLocation.current = requestLocation(navigator.geolocation, window.isSecureContext, (position) => {
-      unrestrictedBounds.current = true
-      mapRef.current?.setMaxBounds(null)
       setLocatedPoint(position)
       setLocationAccuracy(Math.ceil(position.accuracy))
       setLocationStatus('located')
@@ -244,13 +242,12 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
         const initialCamera = lastCamera.current ?? restoreCamera ?? (place && hasVerifiedPosition(place)
           ? { center: [place.longitude, place.latitude] as [number, number], zoom: 10.5 }
           : { bounds: initialExtent, fitBoundsOptions: { padding: padding(true), maxZoom: themeMap ? 15 : 11 } })
-        if (restoreCamera) unrestrictedBounds.current = true
         // Keep map labels crisp at rest while reducing the pixels and blending
         // work on every mobile drag frame. The POI and basemap layers are shared.
-        map = new maplibregl.Map({ container: container.current, style, ...initialCamera, minZoom: 1.7, maxZoom: 17,
+        map = new maplibregl.Map({ container: container.current, style, ...initialCamera, minZoom: -2, maxZoom: 17,
           pixelRatio: compact ? Math.min(window.devicePixelRatio, 1.5) : window.devicePixelRatio,
           fadeDuration: compact ? 0 : 300,
-          maxBounds: unrestrictedBounds.current ? undefined : [[35, -60], [175, 80]], attributionControl: { compact: true }, dragRotate: false, touchPitch: false, pitchWithRotate: false, renderWorldCopies: false,
+          attributionControl: { compact: true }, dragRotate: false, touchPitch: false, pitchWithRotate: false, renderWorldCopies: false,
           locale: { 'AttributionControl.ToggleAttribution': t(current.current.language, 'mapAttribution'), 'AttributionControl.MapFeedback': t(current.current.language, 'mapFeedback') },
         })
         mapRef.current = map
@@ -412,7 +409,9 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
     focusGuard.current.cancelInitial()
     if (!map || !ready) return
     if (themeMap) {
-      if (!map.getBounds().contains([selected.longitude, selected.latitude])) map.easeTo({ center: [selected.longitude, selected.latitude], duration: 400 })
+      if (worldTheme || !map.getBounds().contains([selected.longitude, selected.latitude])) {
+        map.easeTo({ center: [selected.longitude, selected.latitude], zoom: worldTheme ? 9 : map.getZoom(), duration: 400 })
+      }
       return
     }
     const key = `${selected.slug}:${selected.longitude}:${selected.latitude}`
@@ -422,11 +421,17 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
     if (alreadyVisible) return
     cancelPendingLocation()
     map.easeTo({ center: [selected.longitude, selected.latitude], zoom: Math.max(map.getZoom(), 10.5), duration: 650, offset: cameraOffset() })
-  }, [selected?.slug, selected?.latitude, selected?.longitude, selected?.coordinate_status, sheetExpanded, ready])
+  }, [selected?.slug, selected?.latitude, selected?.longitude, selected?.coordinate_status, sheetExpanded, ready, worldTheme])
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || (!focusAreas?.length && !focusRegion)) return
     if (lastFocus.current?.areas === focusAreas && lastFocus.current.region === focusRegion && lastFocus.current.version === focusVersion) return
+    // A shared world member opens at the landmark. The explicit Fit theme
+    // button still fits the full group on its next focus version.
+    if (!lastFocus.current && worldTheme && selected && hasVerifiedPosition(selected)) {
+      lastFocus.current = { areas: focusAreas, region: focusRegion, version: focusVersion }
+      return
+    }
     if (restoreCamera) focusGuard.current.cancelInitial()
     if (!focusGuard.current.claim(focusVersion)) return
     lastFocus.current = { areas: focusAreas, region: focusRegion, version: focusVersion }
@@ -475,7 +480,7 @@ export default function TravelMap({ themeMap = false, scopeBounds, onLocated, on
         </div>
       </details>}
       {onSearchView && ready && <button className={`map-search-view ${withinView ? 'is-active' : ''}`} onClick={onSearchView}>{withinView ? <Check size={16} /> : <MapPin size={16} />}{t(language, withinView ? 'viewAreaResults' : 'searchThisArea')}</button>}
-      <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= 1.7} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
+      <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= -2} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
       {locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{onChooseCity && locationStatus !== 'located' && locationStatus !== 'locating' && <button className="text-button" onClick={() => { setLocationStatus('idle'); onChooseCity() }}>{language === 'zh' ? '选择地区或城市' : 'Choose a region or city'}</button>}</div>}
       {!themeMap && <div className="map-legend"><span><i className="legend-dot" />{t(language, 'placeLegend')}</span><span><i className="legend-dot saved" />{t(language, 'savedLegend')}</span></div>}
       {status !== 'ready' && <div className={`map-status ${status === 'error' ? 'is-error' : ''}`} role="status">{status !== 'error' ? <Compass size={28} className="loading-compass" /> : <WifiOff size={28} />}<strong>{t(language, status === 'error' ? 'mapError' : status === 'slow' ? 'mapSlow' : 'mapLoading')}</strong><p>{t(language, status === 'error' ? 'mapErrorBody' : status === 'slow' ? 'mapSlowBody' : 'mapLoadingBody')}</p>{(status === 'error' || status === 'slow') && <button className="text-button" onClick={retryMap}><RotateCcw size={15} />{t(language, 'mapRetry')}</button>}</div>}

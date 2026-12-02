@@ -86,7 +86,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
         <button className="detail-back" onClick={onClose}><ArrowLeft size={16} />{backLabel ?? t(language, 'back')}</button>
         <button className="icon-button detail-close" onClick={onClose} aria-label={t(language, 'closeDetail')}><X size={19} /></button>
       </div>
-      <div className="detail-landscape" aria-hidden="true"><div className="landscape-sun" /><div className="landscape-mountain landscape-mountain-back" /><div className="landscape-mountain landscape-mountain-front" /><div className="landscape-caption"><Mountain size={15} /><span>{t(language, 'chinaDestinations')}</span></div><span className="detail-grade">{area.grade ? `${area.grade} ${language === 'zh' ? '景区' : 'scenic area'}` : <><Compass size={12} />{t(language, categories[0])}</>}</span></div>
+      <div className="detail-landscape" aria-hidden="true"><div className="landscape-sun" /><div className="landscape-mountain landscape-mountain-back" /><div className="landscape-mountain landscape-mountain-front" /><div className="landscape-caption"><Mountain size={15} /><span>{t(language, area.country_codes?.length ? 'worldLandmarks' : 'chinaDestinations')}</span></div><span className="detail-grade">{area.grade ? `${area.grade} ${language === 'zh' ? '景区' : 'scenic area'}` : <><Compass size={12} />{t(language, categories[0])}</>}</span></div>
       <div className="detail-copy">
         <span className="eyebrow">{t(language, 'nextStop')}</span>
         <h2 id={headingId} ref={heading} tabIndex={-1}>{name}</h2>
@@ -117,10 +117,10 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
         <dl className="detail-facts">
           <div><dt>{t(language, 'categoryFact')}</dt><dd>{categories.map((item) => t(language, item)).join(' · ')}{subtype && subtype !== t(language, categories[0]) && <span className="fact-note">{subtype}</span>}</dd></div>
           <div><dt>{t(language, 'scopeFact')}</dt><dd>{area.trail_kind ? t(language, area.trail_kind === 'segment' ? 'trailSegment' : 'trailRoute') : t(language, getScope(area))}</dd></div>
-          <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade_proposal && <span className="fact-note">
+          {!area.country_codes?.length && <div><dt>{t(language, 'gradeFact')}</dt><dd>{area.grade ?? t(language, 'unrated')}{area.grade_proposal && <span className="fact-note">
             {language === 'zh' ? '拟评 ' + area.grade_proposal.grade + '，正式认定待核' : 'Proposed ' + area.grade_proposal.grade + ' designation, pending confirmation'} · {area.grade_proposal.date}
             <a className="rating-source-link" href={area.grade_proposal.url} target="_blank" rel="noreferrer">{language === 'zh' ? '文旅部公示' : 'Ministry notice'}<ArrowUpRight size={13}/></a>
-          </span>}{area.grade && <span className="fact-note">{t(language, 'ratedEntity')} · {area.grade_official_name || area.name_zh}<br/>{t(language, ratingDateLabel)} · {area.grade_snapshot ?? t(language, 'notProvided')}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{authority ? t(language, 'ratingSource') + ' · ' + authority : t(language, 'ratingCompilation')}<ArrowUpRight size={13} /></a>}</dd></div>
+          </span>}{area.grade && <span className="fact-note">{t(language, 'ratedEntity')} · {area.grade_official_name || area.name_zh}<br/>{t(language, ratingDateLabel)} · {area.grade_snapshot ?? t(language, 'notProvided')}</span>}{ratingSource && <a className="rating-source-link" href={ratingSource} target="_blank" rel="noreferrer">{authority ? t(language, 'ratingSource') + ' · ' + authority : t(language, 'ratingCompilation')}<ArrowUpRight size={13} /></a>}</dd></div>}
           {area.elevation_m !== undefined && <div><dt>{t(language, 'elevation')}</dt><dd>{area.elevation_m.toLocaleString()} m</dd></div>}
           {area.trail_endpoints && <>
             <div><dt>{t(language, 'trailStart')}</dt><dd>{area.trail_endpoints.start[language]}</dd></div>
@@ -143,7 +143,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
               ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{t(language, source)}<ArrowUpRight size={13} /></a>
               : t(language, source)}{area.coordinate_review_url && <a href={area.coordinate_review_url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '核对景区身份的来源' : 'Source identifying the scenic area'}<ArrowUpRight size={13}/></a>}</dd></div>
             {area.source_snapshot && <div><dt>{t(language, 'sourceSnapshot')}</dt><dd>{area.source_snapshot}</dd></div>}
-            <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{verified ? area.longitude.toFixed(4) + '° E · ' + area.latitude.toFixed(4) + '° N' : t(language, 'coordinatePending')}</dd></div>
+            <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{verified ? Math.abs(area.longitude).toFixed(4) + (area.longitude < 0 ? '° W · ' : '° E · ') + Math.abs(area.latitude).toFixed(4) + (area.latitude < 0 ? '° S' : '° N') : t(language, 'coordinatePending')}</dd></div>
           </dl>
           <a className="rating-source-link" href={correction.href} target="_blank" rel="noreferrer">{language === 'zh' ? '报告地点问题' : 'Report a place issue'}<ArrowUpRight size={13}/></a>
         </details>

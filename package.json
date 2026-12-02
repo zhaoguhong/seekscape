@@ -21,6 +21,7 @@
     "data:restore": "node scripts/data-snapshot.mjs restore",
     "data:pack": "node scripts/run-data.mjs pack",
     "data:sync": "node --use-env-proxy scripts/run-data.mjs sync",
+    "data:world": "node --use-env-proxy scripts/run-data.mjs world",
     "data:landmarks": "node --use-env-proxy scripts/run-data.mjs landmarks",
     "data:review": "node scripts/run-data.mjs review",
     "data:coverage": "node --use-env-proxy scripts/run-data.mjs coverage",

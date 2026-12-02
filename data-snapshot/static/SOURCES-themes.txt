@@ -3,6 +3,9 @@
 主题编排与双语简介由寻境编写。传统名录、遗产系列和选读材料在相应主题中附参考链接。点位使用现有目录的代表坐标与原始地点 ID；同一地点可出现在不同主题中。
 Theme selections and bilingual notes are original editorial work. Reference links appear with the themes and individual entries. Markers use representative coordinates from the existing catalog.
 
+世界名胜的身份、坐标、多语名称和条目链接来自 Wikidata（CC0）。简介由寻境编写，地点详情提供参考来源。跨国地点按同一 ID 发布。
+International landmark identities, coordinates, multilingual names and article links come from Wikidata (CC0). Original descriptions link to their references. Cross-border sites share one ID.
+
 地点数据 / Place data
 Lore Routes, China 5A Scenic Areas — CC BY-SA 4.0 (LICENSE-5A.txt)
 Wikidata — CC0. OpenStreetMap contributors — ODbL 1.0, https://www.openstreetmap.org/copyright

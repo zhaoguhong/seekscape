@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
+import { withWorldCounts } from '../src/lib/catalog-assembly.ts'
 import { recorder } from './lib/provenance.mjs'
 
 const hash = text => createHash('sha256').update(text).digest('hex')
@@ -10,7 +11,7 @@ export async function writeInventory() {
   const generatedAt = new Date().toISOString()
   const configuration = await read('data-records/sources.json')
   const pipeline = await read('data-records/pipeline.json')
-  const metadata = await read('public/data/metadata.json')
+  const metadata = withWorldCounts(await read('public/data/metadata.json'), (await read('public/data/world-places.json') ?? []).length)
   const audits = { osm: await read('public/data/data-audit.json'), expansion: await read('public/data/expansion-audit.json') }
   const downloads = await read('.cache/osm/downloads.json') ?? []
   const extraction = await read('.cache/additional/extraction.json')

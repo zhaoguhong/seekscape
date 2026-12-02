@@ -3,22 +3,22 @@ import { join } from 'node:path'
 import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
-import { assembleCatalog } from '../../src/lib/catalog-assembly.ts'
+import { assembleCatalog, withWorldCounts } from '../../src/lib/catalog-assembly.ts'
 import { lookupShard, lookupShardCount, packPlaces, searchCard, spatialTile, type PlaceFile, type SpatialTile, type ExactNames, type LocalDirectory } from '../../src/lib/local-catalog.ts'
-import { getRegion } from '../../src/lib/regions.ts'
+import { countryLabels, placeRegion } from '../../src/lib/regions.ts'
 import { normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
 import type { Plugin } from 'vite'
 
-const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json']
+const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json', 'world-places.json']
 export async function createCatalogSeedAsset(directory: string) {
-  const [base, extra, enrichments, metadata, atlas] = await Promise.all(seedFiles.map(async file => JSON.parse(await readFile(join(directory, file), 'utf8'))))
+  const [base, extra, enrichments, metadata, atlas, world] = await Promise.all(seedFiles.map(async file => JSON.parse(await readFile(join(directory, file), 'utf8'))))
   // Plain place descriptions arrive with the city or national catalog. Theme introductions
   // have their own per-theme notes, so preloading ordinary prose here duplicates both paths.
   const preview = atlas.preview.map((place: ScenicArea) => {
     const { description_zh, description_en, description_sources, ...summary } = place
     return summary
   })
-  const source = JSON.stringify({ base, extra, enrichments, metadata, preview })
+  const source = JSON.stringify({ base, extra, enrichments, world, metadata: withWorldCounts(metadata, world.length), preview })
   return { source, compressed: gzipSync(source, { level: 9 }) }
 }
 
@@ -46,7 +46,7 @@ export async function createThemeAssets(directory: string) {
 }
 
 const localInputs = ['scenic-areas', 'open-places', 'enrichments', 'metadata', 'osm-index', 'additional-places',
-  'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments']
+  'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments', 'world-places']
 
 function placeBounds(rows: ScenicArea[]): PlaceFile['bounds'] {
   return rows.reduce<PlaceFile['bounds']>(([w, s, e, n], p) => [
@@ -100,21 +100,21 @@ function legacyLocalAssets(groups: Map<string, Map<string, ScenicArea[]>>, metad
 }
 
 export async function createLocalCatalogAssets(directory: string) {
-  const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches] =
+  const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches, world] =
     await Promise.all(localInputs.map(async name => JSON.parse(await readFile(join(directory, name + '.json'), 'utf8'))))
-  const places = assembleCatalog({ base, extra, enrichments, metadata }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+  const places = assembleCatalog({ base, extra, enrichments, metadata, world }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
   const groups = new Map<string, Map<string, ScenicArea[]>>()
   for (const place of places) {
-    const region = getRegion(place.province_zh)!.id
+    const region = placeRegion(place)!.id
     let cities = groups.get(region)
     if (!cities) groups.set(region, cities = new Map())
     let city = cities.get(place.city_zh)
     if (!city) cities.set(place.city_zh, city = [])
     city.push(place)
   }
-  const manifest: LocalDirectory = { metadata, regions: {}, spatial: [] }
+  const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, world.length), regions: {}, spatial: [] }
   const spatial = new Map<string, SpatialTile>()
-  const assets = legacyLocalAssets(groups, metadata)
+  const assets = legacyLocalAssets(new Map([...groups].filter(([id]) => id !== 'world')), metadata)
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   for (const [region, cities] of groups) {
@@ -137,7 +137,8 @@ export async function createLocalCatalogAssets(directory: string) {
             ;(entries[file] ??= []).push([p.longitude, p.latitude])
           }
           const card = searchCard(p, file)
-          const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? [])].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
+          const countries = p.country_codes ? [...countryLabels(p.country_codes, 'zh'), ...countryLabels(p.country_codes, 'en')] : []
+          const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? []), ...countries].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
           for (const key of keys) if (key) (names[lookupShard(key)][key] ??= []).push(card)
         }
       }

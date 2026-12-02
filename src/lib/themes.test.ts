@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { TOPICS, findThemes, regionIds, themeRoute, usesExplorer, type ThemeAtlas } from './themes.ts'
 import { REGIONS } from './regions.ts'
-import { makeGeoJSON } from './scenic.ts'
+import { countryLabels } from './regions.ts'
+import { makeGeoJSON, matchesSearch } from './scenic.ts'
 
 const atlas: ThemeAtlas = JSON.parse(readFileSync(new URL('../../public/data/theme-atlas.json', import.meta.url), 'utf8'))
 test('every theme has a complete bilingual introduction and an independent point for every member', () => {
@@ -15,7 +16,7 @@ test('every theme has a complete bilingual introduction and an independent point
     assert.deepEqual(members.map(p => p.slug), theme.members)
     assert.equal(new Set(members.map(p => [p.longitude, p.latitude].join(','))).size, members.length, theme.id)
     for (const p of members) assert.ok(p.description_zh && p.description_en && p.name_zh && p.name_en, p.slug)
-    if (theme.scope !== 'national') regionIds(theme, atlas).forEach(id => regions.add(id))
+    if (theme.scope !== 'national' && theme.scope !== 'world') regionIds(theme, atlas).forEach(id => regions.add(id))
     if (theme.kind === 'documented') assert.equal(new URL(theme.source!).protocol, 'https:')
     const mapped = makeGeoJSON(members, new Set(), 'zh')
     assert.deepEqual(mapped.features.map(feature => feature.properties?.slug), theme.members)
@@ -43,7 +44,7 @@ test('topic, region and colloquial searches preserve complete groups and put loc
   const gardens = findThemes(atlas, '', 'jiangsu', '', 'garden')
   assert.ok(gardens.some(t => t.scope === 'national'))
   const firstCrossRegion = gardens.findIndex(t => t.scope === 'national')
-  assert.ok(firstCrossRegion > 0 && gardens.slice(firstCrossRegion).every(t => t.scope === 'national'))
+  assert.ok(firstCrossRegion > 0 && gardens.slice(firstCrossRegion).every(t => t.scope === 'national' || t.scope === 'world'))
   assert.equal(findThemes(atlas, '四大古桥', 'guangdong', '', 'engineering')[0]?.members.length, 4)
   for (const [id, count] of Object.entries({ 'westlake-hills': 10, 'four-academies': 4, 'lingnan-gardens': 4, 'qufu-three': 3, 'jiangnan-gardens': 4, 'three-gorges': 3, 'huangshan-peaks': 3, 'allied-towers': 6 })) {
     assert.equal(atlas.themes.find(theme => theme.id === id)?.members.length, count)
@@ -68,4 +69,19 @@ test('Hong Kong long-distance trails retain the official section order and bilin
       assert.equal(new URL(endpoints.source_url).hostname, 'www.hiking.gov.hk')
     }
   }
+})
+
+test('international themes resolve shared IDs and cross-border places in both languages', () => {
+  const world = findThemes(atlas, '', '', 'world')
+  const waterfall = world.find(t => t.id === 'world-waterfalls')!
+  assert.ok(waterfall.members.includes('huangguoshu-waterfall'))
+  assert.ok(findThemes(atlas, '巴西', '', 'world').includes(waterfall))
+  const iguazu = atlas.places['wd-q36332']
+  for (const language of ['zh', 'en'] as const) {
+    for (const country of countryLabels(iguazu.country_codes, language)) assert.ok(matchesSearch(iguazu, country))
+  }
+  assert.deepEqual(iguazu.country_codes, ['AR','BR'])
+  assert.ok(findThemes(atlas, '巴黎铁塔', '', 'world').some(t => t.id === 'world-icons'))
+  assert.ok(findThemes(atlas, '', 'guizhou', 'world').includes(waterfall))
+  assert.equal(findThemes(atlas, '', 'beijing', 'world').includes(waterfall), false)
 })

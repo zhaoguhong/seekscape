@@ -4,6 +4,7 @@ import { sortAreas, type DatasetMetadata, type PlaceCategory, type PlaceScope, t
 export interface OsmIndex { version: number; columns: string[]; rows: (string | number | boolean | string[])[][] }
 
 export interface CatalogSeed {
+  world?: ScenicArea[]
   preview?: ScenicArea[]
   base: ScenicArea[]
   extra: ScenicArea[]
@@ -19,8 +20,15 @@ export interface CatalogExtras {
   voyagePatches: Record<string, Partial<ScenicArea>>
 }
 
+// Domestic importers keep their own source totals. Published catalogs combine
+// them with the independently refreshed international collection.
+export function withWorldCounts(metadata: DatasetMetadata, count: number): DatasetMetadata {
+  return { ...metadata, totalCount: (metadata.totalCount ?? metadata.count) + count,
+    sources: metadata.sources?.map(source => source.id === 'wikidata' ? { ...source, count: source.count + count } : source) }
+}
+
 export function seedPlaces(seed: CatalogSeed): ScenicArea[] {
-  return [...seed.base, ...seed.extra].map(area => ({ ...area, grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined, ...seed.enrichments[area.slug] }))
+  return [...seed.base, ...seed.extra, ...(seed.world ?? [])].map(area => ({ ...area, grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined, ...seed.enrichments[area.slug] }))
 }
 
 export function assembleCatalog(seed: CatalogSeed, extras: CatalogExtras): ScenicArea[] {

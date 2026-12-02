@@ -1,5 +1,5 @@
 import { isTravelPlace } from './discovery.ts'
-import { getRegion } from './regions.ts'
+import { placeRegion } from './regions.ts'
 import type { ScenicArea } from './scenic.ts'
 
 export interface CatalogLookup {
@@ -22,7 +22,7 @@ export function appendCatalogLookup(lookup: CatalogLookup, areas: readonly Sceni
     if (lookup.byId.has(area.slug)) continue
     lookup.byId.set(area.slug, area)
     if (isTravelPlace(area)) lookup.travelAreas.push(area)
-    const region = getRegion(area.province_zh)
+    const region = placeRegion(area)
     if (!region) continue
     let places = lookup.byRegion.get(region.id)
     if (!places) lookup.byRegion.set(region.id, places = [])

@@ -7,9 +7,9 @@ import PanelEdge from './components/PanelEdge.tsx'
 import SiteHeader from './components/SiteHeader.tsx'
 import { loadDataset } from './lib/datasets.ts'
 import { LANGUAGE_KEY, readLanguage, t, type Language } from './lib/i18n.ts'
-import { REGIONS, regionName } from './lib/regions.ts'
-import { chooseGuide, FAVORITES_KEY, hasVerifiedPosition, locationName, placeName, readFavorites, type ScenicArea } from './lib/scenic.ts'
-import { findThemes, TOPICS, themeRoute, type Theme, type ThemeAtlas } from './lib/themes.ts'
+import { REGIONS, placeRegion, regionName } from './lib/regions.ts'
+import { chooseGuide, FAVORITES_KEY, hasVerifiedPosition, locationName, matchesSearch, searchResultRank, placeName, readFavorites, type ScenicArea } from './lib/scenic.ts'
+import { findThemes, isWideTheme, TOPICS, themeRoute, type Theme, type ThemeAtlas } from './lib/themes.ts'
 import SheetHandle from './components/SheetHandle.tsx'
 import { useVisibleViewport } from './hooks/useVisibleViewport.ts'
 import type { SearchPreview } from './components/HomePlaceSearch.tsx'
@@ -31,8 +31,8 @@ type AtlasVisit = {
   filtersOpen: boolean; top: number; directoryTop: number; camera?: MapCamera; focusPlace?: string
 }
 const copy = {
-  zh: { title: '主题地图', all: '全部主题', browse: '自由探索', saved: '想去', region: '全部地区', local: '本地主题', related: '含本地景点的跨省主题', interest: '全部兴趣', search: '搜主题、城市或景点', national: '全国与跨省', city: '城市主题', regionScope: '省域主题', scope: '全部范围', places: '处', documented: '名录主题', editorial: '寻境选编', fit: '查看整组', reference: '主题参考', further: '地点资料', details: '地点详情', empty: '没有找到相符的主题', reset: '清除筛选', unavailable: '这个主题链接暂不可用', members: '主题地点', count: '个主题', license: '数据来源与许可', intro: '从全国的山岳，到一座城的十处风景。' },
-  en: { title: 'Theme maps', all: 'All themes', browse: 'Explore', saved: 'Saved', region: 'All regions', local: 'Local themes', related: 'Across regions, with places here', interest: 'All interests', search: 'Search themes, cities or places', national: 'Across China', city: 'City themes', regionScope: 'Regional themes', scope: 'All scales', places: ' places', documented: 'Documented group', editorial: 'Seekscape selection', fit: 'Fit theme', reference: 'Theme reference', further: 'Place reference', details: 'Place details', empty: 'No matching themes', reset: 'Clear filters', unavailable: 'This theme link is unavailable', members: 'Places in this theme', count: ' themes', license: 'Sources and licenses', intro: 'Explore a mountain tradition or the named scenes of a single lake.' },
+  zh: { title: '主题地图', all: '全部主题', browse: '自由探索', saved: '想去', region: '全部地区', local: '本地主题', related: '含本地景点的跨地区主题', interest: '全部兴趣', search: '搜主题、城市或景点', world: '世界名胜', national: '全国与跨省', city: '城市主题', regionScope: '省域主题', scope: '全部范围', places: '处', documented: '名录主题', editorial: '寻境选编', fit: '查看整组', reference: '主题参考', further: '地点资料', details: '地点详情', empty: '没有找到相符的主题', reset: '清除筛选', unavailable: '这个主题链接暂不可用', members: '主题地点', count: '个主题', license: '数据来源与许可', intro: '从全国的山岳，到一座城的十处风景。' },
+  en: { title: 'Theme maps', all: 'All themes', browse: 'Explore', saved: 'Saved', region: 'All regions', local: 'Local themes', related: 'Across regions, with places here', interest: 'All interests', search: 'Search themes, cities or places', world: 'World landmarks', national: 'Across China', city: 'City themes', regionScope: 'Regional themes', scope: 'All scales', places: ' places', documented: 'Documented group', editorial: 'Seekscape selection', fit: 'Fit theme', reference: 'Theme reference', further: 'Place reference', details: 'Place details', empty: 'No matching themes', reset: 'Clear filters', unavailable: 'This theme link is unavailable', members: 'Places in this theme', count: ' themes', license: 'Sources and licenses', intro: 'Explore a mountain tradition or the named scenes of a single lake.' },
 }
 
 export default function ThemeAtlasApp({ active }: { active: boolean }) {
@@ -69,7 +69,14 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
   const current = atlas?.themes.find(theme => theme.id === route.themeId)
   const results = useMemo(() => atlas ? findThemes(atlas, query, region, scope, topic) : [], [atlas, query, region, scope, topic])
   const searching = !route.themeId && !!query.trim()
-  const currentPreview = preview?.term === query.trim() && preview.region === region ? preview : undefined
+  const worldSearch = useMemo(() => {
+    if (!atlas || !searching || scope !== 'world') return
+    const members = new Set(findThemes(atlas, '', region, 'world', topic).flatMap(theme => theme.members))
+    const areas = [...members].map(id => atlas.places[id]).filter(p => (!region || placeRegion(p)?.id === region) && matchesSearch(p, query))
+      .sort((a, b) => searchResultRank(a, query) - searchResultRank(b, query))
+    return { term: query.trim(), region, areas, loading: false }
+  }, [atlas, searching, query, scope, region, topic])
+  const currentPreview = worldSearch ?? (preview?.term === query.trim() && preview.region === region ? preview : undefined)
   const showingPlaces = searching && (!!currentPreview?.areas.length || !results.length || !currentPreview || currentPreview.loading)
   const shown = current ?? (showingPlaces ? undefined : results[0])
   const themePlaces = useMemo(() => shown && atlas ? shown.members.map(id => atlas.places[id]) : emptyPlaces, [shown, atlas])
@@ -205,6 +212,7 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
     try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...next])); setStorageError(false); updateSavedPreview(id, next.has(id) ? atlas?.places[id] : undefined) } catch { setStorageError(true) }
   }
   function scopeName(theme: Theme) {
+    if (theme.scope === 'world') return c.world
     if (theme.scope === 'national') return c.national
     const first = atlas!.places[theme.members[0]]
     const label = theme.scope === 'city' && (language === 'zh' ? first.city_zh : first.city_en)
@@ -253,7 +261,7 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
             })}</div>
           </> : <>
             <h1 className="sr-only">{c.title}</h1>
-            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" onFocus={prepareHomeSearch} placeholder={c.search} aria-label={c.search} value={query} onChange={e => { lastPlace.current = undefined; setQuery(e.target.value) }} onKeyDown={event => {
+            <div className="atlas-filter"><div className="atlas-query-row"><label className="atlas-search"><Search size={17}/><input type="search" onFocus={scope === 'world' ? undefined : prepareHomeSearch} placeholder={c.search} aria-label={c.search} value={query} onChange={e => { lastPlace.current = undefined; setQuery(e.target.value) }} onKeyDown={event => {
                 if (!query.trim() || event.nativeEvent.isComposing || !['ArrowDown', 'Enter'].includes(event.key)) return
                 event.preventDefault()
                 const next = panel.current?.querySelector<HTMLElement>('[data-search-place]') ??
@@ -265,20 +273,28 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
               </button></div>
               <div id="atlas-filter-options" hidden={!filtersOpen} className="atlas-options"><select className="atlas-interest" aria-label={c.interest} value={topic} onChange={e => setTopic(e.target.value as keyof typeof TOPICS | '')}><option value="">{c.interest}</option>
                 {Object.entries(TOPICS).map(([id, label]) => <option key={id} value={id}>{label[language]}</option>)}</select>
-              <div><select aria-label={c.scope} value={scope} onChange={e => setScope(e.target.value)}><option value="">{c.scope}</option><option value="national">{c.national}</option><option value="region">{c.regionScope}</option><option value="city">{c.city}</option></select>
+              <div><select aria-label={c.scope} value={scope} onChange={e => setScope(e.target.value)}><option value="">{c.scope}</option><option value="world">{c.world}</option><option value="national">{c.national}</option><option value="region">{c.regionScope}</option><option value="city">{c.city}</option></select>
               <select aria-label={c.region} value={region} onChange={e => setRegion(e.target.value)}><option value="">{c.region}</option>{REGIONS.map(r => <option key={r.id} value={r.id}>{regionName(r, language)}</option>)}</select></div></div>
             </div>
             {!query && !filterCount && !filtersOpen && <div className="atlas-shortcuts" aria-label={c.interest}>
+              <button onClick={() => setScope('world')}>{c.world}</button>
               {(['hiking', 'garden', 'museum'] as const).map(id => <button key={id} onClick={() => setTopic(id)}>{TOPICS[id][language]}</button>)}
             </div>}
-            {filterCount > 0 && <div className="atlas-active"><span>{[topic && TOPICS[topic][language], region && regionName(REGIONS.find(r => r.id === region)!, language), scope && (scope === 'national' ? c.national : scope === 'city' ? c.city : c.regionScope)].filter(Boolean).join(' · ')}</span><button onClick={() => { setRegion(''); setTopic(''); setScope('') }}>{c.reset}</button></div>}
-            {query.trim() && <Suspense fallback={<small>{t(language, 'loadingPlaces')}</small>}>
+            {filterCount > 0 && <div className="atlas-active"><span>{[topic && TOPICS[topic][language], region && regionName(REGIONS.find(r => r.id === region)!, language), scope && (scope === 'world' ? c.world : scope === 'national' ? c.national : scope === 'city' ? c.city : c.regionScope)].filter(Boolean).join(' · ')}</span><button onClick={() => { setRegion(''); setTopic(''); setScope('') }}>{c.reset}</button></div>}
+            {worldSearch && worldSearch.areas.length > 0 && <section className="home-places" aria-label={c.world}>
+              <h2>{c.world}</h2>{worldSearch.areas.map(area => <a key={area.slug} data-search-place={area.slug}
+                href={'?' + new URLSearchParams({ place: area.slug, lang: language })}
+                onClick={event => { lastPlace.current = area.slug; followSiteLink(event) }}>
+                <strong>{placeName(area, language)}</strong><small>{locationName(area, language)}</small>
+              </a>)}
+            </section>}
+            {query.trim() && scope !== 'world' && <Suspense fallback={<small>{t(language, 'loadingPlaces')}</small>}>
               <HomePlaceSearch active={active} query={query} region={region} language={language} favorites={favorites} onPreview={setPreview} onLeave={slug => { lastPlace.current = slug }}/>
             </Suspense>}
             {atlas && route.themeId && !current && <p role="status">{c.unavailable}</p>}
             {atlas && <div className="atlas-list-heading"><h2>{searching ? (language === 'zh' ? '相关主题' : 'Related themes') : region ? regionName(REGIONS.find(r => r.id === region)!, language) : c.all}</h2><span>{results.length}{c.count}</span></div>}
             <div className="atlas-directory">{results.map((theme, i) => <Fragment key={theme.id}>
-              {region && (!i || (theme.scope === 'national' && results[i - 1].scope !== 'national')) && <h3 className="atlas-group-title">{theme.scope === 'national' ? c.related : c.local}</h3>}
+              {region && (!i || (isWideTheme(theme) && !isWideTheme(results[i - 1]))) && <h3 className="atlas-group-title">{isWideTheme(theme) ? c.related : c.local}</h3>}
               <button data-theme={theme.id} aria-current={shown?.id === theme.id ? 'true' : undefined} onClick={() => navigate(theme.id)}>
               <span className="atlas-card-body"><strong>{theme.name[language]}</strong>
                 <span>{scopeName(theme)} · {theme.members.slice(0, 2).map(id => placeName(atlas!.places[id], language)).join(' · ')}</span></span>

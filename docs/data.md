@@ -6,7 +6,7 @@
 
 ## 源码中的压缩快照
 
-[快照目录](../data-snapshot/)保存 13 份独立数据。每份都是原始 JSON 字节的 Zstandard 压缩包。完整 OSM 派生库只存一份，全国索引和 34 个地区的详情由导入与还原共用的函数生成。来源、许可证、元数据和审核摘要放在 [static/](../data-snapshot/static/)。这些文件按原名复制到网站的 `/data/`。
+[快照目录](../data-snapshot/)保存 14 份独立数据。每份都是原始 JSON 字节的 Zstandard 压缩包。完整 OSM 派生库只存一份，全国索引和 34 个地区的详情由导入与还原共用的函数生成。来源、许可证、元数据和审核摘要放在 [static/](../data-snapshot/static/)。这些文件按原名复制到网站的 `/data/`。
 
 - **日常开发**用 `npm run dev`、`npm test` 或 `npm run build`。这些入口会离线核验快照并补齐 `public/data/`。只需展开数据时运行 `npm run data:restore`。整个 `public/data/` 都由 Git 忽略。
 - **更新数据**沿用现有 `npm run data:*` 导入命令。成功后自动校验并重新打包。手工维护已发布数据时，可直接编辑 `data-snapshot/static/` 中的说明并运行 `npm run data:restore`。导入脚本会更新 `public/data/` 中的副本，打包时同步回源码目录。手工更新地点记录时，先保证 JSON、gzip 以及 OSM 视图一致，再运行 `npm run data:pack`。在保有原始缓存和历史记录的机器上运行 `npm run data:records` 更新台账。
@@ -60,6 +60,12 @@ OSM 导入审核见 `public/data/data-audit.json`；本次扩充与评级匹配�
 - 苏州文保名录用中文主名与区县核对。有多个地图候选的保留待核。全国名录按独立编号、名称、省份与区县核对。文保年代、重建年代与景区评级分别处理。[苏州文保名录](https://wglj.suzhou.gov.cn/szwhgdhlyj/whbf/list_tt.shtml) · [第八批全国重点文物保护单位](https://www.forestry.gov.cn/main/4815/20191016/173000319923859.html)
 - 全国百科摘录逐语言核对实体编号和坐标。苏州缺少编号的中文记录，另要求唯一同名及 250 米内的条目坐标。摘录显示对应修订的永久链接、编者署名及许可。上一轮有 1,550 个地点补入或扩写了简介，涉及全部 34 个地区。[摘录许可](https://creativecommons.org/licenses/by-sa/4.0/)
 - 复跑使用 `npm run data:coverage`。逐条来源、匹配状态及拒绝原因见本地 `.cache/additional/suzhou-intro-audit.json`、`article-intro-audit.json`、`national-heritage-intro-audit.json` 和 `coverage-matches.json`。苏州仍有 1,010 个地点缺少两种语言的正文。
+
+## 世界名胜
+
+13 个世界主题收录 66 个不同地点，包括 58 个海外新地点和 8 个中国目录已有地点。58 个新地点共涉及 29 个国家，跨国瀑布与界山共享一个地点 ID。网站汇总目录与地方分片合并统计，国内导入流水线保留其原始统计口径。
+
+运行 `npm run data:world` 可按固定 Wikidata ID 与英文条目核验身份、国家和坐标，并生成地点、主题与压缩快照。默认复用通过校验的缓存，显式 `-- --refresh` 才重新获取匹配的来源。Wikidata 修订与条目版本保存在本地审核表，网站标出代表坐标与资料链接。中英文简介为寻境编写，资料包括 UNESCO、博物馆或管理机构官网以及逐条核对的百科资料。选题与别名见[世界名胜编辑目录](../scripts/data/world-landmarks.json)。
 
 ## 主题地图
 

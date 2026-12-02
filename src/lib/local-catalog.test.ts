@@ -6,20 +6,20 @@ import { gunzipSync } from 'node:zlib'
 import { createLocalCatalogAssets } from '../../scripts/lib/startup-assets.ts'
 import { assembleCatalog } from './catalog-assembly.ts'
 import { lookupShard, cityParts, nearbyTiles, nearbyFileNames, matchingCities, previewFromCard, unpackPlaces, type LocalDirectory, type SearchCard } from './local-catalog.ts'
-import { getRegion } from './regions.ts'
+import { placeRegion, REGIONS } from './regions.ts'
 import { getCategories, getScope, nearbyPlaces, normalizeSearch, placeRank } from './scenic.ts'
 
 test('local packages reproduce the national catalog, including unknown cities and cross-border neighbors', async () => {
   const root = new URL('../../public/data/', import.meta.url)
   const read = async (name: string) => JSON.parse(await readFile(new URL(name + '.json', root), 'utf8'))
-  const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches] =
+  const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches, world] =
     await Promise.all(['scenic-areas', 'open-places', 'enrichments', 'metadata', 'osm-index', 'additional-places',
-      'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments'].map(read))
-  const all = assembleCatalog({ base, extra, enrichments, metadata }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+      'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments', 'world-places'].map(read))
+  const all = assembleCatalog({ base, extra, enrichments, metadata, world }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
   const original = new Map(all.map(p => [p.slug, p]))
   const assets = await createLocalCatalogAssets(fileURLToPath(root))
   const directory: LocalDirectory = JSON.parse(assets.get('local/v2/directory.json')!.source)
-  assert.equal(Object.keys(directory.regions).length, 34)
+  assert.deepEqual(Object.keys(directory.regions).sort(), [...REGIONS.map(r => r.id), 'world'].sort())
   const yuncheng = directory.regions.shanxi.find(row => row.city === '运城市')!
   assert.equal(yuncheng.file, 'local/v2/shanxi-7.json')
   const bySlug = new Map<string, string>()
@@ -29,7 +29,7 @@ test('local packages reproduce the national catalog, including unknown cities an
       const places = unpackPlaces(JSON.parse(gunzipSync(compressed).toString()))
       assert.equal(places.length, item.count)
       for (const place of places) {
-        assert.equal(getRegion(place.province_zh)?.id, region)
+        assert.equal(placeRegion(place)?.id, region)
         assert.equal(place.city_zh, city.city)
         assert.ok(!bySlug.has(place.slug))
         bySlug.set(place.slug, item.file)
@@ -37,7 +37,7 @@ test('local packages reproduce the national catalog, including unknown cities an
       }
     }
   }
-  assert.equal(bySlug.size, metadata.totalCount)
+  assert.equal(bySlug.size, metadata.totalCount + world.length)
   for (const [name,city] of [['南京路步行街','上海市'],['吉林省博物院','长春市']]) {
     const names = JSON.parse(assets.get('local/v2/names-'+lookupShard(name)+'.json')!.source)
     assert.ok(names[name].some((row:string[]) => row[4] === city || row[3] === 'shanghai' && city === '上海市'))
@@ -56,7 +56,7 @@ test('local packages reproduce the national catalog, including unknown cities an
   assert.equal(suzhou.city, '苏州市')
   assert.equal(suzhou.count, all.filter(p => p.city_zh === suzhou.city && p.province_zh === '江苏省').length)
   assert.equal(matchingCities(directory, '布达拉宫').length, 0)
-  for (const id of ['jinji-lake', 'potala-palace', 'west-lake', 'osm-r17918221', 'osm-n10542338836']) {
+  for (const id of ['jinji-lake', 'potala-palace', 'west-lake', 'wd-q243', 'wd-q79961', 'wd-q44440', 'osm-r17918221', 'osm-n10542338836']) {
     const place = original.get(id)!
     const term = normalizeSearch(place.name_zh)
     const cards = JSON.parse(assets.get('local/v2/names-'+lookupShard(term)+'.json')!.source)[term] as SearchCard[]

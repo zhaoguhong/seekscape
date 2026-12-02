@@ -4,6 +4,7 @@ const mode = process.argv[2]
 const argumentsForScript = process.argv.slice(3)
 const modes = {
   pack: [],
+  world: ['world-landmarks', 'theme-atlas'],
   review: ['destination-review', 'theme-atlas', 'coverage-audit'],
   sync: ['base-5a', 'base-coordinate-review', 'extra-places', 'publisher-links', 'osm-pipeline', 'expansion-pipeline', 'theme-landmarks', 'destination-review', 'theme-atlas', 'coverage-audit'],
   coverage: ['coverage-import','destination-review','theme-atlas','coverage-audit'],

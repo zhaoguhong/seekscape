@@ -56,9 +56,24 @@ export function shortProvince(value: string): string {
   return value.replace(/壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区|省|市$/g, '')
 }
 
+export const INTERNATIONAL = region('world', '海外名胜', 'International landmarks', 'haiwaimingsheng', -180, -60, 180, 80)
+export const BROWSE_REGIONS = [...REGIONS, INTERNATIONAL]
+
+export function placeRegion(place: { province_zh: string; country_codes?: string[] }) {
+  return place.country_codes?.length ? INTERNATIONAL : getRegion(place.province_zh)
+}
+
+const countryNames = {
+  zh: new Intl.DisplayNames(['zh-CN'], { type: 'region' }),
+  en: new Intl.DisplayNames(['en'], { type: 'region' }),
+}
+export function countryLabels(codes: string[] | undefined, language: Language): string[] {
+  return (codes ?? []).map(code => countryNames[language].of(code) ?? code)
+}
+
 const normalize = (value: string) => value.toLocaleLowerCase().replace(/[\s\-_]/g, '')
-const regionAliases = new Map(REGIONS.flatMap((item) => [item.id, item.name_zh, shortProvince(item.name_zh), item.name_en, item.pinyin, ...item.aliases].map((name) => [normalize(name), item] as const)))
-const canonicalRegions = new Map(REGIONS.flatMap(item => [[item.id, item], [item.name_zh, item]] as const))
+const regionAliases = new Map(BROWSE_REGIONS.flatMap((item) => [item.id, item.name_zh, shortProvince(item.name_zh), item.name_en, item.pinyin, ...item.aliases].map((name) => [normalize(name), item] as const)))
+const canonicalRegions = new Map(BROWSE_REGIONS.flatMap(item => [[item.id, item], [item.name_zh, item]] as const))
 
 export function getRegion(value: string): Region | undefined {
   const canonical = canonicalRegions.get(value)

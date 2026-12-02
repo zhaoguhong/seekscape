@@ -74,7 +74,7 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
     typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
   const camera = saved.camera
   if (camera && Array.isArray(camera.center) && finite(camera.center[0], -180, 180) && finite(camera.center[1], -90, 90) &&
-      finite(camera.zoom, 0, 24) && finite(camera.pitch, 0, 85) && finite(camera.bearing, -360, 360)) shared.camera = camera
+      finite(camera.zoom, -2, 24) && finite(camera.pitch, 0, 85) && finite(camera.bearing, -360, 360)) shared.camera = camera
   const nearby = saved.nearbyView
   if (nearby && shared.view === 'explore' && finite(nearby.latitude, -90, 90) && finite(nearby.longitude, -180, 180)) {
     shared.nearbyView = { latitude: nearby.latitude, longitude: nearby.longitude, all: nearby.all === true,

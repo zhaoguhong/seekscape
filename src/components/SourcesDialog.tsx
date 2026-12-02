@@ -8,6 +8,7 @@ interface Props { metadata: DatasetMetadata | null; language: Language; onClose:
 const downloads = [
   ['downloadBase', 'scenic-areas.json'],
   ['downloadExtra', 'open-places.json'],
+  ['worldLandmarks', 'world-places.json'],
   ['downloadOsm', 'osm-places.json.gz'],
   ['downloadAdditional', 'additional-places.json.gz'],
   ['downloadRatedOsm', 'rated-osm-places.json.gz'],

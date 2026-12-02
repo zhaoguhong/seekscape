@@ -1,3 +1,4 @@
+import { withWorldCounts } from './catalog-assembly.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, mkdtemp, mkdir, writeFile, readdir, rm } from 'node:fs/promises'
@@ -12,9 +13,9 @@ test('startup package compresses existing seed data without dropping IDs, rating
   const asset = await createCatalogSeedAsset(directory)
   assert.equal(gunzipSync(asset.compressed).toString(), asset.source)
   const combined = JSON.parse(asset.source)
-  const files = { base: 'scenic-areas.json', extra: 'open-places.json', enrichments: 'enrichments.json', metadata: 'metadata.json' }
+  const files = { base: 'scenic-areas.json', extra: 'open-places.json', world: 'world-places.json', enrichments: 'enrichments.json', metadata: 'metadata.json' }
   const themeAtlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
-  const startupIds = [...combined.base, ...combined.extra, ...combined.preview].map((p: { slug: string }) => p.slug)
+  const startupIds = [...combined.base, ...combined.extra, ...combined.world, ...combined.preview].map((p: { slug: string }) => p.slug)
   assert.equal(new Set(startupIds).size, startupIds.length)
   for (const slug of Object.keys(themeAtlas.places)) assert.ok(startupIds.includes(slug), slug)
   const dawn = combined.preview.find((p: { slug: string }) => p.slug === 'osm-n1468743791')
@@ -25,7 +26,8 @@ test('startup package compresses existing seed data without dropping IDs, rating
   for (const [key, file] of Object.entries(files)) {
     const bytes = await readFile(`${directory}${file}`)
     originalSize += bytes.length
-    assert.deepEqual(combined[key], JSON.parse(bytes.toString()))
+    const original = JSON.parse(bytes.toString())
+    assert.deepEqual(combined[key], key === 'metadata' ? withWorldCounts(original, combined.world.length) : original)
   }
   assert.ok(asset.compressed.length < originalSize * .2, 'seed transfer shrinks by at least 80%')
 })

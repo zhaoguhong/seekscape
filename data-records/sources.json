@@ -119,19 +119,22 @@
         ".cache/osm/admin-response-*.json",
         ".cache/data/theme-landmarks-v*.json",
         ".cache/data/wd-coverage-*.json",
-        ".cache/data/wd-5a-coordinates-*.json"
+        ".cache/data/wd-5a-coordinates-*.json",
+        ".cache/data/world-entities-*.json"
       ],
       "publishedPatterns": [
         "public/data/open-places.json",
         "public/data/enrichments.json",
-        "public/data/scenic-areas.json"
+        "public/data/scenic-areas.json",
+        "public/data/world-places.json"
       ],
       "cleaningSteps": [
         "extra-places",
         "base-coordinate-review",
         "admin-parents",
         "theme-landmarks",
-        "place-profile-extraction"
+        "place-profile-extraction",
+        "world-landmarks"
       ]
     },
     {
@@ -661,6 +664,66 @@
       "cleaningSteps": [
         "destination-review-evidence",
         "destination-review"
+      ]
+    },
+    {
+      "id": "world-editorial",
+      "name": "寻境世界名胜选编与机构参考页",
+      "url": "scripts/data/world-landmarks.json",
+      "downloadUrls": [],
+      "referenceUrls": [
+        "https://whc.unesco.org/en/list/166/",
+        "https://whc.unesco.org/en/list/242/",
+        "https://whc.unesco.org/en/list/243/",
+        "https://whc.unesco.org/en/list/252/",
+        "https://whc.unesco.org/en/list/274/",
+        "https://whc.unesco.org/en/list/303/",
+        "https://whc.unesco.org/en/list/326/",
+        "https://whc.unesco.org/en/list/369/",
+        "https://whc.unesco.org/en/list/404/",
+        "https://whc.unesco.org/en/list/414/",
+        "https://whc.unesco.org/en/list/447/",
+        "https://whc.unesco.org/en/list/483/",
+        "https://whc.unesco.org/en/list/509/",
+        "https://whc.unesco.org/en/list/592/",
+        "https://whc.unesco.org/en/list/786/",
+        "https://whc.unesco.org/en/list/83/",
+        "https://whc.unesco.org/en/list/88/",
+        "https://www.metmuseum.org/art/collection/search/547802",
+        "https://www.nps.gov/grca/faqs.htm",
+        "https://www.rijksmuseum.nl/en/visit/inside-the-museum/gallery-of-honour",
+        "https://www.toureiffel.paris/en/news/history-and-culture/15-essential-things-know-about-eiffel-tower"
+      ],
+      "license": "Original editorial notes: MIT. Linked reference pages retain their rights.",
+      "version": "Per editorial catalog revision",
+      "rawPatterns": [],
+      "publishedPatterns": [
+        "scripts/data/world-landmarks.json",
+        "public/data/world-places.json",
+        "public/data/theme-atlas.json"
+      ],
+      "cleaningSteps": [
+        "world-landmarks",
+        "theme-atlas"
+      ]
+    },
+    {
+      "id": "world-article-evidence",
+      "name": "世界名胜 · 维基百科条目事实核对",
+      "url": "https://en.wikipedia.org/",
+      "license": "CC BY-SA 4.0 (reference pages only; Seekscape writes original bilingual notes)",
+      "downloadUrls": [
+        "https://en.wikipedia.org/w/api.php"
+      ],
+      "rawPatterns": [
+        ".cache/data/world-articles-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/world-places.json"
+      ],
+      "cleaningSteps": [
+        "world-landmarks",
+        "theme-atlas"
       ]
     }
   ]

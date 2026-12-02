@@ -12,8 +12,9 @@
     "rated-osm-places": "6b4b9c3e0b00c67e0438ae3a804b8aab395e2ded992775436a86602c9d289448",
     "ratings-catalog": "ae1c627947da9043a7f48a13032b71834d8a8cfa83ade84c05ba888cffd44d59",
     "scenic-areas": "c34e0e73d08ad3f66645fc9940d543bd981526416d64ded2b86e19dd6fe26334",
-    "theme-atlas": "ebc8ac5b2d2f3f224c29d7d9e03797ca08f9390d3984ff363ac8c29bc3edb716",
-    "wikivoyage-places": "bd00f3d212d8f681923afbfccb426143194c1a80113eaebfed701a20e4ec0d58"
+    "theme-atlas": "c7d42a6b32982d423b4b05eb09321e4bd2072586673e3be00006f8d59e18b57a",
+    "wikivoyage-places": "bd00f3d212d8f681923afbfccb426143194c1a80113eaebfed701a20e4ec0d58",
+    "world-places": "710b29a2c867c802e536103a2cc5cc2c345692eaf26aa915f87cf5dcfb219f7d"
   },
   "files": {
     "additional-deduplication.json": "ba35a813c030ac5c0c2fa08e217567fca0b444926f65b10694e34b52c74098f1",
@@ -102,8 +103,9 @@
     "ratings-catalog.json": "dde85c5bc6437841130508f3b0e9081ef163ab7e2e9a0943ba067d4260fce2fa",
     "ratings-catalog.json.gz": "dde85c5bc6437841130508f3b0e9081ef163ab7e2e9a0943ba067d4260fce2fa",
     "scenic-areas.json": "ed423864a6ee618d7b3017318e89b197195b5ba5afee7f6121fe453d681a2f79",
-    "theme-atlas.json": "ae5fa580b9f5e572fd8bb9708b67bc983020a9a4835456c30e31b405719df7b1",
+    "theme-atlas.json": "d6373fc0ec78627b87d5074d0932aa40d80374707716131a7e674b086b0d99f3",
     "wikivoyage-places.json": "c0839993d164b02ff383d8673fe2a848d6540b12cb48ffc9a9aedd6ac528a798",
-    "wikivoyage-places.json.gz": "c0839993d164b02ff383d8673fe2a848d6540b12cb48ffc9a9aedd6ac528a798"
+    "wikivoyage-places.json.gz": "c0839993d164b02ff383d8673fe2a848d6540b12cb48ffc9a9aedd6ac528a798",
+    "world-places.json": "b395519f28227815263125507a4069a52a26b060fac4b2f581d5b121f230c80a"
   }
 }

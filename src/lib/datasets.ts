@@ -1,5 +1,5 @@
 import type { DatasetMetadata, ScenicArea } from './scenic.ts'
-import { assembleCatalog, type CatalogSeed, type OsmIndex } from './catalog-assembly.ts'
+import { assembleCatalog, withWorldCounts, type CatalogSeed, type OsmIndex } from './catalog-assembly.ts'
 export * from './catalog-assembly.ts'
 
 interface DatasetEnvironment { BASE_URL?: string; VITE_DATA_VERSION?: string; PROD?: boolean }
@@ -70,12 +70,12 @@ export async function loadCatalogSeed(signal?: AbortSignal): Promise<CatalogSeed
     if (!response.ok) throw new Error(`Data unavailable: ${file}`)
     return await response.json() as T
   }
-  const [base, extra, enrichments, metadata] = await Promise.all([
+  const [base, extra, enrichments, metadata, world] = await Promise.all([
     read<ScenicArea[]>('scenic-areas.json'), read<ScenicArea[]>('open-places.json'),
-    read<Record<string, Partial<ScenicArea>>>('enrichments.json'), read<DatasetMetadata>('metadata.json'),
+    read<Record<string, Partial<ScenicArea>>>('enrichments.json'), read<DatasetMetadata>('metadata.json'), read<ScenicArea[]>('world-places.json'),
   ])
   if (!Array.isArray(base) || !base.length || !Array.isArray(extra)) throw new Error('Invalid place data')
-  return { base, extra, enrichments, metadata }
+  return { base, extra, enrichments, world, metadata: withWorldCounts(metadata, world.length) }
 }
 
 export async function loadFullCatalog(seed: CatalogSeed, signal?: AbortSignal): Promise<ScenicArea[]> {

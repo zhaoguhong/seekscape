@@ -12,8 +12,25 @@ const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, 
 const catalog = assembleCatalog({base, extra, enrichments, metadata}, {index, additional, ratedOsm, grades, voyage, voyagePatches})
 const guide = await recorder.json('scripts/data/theme-guide.json')
 addHongKongTrailThemes(guide,catalog)
+const world = await read('world-places')
+const sections = await recorder.json('scripts/data/world-landmarks.json')
+const worldIds = new Set(world.map(p => p.slug))
+for (const [key, section] of Object.entries(sections)) {
+  const members = [...section.places.map(p => p.qid), ...(section.include ?? [])]
+    .map(id => /^Q\d+$/.test(id) ? 'wd-' + id.toLowerCase() : id)
+  guide.themes.push({ id: 'world-' + key, scope: 'world', kind: 'editorial', topics: [section.topic],
+    name: section.name, description: section.description, members })
+}
 const ids = new Set(guide.themes.flatMap(theme => theme.members))
-const places = {}
+const places = Object.fromEntries(world.map(place => {
+  // Full source citations are in the place catalog. Theme cards need only
+  // the membership, map, search and visitor-facing reference fields.
+  const { description_sources, source_snapshot, has_guide, ...card } = place
+  return [place.slug, card]
+}))
+assert.equal(worldIds.size, world.length)
+assert.ok(world.every(p => ids.has(p.slug)), 'Every international place must belong to a theme')
+assert.ok(catalog.every(p => !worldIds.has(p.slug)), 'International ID collides with the domestic catalog')
 for (const area of catalog) {
   if (!ids.has(area.slug)) continue
   const note = guide.places[area.slug]
@@ -27,6 +44,9 @@ for (const area of catalog) {
     source_id, source_url, profile_url, guide_url, guide_links, osm_id, geonames_id, wikidata_id, overture_id,
     grade: null, name_zh: note.name.zh, name_en: note.name.en, description_zh: note.description.zh, description_en: note.description.en }
 
+}
+for (const members of Object.values(sections).map(s => s.include ?? [])) {
+  for (const id of members.filter(id => !/^Q\d+$/.test(id))) assert.ok(places[id], 'Unresolved shared domestic place: ' + id)
 }
 const missing = [...ids].filter(id => !places[id])
 assert.deepEqual(missing, [], 'Unresolved theme member IDs: ' + missing.join(', '))
