@@ -1,111 +1,20 @@
-import traditionalCharacters from 'opencc-js/dict/TSCharacters'
 import type { FeatureCollection, Point } from 'geojson'
 import type { Language } from './i18n.ts'
 import { countryLabels, getRegion, regionName, shortProvince } from './regions.ts'
 
 export { shortProvince } from './regions.ts'
 
-export type CoordinateSource = 'wikipedia' | 'wikidata' | 'openstreetmap' | 'manual' | 'taiwan-tourism' | 'hong-kong-afcd' | 'geonames' | 'overture' | 'wikivoyage'
-export const SCENIC_GRADES = ['5A', '4A', '3A', '2A', '1A'] as const
-export type ScenicGrade = typeof SCENIC_GRADES[number]
-export type PlaceCategory = 'attraction' | 'mountain' | 'water' | 'park' | 'culture' | 'museum' | 'hiking' | 'viewpoint' | 'religious' | 'transport'
-export const PLACE_CATEGORIES: PlaceCategory[] = ['mountain', 'water', 'park', 'culture', 'museum', 'viewpoint', 'religious', 'hiking', 'attraction', 'transport']
-export type PlaceScope = 'site' | 'spot' | 'trail'
-export type MapBounds = [number, number, number, number]
-export interface GuideLink { url: string; language: Language; provider: string; kind: 'encyclopedia' | 'travelGuide' | 'officialInfo' | 'sourceInfo' }
+import { type ScenicArea, type PlaceCategory, type PlaceScope, type MapBounds, type GuideLink } from './place-types.ts'
+export * from './place-types.ts'
 
-export interface ScenicArea {
-  slug: string
-  duplicate_kind?: 'garden' | 'scenic-area'
-  duplicate_of?: string
-  name_zh: string
-  name_en: string
-  pinyin: string
-  country_codes?: string[]
-  province_zh: string
-  province_en: string
-  city_zh: string
-  city_en?: string
-  grade: ScenicGrade | null
-  latitude: number
-  longitude: number
-  coordinate_status?: 'unverified'
-  coordinate_review_url?: string
-  coordinate_source: CoordinateSource
-  coordinate_source_url?: string
-  coordinate_precision?: number
-  profile_url: string
-  guide_url: string
-  categories?: PlaceCategory[]
-  aliases?: string[]
-  description_zh?: string
-  description_en?: string
-  description_sources?: Partial<Record<Language, { provider: string; url: string; license?: string; license_url?: string; translation_by?: string; source_language?: Language }>>
-  guide_links?: Partial<Record<Language, GuideLink>>
-  source_id?: string
-  source_url?: string
-  wikidata_id?: string
-  importance?: number
-  scope?: PlaceScope
-  subtype?: string
-  district_zh?: string
-  osm_id?: string
-  osm_ids?: string[]
-  name_en_source?: 'source' | 'transliteration'
-  elevation_m?: number
-  length_km?: number
-  trail_endpoints?: { id: string; source_url: string; start: Record<Language,string>; finish: Record<Language,string> }
-  trail_kind?: 'route' | 'segment'
-  segment_count?: number
-  access?: string
-  fee?: string
-  wheelchair?: string
-  grade_proposal?: { grade: ScenicGrade; date: string; url: string }
-  grade_snapshot?: string | null
-  grade_source_url?: string
-  grade_official_name?: string
-  source_snapshot?: string
-  geonames_id?: string
-  overture_id?: string
-  has_guide?: boolean
-}
+export { FAVORITES_KEY, readFavorites } from './favorites.ts'
 
-export interface DatasetMetadata {
-  snapshot: string | null
-  count: number
-  retrievedAt: string
-  additionalCount?: number
-  osmCount?: number
-  osmSnapshot?: string
-  totalCount?: number
-  expansionCount?: number
-  ratedOsmCount?: number
-  ratingMatchCount?: number
-  ratingCatalogCount?: number
-  ratingSnapshots?: { province: string; date: string; matched: number; total: number }[]
-  regionCounts?: Record<string, number>
-  sources?: { id: string; name: string; name_en?: string; url: string; license: string; count: number; matchedCount?: number; role?: 'places' | 'ratings'; snapshot?: string }[]
-}
-
-export const FAVORITES_KEY = 'seekscape:favorites:v1'
-
-export const featuredNames = ['西湖', '黄山', '九寨沟', '故宫', '张家界', '桂林漓江', '丽江古城', '鼓浪屿', '武夷山', '泰山', '峨眉山', '秦始皇兵马俑', '太平山', '大三巴', '日月潭', '台北101', '臺北101', '外滩', '外灘']
-const nameCollator = new Intl.Collator('zh-CN')
+import { nameCollator, placeRank } from './place-rank.ts'
+export { featuredNames, placeRank, sortAreas } from './place-rank.ts'
 
 // Fold spelling only for lookup. Keep source names and editorial labels intact.
-const simplified = new Map(traditionalCharacters.split('|').map(pair => {
-  const [from, to] = pair.split(' ')
-  return [from, to] as const
-}))
-const traditional = new RegExp('[' + [...simplified.keys()].join('') + ']', 'gu')
-
-export function normalizeSearchSpelling(value: string): string {
-  return value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·—\-_'’]/g, '')
-}
-
-export function normalizeSearch(value: string): string {
-  return normalizeSearchSpelling(value).replace(traditional, char => simplified.get(char)!)
-}
+import { normalizeSearch } from './search-normalize.ts'
+export { normalizeSearch, normalizeSearchSpelling } from './search-normalize.ts'
 
 interface SearchTerms { words: string[]; compact: string }
 interface SearchLocations { names: string[]; regional: Set<string> }
@@ -265,18 +174,6 @@ export function sortSearchResults(areas: ScenicArea[], query: string): ScenicAre
   return preferLocalSearchResult(sorted, query)
 }
 
-export function placeRank(area: ScenicArea): number {
-  const curated = !area.source_id || ['wikidata', 'taiwan-tourism'].includes(area.source_id) || area.grade === '5A'
-  const index = curated ? featuredNames.findIndex(name => area.grade === '5A' ? area.name_zh.startsWith(name) : area.name_zh === name) : -1
-  const ratedRank = area.grade ? 100 + SCENIC_GRADES.indexOf(area.grade) * 15 : 200
-  return index < 0 ? ratedRank - Math.min(area.importance ?? (area.has_guide ? 15 : 0), 80) : index
-}
-
-export function sortAreas(areas: ScenicArea[]): ScenicArea[] {
-  const ranks = new Map(areas.map(area => [area, placeRank(area)]))
-  return [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh))
-}
-
 export function placeName(area: ScenicArea, language: Language): string {
   return language === 'en' ? area.name_en || area.name_zh : area.name_zh || area.name_en
 }
@@ -292,7 +189,7 @@ export function getCategories(area: ScenicArea): PlaceCategory[] {
   if (area.categories?.length) return area.categories
   const name = area.name_zh
   if (/博物|博览|博覽|美术馆|美術館|艺术馆|藝術館|纪念馆|紀念館|陈列馆|陳列館|展馆|展館|展览馆|展覽館|科技馆|科技館|科学馆|科學館/.test(name)) return ['museum']
-  if (/公园|公園|湿地|濕地|乐园|樂園|动物园|動物園|水族馆|水族館|海洋世界/.test(name)) return ['park']
+  if (/园林|園林|庭园|庭園|公园|公園|湿地|濕地|乐园|樂園|动物园|動物園|水族馆|水族館|海洋世界/.test(name)) return ['park']
   if (/观景|觀景/.test(name)) return ['viewpoint']
   if (/寺|庙|廟|教堂/.test(name)) return ['religious']
   if (/古|宫|宮|陵|城|故居|遗址|遺址|塔|阁|閣|碑|祠|印社|广场|廣場/.test(name)) return ['culture']
@@ -303,6 +200,13 @@ export function getCategories(area: ScenicArea): PlaceCategory[] {
 
 export function getScope(area: ScenicArea): PlaceScope {
   return area.scope ?? (area.grade || getCategories(area).includes('park') ? 'site' : getCategories(area).includes('hiking') ? 'trail' : 'spot')
+}
+
+export function positionLabel(area: ScenicArea) {
+  if (!hasVerifiedPosition(area)) return 'coordinatePending'
+  if (area.trail_kind === 'segment') return 'segmentPreview'
+  if (getScope(area) === 'trail') return 'routePreview'
+  return 'representativePoint'
 }
 
 export function matchesGrade(area: ScenicArea, filter: string): boolean {
@@ -322,79 +226,8 @@ export function subtypeName(area: ScenicArea, language: Language): string | unde
   return area.subtype && subtypeLabels[area.subtype]?.[language === 'zh' ? 0 : 1]
 }
 
-type Position = Pick<ScenicArea, 'latitude' | 'longitude' | 'coordinate_status'>
-
-export function hasVerifiedPosition(area: Position) {
-  return area.coordinate_status !== 'unverified' && Number.isFinite(area.latitude) && Math.abs(area.latitude) <= 90 && Number.isFinite(area.longitude) && Math.abs(area.longitude) <= 180
-}
-
-export function distanceKm(a: Position, b: Position): number {
-  if (!hasVerifiedPosition(a) || !hasVerifiedPosition(b)) return Infinity
-  const rad = Math.PI / 180
-  const haversine = Math.sin((b.latitude - a.latitude) * rad / 2) ** 2 +
-    Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin((b.longitude - a.longitude) * rad / 2) ** 2
-  return 12742 * Math.asin(Math.min(1, Math.sqrt(haversine)))
-}
-
-export function inBounds(area: ScenicArea, bounds: MapBounds): boolean {
-  return hasVerifiedPosition(area) && area.longitude >= bounds[0] && area.longitude <= bounds[2] && area.latitude >= bounds[1] && area.latitude <= bounds[3]
-}
-
-const nearbyIndexes = new WeakMap<readonly ScenicArea[], Map<number, number[]>>()
-
-function nearbyIndex(areas: readonly ScenicArea[]): Map<number, number[]> {
-  const cached = nearbyIndexes.get(areas)
-  if (cached) return cached
-  const cells = new Map<number, number[]>()
-  for (let index = 0; index < areas.length; index++) {
-    const area = areas[index]
-    if (!hasVerifiedPosition(area)) continue
-    // One tenth of a degree; 3601 distinct longitude cells cover the globe.
-    const key = Math.floor(area.latitude * 10) * 3601 + Math.floor(area.longitude * 10)
-    let cell = cells.get(key)
-    if (!cell) { cell = []; cells.set(key, cell) }
-    cell.push(index)
-  }
-  nearbyIndexes.set(areas, cells)
-  return cells
-}
-
-export function nearbyPlaces(area: Position & { slug?: string; duplicate_of?: string }, areas: ScenicArea[], limit = 6): (ScenicArea & { distance_km: number })[] {
-  const count = Math.max(0, Math.floor(limit))
-  if (!count || !areas.length || !hasVerifiedPosition(area)) return []
-  const cells = nearbyIndex(areas)
-  const rad = Math.PI / 180
-  const nearest: { index: number; distance: number }[] = []
-  const south = Math.floor((area.latitude - .12) * 10)
-  const north = Math.floor((area.latitude + .12) * 10)
-  // Ten kilometres spans more longitude at northern latitudes.
-  const longitudeRange = Math.min(180, .091 / Math.max(.0001, Math.cos((Math.abs(area.latitude) + .1) * rad)))
-  const west = Math.floor((area.longitude - longitudeRange) * 10)
-  const east = Math.floor((area.longitude + longitudeRange) * 10)
-  for (let y = south; y <= north; y++) for (let x = west; x <= east; x++) {
-    const cell = cells.get(y * 3601 + x)
-    if (!cell) continue
-    for (const index of cell) {
-      const place = areas[index]
-      if (place.duplicate_of || place.slug === area.slug || place.slug === area.duplicate_of) continue
-      const distance = distanceKm(area, place)
-      if (distance > 10) continue
-      nearest.push({ index, distance })
-    }
-  }
-  nearest.sort((a, b) => a.distance - b.distance || a.index - b.index)
-  return nearest.slice(0, count).map(({ index, distance }) => ({ ...areas[index], distance_km: distance }))
-}
-
-export function readFavorites(storage: Pick<Storage, 'getItem'>): Set<string> {
-  try {
-    const parsed: unknown = JSON.parse(storage.getItem(FAVORITES_KEY) ?? '[]')
-    if (!Array.isArray(parsed)) return new Set()
-    return new Set(parsed.filter((value): value is string => typeof value === 'string' && value.length > 0))
-  } catch {
-    return new Set()
-  }
-}
+import { hasVerifiedPosition, inBounds, viewportCandidates } from './geo.ts'
+export { hasVerifiedPosition, inBounds, distanceKm, nearbyPlaces } from './geo.ts'
 
 export function makeGeoJSON(areas: ScenicArea[], favorites: Set<string>, language: Language = 'zh'): FeatureCollection<Point> {
   return {
@@ -453,13 +286,13 @@ export function makeNameGroups(areas: ScenicArea[], favorites: Set<string>, lang
   // Leave room for names at country/city scale; progressively reveal local detail.
   const cellSize = zoom < 7 ? 90 : zoom < 11 ? 72 : zoom < 14 ? 56 : 38
   const groups = new Map<string, { representative: ScenicArea; rank: number; count: number; bounds: MapBounds; slugs?: string[] }>()
-  for (const area of areas) {
+  for (const area of viewportCandidates(areas, bounds, selectedSlug)) {
     if (!hasVerifiedPosition(area)) continue
     if (bounds && !inBounds(area, bounds) && area.slug !== selectedSlug) continue
     const sin = Math.sin(area.latitude * Math.PI / 180)
     const x = (area.longitude + 180) / 360 * size
     const y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size
-    const key = areas.length <= 5 || zoom >= 15 || area.slug === selectedSlug || favorites.has(area.slug) ? area.slug : `${Math.floor(x / cellSize)}:${Math.floor(y / cellSize)}`
+    const key = areas.length <= 8 || zoom >= 15 || area.slug === selectedSlug || favorites.has(area.slug) ? area.slug : `${Math.floor(x / cellSize)}:${Math.floor(y / cellSize)}`
     const rank = placeRank(area)
     const group = groups.get(key)
     if (group) {

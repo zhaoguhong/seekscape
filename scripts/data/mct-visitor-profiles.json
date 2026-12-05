@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "mount-putuo",
+    "name": "普陀山风景名胜区",
+    "city": "舟山市",
+    "id": 34880,
+    "marker": "普陀山",
+    "fact": "普济寺",
+    "sha256": "8ca929dfce112987d1d868370500895651152fced5707b60fe04ed9d82ccf009",
+    "zh": "普陀山是舟山群岛中的佛教名山。岛上的普济寺、法雨寺和慧济寺，都与观音信仰有关。",
+    "en": "Putuoshan is an island associated with the worship of Guanyin. Its Buddhist temples include Puji, Fayu and Huiji."
+  },
+  {
+    "slug": "tian-tang-zhai-tourist-scenic-area",
+    "name": "天堂寨旅游景区",
+    "city": "六安市",
+    "id": 34904,
+    "marker": "天堂寨",
+    "fact": "金寨县",
+    "sha256": "3fe289acb881f1f184bbc599d3ab7779b50f51ad3db32883b525c33588d8ccd8",
+    "zh": "天堂寨在金寨县。森林沿着峡谷展开，溪水跌过岩壁，形成一连串瀑布。",
+    "en": "Forested gorges and a series of waterfalls run between the rocky peaks of Tiantangzhai in Jinzhai County."
+  },
+  {
+    "slug": "mount-langshan",
+    "name": "崀山景区",
+    "city": "邵阳市",
+    "id": 34996,
+    "marker": "崀山",
+    "fact": "辣椒峰",
+    "sha256": "9454d7ec2dc219694cf68e4d594d560ff80c7c48651ddd1bf9f01e393577d2cf",
+    "zh": "新宁崀山的丹霞岩壁在天一巷夹出一条石巷，辣椒峰和夫夷江则是另外两个看山水的去处。",
+    "en": "At Tianyi Lane in Xinning, Danxia cliffs form a narrow passage. Other parts of Langshan include Pepper Peak and the Fuyi River."
+  },
+  {
+    "slug": "huang-he-kou-sheng-tai-tourist-area",
+    "name": "黄河口生态旅游区",
+    "city": "东营市",
+    "id": 34951,
+    "marker": "黄河口",
+    "fact": "柽柳",
+    "sha256": "61f6cfa6d5a2f187333e0acd1891cc012f7218811fd2ee55f6acd101e2fd1f36",
+    "zh": "黄河在东营注入渤海。河口的泥质滩涂和柽柳林为迁徙水鸟提供了栖息地。",
+    "en": "At Dongying the Yellow River meets the Bohai Sea. Mudflats and tamarisk woodland provide habitat for migratory waterbirds."
+  },
+  {
+    "slug": "jinsi-gorge-scenic-area",
+    "name": "金丝峡景区",
+    "city": "商洛市",
+    "id": 35095,
+    "marker": "金丝峡",
+    "fact": "黑龙峡",
+    "sha256": "8e0bbdf82ef02bb93309d8e0eabd34c6fd03b746b8955c675f4ea57a7b6dd531",
+    "zh": "商南金丝峡由几段峡谷组成。白龙峡和黑龙峡都是其中一段，溪流在岩壁间形成多级瀑布。",
+    "en": "Jinsixia in Shangnan includes White Dragon Gorge and Black Dragon Gorge, with streams descending in a series of waterfalls."
+  },
+  {
+    "slug": "sayram-lake-scenic-area",
+    "name": "赛里木湖景区",
+    "city": "博尔塔拉蒙古自治州",
+    "id": 35134,
+    "marker": "赛里木湖",
+    "fact": "高山冷水湖",
+    "sha256": "c88f2d9d1ab19c9e3a6c77b4a790485734b589c87e2d59997d40865c1668985d",
+    "zh": "赛里木湖是高山冷水湖，湖岸草地背后是雪山。天鹅和斑头雁等候鸟也在湖区栖息。",
+    "en": "Sayram is a cold alpine lake bordered by grasslands and snowy mountains. Its birdlife includes swans and bar-headed geese."
+  },
+  {
+    "slug": "hailing-island-dajiao-bay-maritime-silk-road-tourist-area",
+    "name": "海陵岛大角湾海上丝路旅游区",
+    "city": "阳江市",
+    "id": 35011,
+    "marker": "大角湾",
+    "fact": "古沉船",
+    "sha256": "de2e2f37a531b0b73091f3880ea8d32458d73af44007994e2505cc2c3a6c34c3",
+    "zh": "海陵岛大角湾一带既有海滨，也能了解海上贸易史。景区介绍中特别提到“南海Ⅰ号”宋代沉船的水下考古。",
+    "en": "The Dajiao Bay area on Hailing Island brings together coastal scenery and maritime trade history, including the archaeology of the Song-era Nanhai No. 1 shipwreck."
+  },
+  {
+    "slug": "sun-zhong-shan-gu-li-tourist-area",
+    "name": "孙中山故里旅游区",
+    "city": "中山市",
+    "id": 35012,
+    "marker": "孙中山故里",
+    "fact": "翠亨村",
+    "sha256": "60ac6395d1c0fbfe08e33a2f3a46eb02f947d1ac1382cac21ec07f43f14d8af3",
+    "zh": "孙中山故居在翠亨村。除了故居和纪念馆，村里的传统民居也保存了当地的生活风貌。",
+    "en": "Sun Yat-sen’s former home and memorial museum are in Cuiheng. Traditional village houses also show how local families lived."
+  },
+  {
+    "slug": "libo-zhangjiang-scenic-area",
+    "name": "荔波樟江景区",
+    "city": "黔南布依族苗族自治州",
+    "id": 35067,
+    "marker": "樟江",
+    "fact": "瀑",
+    "sha256": "5e29bd00bba3bdd345a2c518df86b24f8fa9a2ffc52d5d64ce1aa4e378c44f7a",
+    "zh": "荔波樟江一带，水流穿过森林和岩溶地貌，沿途有湖泊、瀑布和洞穴。",
+    "en": "Rivers in the Libo Zhangjiang area run through forest and karst terrain, with lakes, waterfalls and caves."
+  },
+  {
+    "slug": "dafeng-milu-nature-reserve",
+    "name": "大丰中华麋鹿园景区",
+    "city": "盐城市",
+    "id": 34871,
+    "marker": "麋鹿",
+    "fact": "滩涂",
+    "sha256": "52d040d45951e1fe6ada36dd9b9138278fcaae77d0d5ceb9ff0a72aa0b3716db",
+    "zh": "大丰的中华麋鹿园位于滨海湿地。除了麋鹿，这里还能看到滩涂、芦荡和沼泽几种不同的生境。",
+    "en": "The Milu Deer Park in Dafeng occupies coastal wetlands. Tidal flats, reedbeds and marshes are among its habitats."
+  },
+  {
+    "slug": "lian-island",
+    "name": "连岛景区",
+    "city": "连云港市",
+    "id": 34877,
+    "marker": "连岛",
+    "fact": "礁",
+    "sha256": "e270664bba8fae1942022835c1686f9f14562ff865b4c6b0f991aff1c9421e39",
+    "zh": "连岛的岸线既有礁岩，也有天然沙滩。沿岛看海，可以比较海浪侵蚀岩岸和沙滩形成的不同景观。",
+    "en": "Liandao has both rocky shores shaped by wave erosion and natural sandy beaches."
+  },
+  {
+    "slug": "zhen-lake-tourist-scenic-area",
+    "name": "溱湖旅游景区",
+    "city": "泰州市",
+    "id": 34862,
+    "marker": "溱湖",
+    "fact": "喜鹊湖",
+    "sha256": "56d02cfd70c9e760256e58c1b898240f1408fddf438854011d29efb2218826e6",
+    "zh": "溱湖的主体湖泊是喜鹊湖，东侧有淡水湿地。地方水乡传统还体现在溱潼会船节上。",
+    "en": "Magpie Lake is the main lake at Qinhu, with freshwater wetlands to its east. Qintong’s boat festival reflects the area’s water-town traditions."
+  },
+  {
+    "slug": "tang-wang-he-lin-hai-qi-shi-scenic-area",
+    "name": "汤旺河林海奇石景区",
+    "city": "伊春市",
+    "id": 34843,
+    "marker": "林海奇石",
+    "fact": "花岗岩",
+    "sha256": "ce6f8b5eab0a389ef901e396d9267df2f4ecf7833daa3a1f42ffac68f5afa7c5",
+    "zh": "在汤旺河，小兴安岭的森林包围着一片花岗岩石林。石峰有的成片，有的单独立在树间。",
+    "en": "At Tangwanghe in the Lesser Khingan Mountains, granite pinnacles rise in groups and singly among the trees."
+  },
+  {
+    "slug": "benxi-water-caves",
+    "name": "本溪水洞景区",
+    "city": "本溪市",
+    "id": 34827,
+    "marker": "本溪水洞",
+    "fact": "地下暗河",
+    "sha256": "b7ea6104ccd718e2ded507fba473b88ae0741799ca06f33b5aa7d0f2804ef416",
+    "zh": "本溪水洞里有一条曲折的地下河。景区内还有中国地质博物馆本溪馆，可以接着了解这里的岩溶地貌。",
+    "en": "A winding underground river runs through Benxi Water Cave. The area also includes the Benxi branch of the Geological Museum of China."
+  },
+  {
+    "slug": "hong-hai-tan-feng-jing-lang-dao-scenic-area",
+    "name": "红海滩风景廊道景区",
+    "city": "盘锦市",
+    "id": 34829,
+    "marker": "红海滩",
+    "fact": "芦苇",
+    "sha256": "7e6010feaffc5908bb5f7a5ff90861592e9dd08b9d4ff1e5ec5d2e0f6fa0a748",
+    "zh": "盘锦大洼的红海滩沿着浅海滩涂展开，背后是芦苇荡。这片湿地也是候鸟迁徙时的停歇地。",
+    "en": "In Dawa, Panjin, the Red Beach stretches along tidal flats backed by reeds. The wetlands are a stopover for migratory birds."
+  },
+  {
+    "slug": "jingdezhen-ancient-kiln-folk-customs-museum-area",
+    "name": "景德镇古窑民俗博览区",
+    "city": "景德镇市",
+    "id": 34930,
+    "marker": "古窑民俗",
+    "fact": "葫芦窑",
+    "sha256": "5cad4df14d90702763600671e620db7983f96c654dd4d8e4d9bb67829738a8ac",
+    "zh": "在景德镇古窑民俗博览区，可以对照各代窑炉的形制，从宋代龙窑、元代馒头窑看到明代葫芦窑和清代镇窑。",
+    "en": "Compare kiln designs from different periods in Jingdezhen, including Song dragon kilns, Yuan mantou kilns and Ming gourd kilns."
+  },
+  {
+    "slug": "mount-longhu",
+    "name": "龙虎山旅游景区",
+    "city": "鹰潭市",
+    "id": 34928,
+    "marker": "龙虎山",
+    "fact": "崖墓",
+    "sha256": "ccd7c1b71ccdc9d24867b9cf0d80a02468927056fe5df2620b1aae87941479a1",
+    "zh": "泸溪从龙虎山的红色崖壁间流过。这里除了丹霞地貌，还有道教遗存和战国时期的崖墓。",
+    "en": "The Luxi River passes between the red cliffs of Longhushan. The area also preserves Taoist heritage and Warring States cliff burials."
+  },
+  {
+    "slug": "sand-lake-tourist-scenic-area",
+    "name": "沙湖旅游景区",
+    "city": "石嘴山市",
+    "id": 35115,
+    "marker": "沙湖",
+    "fact": "平罗县",
+    "sha256": "d86bb8ba485ad73221f7eb0060f06a0f8390e57838bd4e1c727ca7ae8b06728a",
+    "zh": "沙湖在平罗县，湖水与沙漠相接。湖岸有芦苇，水鸟在其中栖息。",
+    "en": "At Shahu in Pingluo County, desert sands meet a lake fringed with reeds that shelter waterbirds."
+  },
+  {
+    "slug": "ta-ke-la-ma-gan-san-wu-jiu-lv-cultural-tourism-area",
+    "name": "塔克拉玛干·三五九旅文化旅游区",
+    "city": "新疆维吾尔自治区",
+    "id": 35138,
+    "marker": "三五九旅",
+    "fact": "纪念馆",
+    "sha256": "a89db66807fcecbe27ede400332de1c6bad06a70369a3f997fa1889c7196a5ff",
+    "zh": "景区在阿拉尔市，以三五九旅屯垦纪念馆为核心，讲述兵团屯垦和城市建设的历史。",
+    "en": "The reclamation memorial museum in Aral anchors this site, which explores the history of land reclamation and the city's development."
+  },
+  {
+    "slug": "shen-nong-jia-sheng-tai-tourist-area",
+    "name": "神农架生态旅游区",
+    "city": "神农架林区",
+    "id": 34978,
+    "marker": "神农架生态旅游区",
+    "fact": "官门山",
+    "sourceId": "shennongjia-landmarks",
+    "sha256": "6297fe3b752dda9d9810cb0911490f3914ec5a294c8d238bacd495b083b02323",
+    "zh": "景区包括神农顶和官门山两个片区。神农顶以高山森林和神农谷为看点，官门山则以峡谷和珍稀植物见长。",
+    "en": "The destination includes Shennongding, known for its mountain forests and Shennong Valley, and Guanmenshan, where a gorge shelters rare plants."
+  }
+]

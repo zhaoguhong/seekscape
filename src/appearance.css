@@ -22,7 +22,7 @@
   .site-header .appearance-toggle { background-color: var(--raised); color: var(--mint); }
   .site-header .nav-button.active::after, .sheet-resize > span, .map-context-dot { background: var(--mint); }
   .site-header, .atlas-panel, .atlas-footer, .atlas-members, .atlas-members article, .home-places,
-  .atlas-directory, .atlas-directory > button, .area-card-main, .area-detail .detail-topline,
+  .atlas-directory, .atlas-directory > [data-theme], .area-card-main, .area-detail .detail-topline,
   .sources-dialog .dialog-heading, .source-links a, .sources-foldout, .nearby-places button { border-color: var(--border); }
 
   .atlas-panel h1, .atlas-list-heading h2, .area-card-main, .detail-copy h2,
@@ -57,7 +57,7 @@
   .saved-place-editor, .saved-rename-form, .saved-undo, .nearby-interests button {
     color: var(--mint); background-color: var(--raised); border-color: var(--border);
   }
-  .atlas-directory > button:hover, .atlas-row:hover, .atlas-filter-toggle[aria-expanded=true],
+  .atlas-directory > [data-theme]:hover, .atlas-row:hover, .atlas-filter-toggle[aria-expanded=true],
   .map-tool:hover:not(:disabled), .panel-edge button:hover, .sheet-resize:hover, .sheet-hide:hover,
   .icon-button:hover, .area-card:hover, .nearby-places button:hover, .guide-link:hover,
   .saved-collection-options label:has(input:checked) { background-color: var(--raised); color: var(--ink); }
@@ -83,7 +83,6 @@
   .skeleton-line { background-image: linear-gradient(90deg, var(--surface), var(--raised), var(--surface)); }
   .map-section { background-color: #18201e; }
   /* Tone only the WebGL canvas. HTML controls, location indicators and attribution keep their own palette. */
-  .maplibregl-canvas { filter: invert(.93) hue-rotate(180deg) saturate(.8); }
   .map-context-divider, .map-tool-divider { background-color: var(--border); }
   .legend-dot { background: #aed6bd; box-shadow: 0 0 0 3px var(--raised); }
   .legend-dot.saved { background: var(--amber); box-shadow: 0 0 0 3px #453c2b; }

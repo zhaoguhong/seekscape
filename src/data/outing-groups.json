@@ -1,0 +1,206 @@
+{
+  "groups": [
+    {
+      "ids": [
+        "west-lake",
+        "osm-r2308774"
+      ],
+      "interest": "walk",
+      "line": {
+        "zh": "沿苏堤看湖面与西边的群山",
+        "en": "See the lake and western hills from Su Causeway"
+      },
+      "source": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "osm-n1468743791",
+        "osm-n4427429075"
+      ],
+      "parent": "west-lake",
+      "interest": "walk",
+      "line": {
+        "zh": "在长堤上看两侧湖景",
+        "en": "See the lake on both sides of the causeway"
+      },
+      "relationSource": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "osm-w975360503",
+        "osm-n1468743788",
+        "wikivoyage-75c5513a1dc218e8"
+      ],
+      "parent": "west-lake",
+      "interest": "walk",
+      "line": {
+        "zh": "看小瀛洲的岛上园林与湖中石塔",
+        "en": "Explore the island garden and see the three stone pagodas"
+      },
+      "relationSource": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "osm-n775019817",
+        "wikivoyage-f64f5527b94d5715"
+      ],
+      "parent": "west-lake",
+      "interest": "heritage",
+      "line": {
+        "zh": "到孤山看西泠印社的篆刻文化",
+        "en": "Discover the seal engraving tradition on Gushan Hill"
+      },
+      "relationSource": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "osm-n1218588822"
+      ],
+      "interest": "heritage",
+      "parent": "west-lake",
+      "line": {
+        "zh": "在飞来峰旁看灵隐寺的佛寺建筑",
+        "en": "Explore Buddhist temple architecture beside Feilai Peak"
+      },
+      "relationSource": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "overture-0c80c7dd-f6a9-4ea5-8b2b-81a70f421ce6"
+      ],
+      "interest": "museum",
+      "line": {
+        "zh": "去浙江美术馆看艺术展览",
+        "en": "Explore art exhibitions at Zhejiang Art Museum"
+      }
+    },
+    {
+      "ids": [
+        "wd-q569019",
+        "osm-r8281187"
+      ],
+      "interest": "museum",
+      "line": {
+        "zh": "从丝织品认识中国丝绸文化",
+        "en": "Discover Chinese silk culture through textiles"
+      }
+    },
+    {
+      "ids": [
+        "osm-w229726934"
+      ],
+      "parent": "west-lake",
+      "interest": "heritage",
+      "line": {
+        "zh": "在西湖南岸看雷峰塔",
+        "en": "See Leifeng Pagoda on the southern shore"
+      },
+      "relationSource": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201006/t20100618_138397.html"
+    },
+    {
+      "ids": [
+        "osm-w489075428"
+      ],
+      "interest": "heritage",
+      "line": {
+        "zh": "走进胡雪岩故居，看杭州的传统宅院",
+        "en": "Explore a traditional Hangzhou residence at Hu Xueyan’s former home"
+      }
+    },
+    {
+      "ids": [
+        "osm-w4880742"
+      ],
+      "interest": "heritage",
+      "line": {
+        "zh": "沿河坊街看杭州老街风貌",
+        "en": "Explore the old streetscape of Hefang Street"
+      }
+    },
+    {
+      "ids": [
+        "gulangyu-scenic-area"
+      ],
+      "interest": "walk",
+      "line": {
+        "zh": "在岛上看园林与近代建筑",
+        "en": "Explore the island’s gardens and historic buildings"
+      },
+      "source": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202408/t20240830_6508715.htm"
+    },
+    {
+      "ids": [
+        "osm-w1526681210",
+        "osm-n11559674880"
+      ],
+      "parent": "gulangyu-scenic-area",
+      "relationSource": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202408/t20240830_6508715.htm",
+      "interest": "walk",
+      "line": {
+        "zh": "在菽庄花园看江南造园手法和西式庭园布局",
+        "en": "See how Shuzhuang Garden combines Jiangnan and Western landscaping"
+      }
+    },
+    {
+      "ids": [
+        "osm-n1762860367",
+        "osm-w641097234",
+        "osm-w905748511",
+        "overture-afad6c53-83b3-43dd-8acd-0a3bdc950700"
+      ],
+      "parent": "gulangyu-scenic-area",
+      "relationSource": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202408/t20240830_6508715.htm",
+      "interest": "walk",
+      "line": {
+        "zh": "看岛上的花岗岩地标日光岩",
+        "en": "See Sunlight Rock, an island landmark"
+      }
+    },
+    {
+      "ids": [
+        "shen-nong-jia-sheng-tai-tourist-area"
+      ],
+      "interest": "walk",
+      "line": {
+        "zh": "神农顶看高山森林，官门山看峡谷和珍稀植物",
+        "en": "Explore the mountain forests of Shennongding and the gorge and plants of Guanmenshan"
+      },
+      "source": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34978"
+    },
+    {
+      "ids": [
+        "osm-n5412539806"
+      ],
+      "parent": "shen-nong-jia-sheng-tai-tourist-area",
+      "relationSource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34978",
+      "interest": "walk",
+      "line": {
+        "zh": "看神农顶片区的高山森林和神农谷",
+        "en": "Discover the high-altitude forests and Shennong Valley in the Shennongding area"
+      }
+    },
+    {
+      "ids": [
+        "osm-n9887908523"
+      ],
+      "parent": "shen-nong-jia-sheng-tai-tourist-area",
+      "relationSource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34978",
+      "interest": "walk",
+      "line": {
+        "zh": "沿峡谷认识神农架的珍稀植物",
+        "en": "See the rare plants of the Guanmenshan gorge"
+      }
+    }
+  ],
+  "equivalentIds": [
+    [
+      "jokhang",
+      "osm-r2358701",
+      "osm-w226201282"
+    ],
+    [
+      "potala-palace",
+      "osm-w176772035"
+    ]
+  ]
+}

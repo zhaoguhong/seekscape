@@ -14,9 +14,9 @@
 .atlas-list-heading h2 { margin: 0; font-size: 15px; color: #304e39; }
 .atlas-list-heading > span, .atlas-meta { font-size: 12px; color: var(--ink-muted); }
 .atlas-directory, .atlas-members { border-top: 1px solid #cfd9cb; }
-.atlas-directory > button, .atlas-row { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: start; background: transparent; gap: 10px; color: inherit; }
-.atlas-directory > button { border-bottom: 1px solid #dce3d8; padding: 12px 3px; }
-.atlas-directory > button:hover, .atlas-row:hover { background: #eef3e9; }
+.atlas-directory > [data-theme], .atlas-row { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: start; background: transparent; gap: 10px; color: inherit; }
+.atlas-directory > [data-theme] { border-bottom: 1px solid #dce3d8; padding: 12px 3px; }
+.atlas-directory > [data-theme]:hover, .atlas-row:hover { background: #eef3e9; }
 .atlas-card-body { display: grid; gap: 5px; min-width: 0; }
 .atlas-card-body strong { font-size: 16px; font-weight: 600; line-height: 1.4; }
 .atlas-card-body small, .atlas-card-count { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-muted); }
@@ -120,6 +120,6 @@
 
 .atlas-shortcuts { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px 12px; }
 .atlas-shortcuts button { padding: 5px 9px; border: 1px solid currentColor; border-radius: 7px; color: var(--ink-muted); background: transparent; font-size: 12px; }
-.atlas-directory > button[aria-current="true"] { border-inline-start: 3px solid currentColor; padding-inline-start: 8px; }
+.atlas-directory > [data-theme][aria-current="true"] { border-inline-start: 3px solid currentColor; padding-inline-start: 8px; }
 .home-places a:focus-visible, .atlas-shortcuts button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .atlas-no-points { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); padding: 8px 12px; max-width: 90%; border-radius: 8px; color: var(--ink-muted); background: var(--paper, white); font-size: 13px; text-align: center; pointer-events: none; }

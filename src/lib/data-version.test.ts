@@ -43,3 +43,11 @@ test('published data versions change with bytes and nested files, not timestamps
     assert.notEqual(await dataVersion(first), initial, 'removed files must invalidate cache')
   } finally { await rm(root, { recursive: true, force: true }) }
 })
+
+test('only data dictionary dependency versions affect the catalog', async () => {
+  const { dictionaryVersions } = await import('../../scripts/lib/data-version.ts')
+  const packages = { 'node_modules/opencc-js': { version: '1' }, 'node_modules/pinyin-pro': { version: '3' } }
+  const input = dictionaryVersions(packages)
+  assert.equal(dictionaryVersions({ ...packages, 'node_modules/vite': { version: '99' } }), input)
+  assert.notEqual(dictionaryVersions({ ...packages, 'node_modules/opencc-js': { version: '2' } }), input)
+})

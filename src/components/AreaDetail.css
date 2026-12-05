@@ -20,3 +20,8 @@
   .area-detail .detail-back { min-height: 44px; }
 }
 .theme-context-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.place-map-links { margin: 14px 0; font-size: 13px; }
+.place-map-links summary { cursor: pointer; font-weight: 600; }
+.place-map-links p { margin-block: 6px; }
+.place-map-links div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.place-map-links a { padding-block: 5px; text-decoration: underline; }

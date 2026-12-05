@@ -1,3 +1,4 @@
+import { missingHighlightIds } from '../lib/nearby-discovery.ts'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { loadDataset } from '../lib/datasets.ts'
 import { createCatalogLookup } from '../lib/catalog-lookup.ts'
@@ -51,7 +52,7 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
   const active = options.active && options.enabled !== false
   const scoped = !!region || !!city || !!ids || !!center
   const term = !scoped ? options.query?.trim() || '' : ''
-  const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude])
+  const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude, center?.radius])
   const previews = useMemo(() => ids ? readSavedPreviews(ids) : emptyAreas, [ids])
   const previewLookup = useMemo(() => previews.length ? createCatalogLookup(previews) : emptyLookup, [previews])
   const allFiles = useMemo(() => directory ? Object.values(directory.regions).flat().flatMap(cityParts) : [], [directory])
@@ -147,12 +148,14 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     const signal = controller.signal
     const manifest = directory, current = result, place = primary
     async function load() {
-      const filenames = await spatialFiles(manifest, place, signal)
+      const missing = missingHighlightIds(place, current.lookup.byId)
+      const batches = await Promise.allSettled([spatialFiles(manifest, place, signal), idFiles(missing, signal)])
+      const filenames = new Set(batches.flatMap(batch => batch.status === 'fulfilled' ? [...batch.value] : []))
       const files = allFiles.filter(f => filenames.has(f.file) && !current.files.has(f.file))
       const responses = await Promise.allSettled(files.map(f => readRows(f, signal)))
       if (signal.aborted) return
       const areas = current.areas.concat(...responses.flatMap(r => r.status === 'fulfilled' ? [r.value] : []))
-      setNeighbors({key, slug: place.slug, areas, failed: responses.some(r => r.status === 'rejected')})
+      setNeighbors({key, slug: place.slug, areas, failed: batches.some(r => r.status === 'rejected') || responses.some(r => r.status === 'rejected')})
     }
     void load().catch(() => {
       if (!signal.aborted) setNeighbors({key, slug: primary.slug, areas: result.areas, failed:true})

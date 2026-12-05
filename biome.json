@@ -1,0 +1,13 @@
+{
+  "files": { "includes": ["src/**", "scripts/**/*.mjs", "scripts/lib/*.ts", "tests/e2e/**"] },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": { "noUnreachable": "error", "noInvalidConstructorSuper": "error", "noUnsafeFinally": "error" },
+      "suspicious": { "noDebugger": "error", "noDuplicateObjectKeys": "error", "noExplicitAny": "error" }
+    }
+  },
+  "formatter": { "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } }
+}

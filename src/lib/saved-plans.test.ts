@@ -89,3 +89,21 @@ test('a failed import restores the exact legacy favorite record and leaves notes
     assert.deepEqual(data, before)
   }
 })
+
+test('visited places are independent of favorites and survive backup merges', () => {
+  const visited = { ...original, visited: ['potala-palace'] }
+  const backup = parseSavedBackup(serializeSavedBackup(new Set(['west-lake']), visited))
+  assert.equal(backup.version, 2)
+  assert.deepEqual(backup.favorites, ['west-lake'])
+  assert.deepEqual(mergeSavedPlans(visited, { ...original, visited: ['west-lake'] }).visited, ['potala-palace', 'west-lake'])
+  assert.deepEqual(mergeSavedPlans(visited, original).visited, ['potala-palace'])
+})
+
+test('explicit stop order survives backups and merges without reviving an unfavorited place', async () => {
+  const { collectionMembers } = await import('./saved-plans.ts')
+  const plan = { ...original, collections: [{ ...original.collections[0], order: ['old', 'west-lake'] }] }
+  const imported = parseSavedBackup(serializeSavedBackup(new Set(['west-lake']), plan))
+  const merged = mergeSavedPlans(original, imported.plans)
+  assert.deepEqual(merged.collections[0].order, ['old', 'west-lake'])
+  assert.deepEqual(collectionMembers(merged, new Set(['west-lake']), 'weekend'), ['west-lake'])
+})

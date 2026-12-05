@@ -11,10 +11,16 @@ self.onmessage = (event: MessageEvent<CatalogSeed>) => {
     const saved = cached ? Promise.resolve() : writeCatalogCache(version, areas)
     // Small messages also keep structured cloning off the critical path for
     // touch input and map frames. Publish the complete catalog atomically.
+    const channel = new MessageChannel()
     for (let offset = 0; offset < areas.length; offset += 750) {
       self.postMessage({ type: 'chunk', areas: areas.slice(offset, offset + 750) })
-      await new Promise(resolve => setTimeout(resolve, 0))
+      await new Promise<void>(resolve => {
+        channel.port1.onmessage = () => resolve()
+        channel.port2.postMessage(null)
+      })
     }
+    channel.port1.close()
+    channel.port2.close()
     self.postMessage({ type: 'ready', count: areas.length })
     await saved
     self.postMessage({ type: 'complete' })

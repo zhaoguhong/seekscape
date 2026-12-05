@@ -2,9 +2,9 @@ import type { ScenicArea } from './scenic.ts'
 
 const DATABASE = 'seekscape:catalog-cache'
 const STORE = 'catalog'
-// Bump when assembly rules change, even if the source bytes stay the same.
-const SCHEMA = 1
-interface CachedCatalog { version: string; schema: number; areas: ScenicArea[] }
+// Storage format. The data version already includes the assembly rules.
+const SCHEMA = 2
+const chunkSize = 5000
 
 async function openCache(): Promise<IDBDatabase | undefined> {
   if (!globalThis.indexedDB) return undefined
@@ -19,49 +19,64 @@ async function openCache(): Promise<IDBDatabase | undefined> {
     const timer = setTimeout(() => finish(), 1500)
     try {
       const request = indexedDB.open(DATABASE, 1)
-      request.onupgradeneeded = () => request.result.createObjectStore(STORE)
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE)
+      }
       request.onsuccess = () => { request.result.onversionchange = () => request.result.close(); finish(request.result) }
       request.onerror = request.onblocked = () => finish()
     } catch { finish() }
   })
 }
 
-// Cache failures (private browsing, quota, eviction) are always optional.
-async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {
+// Keep manifest and chunks in one transaction so concurrent tabs and failed
+// writes cannot expose a mixture of releases. Read the small manifest first.
+async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore, accept: (result: T) => void) => void) {
   const database = await openCache().catch(() => undefined)
-  if (!database) return undefined
-  return new Promise(resolve => {
+  if (!database) return
+  return new Promise<T | undefined>(resolve => {
     let result: T | undefined
-    let finished = false
-    const finish = (value?: T) => {
-      if (finished) return
-      finished = true
-      clearTimeout(timer)
-      database.close()
-      resolve(value)
+    const tx = database.transaction(STORE, mode)
+    const timer = setTimeout(() => { try { tx.abort() } catch { /* Already finished. */ } }, 60000)
+    const finish = (value?: T) => { clearTimeout(timer); database.close(); resolve(value) }
+    tx.oncomplete = () => finish(result)
+    tx.onabort = () => finish()
+    try { action(tx.objectStore(STORE), value => { result = value }) }
+    catch { tx.abort() }
+  }).catch(() => { database.close(); return undefined })
+}
+
+export async function readCatalogCache(version: string) {
+  if (!version) return
+  return transaction<ScenicArea[]>('readonly', (store, accept) => {
+    const manifest = store.get('manifest')
+    manifest.onsuccess = () => {
+      const record = manifest.result
+      if (record?.schema !== SCHEMA || record.version !== version || !Number.isSafeInteger(record.count) || record.count < 1) return
+      const areas: ScenicArea[] = []
+      function readChunk() {
+        const request = store.get(Math.floor(areas.length / chunkSize))
+        request.onsuccess = () => {
+          const rows = request.result
+          if (!Array.isArray(rows) || rows.length !== Math.min(record.count - areas.length, chunkSize)) return
+          if (!rows.every(area => area && typeof area.slug === 'string' && typeof area.name_zh === 'string' &&
+            Number.isFinite(area.latitude) && Number.isFinite(area.longitude))) return
+          areas.push(...rows)
+          if (areas.length === record.count) accept(areas)
+          else readChunk()
+        }
+      }
+      readChunk()
     }
-    let tx: IDBTransaction | undefined
-    const timer = setTimeout(() => { try { tx?.abort() } catch { /* Already finished. */ } finish() }, 5000)
-    try {
-      tx = database.transaction(STORE, mode)
-      const request = action(tx.objectStore(STORE))
-      request.onsuccess = () => { result = request.result }
-      tx.oncomplete = () => finish(result)
-      tx.onerror = tx.onabort = () => finish()
-    } catch { finish() }
   })
 }
 
-export async function readCatalogCache(version: string): Promise<ScenicArea[] | undefined> {
-  if (!version) return undefined
-  const record = await transaction<CachedCatalog | undefined>('readonly', store => store.get('current'))
-  if (record?.schema !== SCHEMA || record.version !== version || !Array.isArray(record.areas) || !record.areas.length) return undefined
-  if (!record.areas.every(area => area && typeof area.slug === 'string' && typeof area.name_zh === 'string' && Number.isFinite(area.longitude) && Number.isFinite(area.latitude))) return undefined
-  return record.areas
-}
-
-export async function writeCatalogCache(version: string, areas: ScenicArea[]): Promise<void> {
+export async function writeCatalogCache(version: string, areas: ScenicArea[]) {
   if (!version || !areas.length) return
-  // One atomic replacement bounds storage to one dataset version.
-  await transaction('readwrite', store => store.put({ version, schema: SCHEMA, areas } satisfies CachedCatalog, 'current'))
+  await transaction('readwrite', store => {
+    store.clear()
+    for (let offset = 0; offset < areas.length; offset += chunkSize) {
+      store.put(areas.slice(offset, offset + chunkSize), offset / chunkSize)
+    }
+    store.put({ version, schema: SCHEMA, count: areas.length }, 'manifest')
+  })
 }

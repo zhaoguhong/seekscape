@@ -154,7 +154,7 @@ export async function writeInventory() {
   const sourceRows = sources.map(source => {
     const raw = rows.filter(r => r.sourceIds.includes(source.id) && !r.path.startsWith('public/') && r.role !== 'source-distribution-snapshot')
     const dates = [...new Set(raw.map(r => r.downloadedAt).filter(Boolean))]
-    return `| ${source.name} | ${source.version ?? source.snapshot ?? '各条记录/来源快照'} | ${raw.length} | ${dates.length ? dates.join('<br>') : '旧抓取时间未完整记录；见文件修改时间与证据'} | ${source.cleaningSteps.join('、')} |`
+    return `| ${source.name} | ${source.version ?? source.snapshot ?? '各条记录/来源快照'} | ${raw.length} | ${dates.length ? dates.length === 1 ? dates[0] : [dates.toSorted()[0], dates.toSorted().at(-1)].join(' 至 ') + '（' + dates.length + ' 个时间）' : '旧抓取时间未完整记录；见文件修改时间与证据'} | ${source.cleaningSteps.join('、')} |`
   }).join('\n')
   const document = [
     '# 本地数据台账', '',

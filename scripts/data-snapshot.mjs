@@ -7,6 +7,9 @@ import { REGIONS } from '../src/lib/regions.ts'
 import { osmViews } from './lib/osm-views.mjs'
 import { recorder } from './lib/provenance.mjs'
 
+import { readCatalogInputs } from './lib/startup-assets.ts'
+import { baselineFile, verifyPublishedIds } from './lib/published-ids.ts'
+
 const archives = 'data-snapshot/'
 const manifestPath = archives + 'manifest.json'
 const previousPath = '.cache/seekscape-snapshot.json'
@@ -85,6 +88,8 @@ async function planStaticFiles(mode, reserved, keepEdits = false) {
 
 // Check every omitted copy against its source before publishing a new manifest.
 export async function packSnapshot() {
+  const { places } = await readCatalogInputs(recorder.absolute('public/data'))
+  const baseline = await verifyPublishedIds(places.map(place => place.slug), true)
   const manifest = { version: 1, archives: {}, files: {} }
   const updates = new Map()
   const previous = await recorder.json(manifestPath)
@@ -120,6 +125,7 @@ export async function packSnapshot() {
   const plain = await planStaticFiles('pack', new Set(Object.keys(manifest.files)))
   for (const [path, bytes] of updates) await recorder.atomic(path, bytes)
   await plain.apply()
+  if (baseline) await recorder.atomic(baselineFile, baseline)
   await recorder.atomic(manifestPath, json(manifest))
   await recorder.atomic(previousPath, json({ ...manifest.files, static: plain.hashes }))
   console.log(`已校验 ${Object.keys(manifest.files).length} 个网站数据文件，更新 ${updates.size} 个压缩包。`)

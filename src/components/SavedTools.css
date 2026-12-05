@@ -43,3 +43,38 @@
   .saved-collection-select select, .saved-collection-form input, .saved-place-editor textarea { font-size: 16px; }
   .saved-collection-form button, .saved-backup-actions button, .saved-collection-options label, .saved-current-actions button, .saved-note-actions button, .saved-undo button { min-height: 44px; }
 }
+.collection-files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px; font-size: 13px; }
+.collection-files button, .collection-files select { border: 1px solid var(--border); color: inherit; background: var(--paper); padding: 6px 9px; border-radius: 6px; }
+.travel-print { display: none; }
+@media print {
+  body:has(> .travel-print) { overflow: visible; height: auto; background: white; color: black; }
+  body:has(> .travel-print) > :not(.travel-print) { display: none; }
+  .travel-print { display: block; white-space: pre-line; overflow-wrap: anywhere; font: 11pt/1.5 sans-serif; }
+  .travel-print section { margin: 1em 0; break-inside: avoid; }
+  .travel-print h2 { font-size: 14pt; }
+}
+.share-list { margin-block: 12px; }
+.share-list label { display: block; margin-block: 8px; }
+.share-list > input { width: 100%; }
+.shared-list-preview { margin: auto; padding: 22px; color: inherit; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; max-width: min(92vw, 38rem); max-height: 82dvh; overflow: auto; }
+.shared-list-preview::backdrop { background: #17221c88; }
+.shared-list-preview h2 { font-size: 1.25rem; font-weight: 650; }
+.shared-list-preview ol { padding-inline-start: 1.5rem; list-style: decimal; margin: 12px 0; overflow-wrap: anywhere; }
+.shared-list-preview li a { text-decoration: underline; }
+.shared-list-preview li p { white-space: pre-wrap; }
+.shared-list-preview button { padding: 8px 12px; margin-right: 8px; color: inherit; border: 1px solid var(--border); border-radius: 5px; }
+.footprints { margin-top: 10px; }
+.footprints summary { cursor: pointer; }
+.footprint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 5px; margin-block: 8px; }
+.footprint-grid button { padding: 6px; text-align: start; border: 1px solid var(--border); background: var(--paper); color: inherit; border-radius: 6px; }
+.footprint-grid button[aria-pressed=true] { outline: 2px solid currentColor; }
+.footprint-grid small { display: block; }
+.footprints li a { text-decoration: underline; }
+
+.collection-order { margin-block: .6rem; }
+.collection-order summary { cursor: pointer; font-weight: 600; }
+.collection-order ol { padding-inline-start: 1.4rem; }
+.collection-order li { margin-block: .35rem; }
+.collection-order li span { display: inline-block; width: calc(100% - 5rem); vertical-align: middle; }
+.collection-order small { display: block; font-variant-numeric: tabular-nums; }
+.collection-order li button { min-width: 2rem; min-height: 2rem; }

@@ -5,12 +5,26 @@ import AppRecovery from './components/AppRecovery.tsx'
 import { datasetRequest } from './lib/datasets.ts'
 import { readExplorerEntry } from './lib/navigation.ts'
 import { lookupShard } from './lib/local-catalog.ts'
-import { readFavorites, normalizeSearch } from './lib/scenic.ts'
+import { readFavorites } from './lib/favorites.ts'
+import { normalizeSearch } from './lib/search-normalize.ts'
 import { usesExplorer } from './lib/themes.ts'
 import { initializeAppearance } from './lib/appearance.ts'
+import { initializePreferences } from './lib/visit-preferences.ts'
+import { initializeNavigation, subscribeNavigation } from './lib/site-navigation.ts'
 import './index.css'
 import './appearance.css'
 
+// Static theme pages provide crawler metadata. Resume the same shareable
+// query route used by existing bookmarks and the in-app navigation.
+const landing = new URL(location.href)
+const themePath = landing.pathname.slice(import.meta.env.BASE_URL.length).match(/^themes\/([a-z0-9-]+)\/(?:index\.html)?$/)
+if (themePath) {
+  landing.pathname = import.meta.env.BASE_URL
+  landing.searchParams.set('theme', themePath[1])
+  history.replaceState(history.state, '', landing)
+}
+initializePreferences()
+initializeNavigation()
 initializeAppearance()
 
 const entryUrl = new URL(location.href)
@@ -54,8 +68,7 @@ function Site() {
         setExploring(next)
       })
     }
-    window.addEventListener('popstate', update)
-    return () => window.removeEventListener('popstate', update)
+    return subscribeNavigation(update)
   }, [])
   const fallback = <div className="app-recovery" aria-busy="true">Seekscape</div>
   return <Suspense fallback={fallback}>

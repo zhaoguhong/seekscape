@@ -64,8 +64,8 @@ test('Hong Kong long-distance trails retain the official section order and bilin
     for (const [index, slug] of route.members.entries()) {
       const endpoints = enrichments[slug].trail_endpoints
       assert.equal(endpoints.id, prefix + '_' + (index + 1))
-      assert.ok(atlas.places[slug].description_zh.includes(endpoints.finish.zh))
-      assert.ok(atlas.places[slug].description_en.includes(endpoints.finish.en))
+      assert.ok(atlas.places[slug].description_zh?.includes(endpoints.finish.zh))
+      assert.ok(atlas.places[slug].description_en?.includes(endpoints.finish.en))
       assert.equal(new URL(endpoints.source_url).hostname, 'www.hiking.gov.hk')
     }
   }

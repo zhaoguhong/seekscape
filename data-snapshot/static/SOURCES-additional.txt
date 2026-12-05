@@ -19,3 +19,9 @@ Wanfo Lake: Seekscape uses the WGS84 representative of OSM way 1512884359 in the
 English adaptations of Taiwan Tourism Administration records: Government Data Open License 1.0, https://data.gov.tw/license . The attribution in each translated entry retains the official record and source snapshot. Wikipedia adaptations retain CC BY-SA 4.0 attribution and language-specific revisions.
 The two Tianjin municipal accounts are Seekscape summaries of public facts. The local source pages and PDF retain their original rights. Added Wikivoyage records retain their language edition and revision, CC BY-SA 4.0.
 Decisions on 50 profiles, 50 rating subjects and 20 city listings: scripts/data/destinations-2026-11.json in the source repository.
+
+Regional outing profiles:
+Seventh national heritage register (2013), State Council: https://www.gov.cn/guoqing/2014-07/21/dqpqgzdwwbhdwmd.pdf
+Digitized table: https://zh.wikisource.org/w/index.php?oldid=2541669. Only factual identifiers, dates, categories and locations are used. Chinese and English summaries by Seekscape.
+Ministry of Culture and Tourism and regional visitor profiles: Seekscape summaries of public facts. Each profile links to its individual government or cultural source.
+Additional Chinese excerpts from Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Individual article revisions are linked in each entry.

@@ -21,8 +21,9 @@
     "data:restore": "node scripts/data-snapshot.mjs restore",
     "data:pack": "node scripts/run-data.mjs pack",
     "data:sync": "node --use-env-proxy scripts/run-data.mjs sync",
-    "data:world": "node --use-env-proxy scripts/run-data.mjs world",
     "data:landmarks": "node --use-env-proxy scripts/run-data.mjs landmarks",
+    "data:world": "node --use-env-proxy scripts/run-data.mjs world",
+    "data:outings": "node --use-env-proxy scripts/run-data.mjs outings",
     "data:review": "node scripts/run-data.mjs review",
     "data:coverage": "node --use-env-proxy scripts/run-data.mjs coverage",
     "data:themes": "node scripts/run-data.mjs themes",
@@ -34,7 +35,9 @@
     "predata:records": "node scripts/data-snapshot.mjs restore",
     "data:records": "node scripts/record-data.mjs",
     "deploy": "bash scripts/deploy.sh",
-    "verify:dist": "node scripts/verify-dist.mjs"
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "test:e2e": "playwright test",
+    "lint": "biome lint"
   },
   "dependencies": {
     "lucide-react": "^1.51.0",
@@ -44,12 +47,16 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "fake-indexeddb": "6.2.9",
     "fflate": "^0.8.3",
     "pinyin-pro": "^3.29.4",
     "tailwindcss": "^4.3.3",

@@ -2,6 +2,8 @@ import { recorder } from './lib/provenance.mjs'
 
 const reviews = {
   'review-guan-gong': '关公故里文化旅游景区',
+  'shennongjia-landmarks': '官门山',
+  'gulangyu-landmarks': '菽庄花园',
   'review-wanfo': '万佛湖',
   'review-wuling': '武陵山大裂谷',
   'review-nancuiping': '%PDF',

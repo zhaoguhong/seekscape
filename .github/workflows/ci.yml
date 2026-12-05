@@ -17,15 +17,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run lint
       - run: npm test
       - run: npm run licenses:check
       - run: npm run build
       - run: npm run verify:dist
+      - run: node scripts/release-coverage.mjs dist --check-docs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install requests ruff
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - run: python3 -m compileall -q scripts
+      - run: ruff check --select E9,F63,F7,F82 scripts

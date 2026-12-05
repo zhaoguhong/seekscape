@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Compass, MapPin, Mountain, Share2, X } from 'lucide-react'
-import { chooseGuide, hasVerifiedPosition, getCategories, getScope, locationName, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
+import { chooseGuide, positionLabel, hasVerifiedPosition, getCategories, getScope, locationName, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
+import PlaceMapLinks from './PlaceMapLinks.tsx'
 import './AreaDetail.css'
 
-import { nearbyLine, type NearbyPlace } from '../lib/nearby-discovery.ts'
+import { nearbyLine, outingNote, relationSource, type NearbyPlace } from '../lib/nearby-discovery.ts'
 
 const ratingAuthorities: Record<string, Record<Language, string>> = {
   'ct.zj.gov.cn': { zh: '浙江省文化广电和旅游厅', en: 'Zhejiang provincial tourism authority' },
@@ -16,13 +17,14 @@ const ratingAuthorities: Record<string, Record<Language, string>> = {
 }
 
 interface Props {
+  visited: boolean; onToggleVisited: () => void
   highlights: NearbyPlace[]; onExploreAround: () => void
   area: ScenicArea; language: Language; saved: boolean; nearby: (ScenicArea & { distance_km: number })[]
   neighborError: boolean; onRetryNeighbors: () => void; detailsError: boolean; onRetryDetails: () => void; onSelect: (slug: string) => void
   onToggleFavorite: (slug: string) => void; onClose: () => void; onShare: () => void
   themeContext?: ReactNode; backLabel?: string; savedEditor?: ReactNode
 }
-export default function AreaDetail({ area, language, saved, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onShare, backLabel, savedEditor, themeContext }: Props) {
+export default function AreaDetail({ area, language, saved, visited, onToggleVisited, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onShare, backLabel, savedEditor, themeContext }: Props) {
   const container = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
@@ -39,6 +41,7 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
   const preferredDescription = language === 'en' ? area.description_en : area.description_zh
   const descriptionLanguage = preferredDescription ? language : language === 'en' ? 'zh' : 'en'
   const description = descriptionLanguage === 'en' ? area.description_en : area.description_zh
+  const note = outingNote(area, language)
   const descriptionSource = area.description_sources?.[descriptionLanguage]
   const descriptionLicenseUrl = descriptionSource?.license_url || (descriptionSource?.license === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : undefined)
   const source = area.coordinate_source === 'taiwan-tourism' ? 'taiwanTourism' : area.coordinate_source === 'hong-kong-afcd' ? 'hongKongAfcd' : area.coordinate_source
@@ -92,15 +95,25 @@ export default function AreaDetail({ area, language, saved, nearby, highlights, 
         <h2 id={headingId} ref={heading} tabIndex={-1}>{name}</h2>
         <p className="detail-location"><MapPin size={15} />{locationName(area, language)}</p>
         <div className="detail-actions"><button className={`primary-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleFavorite(area.slug)} aria-pressed={saved} aria-label={t(language, saved ? 'unsavePlace' : 'savePlace', { name })}>{saved ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}{t(language, saved ? 'alreadySaved' : 'addSaved')}</button><button className="secondary-button" onClick={onShare} aria-label={t(language, 'sharePlace')}><Share2 size={17} aria-hidden="true" />{t(language, 'share')}</button></div>
-        {(area.trail_kind || !verified) && <p className="detail-note">{!verified ? t(language, 'coordinatePending') : t(language, area.trail_kind === 'segment' ? 'segmentPreview' : 'routePreview')}</p>}
+        <button type="button" className="text-button visited-toggle" onClick={onToggleVisited} aria-pressed={visited}>
+          {visited && <Check size={14} aria-hidden="true"/>}{t(language, visited ? 'visited' : 'markVisited')}</button>
+        <p className="detail-note">{t(language, positionLabel(area))}</p>
         {area.duplicate_of && <button className="text-button" onClick={() => onSelect(area.duplicate_of!)}>{language === 'zh' ? '查看同一地点的主条目' : 'Open the main entry for this place'}<ArrowRight size={14}/></button>}
+        {verified && <PlaceMapLinks key={'maps-' + area.slug} area={area} language={language}/>}
         {themeContext}
+        {!description && !note && <p className="detail-note">{t(language, 'missingVisitorSummary')}</p>}
+        {!preferredDescription && note && <p className="place-description">{note.text}{' '}
+          <a className="rating-source-link" href={note.source} target="_blank" rel="noreferrer">{language === 'zh' ? '景区资料' : 'Site reference'}<ArrowUpRight size={12}/></a></p>}
         {description && (preferredDescription ? descriptionBlock : <details key={area.slug + language}><summary>{language === 'zh' ? '查看英文原文' : 'Read original Chinese'}</summary>{descriptionBlock}</details>)}
         {language === 'en' && area.name_en_source === 'transliteration' && <p className="place-description">{area.name_zh} · {t(language, 'nameTransliteration')}</p>}
+        {area.official_visitor_url && <a className="rating-source-link" href={area.official_visitor_url} target="_blank" rel="noreferrer">
+          {language === 'zh' ? '文化和旅游部景区介绍' : 'Official visitor profile (Chinese)'}<ArrowUpRight size={13}/></a>}
         {guide && <a className="guide-link" href={guide.url} hrefLang={guide.language} data-link-language={guide.language} target="_blank" rel="noreferrer"><span><strong>{t(language, guide.kind === 'sourceInfo' ? 'readSource' : 'readMore')}</strong><small>{guide.provider === 'Wikipedia' ? t(language, 'wikipedia') : guide.provider} · {t(language, guide.kind)} · {t(language, guide.language === 'zh' ? 'linkChinese' : 'linkEnglish')}</small>{guide.isFallback && <small className="link-fallback">{t(language, 'linkFallback', { language: t(language, guide.language === 'zh' ? 'linkChinese' : 'linkEnglish') })}</small>}</span><ArrowUpRight size={20} /></a>}
         {([{ title: 'siteHighlights', places: highlights }, { title: 'otherDestinations', places: nearby }] as const).map(({ title, places }) =>
           places.length > 0 && <div className="nearby-places" key={title}>
             <h3>{t(language, title)}</h3>
+            {title === 'siteHighlights' && [...new Set(places.map(relationSource).filter(url => !!url))].map(url =>
+              <a key={url} href={url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '景区资料' : 'Site reference'}<ArrowUpRight size={12}/></a>)}
             {places.map(place => <button key={place.slug} onClick={() => onSelect(place.slug)}>
               <span>
                 <strong>{placeName(place, language)}</strong>

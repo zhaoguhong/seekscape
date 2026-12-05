@@ -22,7 +22,7 @@ npm run verify:dist
 
 通用 Nginx 示例在 [ops/nginx.example.conf](../ops/nginx.example.conf)，需要自行填写域名、站点路径和 TLS 配置。它不包含证书申请和服务器初始化。
 
-如需部署至子路径，可通过 Vite 的 `--base` 指定路径；发布前检查该路径下的 JS、Worker、数据、图标与分享链接。当前 `verify:dist` 的首页资源校验面向默认根路径部署，不能代替子路径验收。
+构建生产站时设置 `SEEKSCAPE_PUBLIC_ORIGIN` 为正式站点的 HTTPS 源地址，即可生成专题规范链接、分享图片地址、robots.txt 和 sitemap.xml。子路径发布可使用 `npm run build -- --base=/seekscape/`，随后执行 `SEEKSCAPE_BASE=/seekscape/ npm run verify:dist` 检查生成的资源和专题链接。
 
 ## 本机私人部署
 

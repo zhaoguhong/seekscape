@@ -53,16 +53,16 @@ export default function HomePlaceSearch({ query, region, language, active, favor
   const zh = language === 'zh'
   return <section className="home-places" aria-label={zh ? '地点搜索结果' : 'Place search results'}>
     <h2>{onlyCity ? (zh ? city.city + '地点' : 'Places in ' + city.en) : zh ? '地点' : 'Places'}</h2>
+    {matches.slice(0, 4).map(row => <a className="atlas-link" key={row.file} onClick={followSiteLink}
+      href={'?' + new URLSearchParams({ view: 'explore', region: row.region, city: row.city, lang: language })}>
+      {zh ? '浏览' + row.city + '地点' : 'Explore places in ' + row.en}{matches.length > 1 && ' · ' + regionName(getRegion(row.region)!, language)} →
+    </a>)}
     {results.map(area => <a data-search-place={area.slug} onClick={event => { if (followsInPlace(event)) onLeave(area.slug); followSiteLink(event) }} key={area.slug}
       href={'?' + new URLSearchParams({ place: area.slug, lang: language, region: placeRegion(area)!.id, ...(area.city_zh ? {city: area.city_zh} : {}) })}>
       <strong>{placeName(area, language)}</strong><small>{locationName(area, language)}{!hasVerifiedPosition(area) && ' · ' + t(language, 'coordinatePending')}</small>
     </a>)}
     {loadState.includes('error') && (!!localRegion || national) ? <button onClick={retryCatalog}>{t(language, 'moreDataError')} · {t(language, 'retry')}</button>
       : !results.length && <small role="status">{loading ? (zh ? '正在检索地点目录…' : 'Searching the catalog…') : noExact && !localRegion && !needsFuzzy ? (zh ? '可继续输入，或查看全部搜索结果' : 'Keep typing or search all places') : (zh ? '未找到匹配地点' : 'No matching places')}</small>}
-    {matches.slice(0, 4).map(row => <a className="atlas-link" key={row.file} onClick={followSiteLink}
-      href={'?' + new URLSearchParams({ view: 'explore', region: row.region, city: row.city, lang: language })}>
-      {zh ? '浏览' + row.city + '地点' : 'Explore places in ' + row.en}{matches.length > 1 && ' · ' + regionName(getRegion(row.region)!, language)} →
-    </a>)}
     <a onClick={followSiteLink} className="atlas-link" href={'?' + params}>{region ? (zh ? '查看本地区全部搜索结果' : 'See all regional results') : (zh ? '搜索全部地点中的「' + term + '」' : 'Search all places for “' + term + '”')} →</a>
   </section>
 }

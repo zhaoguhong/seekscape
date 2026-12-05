@@ -1,10 +1,12 @@
+import { nearbyRadii } from './geo.ts'
 import { getRegion } from './regions.ts'
-import { PLACE_CATEGORIES, SCENIC_GRADES, type PlaceCategory, type PlaceScope } from './scenic.ts'
+import { PLACE_CATEGORIES, SCENIC_GRADES, type PlaceCategory, type PlaceScope } from './place-types.ts'
 import type { MapCamera } from './map-layout.ts'
 
-import type { NearbyView } from './nearby-discovery.ts'
+import type { Interest, NearbyView } from './nearby-discovery.ts'
 
 export interface ExplorerSnapshot {
+  outings?: Interest | 'all'
   nearbyView?: NearbyView
   query: string
   province: string
@@ -36,6 +38,8 @@ export function readExplorerUrl(url: URL): ExplorerSnapshot {
   const params = url.searchParams
   const snapshot = emptyExplorerSnapshot(params.get('view') === 'saved' ? 'saved' : 'explore')
   const category = params.get('type') ?? ''
+  const outings = params.get('outings')
+  if (outings === 'walk' || outings === 'museum' || outings === 'heritage' || outings === 'all') snapshot.outings = outings
   const scope = params.get('scope') ?? ''
   const grade = params.get('grade') ?? ''
   const hasSearch = !!(params.get('q') || getRegion(params.get('region') ?? '') || params.get('city') ||
@@ -49,7 +53,7 @@ export function readExplorerUrl(url: URL): ExplorerSnapshot {
 // The camera and list position belong to history, not to the shareable URL.
 export function explorerUrl(current: URL, snapshot: ExplorerSnapshot): URL {
   const url = new URL(current)
-  const values = { q: snapshot.query, region: snapshot.province, city: snapshot.city, type: snapshot.category,
+  const values = { outings: snapshot.outings ?? '', q: snapshot.query, region: snapshot.province, city: snapshot.city, type: snapshot.category,
     scope: snapshot.scope, grade: snapshot.grade, view: snapshot.view, place: snapshot.selectedSlug ?? '' }
   for (const [key, value] of Object.entries(values)) {
     if (value) url.searchParams.set(key, value)
@@ -64,11 +68,11 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   const shared = readExplorerUrl(url)
   if (!state || typeof state !== 'object' || !('seekscape' in state)) return shared
   const entry = state.seekscape
-  if (!entry || typeof entry !== 'object' || !('version' in entry) || entry.version !== 1 || !('snapshot' in entry)) return shared
+  if (!entry || typeof entry !== 'object' || !('version' in entry) || (entry.version !== 1 && entry.version !== 2) || !('snapshot' in entry)) return shared
   const raw = entry.snapshot
   if (!raw || typeof raw !== 'object') return shared
   const saved = raw as Partial<ExplorerSnapshot>
-  const routeKeys = ['selectedSlug', 'query', 'province', 'city', 'category', 'grade', 'scope', 'view'] as const
+  const routeKeys = ['selectedSlug', 'query', 'province', 'city', 'category', 'grade', 'scope', 'view', 'outings'] as const
   if (routeKeys.some(key => saved[key] !== shared[key])) return shared
   const finite = (value: unknown, min: number, max: number): value is number =>
     typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
@@ -79,6 +83,7 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   if (nearby && shared.view === 'explore' && finite(nearby.latitude, -90, 90) && finite(nearby.longitude, -180, 180)) {
     shared.nearbyView = { latitude: nearby.latitude, longitude: nearby.longitude, all: nearby.all === true,
       interest: ['walk', 'heritage', 'museum'].includes(nearby.interest ?? '') ? nearby.interest : undefined,
+      ...(nearby.radius && nearbyRadii.includes(nearby.radius) ? { radius: nearby.radius } : {}),
       originSlug: typeof nearby.originSlug === 'string' ? nearby.originSlug : undefined }
   }
   shared.withinView = saved.withinView === true && !!shared.camera

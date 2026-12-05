@@ -17,6 +17,33 @@ const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, 
     'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments', 'ratings-catalog', 'expansion-audit'].map(load))
 const seed = { base, extra, enrichments, metadata }
 const extras = { index, additional, ratedOsm, grades, voyage, voyagePatches }
+const register = await recorder.json('scripts/data/heritage-2013-matches.json')
+const sparseProfiles = await recorder.json('scripts/data/sparse-city-profiles.json')
+const ministryProfiles = await recorder.json('scripts/data/mct-visitor-profiles.json')
+const regionalProfiles = await recorder.json('scripts/data/regional-visitor-profiles.json')
+const visitorProfiles = [
+  ...ministryProfiles.map(row => ({ ...row, collection: 'mct-visitor-profiles', provider: '文化和旅游部 · Ministry of Culture and Tourism',
+    url: 'https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=' + row.id })),
+  ...regionalProfiles.map(row => ({ ...row, collection: 'regional-visitor-profiles' })),
+]
+const visitorSources = new Map(visitorProfiles.map(row => [row.slug, row.url]))
+const registerIds = new Set(register.matches.map(row => row.slug))
+const sparseIds = new Set(sparseProfiles.map(row => row.slug))
+// Remove only fields owned by this supplement if a later extraction rejects an identity.
+for (const [slug, patch] of Object.entries(voyagePatches)) {
+  for (const [language, source] of Object.entries(patch.description_sources ?? {})) {
+    const withdrawn = (source.transcription && source.provider === '国务院 · State Council (2013)' && !registerIds.has(slug)) ||
+      (source.collection === 'sparse-city-profiles' && !sparseIds.has(slug)) ||
+      (['regional-visitor-profiles', 'mct-visitor-profiles'].includes(source.collection) && visitorSources.get(slug) !== source.url)
+    if (withdrawn) {
+      delete patch['description_' + language]
+      delete patch.description_sources[language]
+    }
+  }
+  if (patch.official_visitor_url && !ministryProfiles.some(row => row.slug === slug)) delete patch.official_visitor_url
+  if (patch.description_sources && !Object.keys(patch.description_sources).length) delete patch.description_sources
+  if (!Object.keys(patch).length) delete voyagePatches[slug]
+}
 const original = assembleCatalog(seed, extras)
 const byId = new Map(original.map(place => [place.slug, place]))
 const sourceConfig = await recorder.json('data-records/sources.json')
@@ -87,6 +114,70 @@ for (const entry of review.profiles) {
     sources[language] = { ...entry.source, source_language: entry.sourceLanguage,
       ...(language !== entry.sourceLanguage ? { translation_by: 'Seekscape' } : {}) }
   }
+}
+
+// Join the dated register to existing places without replacing a richer description.
+const registerUrl = sourceById.get('national-heritage-2013').url
+const registerTypes = ['', '古遗址', '古墓葬', '古建筑', '石窟寺及石刻', '近现代重要史迹及代表性建筑', '其他文物']
+const registerTypesEn = ['', 'archaeological sites', 'historic tombs', 'historic architecture',
+  'cave temples and stone carvings', 'modern historic sites and architecture', 'other protected sites']
+for (const row of register.matches) {
+  const place = byId.get(row.slug)
+  assert.equal(place?.name_zh, row.name)
+  assert(place.district_zh && [place.province_zh + place.district_zh,
+    place.province_zh + place.city_zh + place.district_zh].includes(row.address), row.slug)
+  const type = Number(row.record.split('-')[2])
+  const existing = { ...place, ...await details(place) }
+  const notes = {
+    zh: row.name + '位于' + row.address + '。第七批全国重点文物保护单位名录记载的年代为' + row.era + '，类别为' + registerTypes[type] + '。',
+    en: 'The 2013 national heritage register lists this place in its ' + registerTypesEn[type] + ' category (entry ' + row.record + ').',
+  }
+  for (const lang of ['zh', 'en']) {
+    if (existing['description_' + lang] && existing.description_sources?.[lang]?.provider !== '国务院 · State Council (2013)') continue
+    const patch = patchFor(row.slug)
+    patch['description_' + lang] = notes[lang]
+    const sources = patch.description_sources ??= { ...existing.description_sources }
+    sources[lang] = { provider: '国务院 · State Council (2013)', url: registerUrl,
+      record: row.record, source_language: 'zh', transcription: 'https://zh.wikisource.org/w/index.php?oldid=' + register.revision,
+      ...(lang === 'en' ? { translation_by: 'Seekscape' } : {}) }
+  }
+}
+
+for (const row of sparseProfiles) {
+  const place = byId.get(row.slug)
+  assert.equal(place?.name_zh, row.name)
+  assert.equal(place.province_zh, row.province)
+  assert.equal(place.city_zh, row.city)
+  const [lat, lon] = row.coordinates
+  const offsetKm = 111.2 * Math.hypot(lat - place.latitude, (lon - place.longitude) * Math.cos(lat * Math.PI / 180))
+  const existing = { ...place, ...await details(place) }
+  if (existing.wikidata_id) assert.equal(existing.wikidata_id, row.qid, row.slug)
+  assert(offsetKm <= (existing.wikidata_id ? 2 : .25), row.slug)
+  if (existing.description_zh && existing.description_sources?.zh?.collection !== 'sparse-city-profiles') continue
+  const patch = patchFor(place.slug)
+  patch.description_zh = row.text
+  const sources = patch.description_sources ??= { ...existing.description_sources }
+  sources.zh = { provider: 'Wikipedia', url: 'https://zh.wikipedia.org/w/index.php?oldid=' + row.revision,
+    revision: row.revision, license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source_language: 'zh', collection: 'sparse-city-profiles' }
+}
+
+for (const row of visitorProfiles) {
+  const place = byId.get(row.slug)
+  assert.equal(place?.name_zh, row.name)
+  assert.equal(place.city_zh, row.city)
+  const patch = patchFor(place.slug)
+  const { provider, url, collection } = row
+  const existing = { ...place, ...await details(place) }
+  for (const lang of ['zh', 'en']) {
+    // Preserve existing substantive prose. These records were reviewed for missing Chinese introductions.
+    if (existing['description_' + lang] && existing.description_sources?.[lang]?.url !== url) continue
+    patch['description_' + lang] = row[lang]
+    const sources = patch.description_sources ??= { ...existing.description_sources }
+    sources[lang] = { provider, url, collection, ...(row.id ? { record: String(row.id) } : {}),
+      source_language: 'zh', ...(lang === 'en' ? { translation_by: 'Seekscape' } : {}) }
+  }
+  if (row.id) patch.official_visitor_url = url
 }
 
 const knownNames = new Map()
@@ -254,5 +345,17 @@ if (!priorNotice.includes(noticeMarker)) {
   ]
   await recorder.atomic(sourceNoticePath, priorNotice.trimEnd() + '\n\n' + notice.join('\n') + '\n')
 }
+const noticeHeading = 'Regional outing profiles:'
+const notices = await readFile(sourceNoticePath, 'utf8')
+const regionalNotice = [
+  noticeHeading,
+  'Seventh national heritage register (2013), State Council: ' + registerUrl,
+  'Digitized table: https://zh.wikisource.org/w/index.php?oldid=' + register.revision + '. Only factual identifiers, dates, categories and locations are used. Chinese and English summaries by Seekscape.',
+  'Ministry of Culture and Tourism and regional visitor profiles: Seekscape summaries of public facts. Each profile links to its individual government or cultural source.',
+  'Additional Chinese excerpts from Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Individual article revisions are linked in each entry.',
+].join('\n')
+const previousBlock = /Regional outing profiles:[^\n]*(?:\n(?!\n)[^\n]+)*/
+const updated = notices.includes(noticeHeading) ? notices.replace(previousBlock, regionalNotice) : notices.trimEnd() + '\n\n' + regionalNotice + '\n'
+if (updated !== notices) await recorder.atomic(sourceNoticePath, updated)
 console.log('Reviewed', review.coordinates.length, 'coordinates,', review.profiles.length, 'profiles,',
   review.ratings.length, 'rating subjects and', review.cityCandidates.length, 'city candidates;', places.length, 'places,', matched.length, 'official matches')

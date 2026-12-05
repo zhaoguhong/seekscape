@@ -2,8 +2,35 @@ export type Language = 'zh' | 'en'
 export const LANGUAGE_KEY = 'seekscape:language:v1'
 
 const zh = {
+  collectionOrder: '清单顺序与距离', moveUp: '上移', moveDown: '下移', showLines: '在地图上查看连线', hideLines: '隐藏清单连线',
+  directDistance: '相邻地点间的直线距离，不代表路线或用时。',
+  footprints: '我的足迹',
+  markVisited: '标记为去过',
+  visited: '去过',
+  visitsSaved: '去过 {visits} · 想去 {saved}',
+  shareList: '分享清单',
+  includeNotes: '附上个人备注',
+  createShareLink: '复制分享链接',
+  copyLink: '可选中链接手动复制',
+  shareTooLarge: '链接过长，可减少地点或备注。每次最多分享 100 个地点。',
+  sharedListPreview: '只读清单预览',
+  saveSharedList: '保存到我的清单',
+  invalidList: '分享链接无效或当前浏览器无法解压',
+  searchRadius: '直线半径',
+  openMap: '在地图中打开',
+  amap: '高德地图',
+  baiduMap: '百度地图',
+  copyCoordinates: '复制坐标',
+  coordsCopied: '坐标已复制',
+  copyManually: '可选中上方坐标手动复制',
+  mapFile: '地图文件',
+  exportList: '导出清单',
+  printList: '打印清单',
+  randomPlace: '随机发现',
+  mapOffline: '当前离线，底图暂不可用',
+  missingVisitorSummary: '暂无中文游玩简介', regionalPicks: '当地去哪玩', allTravelPlaces: '全部旅行地点', noRegionalPicks: '暂无符合条件的推荐，可切换到全部旅行地点或调整筛选。', representativePoint: '地点代表位置 · 出行前请核对入口',
   nearbyLoadError: '部分附近地点暂未加载。',
-  nearbyWithGuide: '{kind} · 有游览介绍', westLakeNearby: '看看杭州西湖周边', findNearby: '看我附近', nearbyPicks: '附近值得去的地方', nearbyAll: '附近全部地点', nearbyRange: '直线 10 公里内', nearbyFrom: '以{name}为中心', walk: '散步看景', heritage: '看古迹', museumIntent: '逛展馆', allInterests: '精选', browseNearby: '查看附近全部地点', exitNearby: '退出附近', siteHighlights: '在这里看什么', otherDestinations: '附近还可以去哪', exploreAround: '以这里为中心看附近', nearbyEmpty: '这个范围暂时没有符合条件的地点',
+  nearbyWithGuide: '{kind} · 有游览介绍', westLakeNearby: '看看杭州西湖周边', findNearby: '看我附近', nearbyPicks: '附近值得去的地方', nearbyAll: '附近全部地点', nearbyRange: '直线 10 公里内', nearbyFrom: '以{name}为中心', walk: '散步看景', heritage: '看古迹', museumIntent: '逛展馆', allInterests: '精选', browseNearby: '查看附近全部地点', exitNearby: '退出附近', siteHighlights: '景区内看点', otherDestinations: '附近还可以去哪', exploreAround: '以这里为中心看附近', nearbyEmpty: '这个范围暂时没有符合条件的地点',
   renameCollection: "重命名清单",
   saveCollectionName: "保存名称",
   cancelAction: "取消",
@@ -38,7 +65,7 @@ const zh = {
   backPrevious: '返回上一页', placeUnavailableTitle: '暂未找到这个地点', placeUnavailableBody: '此链接中的地点未在当前目录中找到，可以搜索名称或继续探索地图。', dismissNotice: '关闭提示', resultsCountAnnouncement: '{count} 个地点',
   savedCollections: '旅行清单', allSavedPlaces: '全部收藏', manageSaved: '整理清单与备份', collectionName: '清单名称', collectionPlaceholder: '例如：杭州周末', createCollection: '新建清单', deleteCollection: '删除当前清单', collectionDuplicate: '已有同名清单',
   collectionEmptyTitle: '清单里还没有地点', collectionEmptyBody: '在全部收藏中打开地点，便可加入这个清单。', viewAllSaved: '查看全部收藏',
-  savedBackupExport: '导出备份', savedBackupImport: '导入备份', savedBackupHelp: '备份包含收藏、清单和备注。导入会合并，并保留已有备注。', savedImportSuccess: '备份已合并，已有收藏已保留', savedImportStorageError: '备份合并未保存。释放浏览器存储空间后可重新导入。', savedImportError: '无法读取备份，请选择有效的寻境 JSON 备份', savedExportError: '备份导出未成功，请重试', savedStorageError: '浏览器未能保存，本次修改仅在当前页面保留，请导出备份',
+  savedBackupExport: '导出备份', savedBackupImport: '导入备份', savedBackupHelp: '备份包含收藏、足迹、清单和备注。导入会合并，并保留已有备注。', savedImportSuccess: '备份已合并，已有收藏已保留', savedImportStorageError: '备份合并未保存。释放浏览器存储空间后可重新导入。', savedImportError: '无法读取备份，请选择有效的寻境 JSON 备份', savedExportError: '备份导出未成功，请重试', savedStorageError: '浏览器未能保存，本次修改仅在当前页面保留，请导出备份',
   savedNote: '个人备注', savedNotePlaceholder: '记下想看的风景或同行安排…', savedNoteSave: '保存备注', savedNoteSuccess: '备注已保存', savedAssignCollection: '加入旅行清单', savedCollectionHelp: '可加入多个清单；未选择时仍在全部收藏中。', savedCreateFirst: '前往“我的想去”新建旅行清单。', savedCollectionLimit: '最多可创建 100 个清单',
   siteTitle: '寻境 Seekscape · 发现你的下一站', siteDescription: '在主题地图上探索中国旅行目的地与世界名胜，收藏你的下一站。',
   home: '寻境首页', tagline: '每一次出发，都从发现开始', navigation: '主要导航', explore: '探索地图', saved: '我的想去', about: '关于寻境',
@@ -92,8 +119,35 @@ const zh = {
 type CopyKey = keyof typeof zh
 
 const en: Record<CopyKey, string> = {
+  collectionOrder: 'List order and distances', moveUp: 'Move up', moveDown: 'Move down', showLines: 'Show connections on map', hideLines: 'Hide connections',
+  directDistance: 'Straight-line distances between consecutive places. Routes and travel times may differ.',
+  footprints: 'My footprints',
+  markVisited: 'Mark as visited',
+  visited: 'Visited',
+  visitsSaved: 'Visited {visits} · Saved {saved}',
+  shareList: 'Share list',
+  includeNotes: 'Include personal notes',
+  createShareLink: 'Copy share link',
+  copyLink: 'Select the link to copy it manually',
+  shareTooLarge: 'Shorten the notes or share a smaller list. Each link supports up to 100 places.',
+  sharedListPreview: 'Shared list preview (read only)',
+  saveSharedList: 'Save to my lists',
+  invalidList: 'Invalid link or unsupported compression',
+  searchRadius: 'Straight-line radius',
+  openMap: 'Open in maps',
+  amap: 'Amap',
+  baiduMap: 'Baidu Maps',
+  copyCoordinates: 'Copy coordinates',
+  coordsCopied: 'Coordinates copied',
+  copyManually: 'Select the coordinates above to copy them manually',
+  mapFile: 'Map file',
+  exportList: 'Export list',
+  printList: 'Print list',
+  randomPlace: 'Discover a random place',
+  mapOffline: 'Offline · basemap unavailable',
+  missingVisitorSummary: 'No English visitor summary yet', regionalPicks: 'Where to go', allTravelPlaces: 'All travel places', noRegionalPicks: 'No matching picks yet. Browse all travel places or change the filters.', representativePoint: 'Representative location · check the visitor entrance',
   nearbyLoadError: 'Some nearby places could not be loaded.',
-  nearbyWithGuide: '{kind} · Visitor information available', westLakeNearby: 'Explore around West Lake', findNearby: 'Explore near me', nearbyPicks: 'Nearby picks', nearbyAll: 'All nearby places', nearbyRange: 'Within 10 km straight-line', nearbyFrom: 'Around {name}', walk: 'Scenic walks', heritage: 'Heritage', museumIntent: 'Museums', allInterests: 'Highlights', browseNearby: 'See all nearby places', exitNearby: 'Leave nearby view', siteHighlights: 'What to see here', otherDestinations: 'Other places nearby', exploreAround: 'Explore around this place', nearbyEmpty: 'No matching places in this area',
+  nearbyWithGuide: '{kind} · Visitor information available', westLakeNearby: 'Explore around West Lake', findNearby: 'Explore near me', nearbyPicks: 'Nearby picks', nearbyAll: 'All nearby places', nearbyRange: 'Within 10 km straight-line', nearbyFrom: 'Around {name}', walk: 'Scenic walks', heritage: 'Heritage', museumIntent: 'Museums', allInterests: 'Highlights', browseNearby: 'See all nearby places', exitNearby: 'Leave nearby view', siteHighlights: 'Sights within this destination', otherDestinations: 'Other places nearby', exploreAround: 'Explore around this place', nearbyEmpty: 'No matching places in this area',
   renameCollection: "Rename list",
   saveCollectionName: "Save name",
   cancelAction: "Cancel",
@@ -128,7 +182,7 @@ const en: Record<CopyKey, string> = {
   backPrevious: 'Back', placeUnavailableTitle: 'Place not found', placeUnavailableBody: 'The place in this link is not in the current catalog. Search by name or continue exploring the map.', dismissNotice: 'Dismiss notice', resultsCountAnnouncement: '{count} places',
   savedCollections: 'Travel lists', allSavedPlaces: 'All saved places', manageSaved: 'Organize lists and backups', collectionName: 'List name', collectionPlaceholder: 'e.g. Hangzhou weekend', createCollection: 'Create list', deleteCollection: 'Delete this list', collectionDuplicate: 'A list with this name already exists',
   collectionEmptyTitle: 'This list has no places yet', collectionEmptyBody: 'Open a place in All saved places to add it to this list.', viewAllSaved: 'View all saved places',
-  savedBackupExport: 'Export backup', savedBackupImport: 'Import backup', savedBackupHelp: 'Backups include saved places, lists and notes. Imports merge with your data and keep existing notes.', savedImportSuccess: 'Backup merged; existing saved places kept', savedImportStorageError: 'Could not save the merged backup. Free browser storage and import again.', savedImportError: 'Could not read this backup. Choose a valid Seekscape JSON backup.', savedExportError: 'Could not export this backup. Please try again.', savedStorageError: 'Your browser could not save changes. They remain on this page; export a backup to keep them.',
+  savedBackupExport: 'Export backup', savedBackupImport: 'Import backup', savedBackupHelp: 'Backups include saved places, visits, lists and notes. Imports merge with your data and keep existing notes.', savedImportSuccess: 'Backup merged; existing saved places kept', savedImportStorageError: 'Could not save the merged backup. Free browser storage and import again.', savedImportError: 'Could not read this backup. Choose a valid Seekscape JSON backup.', savedExportError: 'Could not export this backup. Please try again.', savedStorageError: 'Your browser could not save changes. They remain on this page; export a backup to keep them.',
   savedNote: 'Your note', savedNotePlaceholder: 'Keep ideas or plans for this place…', savedNoteSave: 'Save note', savedNoteSuccess: 'Note saved', savedAssignCollection: 'Add to travel lists', savedCollectionHelp: 'A place can belong to several lists and always remains in All saved places.', savedCreateFirst: 'Create a travel list in Saved places.', savedCollectionLimit: 'You can create up to 100 lists',
   siteTitle: 'Seekscape · Find your next adventure', siteDescription: 'Explore places across China and famous landmarks around the world, and save your next destination.',
   home: 'Seekscape home', tagline: 'Every journey begins with a discovery', navigation: 'Main navigation', explore: 'Explore', saved: 'My places', about: 'About',
@@ -165,7 +219,7 @@ const en: Record<CopyKey, string> = {
   representativeNote: 'Markers show representative locations. Check entrances, opening hours and reservation requirements before travelling.', approximateNote: 'This location is an approximation.', mountainNote: 'A summit marker does not establish an accessible hiking route. This map does not recommend a climb from that point alone.',
   readMore: 'Get to know this place', travelGuide: 'Travel guide', encyclopedia: 'Encyclopedia', officialInfo: 'Official information', sourceInfo: 'Source information',
   linkChinese: 'Chinese', linkEnglish: 'English', linkFallback: 'This source is currently available in {language} only', favoriteNote: 'Your saved places stay in this browser. Come back to keep exploring.',
-  mapLabel: 'Travel map', mapCanvas: 'Travel map. Pan, zoom and select places.', mapContext: 'China · Places to explore', pointCount: '{count} places',
+  mapLabel: 'Travel map', mapCanvas: 'Travel map. Use the place list for keyboard navigation.', mapContext: 'China · Places to explore', pointCount: '{count} places',
   namesMode: 'Place names', numbersMode: 'Clusters', displayMode: 'Map marker display', moreNearby: '{count} more places nearby', expandGroup: 'Zoom in to explore these places',
   loadingInterface: 'Loading…',
   myLocation: 'My location', locating: 'Locating… Please allow your browser to access your location.', locationFound: 'Located to within about {accuracy} m.', locationDenied: 'Location permission denied. Allow access in browser settings, then select Explore near me to retry.', locationTimeout: 'Location timed out. Select Explore near me to retry.', locationUnavailable: 'Location is unavailable. Select Explore near me to retry.', locationUnsupported: 'This browser does not support location. You can still explore the map.', locationInsecure: 'Open this site over HTTPS or on localhost to use location.',
@@ -180,7 +234,10 @@ const en: Record<CopyKey, string> = {
 }
 
 export function t(language: Language, key: CopyKey, values: Record<string, string | number> = {}): string {
-  if (language === 'en' && values.count === 1 && key === 'pointCount') return '1 place'
+  if (language === 'en' && Number(values.count) === 1) {
+    if (['pointCount', 'pointsFooter', 'resultsCountAnnouncement'].includes(key)) return '1 place'
+    if (key === 'missingSavedPlaces') return '1 saved place is missing from this catalog. It is still included in backups.'
+  }
   return (language === 'en' ? en[key] : zh[key]).replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? `{${name}}`))
 }
 

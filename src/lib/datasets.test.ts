@@ -30,7 +30,7 @@ test('broken dataset streams reject rather than returning a partial catalog', as
 
 test('seed and full catalog preserve identities, language links and dated rating overlays without mutating inputs', () => {
   const place: ScenicArea = { slug: 'lake', name_zh: '西湖', name_en: 'West Lake', pinyin: 'xi hu', province_zh: '浙江省', province_en: 'Zhejiang', city_zh: '杭州市', city_en: 'Hangzhou', latitude: 30.2, longitude: 120.1, grade: '5A', coordinate_source: 'wikidata', profile_url: '', guide_url: '' }
-  const seed = { base: [place], extra: [], enrichments: { lake: { guide_links: { zh: { url: 'https://zh.wikipedia.org/wiki/西湖', language: 'zh', provider: 'Wikipedia', kind: 'encyclopedia' } } } }, metadata: { snapshot: '2025-06-03' } } as CatalogSeed
+  const seed = { base: [place], extra: [], enrichments: { lake: { guide_links: { zh: { url: 'https://zh.wikipedia.org/wiki/西湖', language: 'zh', provider: 'Wikipedia', kind: 'encyclopedia' } } } }, metadata: { snapshot: '2025-06-03', count: 1, retrievedAt: '2025-06-04' } } satisfies CatalogSeed
   const peak = { ...place, slug: 'peak', name_zh: '五云山', grade: null } as ScenicArea
   const rated = { ...place, slug: 'village', name_zh: '下姜村', grade: null } as ScenicArea
   const before = JSON.stringify({ seed, peak, rated })

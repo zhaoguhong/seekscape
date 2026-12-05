@@ -1,4 +1,4 @@
-import { FAVORITES_KEY } from './scenic.ts'
+import { FAVORITES_KEY } from './favorites.ts'
 
 export const SAVED_PLANS_KEY = 'seekscape:plans:v1'
 export const MAX_BACKUP_BYTES = 8 * 1024 * 1024
@@ -6,10 +6,10 @@ export const MAX_COLLECTIONS = 100
 export const MAX_NOTE_LENGTH = 2000
 const MAX_PLACES = 200_000
 
-export interface SavedCollection { id: string; name: string }
+export interface SavedCollection { id: string; name: string; order?: string[] }
 export interface SavedPlace { note: string; collectionIds: string[] }
-export interface SavedPlans { version: 1; collections: SavedCollection[]; places: Record<string, SavedPlace> }
-export interface SavedBackup { format: 'seekscape-backup'; version: 1; exportedAt?: string; favorites: string[]; plans: SavedPlans }
+export interface SavedPlans { visited?: string[]; version: 1; collections: SavedCollection[]; places: Record<string, SavedPlace> }
+export interface SavedBackup { format: 'seekscape-backup'; version: 1 | 2; exportedAt?: string; favorites: string[]; plans: SavedPlans }
 
 export function emptySavedPlans(): SavedPlans {
   return { version: 1, collections: [], places: {} }
@@ -33,7 +33,8 @@ export function validateSavedPlans(value: unknown): SavedPlans {
   const ids = new Set<string>()
   for (const item of value.collections) {
     if (!record(item) || !validId(item.id) || ids.has(item.id) || typeof item.name !== 'string' || !item.name.trim() || item.name.length > 80) invalid()
-    collections.push({ id: item.id, name: item.name.trim() })
+    const order = item.order === undefined ? [] : favoritesFrom(item.order)
+    collections.push({ id: item.id, name: item.name.trim(), ...(order.length ? { order } : {}) })
     ids.add(item.id)
   }
   const entries = Object.entries(value.places)
@@ -43,7 +44,8 @@ export function validateSavedPlans(value: unknown): SavedPlans {
     if (!validId(slug) || !record(item) || typeof item.note !== 'string' || item.note.length > MAX_NOTE_LENGTH || !Array.isArray(item.collectionIds) || item.collectionIds.length > MAX_COLLECTIONS || !item.collectionIds.every(id => typeof id === 'string' && ids.has(id))) invalid()
     places[slug] = { note: item.note, collectionIds: [...new Set(item.collectionIds as string[])] }
   }
-  return { version: 1, collections, places }
+  const visited = value.visited === undefined ? [] : favoritesFrom(value.visited)
+  return { version: 1, collections, places, ...(visited.length ? { visited } : {}) }
 }
 
 export function readSavedPlans(storage: Pick<Storage, 'getItem'>): SavedPlans {
@@ -63,6 +65,13 @@ export function isInCollection(plans: SavedPlans, slug: string, collectionId: st
   return !collectionId || Boolean(plans.places[slug]?.collectionIds.includes(collectionId))
 }
 
+export function collectionMembers(plans: SavedPlans, favorites: Set<string>, collectionId: string): string[] {
+  const members = new Set([...favorites].filter(id => isInCollection(plans, id, collectionId)))
+  const savedOrder = plans.collections.find(c => c.id === collectionId)?.order ?? []
+  const ordered = savedOrder.filter(id => members.delete(id))
+  return [...ordered, ...members]
+}
+
 export function removeCollection(plans: SavedPlans, collectionId: string): SavedPlans {
   return {
     ...plans,
@@ -76,12 +85,12 @@ export function parseSavedBackup(text: string): SavedBackup {
   const value: unknown = JSON.parse(text)
   // The original localStorage value was just an array of stable place IDs.
   if (Array.isArray(value)) return { format: 'seekscape-backup', version: 1, favorites: favoritesFrom(value), plans: emptySavedPlans() }
-  if (!record(value) || value.version !== 1 || (value.format !== undefined && value.format !== 'seekscape-backup')) invalid()
-  return { format: 'seekscape-backup', version: 1, favorites: favoritesFrom(value.favorites), plans: value.plans === undefined ? emptySavedPlans() : validateSavedPlans(value.plans) }
+  if (!record(value) || !(value.version === 1 || (value.version === 2 && value.format === 'seekscape-backup' && record(value.plans) && Array.isArray(value.plans.visited))) || (value.format !== undefined && value.format !== 'seekscape-backup')) invalid()
+  return { format: 'seekscape-backup', version: value.version as 1 | 2, favorites: favoritesFrom(value.favorites), plans: value.plans === undefined ? emptySavedPlans() : validateSavedPlans(value.plans) }
 }
 
 export function serializeSavedBackup(favorites: Set<string>, plans: SavedPlans): string {
-  const backup: SavedBackup = { format: 'seekscape-backup', version: 1, exportedAt: new Date().toISOString(), favorites: favoritesFrom([...favorites]), plans: validateSavedPlans(plans) }
+  const backup: SavedBackup = { format: 'seekscape-backup', version: plans.visited?.length ? 2 : 1, exportedAt: new Date().toISOString(), favorites: favoritesFrom([...favorites]), plans: validateSavedPlans(plans) }
   const text = JSON.stringify(backup, null, 2)
   if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) invalid()
   return text
@@ -93,11 +102,15 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
   const normalizedName = (name: string) => name.normalize('NFKC').trim().toLocaleLowerCase()
   for (const collection of incoming.collections) {
     const sameName = collections.find(existing => normalizedName(existing.name) === normalizedName(collection.name))
-    if (sameName) { idMap.set(collection.id, sameName.id); continue }
+    if (sameName) {
+      idMap.set(collection.id, sameName.id)
+      if (collection.order?.length) sameName.order = [...new Set([...(sameName.order ?? []), ...collection.order])]
+      continue
+    }
     let id = collection.id
     let suffix = 1
     while (collections.some(existing => existing.id === id)) id = `${collection.id.slice(0, 270)}-imported-${suffix++}`
-    collections.push({ id, name: collection.name })
+    collections.push({ ...collection, id })
     idMap.set(collection.id, id)
   }
   const places: Record<string, SavedPlace> = Object.fromEntries(Object.entries(current.places).map(([slug, place]) => [slug, { note: place.note, collectionIds: [...place.collectionIds] }]))
@@ -108,7 +121,7 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
       collectionIds: [...new Set([...(existing?.collectionIds ?? []), ...place.collectionIds.map(id => idMap.get(id)!)])],
     }
   }
-  return validateSavedPlans({ version: 1, collections, places })
+  return validateSavedPlans({ version: 1, collections, places, visited: [...new Set([...(current.visited ?? []), ...(incoming.visited ?? [])])] })
 }
 
 // The legacy favorites and plans keys also serve old tabs and backup tools.

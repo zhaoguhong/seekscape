@@ -7,16 +7,26 @@ import { join } from 'node:path'
 // Names are part of the identity; timestamps and directory ordering are not.
 // Streaming avoids loading the national catalog into the build process at once.
 const derivedRules = [
-  '../../package-lock.json', '../data/published-city-slots.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
-  '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
+  '../../src/lib/search-normalize.ts', '../data/published-city-slots.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
+  '../../src/lib/place-types.ts', '../../src/lib/place-rank.ts', '../../src/lib/geo.ts', '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
 ]
+export function dictionaryVersions(packages: Record<string, {version?: string}>) {
+  return ['opencc-js', 'pinyin-pro'].map(name => {
+    const version = packages['node_modules/' + name]?.version
+    if (!version) throw Error('Missing data dependency ' + name)
+    return name + '@' + version
+  }).join('|')
+}
 export async function dataVersion(directory: string, rules = derivedRules.map(file => new URL(file, import.meta.url))): Promise<string> {
   const version = createHash('sha256')
+  const lock = JSON.parse(await readFile(new URL('../../package-lock.json', import.meta.url), 'utf8'))
+  version.update(dictionaryVersions(lock.packages)).update('\0')
   async function visit(relative = ''): Promise<void> {
     const entries = await readdir(join(directory, relative), { withFileTypes: true })
     entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
     for (const entry of entries) {
       const name = relative ? `${relative}/${entry.name}` : entry.name
+      if (/(?:-audit|-deduplication|^ratings-catalog)\.json(?:\.gz)?$/.test(entry.name)) continue
       if (entry.isDirectory()) await visit(name)
       else if (entry.isFile() && /\.json(?:\.gz)?$/.test(entry.name)) {
         const file = createHash('sha256')

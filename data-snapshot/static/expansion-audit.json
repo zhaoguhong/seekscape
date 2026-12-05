@@ -107,8 +107,8 @@
       "gzipBytes": 15175
     },
     "additional-enrichments.json": {
-      "bytes": 1891234,
-      "gzipBytes": 475221
+      "bytes": 2149784,
+      "gzipBytes": 506248
     },
     "grade-enrichments.json": {
       "bytes": 89522,
@@ -122,11 +122,11 @@
   "datasetSizeNote": "Static UTF-8 JSON / gzip bytes, not runtime RAM usage",
   "categories": {
     "water": 17976,
-    "mountain": 50294,
+    "mountain": 50293,
     "museum": 8833,
     "culture": 27248,
-    "attraction": 13753,
-    "park": 40885,
+    "attraction": 13752,
+    "park": 40887,
     "religious": 29009,
     "hiking": 7763,
     "viewpoint": 4372,

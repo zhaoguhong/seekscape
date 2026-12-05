@@ -2,14 +2,17 @@ import type { MouseEvent } from 'react'
 import { usesExplorer } from './themes.ts'
 import type { Language } from './i18n.ts'
 
-let chosenLanguage: Language | undefined
-export function chooseVisitLanguage(language: Language) { chosenLanguage = language }
-export function restoreVisitLanguage(url: URL) {
-  if (chosenLanguage && url.searchParams.get('lang') !== chosenLanguage) {
-    url.searchParams.set('lang', chosenLanguage)
-    history.replaceState(history.state, '', url)
-  }
-  return url.searchParams.get('lang')
+import { restoreLanguage } from './visit-preferences.ts'
+
+const routeListeners = new Set<() => void>()
+function notifyRoute() {
+  restoreLanguage()
+  for (const listener of routeListeners) listener()
+}
+export function initializeNavigation() { window.addEventListener('popstate', notifyRoute) }
+export function subscribeNavigation(listener: () => void) {
+  routeListeners.add(listener)
+  return () => { routeListeners.delete(listener) }
 }
 
 export type SiteView = 'themes' | 'explore' | 'saved'
@@ -31,7 +34,7 @@ function leaveView() {
 function enter(url: URL, state: typeof history.state) {
   history.pushState(state, '', url)
   rememberView()
-  window.dispatchEvent(new PopStateEvent('popstate', { state }))
+  notifyRoute()
 }
 export function switchSiteView(view: SiteView, language: Language) {
   if (siteView(new URL(location.href)) === view) return
@@ -52,5 +55,5 @@ export function followSiteLink(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault()
   const url = new URL(event.currentTarget.href)
   leaveView()
-  enter(url, { fromSiteLink: true })
+  enter(url, { seekscape: { version: 2, view: siteView(url), hasParent: true } })
 }

@@ -171,3 +171,38 @@ test('city-qualified landmarks, traditional names and short names resolve in bot
   assert.ok(ids('台北故宫').length)
   assert.deepEqual(ids('臺北故宮'), ids('台北故宫'))
 })
+
+test('every region offers a bounded overview and each displayed interest has eligible outings', async () => {
+  const { regionalOutings } = await import('./nearby-discovery.ts')
+  for (const region of REGIONS) {
+    const overview = regionalOutings(places.filter(p => p.province_zh === region.name_zh), 'zh', true)
+    const picks = overview.select()
+    assert.ok(picks.length > 0 && picks.length <= 8, region.id)
+    assert.ok(picks.every(p => !p.duplicate_of && p.trail_kind !== 'segment' && p.coordinate_status !== 'unverified'))
+    for (const interest of overview.interests) assert.ok(overview.select(interest).length > 0)
+  }
+})
+
+test('sparse scopes keep distinct branches, omit internal details and can return no recommendations', async () => {
+  const { regionalOutings } = await import('./nearby-discovery.ts')
+  const museum: ScenicArea = { ...example, source_id: 'openstreetmap', subtype: 'museum', scope: 'site', categories: ['museum'], name_zh: '本馆', name_en: 'Main museum', slug: 'main' }
+  const branch = { ...museum, slug: 'branch', name_zh: '西馆', longitude: museum.longitude + .05 }
+  const hidden = [
+    { ...museum, slug: 'duplicate', duplicate_of: museum.slug }, { ...museum, slug: 'pending', coordinate_status: 'unverified' as const },
+    { ...museum, slug: 'segment', trail_kind: 'segment' as const }, { ...museum, slug: 'private', access: 'private' },
+    { ...museum, slug: 'pavilion', subtype: 'pavilion' }, { ...museum, slug: 'pass', subtype: 'saddle' },
+  ]
+  const overview = regionalOutings([museum, ...hidden, branch], 'en')
+  assert.deepEqual(overview.select('museum').map(p => p.slug).sort(), ['branch', 'main'])
+  assert.deepEqual(overview.select('walk'), [])
+  assert.deepEqual(regionalOutings(hidden, 'zh').select(), [])
+})
+
+test('documented site membership can cross the nearby radius without inheriting ratings', async () => {
+  const { missingHighlightIds, siteHighlights } = await import('./nearby-discovery.ts')
+  const site = places.find(p => p.slug === 'shen-nong-jia-sheng-tai-tourist-area')!
+  assert.equal(missingHighlightIds(site, new Map()).length, 2)
+  const highlights = siteHighlights(site, places)
+  assert.equal(highlights.length, 2)
+  assert.ok(highlights.every(p => p.distance_km > 10 && !p.grade))
+})

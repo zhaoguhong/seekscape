@@ -1,5 +1,6 @@
 import { getRegion } from './regions.ts'
-import { sortAreas, type DatasetMetadata, type PlaceCategory, type PlaceScope, type ScenicArea } from './scenic.ts'
+import { sortAreas } from './place-rank.ts'
+import type { DatasetMetadata, PlaceCategory, PlaceScope, ScenicArea } from './place-types.ts'
 
 export interface OsmIndex { version: number; columns: string[]; rows: (string | number | boolean | string[])[][] }
 
@@ -28,7 +29,16 @@ export function withWorldCounts(metadata: DatasetMetadata, count: number): Datas
 }
 
 export function seedPlaces(seed: CatalogSeed): ScenicArea[] {
-  return [...seed.base, ...seed.extra, ...(seed.world ?? [])].map(area => ({ ...area, grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined, ...seed.enrichments[area.slug] }))
+  return [...seed.base, ...seed.extra, ...(seed.world ?? [])].map(area => {
+    const result = { ...area, grade_snapshot: area.grade ? seed.metadata.snapshot ?? undefined : undefined, ...seed.enrichments[area.slug] }
+    // The original Taiwan import kept the official record ID and dataset URL
+    // beside its Chinese excerpt. Surface that attribution for legacy records.
+    if (result.source_id === 'taiwan-tourism' && result.source_url && result.description_zh && !result.description_sources?.zh) {
+      result.description_sources = { ...result.description_sources, zh: { provider: 'Taiwan Tourism Administration',
+        url: result.source_url, license: 'Government Data Open License 1.0', license_url: 'https://data.gov.tw/license', source_language: 'zh' } }
+    }
+    return result
+  })
 }
 
 export function assembleCatalog(seed: CatalogSeed, extras: CatalogExtras): ScenicArea[] {
@@ -37,7 +47,9 @@ export function assembleCatalog(seed: CatalogSeed, extras: CatalogExtras): Sceni
   // adding an empty guide_links object to every row.
   const enriched = places.map(area => {
     const patch = extras.voyagePatches[area.slug]
-    return patch ? { ...area, ...patch, guide_links: { ...area.guide_links, ...patch.guide_links } } : area
+    return patch ? { ...area, ...patch,
+      ...(patch.description_sources && { description_sources: { ...area.description_sources, ...patch.description_sources } }),
+      guide_links: { ...area.guide_links, ...patch.guide_links } } : area
   })
   return sortAreas(applyGradeEnrichments(enriched, extras.grades))
 }

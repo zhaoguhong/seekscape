@@ -148,7 +148,8 @@
       "rawPatterns": [
         ".cache/data/*wiki-pages-*.json",
         ".cache/osm/wiki-links-response-*.json",
-        ".cache/data/wp-intros-*.json"
+        ".cache/data/wp-intros-*.json",
+        ".cache/data/wp-sparse-zh-*.json"
       ],
       "publishedPatterns": [
         "public/data/enrichments.json",
@@ -157,7 +158,8 @@
       "cleaningSteps": [
         "extra-places",
         "zhejiang-links",
-        "article-profiles"
+        "article-profiles",
+        "sparse-city-profiles"
       ]
     },
     {
@@ -667,6 +669,168 @@
       ]
     },
     {
+      "id": "national-heritage-2013",
+      "name": "国务院 · 第七批全国重点文物保护单位",
+      "url": "https://www.gov.cn/guoqing/2014-07/21/dqpqgzdwwbhdwmd.pdf",
+      "downloadUrls": [
+        "https://www.gov.cn/guoqing/2014-07/21/dqpqgzdwwbhdwmd.pdf",
+        "https://nrp.jinan.gov.cn/attach/0/3df13bf4d8ab49e08d4003e412e02829.pdf"
+      ],
+      "version": "国发〔2013〕13号",
+      "license": "Public factual register; original government page rights retained. No source prose redistributed.",
+      "rawPatterns": [
+        ".cache/data/national-heritage-2013.pdf",
+        ".cache/data/national-heritage-2013-jinan.pdf"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "heritage-2013-extraction",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "heritage-2013-transcription",
+      "name": "维基文库 · 国发〔2013〕13号表格转录",
+      "url": "https://zh.wikisource.org/zh-hans/%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%85%B3%E4%BA%8E%E6%A0%B8%E5%AE%9A%E5%B9%B6%E5%85%AC%E5%B8%83%E7%AC%AC%E4%B8%83%E6%89%B9%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5",
+      "downloadUrls": [
+        "https://zh.wikisource.org/zh-hans/%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%85%B3%E4%BA%8E%E6%A0%B8%E5%AE%9A%E5%B9%B6%E5%85%AC%E5%B8%83%E7%AC%AC%E4%B8%83%E6%89%B9%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5"
+      ],
+      "version": "国发〔2013〕13号；HTML revision in source",
+      "license": "Public factual fields only; Wikisource transcription credited, no source prose republished.",
+      "rawPatterns": [
+        ".cache/data/heritage-2013-transcription.html"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "heritage-2013-extraction",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "gulangyu-landmarks",
+      "name": "福建省政府 · 鼓浪屿历史社区及地标",
+      "url": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202408/t20240830_6508715.htm",
+      "downloadUrls": [
+        "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202408/t20240830_6508715.htm"
+      ],
+      "version": "2024-08-30 publication",
+      "license": "Public factual relationships; original article rights retained.",
+      "rawPatterns": [
+        ".cache/data/gulangyu-landmarks.html"
+      ],
+      "publishedPatterns": [
+        "src/data/outing-groups.json"
+      ],
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ]
+    },
+    {
+      "id": "shennongjia-landmarks",
+      "name": "文化和旅游部 · 神农架生态旅游区",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34978",
+      "version": "MCT destination record 34978; no publication date displayed",
+      "downloadUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34978"
+      ],
+      "license": "Public factual relationships; original article rights retained.",
+      "rawPatterns": [
+        ".cache/data/shennongjia-landmarks.html"
+      ],
+      "publishedPatterns": [
+        "src/data/outing-groups.json"
+      ],
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ]
+    },
+    {
+      "id": "mct-visitor-directory",
+      "name": "文化和旅游部 · 景区介绍目录",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/base",
+      "downloadUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/base"
+      ],
+      "version": "Live directory; acquisition date recorded separately",
+      "license": "Public factual fields and official source links only; original prose and media retained by publisher.",
+      "rawPatterns": [
+        ".cache/data/mct-visitor-*.json",
+        ".cache/data/mct-visitor-*.html"
+      ],
+      "publishedPatterns": [
+        "public/data/additional-enrichments.json*"
+      ],
+      "cleaningSteps": [
+        "mct-visitor-directory",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "regional-visitor-evidence",
+      "name": "地方及中央政府公开景点资料 · Regional destination sources",
+      "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2902.html",
+      "downloadUrls": [
+        "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2902.html",
+        "https://www.yiyang.gov.cn/yiyang/39950/39958/content_1762668.html",
+        "https://www.sdxc.gov.cn/whql/whqlsy/202503/t20250312_15643484.htm",
+        "https://www.kashi.gov.cn/ksdqxzgs/c115966/202509/8abf9162de704982b503674793671116.shtml",
+        "https://wh.ankang.gov.cn/subsite/venue-102.html",
+        "https://www.spp.gov.cn/spp/zhuanlan/202509/t20250908_705952.shtml",
+        "https://www.xiongan.gov.cn/20250121/0b65f98e934249bab1064d86028e6036/c.html",
+        "https://www.lf.gov.cn/Item/96538.aspx",
+        "https://www.xuchang.gov.cn/zjxc/005004/20190614/4c92f242-ee02-4720-97b3-e0e87347b6ee.html",
+        "https://www.hnlgb.gov.cn/2025/04-24/407932.html",
+        "https://gz.mof.gov.cn/caizhengjiancha/201708/t20170808_2668423.htm",
+        "https://zhuanti.mct.gov.cn/guangxi_detail/351.html",
+        "https://nnsa.mee.gov.cn/ztzl/haqshmhsh/haqrdmyyt/202608_38085/202609/t20260901_1164779.html",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202307/c00_31652419.shtml",
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/ly/2025101410460913385/index.shtml",
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516204462859/index.shtml",
+        "https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/lys/dfx/202507/t20250708_9276000.html",
+        "https://jyj.wuhu.gov.cn/jszc/smgzs/8661209.html",
+        "https://www.hegang.gov.cn/hegang/hgxw/202606/91000.shtml",
+        "https://www.hlj.gov.cn/hlj/c107858/202510/c00_31880198.shtml",
+        "https://changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202410/t20241017_265041.html",
+        "https://www.bjrd.gov.cn/xwzx/gsrd/202012/t20201222_2172612.html",
+        "https://lyj.hunan.gov.cn/lyj/ztzl/gdzt/slgy/201512/t20151227_2587658.html"
+      ],
+      "version": "Individually verified public pages; retained file checksum and retrieval date per record",
+      "license": "Only facts summarized in original wording and source links published. Text and media remain with their publishers.",
+      "rawPatterns": [
+        ".cache/data/visitor-local-*.html"
+      ],
+      "publishedPatterns": [
+        "scripts/data/regional-visitor-profiles.json"
+      ],
+      "cleaningSteps": [
+        "regional-visitor-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "world-article-evidence",
+      "name": "世界名胜 · 维基百科条目事实核对",
+      "url": "https://en.wikipedia.org/",
+      "license": "CC BY-SA 4.0 (reference pages only; Seekscape writes original bilingual notes)",
+      "downloadUrls": [
+        "https://en.wikipedia.org/w/api.php"
+      ],
+      "rawPatterns": [
+        ".cache/data/world-articles-*.json"
+      ],
+      "publishedPatterns": [
+        "public/data/world-places.json"
+      ],
+      "cleaningSteps": [
+        "world-landmarks",
+        "theme-atlas"
+      ]
+    },
+    {
       "id": "world-editorial",
       "name": "寻境世界名胜选编与机构参考页",
       "url": "scripts/data/world-landmarks.json",
@@ -701,25 +865,6 @@
         "scripts/data/world-landmarks.json",
         "public/data/world-places.json",
         "public/data/theme-atlas.json"
-      ],
-      "cleaningSteps": [
-        "world-landmarks",
-        "theme-atlas"
-      ]
-    },
-    {
-      "id": "world-article-evidence",
-      "name": "世界名胜 · 维基百科条目事实核对",
-      "url": "https://en.wikipedia.org/",
-      "license": "CC BY-SA 4.0 (reference pages only; Seekscape writes original bilingual notes)",
-      "downloadUrls": [
-        "https://en.wikipedia.org/w/api.php"
-      ],
-      "rawPatterns": [
-        ".cache/data/world-articles-*.json"
-      ],
-      "publishedPatterns": [
-        "public/data/world-places.json"
       ],
       "cleaningSteps": [
         "world-landmarks",

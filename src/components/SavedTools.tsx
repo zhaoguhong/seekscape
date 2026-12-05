@@ -3,10 +3,21 @@ import { Check, Download, FolderPlus, LoaderCircle, Pencil, RotateCcw, Trash2, U
 import { t, type Language } from '../lib/i18n.ts'
 import { MAX_BACKUP_BYTES, MAX_COLLECTIONS, MAX_NOTE_LENGTH, mergeSavedPlans, parseSavedBackup, removeCollection, serializeSavedBackup, type SavedPlans } from '../lib/saved-plans.ts'
 import { restoreCollection, snapshotCollection, type RemovedCollection } from '../lib/saved-collections.ts'
+import { ShareListButton, SharedListPreview } from './SharedList.tsx'
+import Footprints from './Footprints.tsx'
+import CollectionFiles from './CollectionFiles.tsx'
+import CollectionOrder from './CollectionOrder.tsx'
+import type { DatasetMetadata, ScenicArea } from '../lib/scenic.ts'
 import './SavedTools.css'
 
 interface SharedProps { language: Language; plans: SavedPlans; onPlansChange: (plans: SavedPlans) => boolean }
 interface SavedToolsProps extends SharedProps {
+  collectionIds: string[]
+  lineVisible: boolean
+  onToggleLine: () => void
+  byId: Map<string, ScenicArea>
+  sources: DatasetMetadata['sources']
+  ready: boolean
   favorites: Set<string>
   selectedCollection: string
   onSelectCollection: (id: string) => void
@@ -14,7 +25,7 @@ interface SavedToolsProps extends SharedProps {
 }
 type SavedStatus = 'savedImportStorageError' | 'savedStorageError' | 'savedImportError' | 'savedImportSuccess' | 'savedExportError' | 'collectionDuplicate' | 'savedCollectionLimit' | 'collectionRenamed' | 'collectionRestored'
 
-export default function SavedTools({ favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
+export default function SavedTools({ collectionIds, lineVisible, onToggleLine, byId, sources, ready, favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
   const [name, setName] = useState('')
   const [status, setStatus] = useState<SavedStatus | ''>('')
   const [importing, setImporting] = useState(false)
@@ -130,11 +141,17 @@ export default function SavedTools({ favorites, plans, language, selectedCollect
   const statusIsError = status && !['savedImportSuccess', 'collectionRenamed', 'collectionRestored'].includes(status)
 
   return <section className="saved-tools" aria-label={t(language, 'savedCollections')} aria-busy={importing}>
+    <SharedListPreview plans={plans} language={language} onImport={onImportBackup} onSelect={onSelectCollection}/>
     <label className="saved-collection-select" htmlFor={`${id}-collection`}><span>{t(language, 'savedCollections')}</span><select ref={collectionSelect} id={`${id}-collection`} value={selectedCollection} onChange={event => onSelectCollection(event.target.value)}>
       <option value="">{t(language, 'allSavedPlaces')} ({favorites.size})</option>
       {plans.collections.map(collection => <option key={collection.id} value={collection.id}>{collection.name} ({collectionCounts.get(collection.id) ?? 0})</option>)}
     </select></label>
     {removed && <div className="saved-undo"><p role="status">{t(language, 'collectionDeleted')}</p><button ref={undoButton} type="button" onClick={undoDelete}><RotateCcw size={14} aria-hidden="true" />{t(language, 'undoAction')}</button></div>}
+    <Footprints visits={plans.visited ?? []} saved={favorites} byId={byId} language={language}/>
+    {currentCollection && collectionIds.length > 1 && <CollectionOrder key={currentCollection.id} ids={collectionIds} byId={byId} language={language}
+      visible={lineVisible} onToggle={onToggleLine} onOrder={order => {
+        if (!onPlansChange({ ...plans, collections: plans.collections.map(item => item.id === currentCollection.id ? { ...item, order } : item) })) setStatus('savedStorageError')
+      }}/>}
     <details className="saved-tools-manage">
       <summary>{t(language, 'manageSaved')}</summary>
       {currentCollection && (editingName !== null ? <form className="saved-collection-form saved-rename-form" onSubmit={renameCollection}>
@@ -146,6 +163,9 @@ export default function SavedTools({ favorites, plans, language, selectedCollect
         <input value={name} onChange={event => setName(event.target.value)} aria-label={t(language, 'collectionName')} placeholder={t(language, 'collectionPlaceholder')} maxLength={80} />
         <button type="submit" disabled={!name.trim()}><FolderPlus size={15} aria-hidden="true" />{t(language, 'createCollection')}</button>
       </form>
+      <ShareListButton key={selectedCollection} ids={collectionIds} name={currentCollection?.name ?? t(language, 'allSavedPlaces')} plans={plans} language={language}/>
+      <CollectionFiles ids={collectionIds} byId={byId} sources={sources}
+        ready={ready} plans={plans} language={language} title={currentCollection?.name ?? t(language, 'allSavedPlaces')}/>
       <div className="saved-backup-actions"><button type="button" onClick={exportBackup}><Download size={15} aria-hidden="true" />{t(language, 'savedBackupExport')}</button><button type="button" disabled={importing} onClick={() => fileInput.current?.click()}>{importing ? <LoaderCircle size={15} className="saved-loading-icon" aria-hidden="true" /> : <Upload size={15} aria-hidden="true" />}{t(language, importing ? 'savedImporting' : 'savedBackupImport')}</button></div>
       <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={event => { void importBackup(event) }} />
       <p className="saved-tools-help">{t(language, 'savedBackupHelp')}</p>

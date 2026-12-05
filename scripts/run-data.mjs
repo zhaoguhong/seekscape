@@ -5,6 +5,7 @@ const argumentsForScript = process.argv.slice(3)
 const modes = {
   pack: [],
   world: ['world-landmarks', 'theme-atlas'],
+  outings: ['destination-review-evidence', 'mct-visitor-directory', 'regional-visitor-evidence', 'heritage-2013-extraction', 'sparse-city-profiles', 'destination-review', 'theme-atlas', 'coverage-audit'],
   review: ['destination-review', 'theme-atlas', 'coverage-audit'],
   sync: ['base-5a', 'base-coordinate-review', 'extra-places', 'publisher-links', 'osm-pipeline', 'expansion-pipeline', 'theme-landmarks', 'destination-review', 'theme-atlas', 'coverage-audit'],
   coverage: ['coverage-import','destination-review','theme-atlas','coverage-audit'],
@@ -29,7 +30,11 @@ if (mode !== 'pack') {
 try {
   for (const id of steps) {
     const step = definitions.steps.find(step => step.id === id)
-    await recorder.runStep(id, process.execPath, ['--use-env-proxy', step.script, ...argumentsForScript])
+    if (step.script.endsWith('.py')) {
+      await recorder.runStep(id, '.cache/import-env/bin/python', [step.script, ...argumentsForScript])
+    } else {
+      await recorder.runStep(id, process.execPath, ['--use-env-proxy', step.script, ...argumentsForScript])
+    }
   }
   await recorder.runStep('snapshot-pack', process.execPath, ['scripts/data-snapshot.mjs', 'pack'])
 } finally {

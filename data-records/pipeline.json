@@ -846,7 +846,8 @@
       "code": [
         "scripts/extract-article-profiles.py",
         "scripts/ordinary_catalog.py",
-        "scripts/data_provenance.py"
+        "scripts/data_provenance.py",
+        "scripts/article_lead.py"
       ],
       "rules": [
         "维基百科本语言修订、唯一实体与坐标须相符。苏州无实体编号的地点另需唯一同名和250米内坐标。只截取完整句，保留署名和许可。"
@@ -889,7 +890,8 @@
         "public/data/*.json",
         "public/data/*.json.gz",
         "public/data/osm-details/*.json*",
-        "public/data/*.txt"
+        "public/data/*.txt",
+        "data-snapshot/published-ids.txt.zst"
       ],
       "outputs": [
         "data-snapshot/*.zst",
@@ -903,10 +905,14 @@
       "code": [
         "scripts/data-snapshot.mjs",
         "scripts/lib/osm-views.mjs",
+        "scripts/lib/published-ids.ts",
+        "scripts/lib/startup-assets.ts",
+        "src/lib/catalog-validation.ts",
         "src/lib/regions.ts"
       ],
       "rules": [
         "从完整 OSM 快照重建全国索引和 34 个地区详情，逐项比对 JSON 以及解压后的 gzip。每个独立输入只保存一份 Zstandard 快照，保留原字节、来源与时间。清单记录压缩包和还原内容的 SHA-256。",
+        "按发布目录核对每个既有地点 ID，拒绝缺失或重复。校验坐标、地区、评级范围与日期、简介来源，打包成功后将新增 ID 并入压缩基线。",
         "在 data-snapshot/static/ 保存网站来源、许可、元数据与审核文件的明文副本。打包前核对最近一次同步的哈希，以保留本地编辑。"
       ]
     },
@@ -917,7 +923,9 @@
         "data-records/sources.json"
       ],
       "outputs": [
-        ".cache/data/review-*"
+        ".cache/data/review-*",
+        ".cache/data/gulangyu-landmarks.html",
+        ".cache/data/shennongjia-landmarks.html"
       ],
       "reports": [],
       "code": [
@@ -935,7 +943,11 @@
         "scripts/data/destinations-2026-11.json",
         "public/data/*.json",
         "public/data/osm-details/*.json",
-        "scripts/data/search-and-rating-review.json"
+        "scripts/data/search-and-rating-review.json",
+        "scripts/data/heritage-2013-matches.json",
+        "scripts/data/sparse-city-profiles.json",
+        "scripts/data/mct-visitor-profiles.json",
+        "scripts/data/regional-visitor-profiles.json"
       ],
       "outputs": [
         "public/data/enrichments.json",
@@ -963,7 +975,110 @@
       ],
       "rules": [
         "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。",
-        "按稳定 ID 合入已核对的搜索别名；上游汇编评级与后发官方拟评公示冲突时保留原始快照，在展示补丁中暂缓该评级，并保留公示日期和来源。"
+        "按稳定 ID 合入已核对的搜索别名；上游汇编评级与后发官方拟评公示冲突时保留原始快照，在展示补丁中暂缓该评级，并保留公示日期和来源。",
+        "按名称、区县及稳定 ID 复核第七批文保转录匹配，仅给缺少简介的语言补充名录事实。"
+      ]
+    },
+    {
+      "id": "heritage-2013-extraction",
+      "script": "scripts/extract-heritage-register.py",
+      "code": [
+        "scripts/extract-heritage-register.py",
+        "scripts/ordinary_catalog.py",
+        "scripts/rating_table.py",
+        "scripts/data_provenance.py"
+      ],
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/additional-places.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/enrichments.json",
+        ".cache/data/national-heritage-2013.pdf",
+        ".cache/data/heritage-2013-transcription.html"
+      ],
+      "outputs": [
+        "scripts/data/heritage-2013-matches.json",
+        ".cache/additional/heritage-2013-unmatched.json"
+      ],
+      "reports": [
+        ".cache/additional/heritage-2013-unmatched.json"
+      ],
+      "rules": [
+        "核对独立编号、地点主名及完整省县地址，保留唯一匹配、转录修订号及全部未决原因。"
+      ]
+    },
+    {
+      "id": "sparse-city-profiles",
+      "script": "scripts/extract-sparse-city-profiles.py",
+      "inputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/scenic-areas.json",
+        "public/data/open-places.json",
+        "public/data/additional-places.json",
+        "public/data/wikivoyage-places.json",
+        "public/data/rated-osm-places.json",
+        "public/data/enrichments.json",
+        "public/data/additional-enrichments.json",
+        ".cache/data/wp-intros-zh-*.json",
+        ".cache/data/wp-sparse-zh-*.json"
+      ],
+      "outputs": [
+        "scripts/data/sparse-city-profiles.json",
+        ".cache/additional/sparse-city-unmatched.json"
+      ],
+      "reports": [
+        ".cache/additional/sparse-city-unmatched.json"
+      ],
+      "code": [
+        "scripts/extract-sparse-city-profiles.py",
+        "scripts/ordinary_catalog.py",
+        "scripts/article_lead.py",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "在缺少中文简介的城市选取最多十个候选，复用已有快照或查询带修订号的中文原文。唯一实体校验坐标；没有实体编号时须唯一标题、相同主名且在250米内；保留拒绝原因。"
+      ]
+    },
+    {
+      "id": "mct-visitor-directory",
+      "script": "scripts/acquire-mct-profiles.mjs",
+      "inputs": [
+        "data-records/sources.json",
+        "scripts/data/mct-visitor-profiles.json",
+        ".cache/data/review-wanfo.html"
+      ],
+      "outputs": [
+        ".cache/data/mct-visitor-*.html"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/acquire-mct-profiles.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "逐条核对缓存名录编号、原页地名与摘要所据事实，保留原文快照、校验和与访问时间。"
+      ]
+    },
+    {
+      "id": "regional-visitor-evidence",
+      "script": "scripts/acquire-regional-profiles.mjs",
+      "inputs": [
+        "data-records/sources.json",
+        "scripts/data/regional-visitor-profiles.json"
+      ],
+      "outputs": [
+        ".cache/data/visitor-local-*.html"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/acquire-regional-profiles.mjs",
+        "scripts/lib/provenance.mjs"
+      ],
+      "rules": [
+        "Reuse exact source page, verify the identity and fact markers and compare the SHA-256 of the reviewed source. Publish only independently worded facts for the matching catalog ID and city."
       ]
     },
     {

@@ -18,6 +18,11 @@ export default function SheetHandle({ size, onChange, language, controls }: {
       <ChevronDown size={14}/>{language === 'zh' ? '收起' : 'Hide'}
     </button>}
     <button ref={handle} type="button" className="sheet-resize" aria-controls={controls} aria-expanded={size !== 'peek'}
+      onKeyDown={event => {
+        if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+        event.preventDefault()
+        onChange(event.key === 'ArrowUp' ? size === 'peek' ? 'default' : 'full' : size === 'full' ? 'default' : 'peek')
+      }}
       onPointerDown={e => {
         drag.current = { y: e.clientY, height: e.currentTarget.closest('aside')!.offsetHeight }
         moved.current = false

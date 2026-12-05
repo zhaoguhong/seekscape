@@ -1,10 +1,11 @@
+import { nearbyBounds, type NearbyRadius } from './geo.ts'
 import { normalizeSearch, distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
 import { getRegion, placeRegion } from './regions.ts'
 
 export interface PlaceFile { file: string; count: number; bounds: MapBounds }
 export interface CityFile extends PlaceFile { city: string; en: string; parts?: PlaceFile[] }
 export interface LocalDirectory { metadata: DatasetMetadata; regions: Record<string, CityFile[]>; spatial: string[] }
-export type Center = Pick<ScenicArea, 'latitude' | 'longitude'>
+export type Center = Pick<ScenicArea, 'latitude' | 'longitude'> & { radius?: NearbyRadius }
 export type SpatialTile = Record<string, [longitude: number, latitude: number][]>
 export function cityParts(city: CityFile): PlaceFile[] { return city.parts ?? [city] }
 
@@ -12,20 +13,18 @@ export function cityParts(city: CityFile): PlaceFile[] { return city.parts ?? [c
 // Their keys are public geographic cells, independent of the visitor's location.
 export function spatialTile(x: number, y: number) { return 'local/v2/near-' + x + '-' + y + '.json' }
 export function nearbyTiles(available: string[], center: Center) {
-  const dy = .091
-  const dx = dy / Math.max(.0001, Math.cos((Math.abs(center.latitude) + dy) * Math.PI / 180))
+  const bounds = nearbyBounds(center, center.radius)
   return available.filter(tile => {
     const match = /near-(-?\d+)-(-?\d+)\.json$/.exec(tile)
     if (!match) return false
     const x = Number(match[1]), y = Number(match[2])
-    return x >= Math.floor(center.longitude - dx) && x <= Math.floor(center.longitude + dx) &&
-      y >= Math.floor(center.latitude - dy) && y <= Math.floor(center.latitude + dy)
+    return bounds.some(([w, s, e, n]) => x >= Math.floor(w) && x <= Math.floor(e) && y >= Math.floor(s) && y <= Math.floor(n))
   })
 }
 export function nearbyFileNames(tiles: SpatialTile[], center: Center) {
   const files = new Set<string>()
   for (const tile of tiles) for (const [file, points] of Object.entries(tile)) {
-    if (!files.has(file) && points.some(([longitude, latitude]) => distanceKm(center, { longitude, latitude }) <= 10)) files.add(file)
+    if (!files.has(file) && points.some(([longitude, latitude]) => distanceKm(center, { longitude, latitude }) <= (center.radius ?? 10))) files.add(file)
   }
   return files
 }

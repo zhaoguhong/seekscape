@@ -1,3 +1,6 @@
+import { verifyPublishedIds } from './published-ids.ts'
+import { validatePlace } from '../../src/lib/catalog-validation.ts'
+import { writeThemePages } from './theme-pages.ts'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
@@ -6,7 +9,7 @@ import type { ThemeAtlas } from '../../src/lib/themes.ts'
 import { assembleCatalog, withWorldCounts } from '../../src/lib/catalog-assembly.ts'
 import { lookupShard, lookupShardCount, packPlaces, searchCard, spatialTile, type PlaceFile, type SpatialTile, type ExactNames, type LocalDirectory } from '../../src/lib/local-catalog.ts'
 import { countryLabels, placeRegion } from '../../src/lib/regions.ts'
-import { normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
+import { hasVerifiedPosition, normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
 import type { Plugin } from 'vite'
 
 const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json', 'world-places.json']
@@ -33,7 +36,8 @@ export async function createThemeAssets(directory: string) {
     const { description_en, description_zh, guide_links, ...summary } = place
     return [id, summary]
   }))
-  const assets = new Map([['theme-directory.json', packJson({ themes: atlas.themes, places: summaries })]])
+  const discoveryMembers = Object.values(atlas.places).filter(p => p.description_zh && p.description_en && hasVerifiedPosition(p)).map(p => p.slug)
+  const assets = new Map([['theme-directory.json', packJson({ themes: atlas.themes, places: summaries, discoveryMembers })]])
   assets.set('theme-memberships.json', packJson(atlas.themes.map(({ id, name, members, source }) => ({ id, name, members, source }))))
   for (const theme of atlas.themes) {
     const notes = Object.fromEntries(theme.members.map(id => {
@@ -99,10 +103,17 @@ function legacyLocalAssets(groups: Map<string, Map<string, ScenicArea[]>>, metad
   return assets
 }
 
-export async function createLocalCatalogAssets(directory: string) {
+export async function readCatalogInputs(directory: string) {
   const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches, world] =
     await Promise.all(localInputs.map(async name => JSON.parse(await readFile(join(directory, name + '.json'), 'utf8'))))
   const places = assembleCatalog({ base, extra, enrichments, metadata, world }, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+  for (const place of places) validatePlace(place)
+  return { places, metadata, worldCount: world.length }
+}
+
+export async function createLocalCatalogAssets(directory: string) {
+  const { places, metadata, worldCount } = await readCatalogInputs(directory)
+  await verifyPublishedIds(places.map(p => p.slug))
   const groups = new Map<string, Map<string, ScenicArea[]>>()
   for (const place of places) {
     const region = placeRegion(place)!.id
@@ -112,7 +123,7 @@ export async function createLocalCatalogAssets(directory: string) {
     if (!city) cities.set(place.city_zh, city = [])
     city.push(place)
   }
-  const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, world.length), regions: {}, spatial: [] }
+  const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, worldCount), regions: {}, spatial: [] }
   const spatial = new Map<string, SpatialTile>()
   const assets = legacyLocalAssets(new Map([...groups].filter(([id]) => id !== 'world')), metadata)
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
@@ -201,14 +212,17 @@ export function startupAssets(directory: string): Plugin {
     async writeBundle(options) {
       // Compress the emitted JS/CSS, including worker bundles, once at build
       // time. Nginx gzip_static serves these bytes without runtime compression.
-      if (options.dir) await compressStaticAssets(join(options.dir, 'assets'))
+      if (options.dir) await Promise.all([
+        compressStaticAssets(join(options.dir, 'assets')),
+        writeThemePages(options.dir, directory, base, process.env.SEEKSCAPE_PUBLIC_ORIGIN),
+      ])
     },
     transformIndexHtml: {
       order: 'post',
       handler(_html, context) {
         const map = Object.values(context.bundle ?? {}).find(item => item.type === 'chunk' && item.facadeModuleId?.endsWith('/components/TravelMap.tsx'))
         return [
-          ...(map ? [{ tag: 'link', attrs: { rel: 'modulepreload', href: `${base}${map.fileName}`, crossorigin: '', fetchpriority: 'low' } }] : []),
+          ...(map ? [{ tag: 'link', injectTo: 'head' as const, attrs: { rel: 'modulepreload', href: `${base}${map.fileName}`, crossorigin: '', fetchpriority: 'low' } }] : []),
         ]
       },
     },
