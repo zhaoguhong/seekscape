@@ -870,6 +870,35 @@
         "world-landmarks",
         "theme-atlas"
       ]
+    },
+    {
+      "id": "municipal-followup-references",
+      "name": "七条待核地名的行政区划及地方地名资料",
+      "url": "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+      "downloadUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+        "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+        "https://www.visitbeijing.com.cn/article/47QlDWAFKRT",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202403/t20240307_13011798.html",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202405/t20240501_13175604.html",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240206_12912919.html"
+      ],
+      "referenceUrls": [
+        "https://dmfw.mca.gov.cn/search.html"
+      ],
+      "version": "Individual public document identified by URL and SHA-256",
+      "license": "Facts and references only. Full text retained locally; rights remain with the publishers.",
+      "rawPatterns": [
+        ".cache/data/municipal-followup-*.pdf",
+        ".cache/data/municipal-followup-*.html"
+      ],
+      "publishedPatterns": [
+        "scripts/data/municipal-city-followup.json"
+      ],
+      "cleaningSteps": [
+        "municipal-followup-evidence",
+        "municipal-city-apply"
+      ]
     }
   ]
 }

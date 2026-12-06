@@ -1133,26 +1133,50 @@
       ]
     },
     {
+      "id": "municipal-followup-evidence",
+      "script": "scripts/acquire-municipal-followup.mjs",
+      "inputs": [
+        "scripts/data/municipal-city-followup.json"
+      ],
+      "outputs": [
+        ".cache/data/municipal-followup-*.pdf",
+        ".cache/data/municipal-followup-*.html"
+      ],
+      "reports": [
+        "scripts/data/municipal-city-followup.json"
+      ],
+      "code": [
+        "scripts/acquire-municipal-followup.mjs"
+      ],
+      "rules": [
+        "Reuse or acquire the individual official and local tourism documents used for the seven-record review. Require exact SHA-256. The administrative code is on PDF page 40."
+      ]
+    },
+    {
       "id": "municipal-city-apply",
       "script": "scripts/apply-municipal-cities.mjs",
       "inputs": [
         "scripts/data/municipal-city-review.json",
         "public/data/additional-places.json",
         "public/data/open-places.json",
-        "public/data/theme-atlas.json"
+        "public/data/theme-atlas.json",
+        "scripts/data/municipal-city-followup.json",
+        "public/data/metadata.json"
       ],
       "outputs": [
         "public/data/additional-places.json",
         "public/data/additional-places.json.gz",
         "public/data/open-places.json",
-        "public/data/theme-atlas.json"
+        "public/data/theme-atlas.json",
+        "public/data/metadata.json"
       ],
       "reports": [],
       "code": [
         "scripts/apply-municipal-cities.mjs"
       ],
       "rules": [
-        "Apply accepted bilingual city names only on exact IDs, source, province and unchanged coordinates. Update the two theme projections, preserve unknown cities and all other fields, and keep compressed and plain records consistent."
+        "Apply accepted bilingual city names only on exact IDs, source, province and unchanged coordinates. Update the two theme projections, preserve unknown cities and all other fields, and keep compressed and plain records consistent.",
+        "Apply the seven-record follow-up against the exact original or reviewed fields. Correct the documented township hierarchy, flag its conflicting source position, and recalculate regional catalog counts. Keep cross-border and unresolved city fields empty."
       ]
     }
   ]

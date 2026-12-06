@@ -1,0 +1,130 @@
+{
+  "reviewedOn": "2026-12-06",
+  "baseline": "d165cc4",
+  "boundaryEvidence": "municipal-city-review.json",
+  "nameSearch": {
+    "url": "https://dmfw.mca.gov.cn/search.html",
+    "names": [
+      "谭山梁子",
+      "人头山"
+    ],
+    "outcome": "公开检索页返回 HTTP 403，未取得可核对的条目。"
+  },
+  "sources": [
+    {
+      "id": "hunan-codes",
+      "publisher": "湖南省民政厅",
+      "url": "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+      "marker": "433124101",
+      "sha256": "86b4d12722047a174bc6971023b12fd831a53de343451ecce4fa10c7d1b332b5",
+      "page": 40
+    },
+    {
+      "id": "biancheng",
+      "publisher": "湖南省民族宗教事务委员会",
+      "url": "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+      "marker": "秀山县的洪安镇接壤",
+      "sha256": "d338346a242653e8d5397d14cc395b6c2d43bcde2e9770dc0aa90c9cb34e8a54"
+    },
+    {
+      "id": "panshan",
+      "publisher": "北京旅游网综合（北京市文化和旅游局宣传中心）",
+      "url": "https://www.visitbeijing.com.cn/article/47QlDWAFKRT",
+      "marker": "北坡在平谷",
+      "sha256": "00f3c7e968601057152384755e07b21a65619c178b79704460ba0c64ce980ec2"
+    },
+    {
+      "id": "wushan",
+      "publisher": "重庆市民政局",
+      "url": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202403/t20240307_13011798.html",
+      "marker": "巫山山脉",
+      "sha256": "092e2254b5adc9b690376e6c5232d605be809b8915fe32f4cbe9392bc6d1b7cd"
+    },
+    {
+      "id": "daba",
+      "publisher": "重庆市民政局",
+      "url": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202405/t20240501_13175604.html",
+      "marker": "三省交界地区山地",
+      "sha256": "4247baa122c053ac57867085614ebacbf8d2e73977707ad7c2dd6cad2e8c4246"
+    },
+    {
+      "id": "hexi",
+      "publisher": "重庆市民政局",
+      "url": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240206_12912919.html",
+      "marker": "合溪镇地处南川区南部",
+      "sha256": "bea1f0ce41db75a7e1931f9240ce53e17a2ed70cc0b9a023f88bddd115e141c4"
+    }
+  ],
+  "records": [
+    {
+      "slug": "geonames-1791012",
+      "decision": "hold",
+      "sources": [
+        "wushan"
+      ],
+      "reason": "GeoNames 类型为山脉（MTS），另名 Gorge Mountains。重庆市民政局记载山脉跨湖北、重庆、湖南。巫山县内的代表点不能替整条山脉确定城市。"
+    },
+    {
+      "slug": "geonames-2035514",
+      "decision": "hold",
+      "sources": [
+        "panshan"
+      ],
+      "reason": "盘山是整座山。北京旅游网记载北坡属北京平谷、南坡属今天津蓟州。原记录的山名和别名相符，单点不能确定整座山归属一个城市。"
+    },
+    {
+      "slug": "geonames-8397578",
+      "decision": "hold",
+      "sources": [
+        "daba"
+      ],
+      "reason": "GeoNames 类型为山脉（MTS）。城口地名资料将大巴山脉描述为跨省山地，城口县的代表点不足以确定一个城市。"
+    },
+    {
+      "slug": "geonames-8409079",
+      "decision": "hold",
+      "sources": [],
+      "reason": "GeoNames 将此山记在湖北恩施州，两套边界都将点落在重庆。以谭山梁子及附近核桃、彭水、利川文斗等地名查找，未取得能将山名和坐标同时对应的地方政府或地名志条目。"
+    },
+    {
+      "slug": "geonames-8528474",
+      "decision": "hold",
+      "sources": [
+        "hexi"
+      ],
+      "reason": "GeoNames 指向贵州遵义，OSM 省界指向重庆，geoBoundaries 指向贵州。附近合溪镇与贵州接壤。按人头山、合溪、新州、芭蕉查找地方资料，未取得能把这座山与该坐标对应的官方条目。异地同名山未采信。"
+    },
+    {
+      "slug": "overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7",
+      "decision": "correct",
+      "sources": [
+        "hunan-codes",
+        "biancheng"
+      ],
+      "reason": "省民政厅区划表列边城镇（433124101）隶属花垣县，省民宗委将该镇与邻接的重庆秀山县洪安镇明确区分。OSM 将原点落在重庆秀山，geoBoundaries 指向贵州，两者均与湖南不符。保留原始数值，标记坐标待核。",
+      "before": {
+        "province_zh": "重庆市",
+        "province_en": "Chongqing",
+        "city_zh": "",
+        "city_en": "",
+        "district_zh": "秀山土家族苗族自治县"
+      },
+      "after": {
+        "province_zh": "湖南省",
+        "province_en": "Hunan",
+        "city_zh": "湘西土家族苗族自治州",
+        "city_en": "Xiangxi",
+        "district_zh": "花垣县",
+        "coordinate_status": "unverified"
+      }
+    },
+    {
+      "slug": "overture-99642c17-9292-4c17-9b74-d180c91b013c",
+      "decision": "hold",
+      "sources": [
+        "wushan"
+      ],
+      "reason": "Overture 原名明确为巫山山脉。重庆市民政局记载山脉跨湖北、重庆、湖南。巫山县内的代表点不能替整条山脉确定城市。"
+    }
+  ]
+}

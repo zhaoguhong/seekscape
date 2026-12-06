@@ -1,15 +1,15 @@
 # 本地数据台账
 
-生成于 2026-12-06T02:44:41.347Z；当前网站 200,192 个地点。此命令只读本地数据并写台账，不请求外部数据。
+生成于 2026-12-06T02:59:03.860Z；当前网站 200,192 个地点。此命令只读本地数据并写台账，不请求外部数据。
 
-- [完整逐文件记录](./inventory.json)：1049 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
+- [完整逐文件记录](./inventory.json)：1056 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
 - [来源配置](./sources.json)、[清洗规则与输入输出](./pipeline.json)。
 - 追加的抓取与处理历史 `history/` 和每次处理的完整日志 `logs/` 仅在本机保留，不随 Git 分发；原始响应/审核表版本保存在 `.cache/provenance/snapshots/<SHA-256>/`。
 - 完整去重、排除、评级状态表的具体路径与哈希在台账中，审核摘要在 inventory.processing。
 
 ## 时间的含义
 
-当前 530 个文件具有已留存的实际抓取时间证据；其余不编造时间。
+当前 536 个文件具有已留存的实际抓取时间证据；其余不编造时间。
 `downloadedAt: null` 表示历史抓取时未记录。`lastLocalWriteAt` 只是文件修改时间，可能来自下载、复制或清洗。`metadata.retrievedAt` 与旧 extraction.retrievedAt 是处理/发布时间，不能表示全部来源刚刚重新抓取。来源的 snapshot/version 又是独立的名单截止日期或发布版本。所有机器时间使用 UTC；北京时间加 8 小时。
 
 ## 来源与清洗
@@ -52,6 +52,7 @@
 | 地方及中央政府公开景点资料 · Regional destination sources | Individually verified public pages; retained file checksum and retrieval date per record | 24 | 2026-12-02T15:28:51.099Z 至 2026-12-02T15:30:41.045Z（23 个时间） | regional-visitor-evidence、destination-review |
 | 世界名胜 · 维基百科条目事实核对 | 各条记录/来源快照 | 13 | 2026-12-02T15:55:22.958Z 至 2026-12-02T15:56:26.251Z（13 个时间） | world-landmarks、theme-atlas |
 | 寻境世界名胜选编与机构参考页 | Per editorial catalog revision | 1 | 旧抓取时间未完整记录；见文件修改时间与证据 | world-landmarks、theme-atlas |
+| 七条待核地名的行政区划及地方地名资料 | Individual public document identified by URL and SHA-256 | 7 | 2026-12-06T02:55:09.429Z 至 2026-12-06T02:55:10.226Z（6 个时间） | municipal-followup-evidence、municipal-city-apply |
 
 原文件在 `.cache/data/`、`.cache/osm/`、`.cache/additional/` 与 `.cache/data-research-2026-10-04/`；网站产物在 `public/data/`。Overture 缓存是按类别/范围筛选后的远程查询结果，并非全球原始 Parquet 全量文件。研究页面/样本、未导入候选、QA 产物已分别标记，原始政府附件仅本地保留。
 

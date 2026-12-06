@@ -250,3 +250,18 @@ test('previously saved municipal IDs, notes and lists open after the city migrat
   await expect(page.locator('.saved-place-editor textarea')).toHaveValue('原备注 wd-q1312291')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('seekscape:favorites:v1')!))).toEqual(ids)
 })
+
+test('Xiangxi city selection opens the corrected township with its original ID and pending position', async ({ page }) => {
+  const slug = 'overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7'
+  const mobile = page.viewportSize()!.width < 600
+  await page.goto('/?' + new URLSearchParams({ view: 'explore', region: 'hunan', q: '花垣县边城镇', lang: 'zh' }))
+  const filters = mobile ? page.locator('button[aria-controls="place-filters"]') : page.locator('.desktop-filters-toggle')
+  if (await filters.getAttribute('aria-expanded') !== 'true') await filters.click()
+  await page.getByLabel('按城市筛选').selectOption('湘西土家族苗族自治州')
+  if (mobile) await page.locator('button[aria-controls="place-results"]').click()
+  await page.locator('[data-place-id="' + slug + '"]').first().click()
+  if (mobile) await page.locator('.mobile-place-preview .primary-button').click()
+  await expect(page.locator('.area-detail h2')).toContainText('花垣县边城镇')
+  await expect(page.locator('.area-detail')).toContainText('湘西土家族苗族自治州')
+  await expect(page.locator('.coordinate-value')).toHaveText('地图位置待核实。')
+})

@@ -4,6 +4,7 @@ import { writeThemePages } from './theme-pages.ts'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import cityReview from '../data/municipal-city-review.json' with { type: 'json' }
+import cityFollowup from '../data/municipal-city-followup.json' with { type: 'json' }
 import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
@@ -123,6 +124,8 @@ function addToCity(groups: CityGroups, region: string, place: ScenicArea) {
 }
 
 const formerEmptyCity = new Set(cityReview.records.map(row => row.slug))
+const formerHolds = new Set(cityFollowup.records.map(row => row.slug))
+const movedFrom = new Map(cityFollowup.records.filter(row => row.before).map(row => [row.slug, row.before!]))
 
 export async function createLocalCatalogAssets(directory: string) {
   const { places, metadata, worldCount } = await readCatalogInputs(directory)
@@ -132,12 +135,22 @@ export async function createLocalCatalogAssets(directory: string) {
   for (const place of places) {
     const region = placeRegion(place)!.id
     addToCity(groups, region, place)
-    if (region !== 'world') addToCity(legacy, region, formerEmptyCity.has(place.slug) && place.city_zh
-      ? { ...place, city_zh: '', city_en: '' } : place)
+    if (region === 'world') continue
+    const before = movedFrom.get(place.slug)
+    let previous = place
+    if (before) {
+      previous = { ...place, ...before }
+      delete previous.coordinate_status
+    } else if (formerEmptyCity.has(place.slug) && place.city_zh) {
+      previous = { ...place, city_zh: '', city_en: '' }
+    }
+    addToCity(legacy, placeRegion(previous)!.id, previous)
   }
   const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, worldCount), regions: {}, spatial: [] }
   const spatial = new Map<string, SpatialTile>()
-  const assets = legacyLocalAssets(legacy, metadata)
+  const legacyCounts = Object.fromEntries([...legacy].map(([id, cities]) => [id, [...cities.values()].reduce((n, rows) => n + rows.length, 0)]))
+  const assets = legacyLocalAssets(legacy, { ...metadata, regionCounts: legacyCounts })
+  const changedEmptyRegions = new Set<string>()
   // Old ID/name lookups cached in v2 tabs still point into the original
   // empty-city file. Keep that file, and keep existing populated city parts
   // stable by publishing the moved rows in a supplemental part.
@@ -145,6 +158,11 @@ export async function createLocalCatalogAssets(directory: string) {
     const slot = cityFileSlot(region, '')
     const previous = assets.get(`local/v1/${region}-${slot}.json`)
     if (previous) assets.set(`local/v2/${region}-${slot}.json`, previous)
+    const held = legacy.get(region)?.get('')?.filter(p => formerHolds.has(p.slug)) ?? []
+    if (held.some(p => movedFrom.has(p.slug))) {
+      assets.set(`local/v2/${region}-${slot}-remaining.json`, packJson(packPlaces(held)))
+      changedEmptyRegions.add(region)
+    }
   }
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
@@ -152,10 +170,11 @@ export async function createLocalCatalogAssets(directory: string) {
     manifest.regions[region] = [...cities].map(([city, rows]) => {
       const stem = `local/v2/${region}-${cityFileSlot(region, city)}`
       const reviewedRegion = Object.hasOwn(cityReview.municipalities, region)
-      const regular = reviewedRegion && city ? rows.filter(p => !formerEmptyCity.has(p.slug)) : rows
-      const migrated = reviewedRegion && city ? rows.filter(p => formerEmptyCity.has(p.slug)) : []
+      const regular = city ? rows.filter(p => !formerEmptyCity.has(p.slug)) : rows
+      const migrated = city ? rows.filter(p => formerEmptyCity.has(p.slug)) : []
+      const remainingSuffix = changedEmptyRegions.has(region) ? '-remaining-2' : '-remaining'
       const batches = [
-        { rows: regular, stem: reviewedRegion && !city ? stem + '-remaining' : stem },
+        { rows: regular, stem: reviewedRegion && !city ? stem + remainingSuffix : stem },
         { rows: migrated, stem: stem + '-municipal' },
       ]
       const parts: PlaceFile[] = []

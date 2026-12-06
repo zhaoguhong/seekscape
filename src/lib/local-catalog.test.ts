@@ -49,9 +49,18 @@ test('local packages reproduce the national catalog, including unknown cities an
     assert.deepEqual(oldIds.sort(), rows.map(row => row.slug).sort())
     for (const row of rows) {
       const place = original.get(row.slug)!
-      assert.deepEqual([place.city_zh, place.city_en], row.decision === 'fill' ? [city.zh, city.en] : ['', ''], row.slug)
+      const biancheng = row.slug === 'overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7'
+      if (biancheng) {
+        assert.deepEqual([place.province_zh, place.city_zh, place.city_en, place.district_zh, place.coordinate_status],
+          ['湖南省', '湘西土家族苗族自治州', 'Xiangxi', '花垣县', 'unverified'])
+        const prior = unpackPlaces(JSON.parse(assets.get('local/v2/chongqing-1-remaining.json')!.source))
+        assert.equal(prior.length, 6)
+        assert.equal(prior.find(p => p.slug === row.slug)?.province_zh, '重庆市')
+      } else {
+        assert.deepEqual([place.city_zh, place.city_en], row.decision === 'fill' ? [city.zh, city.en] : ['', ''], row.slug)
+      }
       const file = bySlug.get(row.slug)
-      assert.ok(cityParts(directory.regions[region].find(group => group.city === place.city_zh)!).some(part => part.file === file))
+      assert.ok(cityParts(directory.regions[biancheng ? 'hunan' : region].find(group => group.city === place.city_zh)!).some(part => part.file === file))
     }
   }
   for (const [name,city] of [['南京路步行街','上海市'],['吉林省博物院','长春市']]) {

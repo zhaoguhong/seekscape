@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T02:44:41.347Z",
+  "generatedAt": "2026-12-06T02:59:03.860Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
@@ -2117,6 +2117,44 @@
         "public/data/world-places.json",
         "scripts/data/world-landmarks.json"
       ]
+    },
+    {
+      "id": "municipal-followup-references",
+      "name": "七条待核地名的行政区划及地方地名资料",
+      "url": "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+      "downloadUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+        "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+        "https://www.visitbeijing.com.cn/article/47QlDWAFKRT",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202403/t20240307_13011798.html",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202405/t20240501_13175604.html",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240206_12912919.html"
+      ],
+      "referenceUrls": [
+        "https://dmfw.mca.gov.cn/search.html"
+      ],
+      "version": "Individual public document identified by URL and SHA-256",
+      "license": "Facts and references only. Full text retained locally; rights remain with the publishers.",
+      "rawPatterns": [
+        ".cache/data/municipal-followup-*.pdf",
+        ".cache/data/municipal-followup-*.html"
+      ],
+      "publishedPatterns": [
+        "scripts/data/municipal-city-followup.json"
+      ],
+      "cleaningSteps": [
+        "municipal-followup-evidence",
+        "municipal-city-apply"
+      ],
+      "files": [
+        ".cache/data/municipal-followup-biancheng.html",
+        ".cache/data/municipal-followup-daba.html",
+        ".cache/data/municipal-followup-hexi.html",
+        ".cache/data/municipal-followup-hunan-codes.pdf",
+        ".cache/data/municipal-followup-panshan.html",
+        ".cache/data/municipal-followup-wushan.html",
+        "scripts/data/municipal-city-followup.json"
+      ]
     }
   ],
   "processing": {
@@ -2180,7 +2218,7 @@
   },
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
-    "curated-rules-or-catalog": 18,
+    "curated-rules-or-catalog": 19,
     "derived-or-audit-cache": 57,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
@@ -2192,10 +2230,10 @@
     "research-sample": 2,
     "selected-remote-query-result": 17,
     "source-distribution-snapshot": 28,
-    "source-response": 582,
+    "source-response": 588,
     "verification-artifact": 108
   },
-  "fileCount": 1049,
+  "fileCount": 1056,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -6313,6 +6351,186 @@
         "2026-12-02T15-21-41.533Z-1c2c8ce3-6a52-45cb-a0a9-c2aa3cfe1078"
       ],
       "storedPath": ".cache/provenance/snapshots/276ec87cfebbcdd26bc97ccae4b3ffd216f5aa1cb8e8e0767d1dc6e9d833a0a1/mct-visitor-base.html"
+    },
+    {
+      "path": ".cache/data/municipal-followup-biancheng.html",
+      "bytes": 21209,
+      "mtimeNs": "1796525709626048332",
+      "ctimeNs": "1796525709626540374",
+      "sha256": "d338346a242653e8d5397d14cc395b6c2d43bcde2e9770dc0aa90c9cb34e8a54",
+      "modifiedAt": "2026-12-06T02:55:09.626Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:09.626Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:09.626Z",
+      "sourceVersion": "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-09.629Z-8a68e49f-036f-4663-b024-1631bb8b971f",
+        "2026-12-06T02-56-30.067Z-a6a135df-aa8e-4462-836d-2eae70695c7e"
+      ],
+      "storedPath": ".cache/provenance/snapshots/d338346a242653e8d5397d14cc395b6c2d43bcde2e9770dc0aa90c9cb34e8a54/municipal-followup-biancheng.html"
+    },
+    {
+      "path": ".cache/data/municipal-followup-daba.html",
+      "bytes": 38203,
+      "mtimeNs": "1796525710101363844",
+      "ctimeNs": "1796525710101636886",
+      "sha256": "4247baa122c053ac57867085614ebacbf8d2e73977707ad7c2dd6cad2e8c4246",
+      "modifiedAt": "2026-12-06T02:55:10.101Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202405/t20240501_13175604.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:10.101Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:10.101Z",
+      "sourceVersion": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202405/t20240501_13175604.html",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-10.103Z-72c3d7af-9593-4048-a50d-c4b2b7aae7e6",
+        "2026-12-06T02-56-30.071Z-b8754467-1a5a-4194-9504-74f4fd26d67d"
+      ],
+      "storedPath": ".cache/provenance/snapshots/4247baa122c053ac57867085614ebacbf8d2e73977707ad7c2dd6cad2e8c4246/municipal-followup-daba.html"
+    },
+    {
+      "path": ".cache/data/municipal-followup-hexi.html",
+      "bytes": 39459,
+      "mtimeNs": "1796525710225868389",
+      "ctimeNs": "1796525710226268431",
+      "sha256": "bea1f0ce41db75a7e1931f9240ce53e17a2ed70cc0b9a023f88bddd115e141c4",
+      "modifiedAt": "2026-12-06T02:55:10.225Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240206_12912919.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:10.226Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:10.225Z",
+      "sourceVersion": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202402/t20240206_12912919.html",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-10.229Z-af88c3cb-f870-40e6-ae13-05e51d106b05",
+        "2026-12-06T02-56-30.072Z-e287b8b0-336d-4fba-acd4-7f9287ea844d"
+      ],
+      "storedPath": ".cache/provenance/snapshots/bea1f0ce41db75a7e1931f9240ce53e17a2ed70cc0b9a023f88bddd115e141c4/municipal-followup-hexi.html"
+    },
+    {
+      "path": ".cache/data/municipal-followup-hunan-codes.pdf",
+      "bytes": 16275773,
+      "mtimeNs": "1796525709422286493",
+      "ctimeNs": "1796525709429397535",
+      "sha256": "86b4d12722047a174bc6971023b12fd831a53de343451ecce4fa10c7d1b332b5",
+      "modifiedAt": "2026-12-06T02:55:09.422Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:09.429Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:09.422Z",
+      "sourceVersion": "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-09.461Z-2e2d9ffb-1d73-4f38-a7c4-9701dba6e7fa",
+        "2026-12-06T02-56-30.064Z-392a32c4-7abd-47cb-b835-80cf1c2e1613"
+      ],
+      "storedPath": ".cache/provenance/snapshots/86b4d12722047a174bc6971023b12fd831a53de343451ecce4fa10c7d1b332b5/municipal-followup-hunan-codes.pdf"
+    },
+    {
+      "path": ".cache/data/municipal-followup-panshan.html",
+      "bytes": 40687,
+      "mtimeNs": "1796525709813081545",
+      "ctimeNs": "1796525709813414670",
+      "sha256": "00f3c7e968601057152384755e07b21a65619c178b79704460ba0c64ce980ec2",
+      "modifiedAt": "2026-12-06T02:55:09.813Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://www.visitbeijing.com.cn/article/47QlDWAFKRT",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:09.813Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:09.813Z",
+      "sourceVersion": "https://www.visitbeijing.com.cn/article/47QlDWAFKRT",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-09.816Z-73dc9e1e-994b-422d-ac04-f75f84411d92",
+        "2026-12-06T02-56-30.068Z-f05d4263-937c-4372-9204-aaf8ad51dc41"
+      ],
+      "storedPath": ".cache/provenance/snapshots/00f3c7e968601057152384755e07b21a65619c178b79704460ba0c64ce980ec2/municipal-followup-panshan.html"
+    },
+    {
+      "path": ".cache/data/municipal-followup-wushan.html",
+      "bytes": 39989,
+      "mtimeNs": "1796525710044765260",
+      "ctimeNs": "1796525710045221093",
+      "sha256": "092e2254b5adc9b690376e6c5232d605be809b8915fe32f4cbe9392bc6d1b7cd",
+      "modifiedAt": "2026-12-06T02:55:10.044Z",
+      "role": "source-response",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202403/t20240307_13011798.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-06T02:55:10.045Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-06T02:55:10.044Z",
+      "sourceVersion": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202403/t20240307_13011798.html",
+      "cleaningSteps": [
+        "municipal-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [
+        "2026-12-06T02-55-10.048Z-cac10f8a-cef7-4e13-a59e-e04b9f48530b",
+        "2026-12-06T02-56-30.069Z-372ca266-6b1c-491b-b184-653ef66dcfa6"
+      ],
+      "storedPath": ".cache/provenance/snapshots/092e2254b5adc9b690376e6c5232d605be809b8915fe32f4cbe9392bc6d1b7cd/municipal-followup-wushan.html"
     },
     {
       "path": ".cache/data/national-heritage-2013-jinan.pdf",
@@ -29996,11 +30214,11 @@
     },
     {
       "path": "data-snapshot/additional-places.json.zst",
-      "bytes": 2691938,
-      "mtimeNs": "1796524887491323261",
-      "ctimeNs": "1796524887491872093",
-      "sha256": "b1723193534fcbdc5c4e893132c0492f467ac19db27efa13a4f9eb78ef344873",
-      "modifiedAt": "2026-12-06T02:41:27.491Z",
+      "bytes": 2691830,
+      "mtimeNs": "1796525807472518705",
+      "ctimeNs": "1796525807472846997",
+      "sha256": "33d187d113a4c88bfd998f04bc98547013561071abca273a5bea7b6b7f11fb96",
+      "modifiedAt": "2026-12-06T02:56:47.472Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "geonames",
@@ -30014,7 +30232,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:41:27.491Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:47.472Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -30101,10 +30319,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10374,
-      "mtimeNs": "1796525079405282004",
-      "ctimeNs": "1796525079405439923",
-      "sha256": "6e48034ce16371f1c944aff52128634ce3a0455849c88f574753abe036791138",
-      "modifiedAt": "2026-12-06T02:44:39.405Z",
+      "mtimeNs": "1796525943805639660",
+      "ctimeNs": "1796525943805837285",
+      "sha256": "3992830a822d67d381803b4cb23e28c6d426e1041beaaeea60728a80a6758e34",
+      "modifiedAt": "2026-12-06T02:59:03.805Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30112,7 +30330,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:44:39.405Z",
+      "lastLocalWriteAt": "2026-12-06T02:59:03.805Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30588,11 +30806,11 @@
     },
     {
       "path": "data-snapshot/static/metadata.json",
-      "bytes": 15893,
-      "mtimeNs": "1796140827285205205",
-      "ctimeNs": "1796140827285359746",
-      "sha256": "c73a53e34428809b98a8c263639590563cd434e75448337ccb9a4a47f0a05a8b",
-      "modifiedAt": "2026-12-01T16:00:27.285Z",
+      "bytes": 15894,
+      "mtimeNs": "1796525807473220122",
+      "ctimeNs": "1796525807473341830",
+      "sha256": "2ef71ae7bc15f69a5010867e8ba3845ccc6ac7f9167972bc4b535b71b10762b8",
+      "modifiedAt": "2026-12-06T02:56:47.473Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30600,7 +30818,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-01T16:00:27.285Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:47.473Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -31048,11 +31266,11 @@
     },
     {
       "path": "public/data/additional-places.json",
-      "bytes": 33827918,
-      "mtimeNs": "1796524871943931078",
-      "ctimeNs": "1796524871944259202",
-      "sha256": "f6321cd123718087ccbc6cb9f96700e09f13e1aa4751e816a1fc87843ae614f1",
-      "modifiedAt": "2026-12-06T02:41:11.943Z",
+      "bytes": 33827963,
+      "mtimeNs": "1796525790854357795",
+      "ctimeNs": "1796525790854591087",
+      "sha256": "b5e5078d7c8056fd64699f9e95624255b6af7e4df9b2ca8df49e0a8553f706e2",
+      "modifiedAt": "2026-12-06T02:56:30.854Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -31066,7 +31284,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:41:11.943Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:30.854Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -31091,11 +31309,11 @@
     },
     {
       "path": "public/data/additional-places.json.gz",
-      "bytes": 3915699,
-      "mtimeNs": "1796524871951580313",
-      "ctimeNs": "1796524871952078978",
-      "sha256": "9ae04db65dc3a75e37c7eee38cb32c990f5a9d17c32ce44ec676cfffc0298005",
-      "modifiedAt": "2026-12-06T02:41:11.951Z",
+      "bytes": 3915736,
+      "mtimeNs": "1796525790868281046",
+      "ctimeNs": "1796525790868463379",
+      "sha256": "a357b8379dd6c226ee28bced5005c235a803f4464153e911a0857952fb0f3d48",
+      "modifiedAt": "2026-12-06T02:56:30.868Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -31109,7 +31327,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:41:11.951Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:30.868Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -31322,11 +31540,11 @@
     },
     {
       "path": "public/data/metadata.json",
-      "bytes": 15893,
-      "mtimeNs": "1796225604994644736",
-      "ctimeNs": "1796225604994729778",
-      "sha256": "c73a53e34428809b98a8c263639590563cd434e75448337ccb9a4a47f0a05a8b",
-      "modifiedAt": "2026-12-02T15:33:24.994Z",
+      "bytes": 15894,
+      "mtimeNs": "1796525792171955953",
+      "ctimeNs": "1796525792172200370",
+      "sha256": "2ef71ae7bc15f69a5010867e8ba3845ccc6ac7f9167972bc4b535b71b10762b8",
+      "modifiedAt": "2026-12-06T02:56:32.171Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31334,7 +31552,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-02T15:33:24.994Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:32.171Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-import",
@@ -31346,7 +31564,8 @@
         "osm-import",
         "expansion-pipeline",
         "additional-import",
-        "destination-review"
+        "destination-review",
+        "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
@@ -31356,7 +31575,8 @@
         "base-coordinate-review",
         "additional-import",
         "snapshot-pack",
-        "destination-review"
+        "destination-review",
+        "municipal-city-apply"
       ],
       "historyEventIds": []
     },
@@ -34063,12 +34283,42 @@
       "storedPath": ".cache/provenance/snapshots/8d59178f2fc9911e603edc297cde428bc5437aedbf16cdf7c3b0c1f45b7846b9/mct-visitor-profiles.json"
     },
     {
+      "path": "scripts/data/municipal-city-followup.json",
+      "bytes": 5072,
+      "mtimeNs": "1796525936013190378",
+      "ctimeNs": "1796525936013190378",
+      "sha256": "ecb072309f4e8f1343546bbf82123d31d7cd407f1f502408587cc4d13d620e56",
+      "modifiedAt": "2026-12-06T02:58:56.013Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [
+        "municipal-followup-references"
+      ],
+      "sourceUrls": [
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-06T02:58:56.013Z",
+      "sourceVersion": [
+        "Individual public document identified by URL and SHA-256"
+      ],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "municipal-followup-evidence",
+        "municipal-city-apply"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/ecb072309f4e8f1343546bbf82123d31d7cd407f1f502408587cc4d13d620e56/municipal-city-followup.json"
+    },
+    {
       "path": "scripts/data/municipal-city-review.json",
       "bytes": 432220,
-      "mtimeNs": "1796525074202954506",
-      "ctimeNs": "1796525074203125593",
+      "mtimeNs": "1796525789932432314",
+      "ctimeNs": "1796525789932672064",
       "sha256": "9f1899b6d0dd39abd6ec6fd7f6955fac24b30d3b0ed63f9376c9f6cda1cbbd3f",
-      "modifiedAt": "2026-12-06T02:44:34.202Z",
+      "modifiedAt": "2026-12-06T02:56:29.932Z",
       "role": "curated-rules-or-catalog",
       "sourceIds": [],
       "sourceUrls": [],
@@ -34076,7 +34326,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:44:34.202Z",
+      "lastLocalWriteAt": "2026-12-06T02:56:29.932Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "municipal-city-evidence"
@@ -34438,10 +34688,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 2907,
-    "acquisitionCount": 2444,
-    "networkAttempts": 579,
-    "reuseCount": 1865,
-    "processingRuns": 230
+    "eventCount": 2934,
+    "acquisitionCount": 2459,
+    "networkAttempts": 588,
+    "reuseCount": 1871,
+    "processingRuns": 236
   }
 }
