@@ -7,7 +7,7 @@ import { join } from 'node:path'
 // Names are part of the identity; timestamps and directory ordering are not.
 // Streaming avoids loading the national catalog into the build process at once.
 const derivedRules = [
-  '../../src/lib/search-normalize.ts', '../data/published-city-slots.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
+  '../../src/lib/search-normalize.ts', '../data/published-city-slots.json', '../data/municipal-city-review.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
   '../../src/lib/place-types.ts', '../../src/lib/place-rank.ts', '../../src/lib/geo.ts', '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
 ]
 export function dictionaryVersions(packages: Record<string, {version?: string}>) {

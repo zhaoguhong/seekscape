@@ -4,6 +4,7 @@ const mode = process.argv[2]
 const argumentsForScript = process.argv.slice(3)
 const modes = {
   pack: [],
+  municipalities: ['municipal-city-apply'],
   world: ['world-landmarks', 'theme-atlas'],
   outings: ['destination-review-evidence', 'mct-visitor-directory', 'regional-visitor-evidence', 'heritage-2013-extraction', 'sparse-city-profiles', 'destination-review', 'theme-atlas', 'coverage-audit'],
   review: ['destination-review', 'theme-atlas', 'coverage-audit'],
@@ -28,7 +29,12 @@ if (mode !== 'pack') {
   await restoreSnapshot({ keepEdits: true })
 }
 try {
-  for (const id of steps) {
+  const pipeline = [...steps]
+  // Source rebuilds may reintroduce empty city fields. Reapply the frozen
+  // review after imports and before re-creating theme projections.
+  if (pipeline.includes('destination-review')) pipeline.splice(pipeline.indexOf('destination-review') + 1, 0, 'municipal-city-apply')
+  if (mode === 'municipalities' && argumentsForScript.includes('--evidence')) pipeline.unshift('municipal-city-evidence')
+  for (const id of pipeline) {
     const step = definitions.steps.find(step => step.id === id)
     if (step.script.endsWith('.py')) {
       await recorder.runStep(id, '.cache/import-env/bin/python', [step.script, ...argumentsForScript])

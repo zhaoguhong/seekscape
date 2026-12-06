@@ -3,7 +3,7 @@ import { gunzipSync } from 'node:zlib'
 import { REGIONS } from '../src/lib/regions.ts'
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { lookupShardCount, cityParts } from '../src/lib/local-catalog.ts'
+import { lookupShardCount, cityParts, unpackPlaces } from '../src/lib/local-catalog.ts'
 import assert from 'node:assert/strict'
 
 const root = path.resolve(process.argv[2] ?? 'dist')
@@ -52,6 +52,16 @@ assert.equal(cities.reduce((n, item) => n + item.count, 0), local.metadata.total
 const lookupFiles = Array.from({length:lookupShardCount}, (_,i) => ['ids','names'].map(kind => ({file:'local/v2/'+kind+'-'+i+'.json'}))).flat()
 for (const { file } of [...cities.flatMap(cityParts), ...local.spatial.map(file => ({file})), ...lookupFiles]) {
   for (const suffix of ['', '.gz']) assert((await lstat(path.join(root, 'data', file + suffix))).size > 0)
+}
+// A stale lookup may still address any of the original four empty-city files.
+const municipalReview = JSON.parse(await readFile('scripts/data/municipal-city-review.json', 'utf8'))
+for (const region of Object.keys(municipalReview.municipalities)) {
+  const previous = municipalReview.records.filter(row => row.region === region).map(row => row.slug)
+  const file = path.join(root, 'data/local/v2', region + '-1.json')
+  const plain = await readFile(file)
+  assert.deepEqual(gunzipSync(await readFile(file + '.gz')), plain)
+  const available = new Set(unpackPlaces(JSON.parse(plain)).map(row => row.slug))
+  assert(previous.every(slug => available.has(slug)), 'Missing former city-shard member in ' + region)
 }
 const publishedIds = []
 for (let n = 0; n < lookupShardCount; n++) {

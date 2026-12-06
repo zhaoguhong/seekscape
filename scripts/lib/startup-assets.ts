@@ -3,6 +3,7 @@ import { validatePlace } from '../../src/lib/catalog-validation.ts'
 import { writeThemePages } from './theme-pages.ts'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import cityReview from '../data/municipal-city-review.json' with { type: 'json' }
 import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
@@ -111,46 +112,74 @@ export async function readCatalogInputs(directory: string) {
   return { places, metadata, worldCount: world.length }
 }
 
+type CityGroups = Map<string, Map<string, ScenicArea[]>>
+
+function addToCity(groups: CityGroups, region: string, place: ScenicArea) {
+  let cities = groups.get(region)
+  if (!cities) groups.set(region, cities = new Map())
+  let rows = cities.get(place.city_zh)
+  if (!rows) cities.set(place.city_zh, rows = [])
+  rows.push(place)
+}
+
+const formerEmptyCity = new Set(cityReview.records.map(row => row.slug))
+
 export async function createLocalCatalogAssets(directory: string) {
   const { places, metadata, worldCount } = await readCatalogInputs(directory)
   await verifyPublishedIds(places.map(p => p.slug))
-  const groups = new Map<string, Map<string, ScenicArea[]>>()
+  const groups: CityGroups = new Map()
+  const legacy: CityGroups = new Map()
   for (const place of places) {
     const region = placeRegion(place)!.id
-    let cities = groups.get(region)
-    if (!cities) groups.set(region, cities = new Map())
-    let city = cities.get(place.city_zh)
-    if (!city) cities.set(place.city_zh, city = [])
-    city.push(place)
+    addToCity(groups, region, place)
+    if (region !== 'world') addToCity(legacy, region, formerEmptyCity.has(place.slug) && place.city_zh
+      ? { ...place, city_zh: '', city_en: '' } : place)
   }
   const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, worldCount), regions: {}, spatial: [] }
   const spatial = new Map<string, SpatialTile>()
-  const assets = legacyLocalAssets(new Map([...groups].filter(([id]) => id !== 'world')), metadata)
+  const assets = legacyLocalAssets(legacy, metadata)
+  // Old ID/name lookups cached in v2 tabs still point into the original
+  // empty-city file. Keep that file, and keep existing populated city parts
+  // stable by publishing the moved rows in a supplemental part.
+  for (const region of Object.keys(cityReview.municipalities)) {
+    const slot = cityFileSlot(region, '')
+    const previous = assets.get(`local/v1/${region}-${slot}.json`)
+    if (previous) assets.set(`local/v2/${region}-${slot}.json`, previous)
+  }
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   for (const [region, cities] of groups) {
     manifest.regions[region] = [...cities].map(([city, rows]) => {
       const stem = `local/v2/${region}-${cityFileSlot(region, city)}`
+      const reviewedRegion = Object.hasOwn(cityReview.municipalities, region)
+      const regular = reviewedRegion && city ? rows.filter(p => !formerEmptyCity.has(p.slug)) : rows
+      const migrated = reviewedRegion && city ? rows.filter(p => formerEmptyCity.has(p.slug)) : []
+      const batches = [
+        { rows: regular, stem: reviewedRegion && !city ? stem + '-remaining' : stem },
+        { rows: migrated, stem: stem + '-municipal' },
+      ]
       const parts: PlaceFile[] = []
       // Group geographically before splitting larger cities, so a single ID or
       // a 10 km search can decode fewer records. City order is restored at read.
-      for (const group of partitionCity(rows)) {
-        const file = stem + (parts.length ? '-' + parts.length : '') + '.json'
-        assets.set(file, packJson(packPlaces(group)))
-        parts.push({ file, count: group.length, bounds: placeBounds(group) })
-        for (const p of group) {
-          locations[lookupShard(p.slug)][p.slug] = file
-          if (p.duplicate_of) continue
-          if (p.coordinate_status !== 'unverified') {
-            const tile = spatialTile(Math.floor(p.longitude), Math.floor(p.latitude))
-            let entries = spatial.get(tile)
-            if (!entries) spatial.set(tile, entries = {})
-            ;(entries[file] ??= []).push([p.longitude, p.latitude])
+      for (const batch of batches.filter(batch => batch.rows.length)) {
+        for (const [n, group] of partitionCity(batch.rows).entries()) {
+          const file = batch.stem + (n ? '-' + n : '') + '.json'
+          assets.set(file, packJson(packPlaces(group)))
+          parts.push({ file, count: group.length, bounds: placeBounds(group) })
+          for (const p of group) {
+            locations[lookupShard(p.slug)][p.slug] = file
+            if (p.duplicate_of) continue
+            if (p.coordinate_status !== 'unverified') {
+              const tile = spatialTile(Math.floor(p.longitude), Math.floor(p.latitude))
+              let entries = spatial.get(tile)
+              if (!entries) spatial.set(tile, entries = {})
+              ;(entries[file] ??= []).push([p.longitude, p.latitude])
+            }
+            const card = searchCard(p, file)
+            const countries = p.country_codes ? [...countryLabels(p.country_codes, 'zh'), ...countryLabels(p.country_codes, 'en')] : []
+            const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? []), ...countries].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
+            for (const key of keys) if (key) (names[lookupShard(key)][key] ??= []).push(card)
           }
-          const card = searchCard(p, file)
-          const countries = p.country_codes ? [...countryLabels(p.country_codes, 'zh'), ...countryLabels(p.country_codes, 'en')] : []
-          const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? []), ...countries].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
-          for (const key of keys) if (key) (names[lookupShard(key)][key] ??= []).push(card)
         }
       }
       return { city, en: rows.find(p => p.city_en)?.city_en || city, file: parts[0].file, count: rows.length,

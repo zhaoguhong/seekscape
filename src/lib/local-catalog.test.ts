@@ -38,6 +38,22 @@ test('local packages reproduce the national catalog, including unknown cities an
     }
   }
   assert.equal(bySlug.size, metadata.totalCount + world.length)
+  const review = JSON.parse(await readFile(new URL('../../scripts/data/municipal-city-review.json', import.meta.url), 'utf8')) as {
+    municipalities: Record<string, { zh: string; en: string }>
+    records: { slug: string; region: string; decision: string }[]
+  }
+  for (const [region, city] of Object.entries(review.municipalities)) {
+    const oldFile = 'local/v2/' + region + '-1.json'
+    const oldIds = unpackPlaces(JSON.parse(assets.get(oldFile)!.source)).map(p => p.slug)
+    const rows = review.records.filter(row => row.region === region)
+    assert.deepEqual(oldIds.sort(), rows.map(row => row.slug).sort())
+    for (const row of rows) {
+      const place = original.get(row.slug)!
+      assert.deepEqual([place.city_zh, place.city_en], row.decision === 'fill' ? [city.zh, city.en] : ['', ''], row.slug)
+      const file = bySlug.get(row.slug)
+      assert.ok(cityParts(directory.regions[region].find(group => group.city === place.city_zh)!).some(part => part.file === file))
+    }
+  }
   for (const [name,city] of [['南京路步行街','上海市'],['吉林省博物院','长春市']]) {
     const names = JSON.parse(assets.get('local/v2/names-'+lookupShard(name)+'.json')!.source)
     assert.ok(names[name].some((row:string[]) => row[4] === city || row[3] === 'shanghai' && city === '上海市'))

@@ -19,6 +19,7 @@
     "licenses:generate": "node scripts/generate-notices.mjs",
     "licenses:check": "node scripts/generate-notices.mjs --check",
     "data:restore": "node scripts/data-snapshot.mjs restore",
+    "data:municipalities": "node scripts/run-data.mjs municipalities",
     "data:pack": "node scripts/run-data.mjs pack",
     "data:sync": "node --use-env-proxy scripts/run-data.mjs sync",
     "data:landmarks": "node --use-env-proxy scripts/run-data.mjs landmarks",

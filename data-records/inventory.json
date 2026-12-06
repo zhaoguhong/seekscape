@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T16:58:36.232Z",
+  "generatedAt": "2026-12-06T02:44:41.347Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
@@ -2180,7 +2180,7 @@
   },
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
-    "curated-rules-or-catalog": 17,
+    "curated-rules-or-catalog": 18,
     "derived-or-audit-cache": 57,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
@@ -2193,9 +2193,9 @@
     "selected-remote-query-result": 17,
     "source-distribution-snapshot": 28,
     "source-response": 582,
-    "verification-artifact": 102
+    "verification-artifact": 108
   },
-  "fileCount": 1042,
+  "fileCount": 1049,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -2222,7 +2222,8 @@
         "additional-extraction"
       ],
       "usedByCleaningSteps": [
-        "additional-extraction"
+        "additional-extraction",
+        "municipal-city-evidence"
       ],
       "historyEventIds": [
         "2026-10-04T05-04-29.790Z-972facba-196b-4dbd-8a8f-98088686bb78"
@@ -2800,7 +2801,8 @@
         "additional-extraction"
       ],
       "usedByCleaningSteps": [
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": []
     },
@@ -3110,7 +3112,8 @@
         "additional-extraction"
       ],
       "usedByCleaningSteps": [
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": [
         "2026-10-04T05-04-38.993Z-caad4ea0-280a-411a-90b8-23c16f308b5e"
@@ -5241,7 +5244,8 @@
       ],
       "usedByCleaningSteps": [
         "place-profile-extraction",
-        "extra-places"
+        "extra-places",
+        "municipal-city-evidence"
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/308ec848e1f81f175eb704ef7641693f1c1ed8a017f90bc72fd490b754fb43e8/entities-200.json"
@@ -26990,7 +26994,8 @@
         "osm-assignment",
         "additional-extraction",
         "wikivoyage-extraction",
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": []
     },
@@ -27271,7 +27276,8 @@
       "usedByCleaningSteps": [
         "city-guide-extraction",
         "wikivoyage-extraction",
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": []
     },
@@ -27303,7 +27309,8 @@
         "osm-assignment",
         "additional-extraction",
         "wikivoyage-extraction",
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": []
     },
@@ -27335,7 +27342,8 @@
         "osm-assignment",
         "additional-extraction",
         "wikivoyage-extraction",
-        "additional-assignment"
+        "additional-assignment",
+        "municipal-city-evidence"
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/f72cb8b527a2ba380ade615ef9762e9092a0c20e1f2a9687d0594547bd336883/region-boundaries.json"
@@ -27887,6 +27895,126 @@
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
       "lastLocalWriteAt": "2026-10-04T05:46:31.349Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-a11y.mjs",
+      "bytes": 1379,
+      "mtimeNs": "1796490007262059127",
+      "ctimeNs": "1796490007262059127",
+      "sha256": "5950bd524d66a3dd9d139d911c441f8f3a9aa4aff9c665753a4c3ec011051c7e",
+      "modifiedAt": "2026-12-05T17:00:07.262Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:00:07.262Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-live-assets.mjs",
+      "bytes": 1223,
+      "mtimeNs": "1796490790769938907",
+      "ctimeNs": "1796490790769938907",
+      "sha256": "ffc2c60c48cfff762836c9d72167e675315322375bf2f5aa8feb23d11613932b",
+      "modifiedAt": "2026-12-05T17:13:10.769Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:13:10.769Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-live-desktop.png",
+      "bytes": 492424,
+      "mtimeNs": "1796490971782364285",
+      "ctimeNs": "1796490971782364285",
+      "sha256": "74856c9d9dfd14bda2215dac2ee2ac9de6b4590367e52d82a216635468bf5040",
+      "modifiedAt": "2026-12-05T17:16:11.782Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:16:11.782Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-live-mobile.png",
+      "bytes": 162580,
+      "mtimeNs": "1796490975764261471",
+      "ctimeNs": "1796490975764261471",
+      "sha256": "29e6b3fc87e19bc2762dddc49e3f9edc0000fd8ae359f144e09050cd8019e0d8",
+      "modifiedAt": "2026-12-05T17:16:15.764Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:16:15.764Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-live.mjs",
+      "bytes": 2935,
+      "mtimeNs": "1796490968574911350",
+      "ctimeNs": "1796490968574911350",
+      "sha256": "995f07c8acb654dc2d5e6729316b92844d54ad7de6ade46ab960fc92bb0a232c",
+      "modifiedAt": "2026-12-05T17:16:08.574Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:16:08.574Z",
+      "sourceVersion": [],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/qa/dec6-perf.mjs",
+      "bytes": 1203,
+      "mtimeNs": "1796490865600595356",
+      "ctimeNs": "1796490865600595356",
+      "sha256": "0657e17454f1fe6df589270f3443924471890e1ecf9c38bf92fa0abe0f38a5a7",
+      "modifiedAt": "2026-12-05T17:14:25.600Z",
+      "role": "verification-artifact",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-05T17:14:25.600Z",
       "sourceVersion": [],
       "cleaningSteps": [],
       "usedByCleaningSteps": [],
@@ -29868,11 +29996,11 @@
     },
     {
       "path": "data-snapshot/additional-places.json.zst",
-      "bytes": 2692168,
-      "mtimeNs": "1795187433128219058",
-      "ctimeNs": "1795187433128380682",
-      "sha256": "6136965ce2db9d7aeb89683ae4e1363662605ffe575462eb49ae94b8b26c7106",
-      "modifiedAt": "2026-11-20T15:10:33.128Z",
+      "bytes": 2691938,
+      "mtimeNs": "1796524887491323261",
+      "ctimeNs": "1796524887491872093",
+      "sha256": "b1723193534fcbdc5c4e893132c0492f467ac19db27efa13a4f9eb78ef344873",
+      "modifiedAt": "2026-12-06T02:41:27.491Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "geonames",
@@ -29886,7 +30014,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:10:33.128Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:27.491Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -29973,10 +30101,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10374,
-      "mtimeNs": "1796489915515088717",
-      "ctimeNs": "1796489915515208884",
-      "sha256": "cb92714599e1e9ed447968109338bb7c4269471847ac704296f5642e5f56cc91",
-      "modifiedAt": "2026-12-05T16:58:35.515Z",
+      "mtimeNs": "1796525079405282004",
+      "ctimeNs": "1796525079405439923",
+      "sha256": "6e48034ce16371f1c944aff52128634ce3a0455849c88f574753abe036791138",
+      "modifiedAt": "2026-12-06T02:44:39.405Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -29984,7 +30112,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-05T16:58:35.515Z",
+      "lastLocalWriteAt": "2026-12-06T02:44:39.405Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -29994,11 +30122,11 @@
     },
     {
       "path": "data-snapshot/open-places.json.zst",
-      "bytes": 34952,
-      "mtimeNs": "1795187433129026595",
-      "ctimeNs": "1795187433129098053",
-      "sha256": "782f1a274e09e96ce8cee5bcff1b42647a8c2dda8d6b4c974aa1413d7baac23d",
-      "modifiedAt": "2026-11-20T15:10:33.129Z",
+      "bytes": 34961,
+      "mtimeNs": "1796524887492567675",
+      "ctimeNs": "1796524887492650175",
+      "sha256": "8dabb69109838ac1f713e375a8d2eb570b485fdadfbfc5e1f0a0d43fbed7fff7",
+      "modifiedAt": "2026-12-06T02:41:27.492Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "wikidata",
@@ -30012,7 +30140,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:10:33.129Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:27.492Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30482,11 +30610,11 @@
     },
     {
       "path": "data-snapshot/theme-atlas.json.zst",
-      "bytes": 143186,
-      "mtimeNs": "1796227305116557034",
-      "ctimeNs": "1796227305116784285",
-      "sha256": "263490aad05acee5e5decbe2dbeccd1140e6187736abd05269b19972c50f2f37",
-      "modifiedAt": "2026-12-02T16:01:45.116Z",
+      "bytes": 143175,
+      "mtimeNs": "1796524887492960883",
+      "ctimeNs": "1796524887493079174",
+      "sha256": "4115b9a492c05778a1fa7383eb39688b27fbf96b1b86000bdd77cb5a8eb6f317",
+      "modifiedAt": "2026-12-06T02:41:27.492Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "theme-editorial",
@@ -30500,7 +30628,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-02T16:01:45.116Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:27.492Z",
       "sourceVersion": [
         "2026-11-19",
         "Per editorial catalog revision"
@@ -30920,11 +31048,11 @@
     },
     {
       "path": "public/data/additional-places.json",
-      "bytes": 33814250,
-      "mtimeNs": "1795146516429188048",
-      "ctimeNs": "1795146516429404256",
-      "sha256": "ea7c07b6ee887e38c97361bce9d15e9354fcb0aaea26bcced958869dc672903e",
-      "modifiedAt": "2026-11-20T03:48:36.429Z",
+      "bytes": 33827918,
+      "mtimeNs": "1796524871943931078",
+      "ctimeNs": "1796524871944259202",
+      "sha256": "f6321cd123718087ccbc6cb9f96700e09f13e1aa4751e816a1fc87843ae614f1",
+      "modifiedAt": "2026-12-06T02:41:11.943Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -30938,12 +31066,13 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T03:48:36.429Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:11.943Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
       "cleaningSteps": [
-        "additional-import"
+        "additional-import",
+        "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
@@ -30955,17 +31084,18 @@
         "snapshot-pack",
         "destination-review",
         "heritage-2013-extraction",
-        "sparse-city-profiles"
+        "sparse-city-profiles",
+        "municipal-city-apply"
       ],
       "historyEventIds": []
     },
     {
       "path": "public/data/additional-places.json.gz",
-      "bytes": 3911374,
-      "mtimeNs": "1795146516430730876",
-      "ctimeNs": "1795146516430911501",
-      "sha256": "5e1f853a417c9a1374f5e79c340ab8cee3fb2327d2bf14ca6a461331ea1ca86c",
-      "modifiedAt": "2026-11-20T03:48:36.430Z",
+      "bytes": 3915699,
+      "mtimeNs": "1796524871951580313",
+      "ctimeNs": "1796524871952078978",
+      "sha256": "9ae04db65dc3a75e37c7eee38cb32c990f5a9d17c32ce44ec676cfffc0298005",
+      "modifiedAt": "2026-12-06T02:41:11.951Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -30979,12 +31109,13 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T03:48:36.430Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:11.951Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
       "cleaningSteps": [
-        "additional-import"
+        "additional-import",
+        "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
         "snapshot-pack"
@@ -31231,11 +31362,11 @@
     },
     {
       "path": "public/data/open-places.json",
-      "bytes": 252253,
-      "mtimeNs": "1795023596787895028",
-      "ctimeNs": "1795023596788039198",
-      "sha256": "50ec3f8d3201a4bfda7fb0851be03ba30519580b12f9b6008a748a2649bed9cd",
-      "modifiedAt": "2026-11-18T17:39:56.787Z",
+      "bytes": 252270,
+      "mtimeNs": "1796524871953025977",
+      "ctimeNs": "1796524871953171768",
+      "sha256": "4aef62811348b0ac1098fcff9b7aeba7f891ab94cb0c62c98f0ff3cac4b99a53",
+      "modifiedAt": "2026-12-06T02:41:11.953Z",
       "role": "published-data",
       "sourceIds": [
         "wikidata",
@@ -31249,11 +31380,12 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-18T17:39:56.787Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:11.953Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "theme-landmarks",
-        "extra-places"
+        "extra-places",
+        "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
@@ -31268,7 +31400,8 @@
         "snapshot-pack",
         "destination-review",
         "heritage-2013-extraction",
-        "sparse-city-profiles"
+        "sparse-city-profiles",
+        "municipal-city-apply"
       ],
       "historyEventIds": []
     },
@@ -33696,11 +33829,11 @@
     },
     {
       "path": "public/data/theme-atlas.json",
-      "bytes": 756870,
-      "mtimeNs": "1796227302793818388",
-      "ctimeNs": "1796227302794096347",
-      "sha256": "9f6208089caba1cb13171ba1d441469a6bc81da56f363dd4b9b019d0ec9aba90",
-      "modifiedAt": "2026-12-02T16:01:42.793Z",
+      "bytes": 756940,
+      "mtimeNs": "1796524871957264718",
+      "ctimeNs": "1796524871957406552",
+      "sha256": "0e7b0141d2c3477615617394ed2541ca629081372d210a45b6dd14c50daf7570",
+      "modifiedAt": "2026-12-06T02:41:11.957Z",
       "role": "published-data",
       "sourceIds": [
         "theme-editorial",
@@ -33714,18 +33847,20 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-02T16:01:42.793Z",
+      "lastLocalWriteAt": "2026-12-06T02:41:11.957Z",
       "sourceVersion": [
         "2026-11-19",
         "Per editorial catalog revision"
       ],
       "cleaningSteps": [
-        "theme-atlas"
+        "theme-atlas",
+        "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
         "snapshot-pack",
-        "destination-review"
+        "destination-review",
+        "municipal-city-apply"
       ],
       "historyEventIds": []
     },
@@ -33926,6 +34061,31 @@
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/8d59178f2fc9911e603edc297cde428bc5437aedbf16cdf7c3b0c1f45b7846b9/mct-visitor-profiles.json"
+    },
+    {
+      "path": "scripts/data/municipal-city-review.json",
+      "bytes": 432220,
+      "mtimeNs": "1796525074202954506",
+      "ctimeNs": "1796525074203125593",
+      "sha256": "9f1899b6d0dd39abd6ec6fd7f6955fac24b30d3b0ed63f9376c9f6cda1cbbd3f",
+      "modifiedAt": "2026-12-06T02:44:34.202Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [],
+      "sourceUrls": [],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-06T02:44:34.202Z",
+      "sourceVersion": [],
+      "cleaningSteps": [
+        "municipal-city-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "municipal-city-apply"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/9f1899b6d0dd39abd6ec6fd7f6955fac24b30d3b0ed63f9376c9f6cda1cbbd3f/municipal-city-review.json"
     },
     {
       "path": "scripts/data/official-ratings.json",
@@ -34278,10 +34438,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 2895,
+    "eventCount": 2907,
     "acquisitionCount": 2444,
     "networkAttempts": 579,
     "reuseCount": 1865,
-    "processingRuns": 224
+    "processingRuns": 230
   }
 }

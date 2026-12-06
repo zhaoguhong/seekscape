@@ -210,3 +210,43 @@ test('collection order is shared by the map, exported files and saved backup', a
   const file = JSON.parse(await readFile((await (await downloading).path())!, 'utf8'))
   expect(file.features.map((f: {id: string}) => f.id)).toEqual(['wd-q243', 'west-lake'])
 })
+
+const municipalExamples = [
+  ['beijing', '北京市', '安定门', 'geonames-1818103'],
+  ['tianjin', '天津市', '滨海航母主题公园', 'overture-b1a6a737-121c-4d28-bc7f-355e31d92c7e'],
+  ['shanghai', '上海市', '上海自然博物馆', 'wd-q1312291'],
+  ['chongqing', '重庆市', '白居寺长江大桥', 'overture-f38b7b28-57f6-4ed2-940f-ed5f14ab4c02'],
+]
+
+test('city selectors include the newly verified places in all four municipalities', async ({ page }) => {
+  const mobile = page.viewportSize()!.width < 600
+  for (const [region, city, name, slug] of municipalExamples) {
+    await page.goto('/?' + new URLSearchParams({ view: 'explore', region, q: name, lang: 'zh' }))
+    const filters = mobile ? page.locator('button[aria-controls="place-filters"]') : page.locator('.desktop-filters-toggle')
+    if (await filters.getAttribute('aria-expanded') !== 'true') await filters.click()
+    const selector = page.getByLabel('按城市筛选')
+    await selector.selectOption(city)
+    if (mobile) await page.locator('button[aria-controls="place-results"]').click()
+    await expect(page.locator('[data-place-id="' + slug + '"]').first()).toBeVisible()
+    await expect.poll(() => new URL(page.url()).searchParams.get('city')).toBe(city)
+  }
+})
+
+test('previously saved municipal IDs, notes and lists open after the city migration', async ({ page }) => {
+  const ids = [...municipalExamples.map(example => example[3]), 'geonames-2035514']
+  const plans = { version: 1, collections: [{ id: 'pre-change', name: '旧收藏' }],
+    places: Object.fromEntries(ids.map(id => [id, { note: '原备注 ' + id, collectionIds: ['pre-change'] }])) }
+  await page.addInitScript(({ ids, plans }) => {
+    if (localStorage.getItem('seekscape:favorites:v1') !== null) return
+    localStorage.setItem('seekscape:favorites:v1', JSON.stringify(ids))
+    localStorage.setItem('seekscape:plans:v1', JSON.stringify(plans))
+  }, { ids, plans })
+  await page.goto('/?view=saved&lang=zh')
+  await page.locator('.saved-collection-select select').selectOption('pre-change')
+  for (const id of ids) await expect(page.locator('[data-place-id="' + id + '"]')).toHaveCount(1)
+  await page.locator('[data-place-id="wd-q1312291"]').click()
+  if (page.viewportSize()!.width < 600) await page.locator('.mobile-place-preview .primary-button').click()
+  await expect(page.locator('.area-detail h2')).toContainText('上海自然博物馆')
+  await expect(page.locator('.saved-place-editor textarea')).toHaveValue('原备注 wd-q1312291')
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('seekscape:favorites:v1')!))).toEqual(ids)
+})

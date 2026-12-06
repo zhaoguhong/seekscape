@@ -1104,6 +1104,56 @@
         "核对英文条目、固定 Wikidata ID、地球坐标、预审位置与国家。通过条目 ID 复用跨主题记录，多国地标仅占一条。未解决的身份和坐标冲突留在本地审核记录并阻止发布。",
         "保留来源修订与获取历史。简介为双语原创，维基百科仅用于核对，逐地点链接到实存语言条目；不附加景区评级。"
       ]
+    },
+    {
+      "id": "municipal-city-evidence",
+      "script": "scripts/review-municipal-cities.py",
+      "inputs": [
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/region-boundaries.json",
+        ".cache/osm/place-boundaries.json",
+        ".cache/additional/overture-candidates.json",
+        ".cache/additional/geonames-candidates.json",
+        ".cache/additional/CN.zip",
+        ".cache/data/entities-200.json"
+      ],
+      "outputs": [
+        "scripts/data/municipal-city-review.json"
+      ],
+      "reports": [
+        "scripts/data/municipal-city-review.json"
+      ],
+      "code": [
+        "scripts/review-municipal-cities.py",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "Reconstruct the empty-city cohort from release 20261206-011242-f38f737f (compressed inputs at Git ac7d506). Verify each cached evidence file against its inventory SHA-256. Match upstream IDs and coordinates, ISO/Wikidata-identified OSM municipal polygons, geoBoundaries and district P131 parents. Hold conflicting source administrative codes, contradictory named counties and mountain ranges across disagreeing boundaries. No external acquisition."
+      ]
+    },
+    {
+      "id": "municipal-city-apply",
+      "script": "scripts/apply-municipal-cities.mjs",
+      "inputs": [
+        "scripts/data/municipal-city-review.json",
+        "public/data/additional-places.json",
+        "public/data/open-places.json",
+        "public/data/theme-atlas.json"
+      ],
+      "outputs": [
+        "public/data/additional-places.json",
+        "public/data/additional-places.json.gz",
+        "public/data/open-places.json",
+        "public/data/theme-atlas.json"
+      ],
+      "reports": [],
+      "code": [
+        "scripts/apply-municipal-cities.mjs"
+      ],
+      "rules": [
+        "Apply accepted bilingual city names only on exact IDs, source, province and unchanged coordinates. Update the two theme projections, preserve unknown cities and all other fields, and keep compressed and plain records consistent."
+      ]
     }
   ]
 }
