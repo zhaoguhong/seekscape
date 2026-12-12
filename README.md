@@ -1,8 +1,8 @@
 # Seekscape · 寻境
 
-寻境是一张发现中国旅行目的地和世界名胜的开源地图。打开「西湖十景」，可以沿着湖岸找苏堤春晓和断桥残雪。切到「五岳」，就能看五座山各在哪里。也可以直接搜一座城，把想去的地方存进自己的旅行清单。
+寻境是一张开源旅行地图，覆盖中国 34 个省级行政区和部分世界名胜。可以沿着西湖找十景，在一座城里挑几家博物馆，也可以把沿途想去的地方排成一份清单。电脑和手机都能用，支持中英文切换，无需注册。
 
-[在线体验](https://seekscape.zhaoguhong.com/) · [数据与来源](docs/data.md) · [部署说明](docs/deployment.md) · [参与贡献](CONTRIBUTING.md)
+[打开地图](https://seekscape.zhaoguhong.com/) · [西湖十景](https://seekscape.zhaoguhong.com/?theme=west-lake-ten) · [五岳](https://seekscape.zhaoguhong.com/?theme=five-peaks) · [世界经典地标](https://seekscape.zhaoguhong.com/?theme=world-icons) · [世界大瀑布](https://seekscape.zhaoguhong.com/?theme=world-waterfalls)
 
 ![桌面版西湖十景主题地图，左侧是十景名录，右侧标出各景在杭州西湖的位置](docs/screenshots/west-lake-desktop.jpg)
 
@@ -15,40 +15,47 @@
 
 截图底图由 [OpenFreeMap](https://openfreemap.org/) 提供，© [OpenMapTiles](https://openmaptiles.org/)，地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
-## 可以怎么玩
+## 从哪里开始
 
-- **按主题逛。** 从 176 个主题里选一组，点地图上的标记或列表里的地名就能读简介。主题可按兴趣和地区筛选，界面与主题简介支持中英文切换。[西湖十景](https://seekscape.zhaoguhong.com/?theme=west-lake-ten) · [五岳](https://seekscape.zhaoguhong.com/?theme=five-peaks)
-- **找世界名胜。** 首页点「世界名胜」，可以沿 13 个主题找地标、金字塔、博物馆、歌剧院、瀑布和名山。搜索「巴黎铁塔」或「伊瓜苏」可直接打开地点并加入想去清单。[世界经典地标](https://seekscape.zhaoguhong.com/?theme=world-icons) · [世界大瀑布](https://seekscape.zhaoguhong.com/?theme=world-waterfalls)
-- **找一座城里的去处。** 直接搜「苏州博物馆」，也可以先选苏州，先看最多八个当地去处，再按兴趣挑选，或展开全部旅行地点。支持中文、英文、别名和拼音。
-- **看看附近。** 点「看我附近」并允许单次定位后，可按散步看景、逛展馆或看古迹挑选直线 10 公里内的去处，也能展开附近全部地点。
-- **存下想去的地方。** 把地点加入清单、调整顺序、查看直线距离，或单独标记去过的地方。清单可以只读分享、打印、导出为 GPX、KML 和 GeoJSON，换设备时可用 JSON 备份迁移。
+- **主题地图**　按兴趣或地区浏览 176 个主题，其中 13 个介绍世界名胜。点地名或地图标记，就能读到介绍。
+- **自由探索**　试试搜「苏州博物馆西馆」或「杭州西湖」，也支持英文、别名和拼音。选定城市后先看最多八个去处，或点「看我附近」，允许单次定位后从直线 10 公里内的地点挑选。
+- **想去**　收藏地点、调整顺序、写备注、标记去过的地方。清单可以只读分享、打印，或导出为 GPX、KML 和 GeoJSON。
 
-当前快照收录 **200,192 条地点记录**。其中 200,134 条覆盖中国全部 34 个省级行政区，包括香港、澳门、台湾，另外 58 条海外名胜分布在 29 个国家。全球主题也复用 8 个已有中国地点。共有 71,002 条进入默认的「旅行地点」。这个视图优先展示景区、公园和有游览介绍的地点。切到「全部细节」还能看到普通山头、亭子和步道分段。[数据与来源](docs/data.md)
+当前快照有 **200,192 条地点记录**。国内 200,134 条，覆盖全部 34 个省级行政区，包括香港、澳门、台湾。另有 58 处海外名胜，分布在 29 个国家。世界主题还收录了 8 个已有的中国地点。
 
-## 快速开始
+默认的「旅行地点」展示 **71,002 条**，包括景区、公园、博物馆等。想找普通山头、亭子或步道分段，可以切到「全部细节」。[查看数据来源和覆盖范围](docs/data.md)
 
-项目是纯前端静态网站，无需账号、后端或地图密钥。在项目根目录使用 **Node.js 24.x**（至少 24.5）与 npm。安装了 nvm 可先运行 `nvm use`。
+## 本地运行
+
+使用 **Node.js 24.x**（至少 24.5）和 npm。项目是纯前端静态网站，无需后端或地图密钥。
 
 ```sh
+git clone https://github.com/zhaoguhong/seekscape.git
+cd seekscape
+# 使用 nvm 时可先运行 nvm use
 npm ci
 npm run dev
 ```
 
-打开终端提示的本地地址，默认是 `http://localhost:5173/`。首次启动会用 Node.js 在本地解压数据并生成地图索引，测试和构建也会自动检查所需文件。此步骤可以离线完成，无需安装 Python 或命令行解压工具。
+打开终端显示的地址，默认是 `http://localhost:5173/`。首次启动会在本地解压仓库中的数据快照并生成索引。安装依赖后，还原数据、测试和构建都可离线完成，无需 Python 或额外的解压工具。
+
+底图需要联网。底图加载失败时，已加载的地点仍可搜索、查看和收藏。定位需要 HTTPS 或 localhost。
+
+## 构建与验证
 
 ```sh
-npm test
-npm run licenses:check
 npm run build
 npm run verify:dist
 npm run preview
 ```
 
-构建产物在 `dist/`，可部署为静态网站，默认使用域名根目录。底图需要网络；底图加载失败时，已加载的地点数据仍可用于搜索、详情和收藏。定位需要 HTTPS 或 localhost。详见[部署说明](docs/deployment.md)。
+将 `dist/` 部署到静态主机即可。默认使用域名根目录，子路径部署和站点地图配置见[部署说明](docs/deployment.md)。开发和预览服务默认只在本机监听。
+
+提交前请按[贡献指南](CONTRIBUTING.md#开发与验证)检查依赖、代码、数据和浏览器兼容性。[公开提交清单](docs/open-source-checklist.md) · [项目审查与实测](docs/review-2026-12-12.md)
 
 ## 技术与目录
 
-React、TypeScript、Vite、Tailwind CSS、MapLibre GL JS；底图使用 OpenFreeMap。首屏加载基础目录，全国数据由 Web Worker 分批处理，省级详情按需加载，生产环境使用 IndexedDB 缓存目录。
+项目使用 React、TypeScript、Vite、Tailwind CSS 和 MapLibre GL JS，底图由 OpenFreeMap 提供。首屏加载基础目录，全国数据由 Web Worker 分批处理，省级详情按需加载，生产环境使用 IndexedDB 缓存目录。
 
 | 路径 | 用途 |
 | --- | --- |
@@ -60,13 +67,13 @@ React、TypeScript、Vite、Tailwind CSS、MapLibre GL JS；底图使用 OpenFre
 | `docs/` | 开发、数据、隐私、部署与发布说明 |
 | `ops/nginx.example.conf` | 通用静态托管示例 |
 
-数据更新通过显式的 `npm run data:*` 命令执行。开发、测试和构建都可直接使用仓库里的快照。提交文件的范围和本地验证结果见[首次发布清单](docs/open-source-checklist.md)。[开发说明](docs/development.md) · [数据更新流程](docs/data.md)
+数据更新通过显式的 `npm run data:*` 命令执行。[开发说明](docs/development.md) · [数据更新流程](docs/data.md)
 
 ## 数据与使用边界
 
 景区 A 级评级附有出处和日期，只对应获评景区。来源置信度单独记录。地图坐标标示地点的大致位置，实际入口可能在别处。部分步道只收录了一段，出行前请核实路线、通行情况和交通信息。
 
-收藏、备注、清单和语言偏好保存在 localStorage，暂不跨设备同步；清除网站数据会删除它们，请按需导出备份。网站会请求第三方底图服务，定位涉及浏览器权限，详见[隐私说明](docs/privacy.md)。
+收藏、足迹、备注和语言偏好保存在当前浏览器。换设备或清除网站数据前，请在「整理清单与备份」里导出 JSON。**备份、地图文件和打印简报会包含备注**，分享链接只有在勾选后才会包含备注。拿到完整链接的人都能读取其中的内容。[隐私与定位说明](docs/privacy.md)
 
 ## 授权
 

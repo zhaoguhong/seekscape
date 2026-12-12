@@ -6,14 +6,19 @@
 
 使用 Node.js 24.x，运行 `npm ci` 和 `npm run dev`。首次启动、测试和构建都会离线还原仓库中的压缩快照。数据改动提交 `data-snapshot/` 中变更的压缩包与清单，并带上相关来源、审核和台账文件。[快照维护方法](docs/data.md#源码中的压缩快照)
 
-应用代码或数据模型变更后运行：
+修改应用代码或数据模型后，按以下顺序检查。
 
 ```sh
+npm audit --audit-level=high
+npm run lint
 npm test
 npm run licenses:check
 npm run build
 npm run verify:dist
+node scripts/release-coverage.mjs dist --check-docs
 ```
+
+端到端测试会在本机 4196 端口预览刚才的生产构建。首次使用先执行 `npx playwright install chromium webkit`，随后运行 `npm run test:e2e`。本机已有 Chrome 时，也可安装 WebKit 后指定 `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e`。两套测试分别使用桌面 Chromium 和触屏尺寸 WebKit。自动测试中会替换外部地图请求，地图改动另用 `npm run preview` 检查真实底图和署名。
 
 文档修改检查内容、相对链接和截图即可。界面修改请检查桌面与手机，以及中英文切换。保持现有组件、类型和加载方式，避免无关重构。Git 提交消息使用英文。
 

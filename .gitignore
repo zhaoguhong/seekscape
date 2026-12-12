@@ -21,10 +21,26 @@ __pycache__/
 id_ed25519
 id_rsa
 *.ppk
+*.jks
+*.keystore
+*.der
+*.crt
+.netrc
+.yarnrc.yml
 .venv/
+.ruff_cache/
 npm-debug.log*
 coverage/
+playwright-report/
+test-results/
+*.har
+
+# Browser backups, recovery downloads and itinerary exports can contain notes.
 seekscape-backup-*.json
+seekscape-original-*.json
+seekscape-*.geojson
+seekscape-*.gpx
+seekscape-*.kml
 
 # Immutable local acquisition history may contain machine paths and request details.
 data-records/history/

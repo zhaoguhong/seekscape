@@ -15,17 +15,26 @@ concurrency:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    env:
+      SEEKSCAPE_PUBLIC_ORIGIN: https://seekscape.example
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Check for tracked files that should stay local
+        run: |
+          files=$(git ls-files -ci --exclude-per-directory=.gitignore)
+          if [ -n "$files" ]; then
+            echo "::error::Tracked files match .gitignore. Check git ls-files -ci --exclude-per-directory=.gitignore locally."
+            exit 1
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run licenses:check

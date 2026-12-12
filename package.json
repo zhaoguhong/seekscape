@@ -10,10 +10,10 @@
   "type": "module",
   "scripts": {
     "predev": "node scripts/data-snapshot.mjs restore",
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite",
     "prebuild": "node scripts/data-snapshot.mjs restore",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0",
+    "preview": "vite preview --host 127.0.0.1",
     "pretest": "node scripts/data-snapshot.mjs restore",
     "test": "node --test src/lib/*.test.ts scripts/lib/*.test.mjs",
     "licenses:generate": "node scripts/generate-notices.mjs",
@@ -62,6 +62,6 @@
     "pinyin-pro": "^3.29.4",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.2"
+    "vite": "^8.3.8"
   }
 }
