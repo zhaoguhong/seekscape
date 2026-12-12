@@ -107,3 +107,73 @@ test('explicit stop order survives backups and merges without reviving an unfavo
   assert.deepEqual(merged.collections[0].order, ['old', 'west-lake'])
   assert.deepEqual(collectionMembers(merged, new Set(['west-lake']), 'weekend'), ['west-lake'])
 })
+
+test('a damaged or unsupported local record never becomes permission to replace either key on import', async () => {
+  const { persistImportedBackup, readPlanRecord } = await import('./saved-plans.ts')
+  const { FAVORITES_KEY, readFavoriteRecord } = await import('./favorites.ts')
+  const damaged = { ...original, places: { ...original.places, bad: { note: 1, collectionIds: [] } } }
+  for (const [key, raw] of [
+    [SAVED_PLANS_KEY, ''], [SAVED_PLANS_KEY, '{'], [SAVED_PLANS_KEY, JSON.stringify(damaged)],
+    [SAVED_PLANS_KEY, JSON.stringify({ ...original, version: 3 })],
+    [FAVORITES_KEY, '["west-lake",null]'], [FAVORITES_KEY, '["west-lake",""]'], [FAVORITES_KEY, '{}'],
+  ]) {
+    const entries = new Map([[FAVORITES_KEY, '["west-lake"]'], [SAVED_PLANS_KEY, JSON.stringify(original)]])
+    entries.set(key, raw)
+    const writes: string[] = []
+    const storage = { getItem: (name: string) => entries.get(name) ?? null,
+      setItem: (name: string) => { writes.push(name) }, removeItem: (name: string) => { writes.push(name) } }
+    const prior = { favorites: readFavoriteRecord(storage), plans: readPlanRecord(storage) }
+    assert.equal((key === SAVED_PLANS_KEY ? prior.plans : prior.favorites).source, undefined)
+    if (key === SAVED_PLANS_KEY) assert.throws(() => saveSavedPlans(storage, { ...prior.plans.value, visited: ['wd-q243'] }, prior.plans))
+    const next = new Set(['wd-q243'])
+    assert.throws(() => persistImportedBackup(storage, next, original, prior))
+    assert.throws(() => persistImportedBackup(storage, next, original))
+    assert.deepEqual(writes, [])
+  }
+})
+
+test('failed initial reads and intervening edits are protected, while a quota failure remains retryable', async () => {
+  const { readPlanRecord } = await import('./saved-plans.ts')
+  let value: string | null = null, full = false
+  const storage = { getItem: () => value, setItem: (_: string, raw: string) => {
+    if (full) throw Error('quota')
+    value = raw
+  } }
+  const blocked = readPlanRecord({ getItem: () => { throw Error('blocked') } })
+  assert.throws(() => saveSavedPlans(storage, original, blocked))
+  const empty = readPlanRecord(storage)
+  assert.equal(empty.source, null)
+  full = true
+  assert.throws(() => saveSavedPlans(storage, original, empty), /quota/)
+  full = false
+  saveSavedPlans(storage, original, empty)
+  assert.throws(() => saveSavedPlans(storage, emptySavedPlans(), empty))
+  assert.deepEqual(readSavedPlans(storage), original)
+})
+
+test('collection checks only use own properties and keep unknown legacy IDs intact', async () => {
+  const { collectionMembers } = await import('./saved-plans.ts')
+  const ids = ['west-lake', 'toString', 'valueOf', 'hasOwnProperty', '日月潭']
+  const favorites = new Set(parseSavedBackup(JSON.stringify(ids)).favorites)
+  assert.deepEqual(collectionMembers(original, favorites, 'weekend'), ['west-lake'])
+  assert.deepEqual(parseSavedBackup(serializeSavedBackup(favorites, original)).favorites, ids)
+})
+
+test('undo and same-name merges preserve the effective local order, including members never moved by hand', async () => {
+  const { collectionMembers } = await import('./saved-plans.ts')
+  const { restoreFavorite } = await import('./favorites.ts')
+  const list = (ids: string[], order?: string[]): SavedPlans => ({
+    version: 1, collections: [{ id: 'trip', name: 'Weekend', order }],
+    places: Object.fromEntries(ids.map(slug => [slug, { note: '', collectionIds: ['trip'] }])),
+  })
+  const favorites = restoreFavorite(new Set(['a', 'c', 'later']), 'b', 1)
+  assert.deepEqual([...favorites], ['a', 'b', 'c', 'later'])
+  const incoming = list(['d', 'c', 'b'], ['d', 'c', 'b'])
+  for (const order of [undefined, ['b', 'a']]) {
+    const current = list(['a', 'b', 'c'], order)
+    const merged = mergeSavedPlans(current, incoming, favorites)
+    const expected = [...collectionMembers(current, favorites, 'trip'), 'd']
+    assert.deepEqual(collectionMembers(merged, new Set([...favorites, 'd']), 'trip'), expected)
+    assert.deepEqual(mergeSavedPlans(merged, incoming, favorites), merged)
+  }
+})

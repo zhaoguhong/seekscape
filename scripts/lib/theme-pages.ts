@@ -5,6 +5,12 @@ import type { ThemeAtlas } from '../../src/lib/themes.ts'
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 export async function writeThemePages(out: string, directory: string, base: string, origin?: string) {
+  if (origin) {
+    const site = new URL(origin)
+    if (site.protocol !== 'https:' || site.username || site.password || site.href !== site.origin + '/') {
+      throw Error('SEEKSCAPE_PUBLIC_ORIGIN must be an HTTPS origin. Set the deployment path with --base.')
+    }
+  }
   const atlas: ThemeAtlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
   const template = await readFile(join(out, 'index.html'), 'utf8')
   const absolute = (path: string) => origin ? new URL(base + path, origin).href : undefined
@@ -12,11 +18,13 @@ export async function writeThemePages(out: string, directory: string, base: stri
   function page(title: string, description: string, path: string, body: string) {
     const url = absolute(path)
     const tags = ['<meta property="og:type" content="website">', '<meta name="twitter:card" content="summary">',
+      '<meta property="og:site_name" content="寻境 Seekscape">',
       '<meta property="og:title" content="' + escape(title) + '">', '<meta property="og:description" content="' + escape(description) + '">']
     if (url) {
       urls.push(url)
       tags.push('<link rel="canonical" href="' + escape(url) + '">', '<meta property="og:url" content="' + escape(url) + '">',
-        '<meta property="og:image" content="' + escape(absolute('share-mark.png')!) + '">')
+        '<meta property="og:image" content="' + escape(absolute('share-mark.png')!) + '">',
+        '<meta property="og:image:alt" content="寻境 Seekscape">')
     }
     return template.replace(/<title>[^<]*<\/title>/, () => '<title>' + escape(title) + '</title>')
       .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => '<meta name="description" content="' + escape(description) + '">')

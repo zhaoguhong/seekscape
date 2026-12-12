@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { t, type Language } from '../lib/i18n.ts'
 import { exportEntry, serializeCollection, type ExportEntry, type ExportFormat } from '../lib/collection-export.ts'
-import type { SavedPlans } from '../lib/saved-plans.ts'
+import { savedPlace, type SavedPlans } from '../lib/saved-plans.ts'
 import type { DatasetMetadata, ScenicArea } from '../lib/scenic.ts'
 
 export default function CollectionFiles({ ids, byId, sources, plans, language, title, ready }: {
@@ -17,7 +17,7 @@ export default function CollectionFiles({ ids, byId, sources, plans, language, t
     return () => window.removeEventListener('afterprint', clear)
   }, [])
   const [failed, setFailed] = useState(false)
-  const entries = () => ids.map(id => exportEntry(id, byId.get(id), plans.places[id]?.note ?? '', sources ?? [], language))
+  const entries = () => ids.map(id => exportEntry(id, byId.get(id), savedPlace(plans, id)?.note ?? '', sources ?? [], language))
   const exportFile = () => {
     try {
       const body = serializeCollection(format, entries(), title, language)
@@ -31,6 +31,7 @@ export default function CollectionFiles({ ids, byId, sources, plans, language, t
   }
   if (!ids.length) return null
   return <div className="collection-files">
+    <p className="saved-tools-help">{t(language, 'exportScope', { count: ids.length })}</p>
     <label>{t(language, 'mapFile')} <select value={format} onChange={event => setFormat(event.target.value as ExportFormat)}>
       <option value="geojson">GeoJSON</option><option value="gpx">GPX</option><option value="kml">KML</option>
     </select></label>

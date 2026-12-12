@@ -1,5 +1,5 @@
 import type { DatasetMetadata, ScenicArea } from './scenic.ts'
-import { assembleCatalog, withWorldCounts, type CatalogSeed, type OsmIndex } from './catalog-assembly.ts'
+import { assembleCatalog, isCompleteCatalog, withWorldCounts, type CatalogSeed, type OsmIndex } from './catalog-assembly.ts'
 export * from './catalog-assembly.ts'
 
 interface DatasetEnvironment { BASE_URL?: string; VITE_DATA_VERSION?: string; PROD?: boolean }
@@ -84,7 +84,9 @@ export async function loadFullCatalog(seed: CatalogSeed, signal?: AbortSignal): 
     loadDataset<ScenicArea[]>('rated-osm-places.json', signal), loadDataset<Record<string, Partial<ScenicArea>>>('grade-enrichments.json', signal),
     loadDataset<ScenicArea[]>('wikivoyage-places.json', signal), loadDataset<Record<string, Partial<ScenicArea>>>('additional-enrichments.json', signal),
   ])
-  return assembleCatalog(seed, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+  const areas = assembleCatalog(seed, { index, additional, ratedOsm, grades, voyage, voyagePatches })
+  if (!isCompleteCatalog(areas, seed.metadata.totalCount)) throw Error('Invalid or incomplete place catalog')
+  return areas
 }
 
 const detailCache = new Map<string, Promise<Record<string, Partial<ScenicArea>>>>()

@@ -3,8 +3,11 @@ import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { readFile } from 'node:fs/promises'
 import { pinyin } from 'pinyin-pro'
+import { applyReviewedGaps } from './lib/reviewed-gaps.mjs'
+import { applyRatedProfiles } from './lib/rated-visitor-profiles.mjs'
 import { recorder } from './lib/provenance.mjs'
 import { assembleCatalog } from '../src/lib/catalog-assembly.ts'
+import { namesFacility } from '../src/lib/rating-subject.ts'
 import { getCategories } from '../src/lib/scenic.ts'
 import { REGIONS, getRegion } from '../src/lib/regions.ts'
 import { adminName, gradePatch, normalizeName } from './lib/rating-match.mjs'
@@ -21,6 +24,8 @@ const register = await recorder.json('scripts/data/heritage-2013-matches.json')
 const sparseProfiles = await recorder.json('scripts/data/sparse-city-profiles.json')
 const ministryProfiles = await recorder.json('scripts/data/mct-visitor-profiles.json')
 const regionalProfiles = await recorder.json('scripts/data/regional-visitor-profiles.json')
+const ratedProfiles = await recorder.json('scripts/data/rated-visitor-profiles.json')
+const ratedProfileIds = new Set(ratedProfiles.records.map(row => row.slug))
 const visitorProfiles = [
   ...ministryProfiles.map(row => ({ ...row, collection: 'mct-visitor-profiles', provider: '文化和旅游部 · Ministry of Culture and Tourism',
     url: 'https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=' + row.id })),
@@ -34,6 +39,7 @@ for (const [slug, patch] of Object.entries(voyagePatches)) {
   for (const [language, source] of Object.entries(patch.description_sources ?? {})) {
     const withdrawn = (source.transcription && source.provider === '国务院 · State Council (2013)' && !registerIds.has(slug)) ||
       (source.collection === 'sparse-city-profiles' && !sparseIds.has(slug)) ||
+      (source.collection === 'rated-visitor-profiles' && !ratedProfileIds.has(slug)) ||
       (['regional-visitor-profiles', 'mct-visitor-profiles'].includes(source.collection) && visitorSources.get(slug) !== source.url)
     if (withdrawn) {
       delete patch['description_' + language]
@@ -228,6 +234,7 @@ for (const decision of review.cityCandidates) {
   if (!(detail.guide_links?.[s.language] || place.guide_links?.[s.language])) (patch.guide_links ??= {})[s.language] = guide
 }
 
+const coverageReview = await recorder.json('scripts/data/coverage-review-2026-12.json')
 for (const entry of review.ratings) {
   const matches = catalog.filter(row => row.name_zh === entry.name_zh && row.source_url === entry.source_url && row.snapshot === entry.snapshot)
   assert.equal(matches.length, 1, 'Changed official record ' + entry.name_zh)
@@ -237,6 +244,14 @@ for (const entry of review.ratings) {
   assert.equal(row.city_zh, entry.city_zh)
   assert.equal(row.district_zh, entry.district_zh)
   if (entry.decision === 'pending') {
+    // A later review may resolve the original ambiguity. Only allow the exact
+    // source row and destination reviewed below, retaining the old candidates.
+    const resolved = coverageReview.ratings.find(next => next.name_zh === row.name_zh &&
+      next.source_url === row.source_url && next.snapshot === row.snapshot && next.slug === row.slug)
+    if (resolved) {
+      assert.deepEqual(new Set(row.candidates), new Set([...entry.candidates, resolved.slug]))
+      continue
+    }
     assert.equal(row.status, 'unresolved', row.name_zh)
     assert.deepEqual(new Set(row.candidates), new Set(entry.candidates))
     continue
@@ -266,6 +281,36 @@ for (const entry of review.ratings) {
   delete row.reason
 }
 
+// Keep the dated roster row and its candidate, even when a former name-only
+// assignment must be withheld. Source or subject changes require a fresh review.
+const holds = await recorder.json('scripts/data/rating-subject-holds.json')
+for (const hold of holds) {
+  const { slug, official, reason } = hold
+  const place = byId.get(slug)
+  assert(place && namesFacility(place), slug)
+  for (const key of ['name_zh', 'name_en']) assert.equal(place[key], hold[key], slug)
+  for (const key of ['province_zh', 'city_zh', 'district_zh']) assert.equal(place[key], official[key], slug)
+  assert.deepEqual([place.longitude, place.latitude], hold.coordinates, slug)
+  assert.equal((await details(place)).source_url, hold.osmUrl, slug)
+  const rows = catalog.filter(row => Object.entries(official).every(([k,v]) => row[k] === v))
+  assert.equal(rows.length, 1, slug)
+  const [row] = rows
+  if (row.slug) {
+    assert.equal(row.slug, slug)
+    assert.equal(row.match, hold.previousMatch)
+    assert.deepEqual(grades[slug], gradePatch({ ...place, grade: null }, official))
+    delete grades[slug]
+  } else {
+    assert.equal(row.status, 'unresolved')
+    assert.equal(row.reason, reason)
+    assert.deepEqual(row.candidates, [slug])
+    assert(!grades[slug])
+  }
+  for (const key of ['slug', 'latitude', 'longitude', 'coordinate_source', 'match', 'reason', 'candidates']) delete row[key]
+  Object.assign(row, { status: 'unresolved', reason, candidates: [slug] })
+  patchFor(slug).coordinate_status = 'unverified'
+}
+
 const currentReview = await recorder.json('scripts/data/search-and-rating-review.json')
 for (const entry of currentReview.aliases) {
   const place = byId.get(entry.slug)
@@ -287,6 +332,9 @@ if (evidence) assert.equal(sha(evidence), proposal.sha256)
 Object.assign(enrichments[proposal.slug] ??= {}, {
   grade: null, grade_snapshot: null, grade_proposal: { grade: proposal.compiledGrade, date: proposal.date, url: notice.url },
 })
+const coverageUpdate = await applyReviewedGaps({ review: coverageReview, byId, enrichments, patches: voyagePatches,
+  seedIds: new Set([...base, ...extra].map(place => place.slug)), catalog, grades, metadata, details })
+coverageUpdate.ratedVisitorProfiles = await applyRatedProfiles({ review: ratedProfiles, byId, patches: voyagePatches, grades, details })
 const places = assembleCatalog(seed, extras)
 const unique = new Set(places.map(p => p.slug))
 assert.equal(unique.size, places.length)
@@ -313,7 +361,7 @@ metadata.destinationReview = { date: review.release, profiles: review.profiles.l
   cityCandidates: review.cityCandidates.length, newPlaces: review.cityCandidates.filter(row => row.decision === 'add').length,
   coordinateSources: review.coordinates.map(row => ({ slug: row.slug, identitySource: sourceById.get(row.evidenceId).url,
     ...(row.osmSlug ? { coordinateSource: row.coordinateUrl, license: row.license, sourceSnapshot: row.coordinateSnapshot } : { status: 'unverified' }) })) }
-Object.assign(audit, { matchedRatings: matched.length, ratingPatches: Object.keys(grades).length, unresolvedRatings: catalog.length - matched.length,
+Object.assign(audit, { ratingSubjectHolds: holds.map(({slug, reason, reviewDate}) => ({slug, reason, reviewDate})), coverageUpdate, matchedRatings: matched.length, ratingPatches: Object.keys(grades).length, unresolvedRatings: catalog.length - matched.length,
   ratingSnapshots: metadata.ratingSnapshots, addedPlaces: metadata.expansionCount + ratedOsm.length, totalPlaces: places.length,
   gradeCounts: metadata.gradeCounts, destinationReview: metadata.destinationReview })
 audit.addedBySource.wikivoyage = voyage.length
@@ -352,10 +400,15 @@ const regionalNotice = [
   'Seventh national heritage register (2013), State Council: ' + registerUrl,
   'Digitized table: https://zh.wikisource.org/w/index.php?oldid=' + register.revision + '. Only factual identifiers, dates, categories and locations are used. Chinese and English summaries by Seekscape.',
   'Ministry of Culture and Tourism and regional visitor profiles: Seekscape summaries of public facts. Each profile links to its individual government or cultural source.',
+  'Locality review (2026-12-12) by Seekscape. City assignments use © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright), Wikidata (CC0), GeoNames (CC BY 4.0) and the Macau guide on Wikivoyage (revision 5430897, CC BY-SA 4.0). See scripts/data/city-gaps.json for source IDs and geometry versions.',
+  'Reviewed scenic area names and ratings use the ministry and local rosters recorded in scripts/data/coverage-review-2026-12.json. Official records do not rate the individual features inside a scenic area.',
+  'Chinese and English adaptations by Seekscape of texts by Wikipedia contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The description source in each record links to the credited article revision.',
+  'Selected visitor profiles also adapt individual listings by Wikivoyage contributors under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Each adaptation by Seekscape credits the original language edition and article revision. See scripts/data/rated-visitor-profiles.json.',
   'Additional Chinese excerpts from Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Individual article revisions are linked in each entry.',
 ].join('\n')
 const previousBlock = /Regional outing profiles:[^\n]*(?:\n(?!\n)[^\n]+)*/
 const updated = notices.includes(noticeHeading) ? notices.replace(previousBlock, regionalNotice) : notices.trimEnd() + '\n\n' + regionalNotice + '\n'
 if (updated !== notices) await recorder.atomic(sourceNoticePath, updated)
+console.log('December coverage review', coverageUpdate)
 console.log('Reviewed', review.coordinates.length, 'coordinates,', review.profiles.length, 'profiles,',
   review.ratings.length, 'rating subjects and', review.cityCandidates.length, 'city candidates;', places.length, 'places,', matched.length, 'official matches')

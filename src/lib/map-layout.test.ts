@@ -1,6 +1,19 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { bufferedMapBounds, mapViewportIsCovered, mobileMapPadding } from './map-layout.ts'
+import { bufferedMapBounds, mapViewportIsCovered, mobileMapPadding, themeMapPadding } from './map-layout.ts'
+
+test('theme overview leaves room for the title, label offset and phone zoom rail after resizing', () => {
+  for (const [width, height] of [[320, 229], [390, 430], [506, 342], [980, 848]]) {
+    const inset = themeMapPadding(width, height)
+    assert.ok(inset.top - 28 >= 46, 'north label clears the title bar')
+    assert.ok(inset.bottom >= 32 && inset.right >= 54)
+    assert.ok(height - inset.top - inset.bottom >= 96)
+  }
+  const landscape = themeMapPadding(568, 120)
+  assert.ok(landscape.left >= 150 && landscape.right >= 100)
+  assert.ok(120 - landscape.top - landscape.bottom >= 50)
+  assert.ok(themeMapPadding(320, 229).top > landscape.top)
+})
 
 test('a small map pan reuses its prepared markers but crossing an edge or zooming refreshes them', () => {
   const prepared = { bounds: bufferedMapBounds([100, 20, 110, 30]), zoom: 7 }

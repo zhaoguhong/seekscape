@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "osm-n4171015213",
+    "name_zh": "大明山风景区",
+    "name_en": "Daming Mountain Scenic Area Ticket Office",
+    "coordinates": [118.9898922, 30.0601615],
+    "osmUrl": "https://www.openstreetmap.org/node/4171015213",
+    "osmSnapshot": "2026-10-02T20:21:34Z",
+    "official": {
+      "name_zh": "大明山景区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "district_zh": "临安区",
+      "grade": "4A",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html"
+    },
+    "previousMatch": "name-and-administrative-identity",
+    "reason": "facility-name-conflict",
+    "reviewDate": "2026-12-12",
+    "note": "中文指景区，英文明确指售票处。保留名录、原始位置和候选 ID，暂停地点评级和空间操作，等待核实景区主体的代表点。"
+  }
+]

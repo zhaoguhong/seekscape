@@ -9,18 +9,20 @@ export * from './place-types.ts'
 
 export { FAVORITES_KEY, readFavorites } from './favorites.ts'
 
-import { nameCollator, placeRank } from './place-rank.ts'
+import { placeRank, sortByRank } from './place-rank.ts'
 export { featuredNames, placeRank, sortAreas } from './place-rank.ts'
 
 // Fold spelling only for lookup. Keep source names and editorial labels intact.
-import { normalizeSearch } from './search-normalize.ts'
+import { normalizeSearch, normalizedPlaceNames } from './search-normalize.ts'
 export { normalizeSearch, normalizeSearchSpelling } from './search-normalize.ts'
 
 interface SearchTerms { words: string[]; compact: string }
-interface SearchLocations { names: string[]; regional: Set<string> }
-interface SearchQuery extends SearchTerms { local: Map<SearchLocations, SearchTerms[]> }
-interface SearchIndex { fields: string; names: string; locations: SearchLocations }
+interface SearchLocations { id: number; names: string[]; regional: Set<string> }
+interface LocalTerms { remaining: string[]; qualified: SearchTerms[] }
+interface SearchQuery extends SearchTerms { local: LocalTerms[] }
+interface SearchIndex { names: string; locations: SearchLocations }
 const searchCache = new WeakMap<ScenicArea, SearchIndex>()
+const catalogIndexes = new WeakMap<readonly ScenicArea[], SearchIndex[]>()
 const locationCache = new Map<string, SearchLocations>()
 const queryCache = new Map<string, SearchQuery>()
 let activeQuery: string | undefined
@@ -31,7 +33,7 @@ function searchQuery(query: string): SearchQuery {
   let terms = queryCache.get(query)
   if (!terms) {
     const words = query.trim().split(/\s+/).map(normalizeSearch).filter(Boolean)
-    terms = { words, compact: words.join(''), local: new Map() }
+    terms = { words, compact: words.join(''), local: [] }
     queryCache.set(query, terms)
     if (queryCache.size > 8) queryCache.delete(queryCache.keys().next().value!)
   }
@@ -40,15 +42,15 @@ function searchQuery(query: string): SearchQuery {
   return terms
 }
 
-function searchIndex(area: ScenicArea): SearchIndex {
+function searchIndex(area: ScenicArea, preparedNames?: string): SearchIndex {
   let index = searchCache.get(area)
   if (index) return index
-  const region = getRegion(area.province_zh)
   // Share location terms across records in the same city/district. Search and
   // discovery use the same index, normalized only once per immutable record.
   const locationKey = [area.country_codes?.join(','), area.province_zh, area.province_en, area.city_zh, area.city_en ?? '', area.district_zh ?? ''].join('\0')
   let locations = locationCache.get(locationKey)
   if (!locations) {
+    const region = getRegion(area.province_zh)
     const city = area.city_zh.replace(/市$|地区$|盟$/, '')
     const district = (area.district_zh ?? '').replace(/[区區县縣]$/, '')
     const regional = new Set([
@@ -57,12 +59,10 @@ function searchIndex(area: ScenicArea): SearchIndex {
       area.city_zh, city, area.city_en ?? '',
       ...(region ? [region.name_zh, shortProvince(region.name_zh), region.name_en, region.pinyin, ...region.aliases] : []),
     ].map(normalizeSearch).filter(name => name.length >= 2))
-    locations = { regional, names: [...new Set([...regional, ...[area.district_zh ?? '', district].map(normalizeSearch).filter(name => name.length >= 2)])].sort((a, b) => b.length - a.length) }
+    locations = { id: locationCache.size, regional, names: [...new Set([...regional, ...[area.district_zh ?? '', district].map(normalizeSearch).filter(name => name.length >= 2)])].sort((a, b) => b.length - a.length) }
     locationCache.set(locationKey, locations)
   }
-  // Separators prevent accidental matches across independent names/fields.
-  const names = normalizeSearch(`\0${[area.name_zh, area.name_en, area.pinyin, ...(area.aliases ?? [])].join('\0')}\0`)
-  index = { names, locations, fields: names + locations.names.join('\0') }
+  index = { names: preparedNames ?? normalizedPlaceNames(area), locations }
   searchCache.set(area, index)
   return index
 }
@@ -70,12 +70,12 @@ function searchIndex(area: ScenicArea): SearchIndex {
 // Warm each small catalog message before publishing the complete array. This
 // keeps the first keystroke from normalizing all 200k records in one UI task.
 // The caller controls batch size; the index remains weakly held and immutable.
-export function prepareSearchIndex(areas: readonly ScenicArea[]): void {
-  for (const area of areas) searchIndex(area)
+export function prepareSearchIndex(areas: readonly ScenicArea[], names?: string[]): void {
+  for (let i = 0; i < areas.length; i++) searchIndex(areas[i], names?.[i])
 }
 
-function localNameTerms(query: SearchQuery, locations: SearchLocations): SearchTerms[] {
-  const cached = query.local.get(locations)
+function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTerms {
+  const cached = query.local[locations.id]
   if (cached) return cached
   let start = 0
   let end = query.compact.length
@@ -101,17 +101,41 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): SearchT
     }
     terms.push({ words, compact: query.compact.slice(start, end) })
   }
-  query.local.set(locations, terms)
-  return terms
+  // The same words match the same city and district across thousands of
+  // places. Check those once per query, leaving just the name for each row.
+  const remaining = query.words.filter(word => !locations.names.some(name => name.includes(word)))
+  const result = { remaining, qualified: terms }
+  query.local[locations.id] = result
+  return result
+}
+
+function matchesTerms(index: SearchIndex, terms: SearchQuery): boolean {
+  const { remaining, qualified } = localNameTerms(terms, index.locations)
+  if (includesWords(index.names, remaining)) return true
+  for (const local of qualified) if (includesWords(index.names, local.words)) return true
+  return false
 }
 
 export function matchesSearch(area: ScenicArea, query: string): boolean {
   const terms = searchQuery(query)
-  if (!terms.words.length) return true
-  const index = searchIndex(area)
-  if (includesWords(index.fields, terms.words)) return true
-  for (const local of localNameTerms(terms, index.locations)) if (includesWords(index.names, local.words)) return true
-  return false
+  return !terms.words.length || matchesTerms(searchIndex(area), terms)
+}
+
+// National and city catalogs are immutable. Keep their index references in
+// source order to avoid one WeakMap lookup per place on every keystroke.
+export function searchPlaces(areas: ScenicArea[], query: string): ScenicArea[] {
+  const terms = searchQuery(query)
+  if (!terms.words.length) return areas
+  let indexes = catalogIndexes.get(areas)
+  if (!indexes) {
+    indexes = areas.map(area => searchIndex(area))
+    catalogIndexes.set(areas, indexes)
+  }
+  const matches: ScenicArea[] = []
+  for (let n = 0; n < indexes.length; n++) {
+    if (matchesTerms(indexes[n], terms)) matches.push(areas[n])
+  }
+  return matches
 }
 
 export function matchesExactSearchName(area: ScenicArea, query: string): boolean {
@@ -119,7 +143,7 @@ export function matchesExactSearchName(area: ScenicArea, query: string): boolean
   if (!terms.compact) return false
   const index = searchIndex(area)
   if (index.names.includes(`\0${terms.compact}\0`)) return true
-  for (const local of localNameTerms(terms, index.locations)) if (index.names.includes(`\0${local.compact}\0`)) return true
+  for (const local of localNameTerms(terms, index.locations).qualified) if (index.names.includes(`\0${local.compact}\0`)) return true
   return false
 }
 
@@ -144,12 +168,14 @@ export function searchResultRank(area: ScenicArea, query: string, rank = placeRa
   const terms = searchQuery(query)
   if (!terms.compact) return rank
   const index = searchIndex(area)
-  const localTerms = localNameTerms(terms, index.locations)
+  const { qualified: localTerms } = localNameTerms(terms, index.locations)
   const nameRank = exact ? 0 : nameMatchRank(index.names, terms)
   // A full official name may itself include its recorded city. Treat it as
   // equally local as an exact short name after stripping that city prefix.
   const directRank = nameRank === 0 && localTerms.length ? 0 : nameRank * 2 + 1
-  let localRank = 9
+  // A whole city or country outranks an unrelated substring, e.g. Paris
+  // before "The Parisian Macao". Exact place names still take precedence.
+  let localRank = index.locations.regional.has(terms.compact) ? 2 : 9
   for (const local of localTerms) localRank = Math.min(localRank, nameMatchRank(index.names, local) * 2)
   return Math.min(directRank, localRank) * 10000 + rank
 }
@@ -160,7 +186,7 @@ export function preferLocalSearchResult(sorted: ScenicArea[], query: string): Sc
   const terms = searchQuery(query)
   const index = sorted.findIndex(area => {
     const item = searchIndex(area)
-    return localNameTerms(terms, item.locations).some(local => nameMatchRank(item.names, local) <= 2)
+    return localNameTerms(terms, item.locations).qualified.some(local => nameMatchRank(item.names, local) <= 2)
   })
   if (index <= 0) return sorted
   const [local] = sorted.splice(index, 1)
@@ -169,8 +195,7 @@ export function preferLocalSearchResult(sorted: ScenicArea[], query: string): Sc
 }
 
 export function sortSearchResults(areas: ScenicArea[], query: string): ScenicArea[] {
-  const ranks = new Map(areas.map(area => [area, searchResultRank(area, query)]))
-  const sorted = [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh) || a.slug.localeCompare(b.slug))
+  const sorted = sortByRank(areas, area => searchResultRank(area, query), true)
   return preferLocalSearchResult(sorted, query)
 }
 

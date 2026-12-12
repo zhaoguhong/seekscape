@@ -1,0 +1,55 @@
+.map-section .map-status { color: var(--ink, #263e35); }
+.map-section .map-status p { color: var(--muted); }
+.map-section .map-status .text-button { min-height: 44px; }
+.map-section .map-legend { color: var(--muted); }
+
+/* The location action works even when the underlying map cannot load. */
+.map-section:not([data-map-status="ready"]) :is(.map-layers, .map-context, .map-legend, .map-tool-divider, .map-tool:not(.nearby-map-tool)),
+.atlas-map:has(.map-section:not([data-map-status="ready"])) :is(.atlas-fit, .map-tools, .atlas-no-points) { display: none; }
+
+.map-network {
+  position: absolute;
+  left: 26px;
+  bottom: 82px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 130px);
+  padding: 8px 12px;
+  color: var(--ink, #263e35);
+  background: var(--surface, white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.map-network svg { flex: none; }
+.map-network button { pointer-events: auto; min-height: 32px; }
+.atlas-map .map-network { left: 16px; bottom: 26px; max-width: calc(100% - 96px); }
+
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .map-section .map-status { top: 50%; gap: 6px; padding: 10px 14px; }
+  .workspace .map-section:not([data-map-status="ready"]) :is(.map-tools, .map-location-status) { top: 74px; }
+  .workspace .map-status { top: calc((100% - var(--sheet-height) + 132px) / 2); }
+  .workspace:has(.explorer-panel.expanded) .map-status {
+    top: 72px;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2px 10px;
+    border-radius: 9px;
+    text-align: start;
+  }
+  .workspace:has(.explorer-panel.expanded) .map-status > :is(p, svg) { display: none; }
+  .workspace:has(.explorer-panel.expanded) .map-status strong { font-size: 12px; }
+  .map-status .text-button { flex: none; }
+  .workspace .map-network {
+    left: 48px;
+    bottom: calc(var(--sheet-height) + 8px);
+    max-width: calc(100% - 128px);
+  }
+  .map-network { padding: 4px 8px; }
+  .map-network button { min-height: 44px; }
+}

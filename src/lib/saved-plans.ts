@@ -1,4 +1,4 @@
-import { FAVORITES_KEY } from './favorites.ts'
+import { checkSavedSource, FAVORITES_KEY, readFavoriteRecord, validId, type SavedRecord } from './favorites.ts'
 
 export const SAVED_PLANS_KEY = 'seekscape:plans:v1'
 export const MAX_BACKUP_BYTES = 8 * 1024 * 1024
@@ -18,9 +18,6 @@ export function emptySavedPlans(): SavedPlans {
 function invalid(): never { throw new Error('Invalid Seekscape backup') }
 function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
-function validId(value: unknown): value is string {
-  return typeof value === 'string' && value.length > 0 && value.length <= 300 && !/[\u0000-\u001f\u007f]/u.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value)
 }
 function favoritesFrom(value: unknown): string[] {
   if (!Array.isArray(value) || value.length > MAX_PLACES || !value.every(validId)) invalid()
@@ -48,21 +45,31 @@ export function validateSavedPlans(value: unknown): SavedPlans {
   return { version: 1, collections, places, ...(visited.length ? { visited } : {}) }
 }
 
-export function readSavedPlans(storage: Pick<Storage, 'getItem'>): SavedPlans {
+export function readPlanRecord(storage?: Pick<Storage, 'getItem'>): SavedRecord<SavedPlans> {
   try {
-    const serialized = storage.getItem(SAVED_PLANS_KEY)
-    return serialized ? validateSavedPlans(JSON.parse(serialized)) : emptySavedPlans()
-  } catch { return emptySavedPlans() }
+    const source = (storage ?? localStorage).getItem(SAVED_PLANS_KEY)
+    return { source, value: source === null ? emptySavedPlans() : validateSavedPlans(JSON.parse(source)) }
+  } catch { return { source: undefined, value: emptySavedPlans() } }
+}
+
+export function readSavedPlans(storage: Pick<Storage, 'getItem'>): SavedPlans {
+  return readPlanRecord(storage).value
 }
 
 // The caller keeps the in-memory value and presents persistence errors.
-export function saveSavedPlans(storage: Pick<Storage, 'setItem'>, plans: SavedPlans): true {
-  storage.setItem(SAVED_PLANS_KEY, JSON.stringify(validateSavedPlans(plans)))
-  return true
+export function saveSavedPlans(storage: Pick<Storage, 'setItem'> | Pick<Storage, 'getItem' | 'setItem'>, plans: SavedPlans, prior?: SavedRecord<SavedPlans>) {
+  const encoded = JSON.stringify(validateSavedPlans(plans))
+  if ('getItem' in storage) checkSavedSource(storage, SAVED_PLANS_KEY, (prior ?? readPlanRecord(storage)).source)
+  storage.setItem(SAVED_PLANS_KEY, encoded)
+  return encoded
+}
+
+export function savedPlace(plans: SavedPlans, slug: string): SavedPlace | undefined {
+  return Object.hasOwn(plans.places, slug) ? plans.places[slug] : undefined
 }
 
 export function isInCollection(plans: SavedPlans, slug: string, collectionId: string): boolean {
-  return !collectionId || Boolean(plans.places[slug]?.collectionIds.includes(collectionId))
+  return !collectionId || !!savedPlace(plans, slug)?.collectionIds.includes(collectionId)
 }
 
 export function collectionMembers(plans: SavedPlans, favorites: Set<string>, collectionId: string): string[] {
@@ -96,7 +103,7 @@ export function serializeSavedBackup(favorites: Set<string>, plans: SavedPlans):
   return text
 }
 
-export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): SavedPlans {
+export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans, favorites?: Set<string>): SavedPlans {
   const collections = current.collections.map(collection => ({ ...collection }))
   const idMap = new Map<string, string>()
   const normalizedName = (name: string) => name.normalize('NFKC').trim().toLocaleLowerCase()
@@ -104,7 +111,11 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
     const sameName = collections.find(existing => normalizedName(existing.name) === normalizedName(collection.name))
     if (sameName) {
       idMap.set(collection.id, sameName.id)
-      if (collection.order?.length) sameName.order = [...new Set([...(sameName.order ?? []), ...collection.order])]
+      if (collection.order?.length) {
+        // Members never moved by hand still have an order, inherited from favorites.
+        const local = favorites ? collectionMembers(current, favorites, sameName.id) : []
+        sameName.order = [...new Set([...(sameName.order ?? []), ...local, ...collection.order])]
+      }
       continue
     }
     let id = collection.id
@@ -115,7 +126,7 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
   }
   const places: Record<string, SavedPlace> = Object.fromEntries(Object.entries(current.places).map(([slug, place]) => [slug, { note: place.note, collectionIds: [...place.collectionIds] }]))
   for (const [slug, place] of Object.entries(incoming.places)) {
-    const existing = places[slug]
+    const existing = savedPlace(current, slug)
     places[slug] = {
       note: existing?.note || place.note,
       collectionIds: [...new Set([...(existing?.collectionIds ?? []), ...place.collectionIds.map(id => idMap.get(id)!)])],
@@ -126,13 +137,16 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans): Save
 
 // The legacy favorites and plans keys also serve old tabs and backup tools.
 // If the larger plans write exhausts storage, restore the original ID array.
-export function persistImportedBackup(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, favorites: Set<string>, plans: SavedPlans) {
-  const previous = storage.getItem(FAVORITES_KEY)
-  const next = JSON.stringify([...favorites])
-  const encodedPlans = JSON.stringify(plans)
+export function persistImportedBackup(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, favorites: Set<string>, plans: SavedPlans,
+  prior?: { favorites: SavedRecord<Set<string>>; plans: SavedRecord<SavedPlans> }) {
+  const next = JSON.stringify(favoritesFrom([...favorites]))
+  const encodedPlans = JSON.stringify(validateSavedPlans(plans))
+  const previous = checkSavedSource(storage, FAVORITES_KEY, (prior?.favorites ?? readFavoriteRecord(storage)).source)
+  checkSavedSource(storage, SAVED_PLANS_KEY, (prior?.plans ?? readPlanRecord(storage)).source)
   if (next !== previous) storage.setItem(FAVORITES_KEY, next)
   try {
     storage.setItem(SAVED_PLANS_KEY, encodedPlans)
+    return { favorites: next, plans: encodedPlans }
   } catch (error) {
     if (previous !== next && storage.getItem(FAVORITES_KEY) === next) {
       if (previous === null) storage.removeItem(FAVORITES_KEY)

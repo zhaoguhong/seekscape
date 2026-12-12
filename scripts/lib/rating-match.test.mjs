@@ -1,3 +1,4 @@
+import { namesFacility } from '../../src/lib/rating-subject.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { ratingNameVariants, selectRatingMatch, gradePatch } from './rating-match.mjs'
@@ -27,4 +28,14 @@ test('name cleanup retains meaningful province names and never matches generic m
   assert.ok(ratingNameVariants('浙江省杭州市富阳区景区名称富春桃源景区',{...record,district_zh:'富阳区'}).includes('富春桃源'))
   assert.ok(!ratingNameVariants('浙江美术馆',record).includes('美术馆'))
   assert.ok(ratingNameVariants('桐乡乌镇古镇旅游区',{province_zh:'浙江省',city_zh:'嘉兴市',district_zh:'桐乡市'}).includes('乌镇'))
+})
+
+test('an administrative match does not give a facility the grade of its parent attraction', () => {
+  for (const name_en of ['West Lake Ticket Office', 'West Lake Visitors Centre', 'Parking Lot']) {
+    assert.deepEqual(selectRatingMatch(record, [{ ...lake, name_en }]), {
+      reason: 'facility-name-conflict', candidates: [lake.slug],
+    })
+  }
+  assert.ok(namesFacility({name_zh: '西湖景区游客服务中心'}))
+  assert.ok(!namesFacility({name_zh: '东门屿', name_en: 'East Gate'}))
 })

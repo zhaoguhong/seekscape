@@ -30,14 +30,14 @@
 - 主题首页请求主题目录，打开主题再取成员介绍。自由探索的启动地点、介绍和元数据位于 `catalog-seed.json(.gz)`。生产构建只读本地快照，提供 gzip 和 JSON 回退。分享地点优先读取 ID 和城市文件。
 - 全国目录在 Web Worker 中解压和组装，分批传回并建立检索、地区与分类索引。IndexedDB 复用上一轮成功构建的公共目录。原始数据、分包生成器及相关检索规则参与发布哈希。收藏、备注与清单始终使用独立的存储键。
 - 地图样式、瓦片与字体沿用浏览器和底图服务缓存。名称模式按视口分组，数量模式按空间聚合。手机渲染像素比上限为 1.5，地图标签切换时直接显示。构建为 JS 和 CSS 另发 gzip，线上传输以响应头和实际字节为准。
-- 本地验证可运行 `npm test`、`npm run build` 和 `npm run verify:dist`。首次与热缓存需分别从生产预览测量，记录具体终点和设备。历次采用的场景见[上线前基线](review-2026-11-25/performance.md)。
+- 本地验证可运行 `npm test`、`npm run build` 和 `npm run verify:dist`。首次与热缓存需分别从生产预览测量，记录具体终点和设备。参阅[上线前基线](review-2026-11-25/performance.md)和[本轮样本及复跑命令](review-2026-12-12/results.md)。
 
 ## 技术栈
 
 - React、TypeScript、Vite、Tailwind CSS。
 - MapLibre GL JS 与 OpenFreeMap；地图模块延迟加载，构建时单独生成 worker。
 - Node.js 测试覆盖完整地区入口、数据坐标与身份、双语链接选择、语言偏好、搜索、收藏和地图分组。
-- `fflate`、`opencc-js` 和 `pinyin-pro` 只用于导入脚本，不进入网页运行代码；大型 OSM 文件用 Python / pyosmium 流式处理。
+- 浏览器和构建脚本共用 `search-normalize.ts`，其中引用 `opencc-js/dict/TSCharacters` 做繁简检索。导入脚本使用 `pinyin-pro` 和 `fflate`。大型 OSM 文件用 Python 和 pyosmium 处理。
 ## 地点展示与筛选
 
 默认使用「旅行地点」，按来源记录的游览属性筛选，不按虚构的知名度或游客星评分排序。当前默认包含 71,002 条（浙江 3,664 条），完整保留 34 个地区和已有 A 级景区；公园、博物馆、旅游景点、观景点及有真实介绍链接的自然或人文地点可进入默认展示。只有地理名称的山头、湖泊、普通宗教建筑、亭子、步道分段，以及旅游属性不足的来源分类，保留在「全部细节」中。Overture 的商店/工作室类画廊分类不会单独作为默认推荐依据。
@@ -66,6 +66,9 @@ src/lib/catalog.worker.ts          完整目录后台处理与分批传回
 src/lib/catalog-lookup.ts          地点、地区、城市与默认展示索引
 src/lib/saved-collections.ts       清单删除及保留后续编辑的撤销
 src/lib/map-layout.ts              手机面板与地图定位留白
+scripts/review-city-gaps.py        对照固定版本的地点与缓存边界，输出逐点证据和待核原因
+scripts/review-rating-geometry.py   核对四组场馆、点和园区面的包含关系
+scripts/lib/reviewed-gaps.mjs       逐项核验城市、主景区、别名及双语译文的依据
 scripts/sync-data.mjs              5A 数据同步与校验
 scripts/sync-extra-data.mjs        Wikidata 与台湾官方数据导入
 scripts/sync-publisher-links.mjs   原始出版社的实际双语链接

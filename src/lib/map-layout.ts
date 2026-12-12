@@ -18,6 +18,21 @@ export function mapViewportIsCovered(prepared: { bounds: MapBounds; zoom: number
 // while a phone keyboard is open. Ratios match the mobile bottom sheet in CSS.
 export const MOBILE_LAYOUT_QUERY = '(max-width: 767px), (max-height: 500px) and (pointer: coarse)'
 
+// Theme labels can sit above or below a marker. The title and Fit button
+// occupy the first 46px on phones, before the marker offset and label height.
+export function themeMapPadding(width: number, height: number) {
+  if (width >= 480 && height < 160) {
+    // In very short landscape maps the controls flank the available space.
+    const inset = Math.max(0, Math.min(31, Math.floor((height - 44) / 2)))
+    return { top: inset, bottom: inset, left: 158, right: 114 }
+  }
+  const bottom = Math.max(0, Math.min(52, Math.round(height * .2)))
+  const top = Math.max(0, Math.min(84, height - bottom - 64))
+  // Leave the zoom rail clear while keeping room for labels on both sides.
+  const left = width < 360 ? 46 : 66
+  return { top, bottom, left: Math.min(left, width / 4), right: Math.min(80, width / 3) }
+}
+
 export function mobileMapPadding(height: number, expanded: boolean, detail: boolean, safeArea = 0, nation = false) {
   const sheet = Math.min(expanded ? Math.min(height * (detail ? .78 : .64), detail ? 740 : 620) : (detail ? 190 : 96) + safeArea, Math.max(0, height - 82))
   const bottom = Math.min(sheet + 12, Math.max(0, height - 60))

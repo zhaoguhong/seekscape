@@ -1,5 +1,6 @@
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { loadCatalogSeed, loadFullCatalog, seedPlaces, type CatalogSeed } from '../lib/datasets.ts'
+import { createCatalogPool } from '../lib/catalog-pool.ts'
 import { scheduleCatalogLoad } from '../lib/catalog-startup.ts'
 import { appendCatalogLookup, createCatalogLookup, type CatalogLookup } from '../lib/catalog-lookup.ts'
 import { MOBILE_LAYOUT_QUERY } from '../lib/map-layout.ts'
@@ -39,17 +40,16 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
     const start = (seed: CatalogSeed) => {
       if (started || controller.signal.aborted) return
       started = true
-      const batches: ScenicArea[][] = []
-      const lookup = createCatalogLookup()
-      let count = 0
+      const pool = createCatalogPool()
+      const staged: ScenicArea[] = []
+      let lookup = createCatalogLookup()
       let reportedCount = 0
-      let receivedChunk = false
       let fallbackStarted = false
-      const receive = (areas: ScenicArea[]) => {
-        prepareSearchIndex(areas)
+      const receive = (areas: ScenicArea[], names?: string[]) => {
+        prepareSearchIndex(areas, names)
         appendCatalogLookup(lookup, areas)
-        batches.push(areas)
-        count += areas.length
+        staged.push(...areas)
+        const count = staged.length
         if (count - reportedCount >= 10000) { reportedCount = count; setReceivedCount(count) }
       }
       const fallback = async () => {
@@ -59,7 +59,7 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
           receive(areas.slice(offset, offset + 750))
           await new Promise(resolve => setTimeout(resolve, 0))
         }
-        complete(areas, lookup)
+        complete(staged, lookup)
       }
       const startFallback = () => {
         if (fallbackStarted || completed || controller.signal.aborted) return
@@ -70,17 +70,25 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
       }
       try {
         worker = new Worker(new URL('../lib/catalog.worker.ts', import.meta.url), { type: 'module' })
-        worker.onmessage = (event: MessageEvent<{ type: string; areas?: ScenicArea[]; count?: number }>) => {
+        worker.onmessage = (event: MessageEvent<{ type: string; areas?: ScenicArea[]; names?: string[]; count?: number }>) => {
           if (event.data.type === 'complete') { worker?.terminate(); worker = undefined; return }
           if (controller.signal.aborted || fallbackStarted) return
-          if (event.data.type === 'chunk' && Array.isArray(event.data.areas)) {
-            receivedChunk = true
-            receive(event.data.areas)
+          if (event.data.type === 'reset') {
+            // A later cache chunk failed validation. None of these staged
+            // rows have reached the view. Start the static-file retry clean.
+            staged.length = 0
+            lookup = createCatalogLookup()
+            reportedCount = 0
+            setReceivedCount(0)
+          } else if (event.data.type === 'chunk' && Array.isArray(event.data.areas)) {
+            pool(event.data.areas)
+            receive(event.data.areas, event.data.names)
           }
           else if (event.data.type === 'ready') {
-            if (count > 0 && count === event.data.count && lookup.byId.size === count) {
-              complete(([] as ScenicArea[]).concat(...batches), lookup)
-              batches.length = 0
+            const count = staged.length
+            if (count > 0 && count === event.data.count && lookup.byId.size === count &&
+              (seed.metadata.totalCount === undefined || count === seed.metadata.totalCount)) {
+              complete(staged, lookup)
             } else fail()
           } else fail()
         }
@@ -90,7 +98,7 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
           // Module loading/CSP failures arrive asynchronously after construction.
           // Retry only before any data arrives; real catalog errors and partial
           // streams retain their normal retry UI instead of duplicating work.
-          if (!receivedChunk && !completed) startFallback()
+          if (!staged.length && !completed) startFallback()
           else fail()
         }
         worker.postMessage(seed)

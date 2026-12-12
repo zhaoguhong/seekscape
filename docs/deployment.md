@@ -12,6 +12,8 @@ npm run verify:dist
 
 上传整个 `dist/`，包括 `data/`、gzip 文件和 `THIRD-PARTY-NOTICES.txt`。不要上传源码目录、原始数据缓存、`.local/` 或抓取日志。公开 GitHub 仓库与部署网站是独立操作，当前 CI 仅验证，不会自动部署。
 
+重复构建时，Vite 可以复用本机 `.cache/seekscape-build/catalog.bin` 中的城市分片和检索索引。缓存仅保留一版，用数据版本、生成与校验规则、已发布 ID 基线和运行时版本校验。缓存缺失或损坏时自动重建。用 `SEEKSCAPE_BUILD_CACHE=0 npm run build` 可完全跳过缓存读写。测试仍会直接构造目录，发布前仍需校验完整产物。
+
 ## 托管配置
 
 - 使用 HTTPS，使浏览器定位在正式域名可用。
@@ -22,7 +24,7 @@ npm run verify:dist
 
 通用 Nginx 示例在 [ops/nginx.example.conf](../ops/nginx.example.conf)，需要自行填写域名、站点路径和 TLS 配置。它不包含证书申请和服务器初始化。
 
-构建生产站时设置 `SEEKSCAPE_PUBLIC_ORIGIN` 为正式站点的 HTTPS 源地址，即可生成专题规范链接、分享图片地址、robots.txt 和 sitemap.xml。子路径发布可使用 `npm run build -- --base=/seekscape/`，随后执行 `SEEKSCAPE_BASE=/seekscape/ npm run verify:dist` 检查生成的资源和专题链接。
+构建生产站时在构建和校验两个步骤都设置 `SEEKSCAPE_PUBLIC_ORIGIN` 为正式站点的 HTTPS 源地址（仅协议、域名和可选端口），即可生成专题规范链接、分享图片地址、robots.txt 和 sitemap.xml。子路径发布可使用 `npm run build -- --base=/seekscape/`，随后执行 `SEEKSCAPE_BASE=/seekscape/ npm run verify:dist` 检查生成的资源和专题链接。
 
 ## 本机私人部署
 

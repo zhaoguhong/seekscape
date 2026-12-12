@@ -1,4 +1,4 @@
-import { getRegion } from './regions.ts'
+import { getRegion, placeRegion } from './regions.ts'
 import { sortAreas } from './place-rank.ts'
 import type { DatasetMetadata, PlaceCategory, PlaceScope, ScenicArea } from './place-types.ts'
 
@@ -19,6 +19,32 @@ export interface CatalogExtras {
   grades: Record<string, Partial<ScenicArea>>
   voyage: ScenicArea[]
   voyagePatches: Record<string, Partial<ScenicArea>>
+}
+
+// Cold loads and cached batches use the same field and uniqueness checks.
+export function isCompleteCatalog(areas: ScenicArea[], expectedCount?: number): boolean {
+  return areas.length > 0 && (expectedCount === undefined || areas.length === expectedCount) &&
+    validateCatalogBatch(areas, new Set())
+}
+
+// Keep one set across batches. Discard the entire attempt on any invalid row.
+export function validateCatalogBatch(areas: ScenicArea[], ids: Set<string>): boolean {
+  for (const area of areas) {
+    if (!area || typeof area.slug !== 'string' || !area.slug || ids.has(area.slug) ||
+        typeof area.name_zh !== 'string' || typeof area.name_en !== 'string' || typeof area.pinyin !== 'string' ||
+        typeof area.province_zh !== 'string' || typeof area.province_en !== 'string' ||
+        typeof area.city_zh !== 'string' || (area.city_en !== undefined && typeof area.city_en !== 'string') ||
+        (area.district_zh !== undefined && typeof area.district_zh !== 'string') ||
+        (area.aliases !== undefined && (!Array.isArray(area.aliases) || !area.aliases.every(value => typeof value === 'string'))) ||
+        (area.categories !== undefined && !Array.isArray(area.categories)) ||
+        (area.country_codes !== undefined && (!Array.isArray(area.country_codes) ||
+          !area.country_codes.every(code => typeof code === 'string' && /^[A-Z]{2}$/.test(code)))) ||
+        !placeRegion(area) || (area.coordinate_status !== undefined && area.coordinate_status !== 'unverified') ||
+        !Number.isFinite(area.latitude) || Math.abs(area.latitude) > 90 ||
+        !Number.isFinite(area.longitude) || Math.abs(area.longitude) > 180) return false
+    ids.add(area.slug)
+  }
+  return true
 }
 
 // Domestic importers keep their own source totals. Published catalogs combine
@@ -49,7 +75,7 @@ export function assembleCatalog(seed: CatalogSeed, extras: CatalogExtras): Sceni
     const patch = extras.voyagePatches[area.slug]
     return patch ? { ...area, ...patch,
       ...(patch.description_sources && { description_sources: { ...area.description_sources, ...patch.description_sources } }),
-      guide_links: { ...area.guide_links, ...patch.guide_links } } : area
+      ...(patch.guide_links && { guide_links: { ...area.guide_links, ...patch.guide_links } }) } : area
   })
   return sortAreas(applyGradeEnrichments(enriched, extras.grades))
 }
@@ -71,9 +97,19 @@ export function decodeOsmIndex(index: OsmIndex): ScenicArea[] {
   })
 }
 
+// Check the original object before a verified designation promotes its scope.
+// These are the internal features excluded by the editorial matching rules.
+const excludedGradeTypes = new Set(['peak', 'mountain', 'range', 'hill', 'ridge', 'saddle', 'pavilion', 'viewpoint',
+  'spring', 'waterfall', 'lake', 'cave_entrance', 'trailhead'])
+export function canReceiveGrade(place: ScenicArea) {
+  return place.scope !== 'trail' && !place.trail_kind && !place.categories?.includes('hiking') &&
+    !excludedGradeTypes.has(place.subtype ?? '')
+}
+
 export function applyGradeEnrichments(places: ScenicArea[], grades: Record<string, Partial<ScenicArea>>): ScenicArea[] {
   return places.map((place) => {
-    const patch = grades[place.slug]
+    const patch = Object.hasOwn(grades, place.slug) ? grades[place.slug] : undefined
+    if (patch && !canReceiveGrade(place)) throw Error('Invalid grade target: ' + place.slug)
     // Rating patches only update the official designation; they never replace
     // coordinates or names and cannot turn an internal trail into a rated site.
     return patch ? { ...place, grade: patch.grade ?? place.grade, grade_snapshot: patch.grade_snapshot,

@@ -1,3 +1,4 @@
+import { namesFacility } from '../../src/lib/rating-subject.ts'
 import * as OpenCC from 'opencc-js'
 const simplify = OpenCC.Converter({ from: 'tw', to: 'cn' })
 const generic = new Set(['公园','博物馆','美术馆','动物园','景区','森林公园','古镇','古城','文化馆','梯田','茶园','农场','湿地'])
@@ -45,7 +46,7 @@ export function selectRatingMatch(record, candidates) {
     return Boolean(p.city_zh && cities.includes(adminName(p.city_zh)) || p.district_zh && normalizeName(p.district_zh) === normalizeName(record.district_zh))
   })
   if (!usable.length) return { reason: 'no-verified-entity-match', candidates: [] }
-  const partOfSite = p => ['lake', 'cave_entrance'].includes(p.subtype)
+  const partOfSite = p => ['lake', 'cave_entrance'].includes(p.subtype) || namesFacility(p)
   const certified=usable.filter(p=>p.grade && p.profile_url && !partOfSite(p))
   if(certified.length===1 && usable.every(p=>geographicDistance(p,certified[0])<5)) return {place:certified[0],reason:'certified-entity-with-nearby-source-points',candidates:usable.map(p=>p.slug)}
   // Identically named nodes/polygons near each other can represent one entity.
@@ -56,7 +57,7 @@ export function selectRatingMatch(record, candidates) {
   // A shoreline/water polygon or cave opening can share the attraction's
   // exact name and district while representing only part of the rated site.
   if (partOfSite(usable[0])) {
-    return { reason: 'designation-scope-unverified', candidates: usable.map(p => p.slug) }
+    return { reason: namesFacility(usable[0]) ? 'facility-name-conflict' : 'designation-scope-unverified', candidates: usable.map(p => p.slug) }
   }
   return { place:usable[0], reason: 'name-and-administrative-identity', candidates:usable.map(p=>p.slug) }
 }

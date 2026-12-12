@@ -1,3 +1,4 @@
+import { cachedCatalog, catalogBuildKey } from './catalog-build-cache.ts'
 import { verifyPublishedIds } from './published-ids.ts'
 import { validatePlace } from '../../src/lib/catalog-validation.ts'
 import { writeThemePages } from './theme-pages.ts'
@@ -27,8 +28,10 @@ export async function createCatalogSeedAsset(directory: string) {
   return { source, compressed: gzipSync(source, { level: 9 }) }
 }
 
-function packJson(value: unknown) {
+function packJson(value: unknown, previous?: {source: string; compressed: Buffer}) {
   const source = JSON.stringify(value)
+  // Most unsplit cities have identical v1 and v2 bytes. Reuse only exact matches.
+  if (previous?.source === source) return previous
   return { source, compressed: gzipSync(source, { level: 9 }) }
 }
 
@@ -130,6 +133,10 @@ const movedFrom = new Map(cityFollowup.records.filter(row => row.before).map(row
 export async function createLocalCatalogAssets(directory: string) {
   const { places, metadata, worldCount } = await readCatalogInputs(directory)
   await verifyPublishedIds(places.map(p => p.slug))
+  const gaps: { records: {slug: string; region: string}[] } =
+    JSON.parse(await readFile(new URL('../data/city-gaps.json', import.meta.url), 'utf8'))
+  const assigned = new Set(gaps.records.map(row => row.slug))
+  const reassignedRegions = new Set(gaps.records.map(row => row.region))
   const groups: CityGroups = new Map()
   const legacy: CityGroups = new Map()
   for (const place of places) {
@@ -139,9 +146,9 @@ export async function createLocalCatalogAssets(directory: string) {
     const before = movedFrom.get(place.slug)
     let previous = place
     if (before) {
+      // Retain former shard membership without reviving a disputed position.
       previous = { ...place, ...before }
-      delete previous.coordinate_status
-    } else if (formerEmptyCity.has(place.slug) && place.city_zh) {
+    } else if ((formerEmptyCity.has(place.slug) || assigned.has(place.slug)) && place.city_zh) {
       previous = { ...place, city_zh: '', city_en: '' }
     }
     addToCity(legacy, placeRegion(previous)!.id, previous)
@@ -150,6 +157,18 @@ export async function createLocalCatalogAssets(directory: string) {
   const spatial = new Map<string, SpatialTile>()
   const legacyCounts = Object.fromEntries([...legacy].map(([id, cities]) => [id, [...cities.values()].reduce((n, rows) => n + rows.length, 0)]))
   const assets = legacyLocalAssets(legacy, { ...metadata, regionCounts: legacyCounts })
+  // A tab with a cached ID lookup can still request any old part of an
+  // unassigned city. Recreate its original geographic partitions, including
+  // the four Taiwan shards, and give today's remaining rows a new stem.
+  for (const region of reassignedRegions) {
+    const stem = region + '-' + cityFileSlot(region, '')
+    const previous = legacy.get(region)?.get('')
+    if (!previous || Object.hasOwn(cityReview.municipalities, region)) throw Error('Check old city paths: ' + region)
+    for (const [i, rows] of partitionCity(previous).entries()) {
+      const file = stem + (i ? '-' + i : '') + '.json'
+      assets.set('local/v2/' + file, packJson(packPlaces(rows), assets.get('local/v1/' + file)))
+    }
+  }
   const changedEmptyRegions = new Set<string>()
   // Old ID/name lookups cached in v2 tabs still point into the original
   // empty-city file. Keep that file, and keep existing populated city parts
@@ -170,12 +189,14 @@ export async function createLocalCatalogAssets(directory: string) {
     manifest.regions[region] = [...cities].map(([city, rows]) => {
       const stem = `local/v2/${region}-${cityFileSlot(region, city)}`
       const reviewedRegion = Object.hasOwn(cityReview.municipalities, region)
-      const regular = city ? rows.filter(p => !formerEmptyCity.has(p.slug)) : rows
+      const regular = city ? rows.filter(p => !formerEmptyCity.has(p.slug) && !assigned.has(p.slug)) : rows
       const migrated = city ? rows.filter(p => formerEmptyCity.has(p.slug)) : []
+      const additions = city ? rows.filter(p => assigned.has(p.slug)) : []
       const remainingSuffix = changedEmptyRegions.has(region) ? '-remaining-2' : '-remaining'
       const batches = [
-        { rows: regular, stem: reviewedRegion && !city ? stem + remainingSuffix : stem },
+        { rows: regular, stem: (reviewedRegion || reassignedRegions.has(region)) && !city ? stem + remainingSuffix : stem },
         { rows: migrated, stem: stem + '-municipal' },
+        { rows: additions, stem: stem + '-assigned' },
       ]
       const parts: PlaceFile[] = []
       // Group geographically before splitting larger cities, so a single ID or
@@ -183,7 +204,7 @@ export async function createLocalCatalogAssets(directory: string) {
       for (const batch of batches.filter(batch => batch.rows.length)) {
         for (const [n, group] of partitionCity(batch.rows).entries()) {
           const file = batch.stem + (n ? '-' + n : '') + '.json'
-          assets.set(file, packJson(packPlaces(group)))
+          assets.set(file, packJson(packPlaces(group), assets.get(file.replace('local/v2/', 'local/v1/'))))
           parts.push({ file, count: group.length, bounds: placeBounds(group) })
           for (const p of group) {
             locations[lookupShard(p.slug)][p.slug] = file
@@ -216,7 +237,7 @@ export async function createLocalCatalogAssets(directory: string) {
 }
 
 // Packaging existing published bytes only: builds never acquire source data.
-export function startupAssets(directory: string): Plugin {
+export function startupAssets(directory: string, version: string): Plugin {
   let base = '/'
   return {
     name: 'seekscape-startup-assets',
@@ -250,7 +271,11 @@ export function startupAssets(directory: string): Plugin {
     },
     async generateBundle() {
       const assets = await createThemeAssets(directory)
-      for (const [file, asset] of await createLocalCatalogAssets(directory)) assets.set(file, asset)
+      const generate = () => createLocalCatalogAssets(directory)
+      const local = version && process.env.SEEKSCAPE_BUILD_CACHE !== '0'
+        ? await cachedCatalog('.cache/seekscape-build/catalog.bin', await catalogBuildKey(version), generate)
+        : await generate()
+      for (const [file, asset] of local) assets.set(file, asset)
       assets.set('catalog-seed.json', await createCatalogSeedAsset(directory))
       for (const [name, { source, compressed }] of assets) {
         this.emitFile({ type: 'asset', fileName: 'data/' + name, source })

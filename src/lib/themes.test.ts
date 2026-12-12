@@ -2,11 +2,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { TOPICS, findThemes, regionIds, themeRoute, usesExplorer, type ThemeAtlas } from './themes.ts'
-import { REGIONS } from './regions.ts'
-import { countryLabels } from './regions.ts'
-import { makeGeoJSON, matchesSearch } from './scenic.ts'
+import { countryLabels, getRegion, REGIONS } from './regions.ts'
+import { chooseGuide, makeGeoJSON, matchesSearch, type ScenicArea } from './scenic.ts'
 
 const atlas: ThemeAtlas = JSON.parse(readFileSync(new URL('../../public/data/theme-atlas.json', import.meta.url), 'utf8'))
+test('OSM theme members offer the published guide in each available language', () => {
+  for (const region of REGIONS) {
+    const members = Object.values(atlas.places).filter(p => p.source_id === 'openstreetmap' && getRegion(p.province_zh)?.id === region.id)
+    if (!members.length) continue
+    const details: Record<string, Partial<ScenicArea>> = JSON.parse(readFileSync(
+      new URL('../../public/data/osm-details/' + region.id + '.json', import.meta.url), 'utf8'))
+    for (const place of members) for (const language of ['zh', 'en'] as const) {
+      const link = details[place.slug]?.guide_links?.[language]
+      if (!link) continue
+      const guide = chooseGuide(place, language)
+      assert.equal(guide?.language, language, place.slug)
+      assert.notEqual(guide?.kind, 'sourceInfo', place.slug)
+    }
+  }
+  assert.equal(chooseGuide(atlas.places['osm-w492154541'], 'en')?.url, 'https://en.wikipedia.org/wiki/Canglang_Pavilion')
+  assert.equal(chooseGuide(atlas.places['osm-w433830824'], 'zh')?.provider, 'Wikipedia')
+})
+
 test('every theme has a complete bilingual introduction and an independent point for every member', () => {
   const regions = new Set<string>()
   for (const theme of atlas.themes) {

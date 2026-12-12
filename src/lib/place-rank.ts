@@ -15,7 +15,15 @@ export function placeRank(area: ScenicArea): number {
   return rank
 }
 
+// Decorate once. Repeated Map lookups in a comparator cost millions of
+// probes on the national catalog. Ties keep input order unless requested.
+export function sortByRank(areas: ScenicArea[], rank: (area: ScenicArea) => number, tieById = false) {
+  const rows = areas.map(area => ({ area, name: area.name_zh, rank: rank(area) }))
+  rows.sort((a, b) => a.rank - b.rank || nameCollator.compare(a.name, b.name) ||
+    (tieById ? a.area.slug.localeCompare(b.area.slug) : 0))
+  return rows.map(row => row.area)
+}
+
 export function sortAreas(areas: ScenicArea[]): ScenicArea[] {
-  const ranks = new Map(areas.map(area => [area, placeRank(area)]))
-  return [...areas].sort((a, b) => ranks.get(a)! - ranks.get(b)! || nameCollator.compare(a.name_zh, b.name_zh))
+  return sortByRank(areas, placeRank)
 }

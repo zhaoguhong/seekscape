@@ -1,0 +1,2695 @@
+{
+  "mct": {
+    "sourceId": "review-wanfo",
+    "url": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+    "snapshot": "2025-03-11",
+    "downloadedAt": "2026-11-25T04:33:35.802Z",
+    "sha256": "b6fb30aeccb43563edaf5f2cf840b194fb55f553800cffe13be5874ab44c3214"
+  },
+  "additionalSources": {
+    "福建省": {
+      "path": ".cache/additional/fujian-2025.xlsx",
+      "sha256": "d4548f696b4a85f965f622527d238d13ffc7a00a72ef17884e3c30937809a622",
+      "downloadedAt": null,
+      "requestUrl": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+      "sourceIds": [
+        "official-a-fujian"
+      ]
+    },
+    "山东省": {
+      "path": ".cache/data-research-2026-10-04/shandong-a-scenic-areas-2025.xlsx",
+      "sha256": "5807a02e1d32bd80a0d34967c8bb1287d2987b1087df56dbc3cb4ba7d7dcd103",
+      "downloadedAt": null,
+      "requestUrl": "http://whhly.shandong.gov.cn/module/download/downfile.jsp?classid=0&filename=67f824db4da14fa8a789204057d8443a.xlsx",
+      "sourceIds": [
+        "official-a-shandong"
+      ]
+    },
+    "辽宁省": {
+      "path": ".cache/data-research-2026-10-04/liaoning-a-scenic-areas-2025.xlsx",
+      "sha256": "b42c5a3f7ed03368532433081d9b3358a626581c3858f6947327e7055dbc96c0",
+      "downloadedAt": null,
+      "requestUrl": "https://whly.ln.gov.cn/whly/attachDir/2026/01/2026010616595821538.xlsx",
+      "sourceIds": [
+        "official-a-liaoning"
+      ]
+    }
+  },
+  "ratings": [
+    {
+      "name_zh": "西溪湿地公园景区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "district_zh": "西湖区",
+      "grade": "5A",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "slug": "xixi-national-wetland-park",
+      "publishedName": "西溪湿地旅游区",
+      "publishedCity": "杭州市",
+      "mctId": 34886,
+      "mctName": "杭州市西溪湿地旅游区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "文旅部以杭州市西溪湿地旅游区列名，主体与杭州西溪湿地公园相同，保留基础目录景区 ID。"
+    },
+    {
+      "name_zh": "溪口—滕头景区",
+      "province_zh": "浙江省",
+      "city_zh": "宁波市",
+      "district_zh": "奉化区",
+      "grade": "5A",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "slug": "xikou-tengtou-tourist-area",
+      "publishedName": "溪口滕头旅游区",
+      "publishedCity": "宁波市",
+      "mctId": 34883,
+      "mctName": "宁波市溪口－滕头旅游景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "宁波同一组合景区，名录与现有主条目均包含溪口和滕头，差异是分隔符和旅游区后缀。"
+    },
+    {
+      "name_zh": "浙江省舟山市普陀区普陀山风景旅游区",
+      "province_zh": "浙江省",
+      "city_zh": "舟山市",
+      "district_zh": "普陀区",
+      "grade": "5A",
+      "snapshot": "2024-12-31",
+      "source_url": "https://ct.zj.gov.cn/art/2025/1/21/art_1229678763_5447295.html",
+      "slug": "mount-putuo",
+      "publishedName": "普陀山风景名胜区",
+      "publishedCity": "舟山市",
+      "mctId": 34880,
+      "mctName": "舟山市普陀山风景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "舟山市普陀山景区主条目同时有已核实的文旅部第34880号景区介绍。省名录另列省、市和区。"
+    },
+    {
+      "name_zh": "沈阳市植物园（沈阳世博园）",
+      "province_zh": "辽宁省",
+      "city_zh": "沈阳市",
+      "district_zh": "浑南区",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "shenyang-botanical-garden",
+      "publishedName": "沈阳市植物园",
+      "publishedCity": "沈阳市",
+      "mctId": 34824,
+      "mctName": "沈阳市沈阳植物园",
+      "decision": "matched-newer-rating-preserved",
+      "note": "沈阳市植物园与省名录主名相同，括号内的沈阳世博园是省名录同时列出的别称。"
+    },
+    {
+      "name_zh": "辽宁千山景区",
+      "province_zh": "辽宁省",
+      "city_zh": "鞍山市",
+      "district_zh": "千山风景区管委会",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "qianshan-national-park",
+      "publishedName": "千山景区",
+      "publishedCity": "鞍山市",
+      "mctId": 34828,
+      "mctName": "鞍山市千山景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "鞍山市千山景区与全国名录名称一致，省名录另加辽宁前缀。"
+    },
+    {
+      "name_zh": "盘锦红海滩国家风景廊道景区",
+      "province_zh": "辽宁省",
+      "city_zh": "盘锦市",
+      "district_zh": "大洼县",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "hong-hai-tan-feng-jing-lang-dao-scenic-area",
+      "publishedName": "红海滩风景廊道景区",
+      "publishedCity": "盘锦市",
+      "mctId": 34829,
+      "mctName": "盘锦市红海滩风景廊道景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "全国与地方名录均明确盘锦红海滩风景廊道。已有景区主名与文旅部去除市名前缀后的名称相同。"
+    },
+    {
+      "name_zh": "威海市刘公岛景区",
+      "province_zh": "山东省",
+      "city_zh": "威海",
+      "district_zh": "环翠区",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "liugong-island",
+      "publishedName": "刘公岛景区",
+      "publishedCity": "威海市",
+      "mctId": 34944,
+      "mctName": "威海市刘公岛景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "省、部两份名录均为威海市刘公岛景区。现有主条目使用不含市名的同一名称。"
+    },
+    {
+      "name_zh": "临沂市萤火虫水洞·地下大峡谷旅游区",
+      "province_zh": "山东省",
+      "city_zh": "临沂",
+      "district_zh": "沂水县",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "ying-huo-chong-shui-dong-di-xia-grand-canyon-tourist-area",
+      "publishedName": "萤火虫水洞·地下大峡谷旅游区",
+      "publishedCity": "临沂市",
+      "mctId": 34952,
+      "mctName": "临沂市萤火虫水洞•地下大峡谷旅游区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "山东与文旅部名录均列临沂市和两个组成部分，现有景区名保留组合全名。"
+    },
+    {
+      "name_zh": "福州市三坊七巷历史文化街区景区",
+      "province_zh": "福建省",
+      "city_zh": "福州市",
+      "district_zh": "鼓楼区",
+      "grade": "5A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "download_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+      "slug": "sanfang-qixiang-scenic-area",
+      "publishedName": "三坊七巷景区",
+      "publishedCity": "福州市",
+      "mctId": 34920,
+      "mctName": "福州市三坊七巷景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "福州市三坊七巷景区主名与文旅部名录相同，省名录另有历史文化街区说明。"
+    },
+    {
+      "name_zh": "巴松措风景旅游区",
+      "province_zh": "西藏自治区",
+      "city_zh": "林芝市",
+      "district_zh": "",
+      "grade": "5A",
+      "source_grade": "5A",
+      "snapshot": "2026-08",
+      "source_url": "https://wlt.xizang.gov.cn/zwgk_69/gkml/ggfw/202510/t20251023_505529.html",
+      "slug": "pagsum-lake",
+      "publishedName": "巴松措景区",
+      "publishedCity": "林芝市",
+      "mctId": 35086,
+      "mctName": "林芝市巴松措景区",
+      "decision": "matched-newer-rating-preserved",
+      "note": "林芝市巴松措景区在全国名录中采用与现有主条目相同的名称。地方名录写作风景旅游区。"
+    },
+    {
+      "name_zh": "潍坊金宝乐园",
+      "province_zh": "山东省",
+      "city_zh": "潍坊",
+      "district_zh": "奎文",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "osm-w416438445",
+      "publishedName": "金宝乐园",
+      "publishedCity": "潍坊市",
+      "publishedDistrict": "奎文区",
+      "xlsxRow": 126,
+      "prefix": "潍坊",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/416438445",
+      "decision": "matched",
+      "note": "山东原表第 126 行列潍坊、奎文。潍坊市奎文区的金宝乐园与市名前缀后的全名逐字相同。"
+    },
+    {
+      "name_zh": "潍坊十笏园文化街区",
+      "province_zh": "山东省",
+      "city_zh": "潍坊",
+      "district_zh": "潍城",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "osm-w708743431",
+      "publishedName": "十笏园文化街区",
+      "publishedCity": "潍坊市",
+      "publishedDistrict": "潍城区",
+      "xlsxRow": 127,
+      "prefix": "潍坊",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/708743431",
+      "decision": "matched",
+      "note": "山东原表第 127 行列潍坊、潍城。潍坊市潍城区的十笏园文化街区与市名前缀后的全名逐字相同，街区内的十笏园博物馆另有条目。"
+    },
+    {
+      "name_zh": "寒亭杨家埠民间艺术大观园",
+      "province_zh": "山东省",
+      "city_zh": "潍坊",
+      "district_zh": "寒亭",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "osm-w406982125",
+      "publishedName": "杨家埠民间艺术大观园",
+      "publishedCity": "潍坊市",
+      "publishedDistrict": "寒亭区",
+      "xlsxRow": 128,
+      "prefix": "寒亭",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/406982125",
+      "decision": "matched",
+      "note": "山东原表第 128 行列潍坊、寒亭。潍坊市寒亭区的杨家埠民间艺术大观园与区名前缀后的全名逐字相同，排除另列的年画博物馆和风筝博物馆。"
+    },
+    {
+      "name_zh": "寿光林海生态博览园",
+      "province_zh": "山东省",
+      "city_zh": "潍坊",
+      "district_zh": "寿光",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "http://whhly.shandong.gov.cn/art/2026/1/1/art_100554_10354829.html?xxgkhide=1",
+      "slug": "osm-w605645958",
+      "publishedName": "林海生态博览园",
+      "publishedCity": "潍坊市",
+      "publishedDistrict": "寿光市",
+      "xlsxRow": 138,
+      "prefix": "寿光",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/605645958",
+      "decision": "matched",
+      "note": "山东原表第 138 行列潍坊、寿光。潍坊市寿光市的林海生态博览园与县级市名前缀后的全名逐字相同。"
+    },
+    {
+      "name_zh": "福建中国闽台缘博物馆",
+      "province_zh": "福建省",
+      "city_zh": "泉州市",
+      "district_zh": "丰泽区",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "download_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+      "slug": "osm-w294978292",
+      "publishedName": "中国闽台缘博物馆",
+      "publishedCity": "泉州市",
+      "publishedDistrict": "丰泽区",
+      "xlsxRow": 57,
+      "prefix": "福建",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/294978292",
+      "decision": "matched",
+      "note": "福建原表第 57 行列泉州市丰泽区。OSM 面要素原有 addr:province、addr:city、addr:district 三项均一致，馆名仅少福建前缀，关联 Wikidata Q10874203。"
+    },
+    {
+      "name_zh": "辽宁朝阳鸟化石国家地质公园景区",
+      "province_zh": "辽宁省",
+      "city_zh": "朝阳市",
+      "district_zh": "龙城区",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "osm-w1226615713",
+      "publishedName": "朝阳鸟化石国家地质公园",
+      "publishedCity": "朝阳市",
+      "publishedDistrict": "龙城区",
+      "xlsxRow": 480,
+      "prefix": "辽宁",
+      "suffix": "景区",
+      "osmUrl": "https://www.openstreetmap.org/way/1226615713",
+      "decision": "matched",
+      "note": "辽宁原表第 480 行列朝阳市龙城区。公园面名称与去除辽宁前缀和景区后缀的全名逐字相同，另一个辽宁朝阳鸟化石地质公园条目少国家二字，源记录为博物馆，不选它。",
+      "pointSlug": "overture-8dcba9b3-e54c-4eec-ace7-7709d3b56085"
+    },
+    {
+      "name_zh": "北陵公园(清昭陵）",
+      "province_zh": "辽宁省",
+      "city_zh": "沈阳市",
+      "district_zh": "皇姑区",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "osm-w53625036",
+      "publishedName": "北陵公园",
+      "publishedCity": "沈阳市",
+      "publishedDistrict": "皇姑区",
+      "xlsxRow": 26,
+      "prefix": "",
+      "suffix": "(清昭陵）",
+      "osmUrl": "https://www.openstreetmap.org/way/53625036",
+      "decision": "matched",
+      "note": "辽宁原表第 26 行主名为北陵公园，公园面与同一皇姑区的主名一致，OSM 原始标签另有 zh:北陵公園。另有同名观景点和清昭陵墓，均无公园主体身份。",
+      "pointSlug": "osm-n1005994065"
+    },
+    {
+      "name_zh": "大连森林动物园",
+      "province_zh": "辽宁省",
+      "city_zh": "大连市",
+      "district_zh": "西岗区",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://whly.ln.gov.cn/whly/wlzt/sjly/ajjq/2026010617062543557/index.shtml",
+      "slug": "osm-w1339413922",
+      "publishedName": "大连森林动物园",
+      "publishedCity": "大连市",
+      "publishedDistrict": "西岗区",
+      "xlsxRow": 111,
+      "prefix": "",
+      "suffix": "",
+      "osmUrl": "https://www.openstreetmap.org/way/1339413922",
+      "pointSlug": "osm-n11114408105",
+      "decision": "matched",
+      "note": "辽宁原表第 111 行列大连市西岗区大连森林动物园。OSM 同名园区面的地址为辽宁省大连市西岗区，且覆盖同名节点 osm-n11114408105。仅给园区主体关联名录。"
+    },
+    {
+      "name_zh": "福州国家森林公园景区（福州植物园）",
+      "province_zh": "福建省",
+      "city_zh": "福州市",
+      "district_zh": "晋安区",
+      "grade": "4A",
+      "snapshot": "2025-12-31",
+      "source_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/",
+      "download_url": "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+      "slug": "osm-w267927792",
+      "publishedName": "福州国家森林公园",
+      "publishedCity": "福州市",
+      "publishedDistrict": "晋安区",
+      "xlsxRow": 16,
+      "prefix": "",
+      "suffix": "景区（福州植物园）",
+      "osmUrl": "https://www.openstreetmap.org/way/267927792",
+      "pointSlug": "overture-eb67a66a-acec-49b8-925f-8849f51cccb9",
+      "decision": "matched",
+      "note": "福建原表第 16 行主名为福州国家森林公园，括注福州植物园。福州市晋安区公园面覆盖同区同时列出这两个名称的 Overture 记录，保留该点的原 ID 及无评级状态。"
+    }
+  ],
+  "aliases": [
+    {
+      "slug": "old-summer-palace",
+      "name": "圆明园景区",
+      "province_zh": "北京市",
+      "city_zh": "北京市",
+      "mctId": 34787,
+      "mctName": "圆明园遗址公园景区",
+      "aliases": [
+        "圆明园遗址公园景区"
+      ],
+      "note": "北京的圆明园主条目采用简称，文旅部全称包含“遗址公园”。"
+    },
+    {
+      "slug": "locust-tree-of-hongtong",
+      "name": "洪洞大槐树寻根祭祖园景区",
+      "province_zh": "山西省",
+      "city_zh": "临汾市",
+      "mctId": 34810,
+      "mctName": "临汾市洪洞大槐树寻根祭祖园旅游景区",
+      "aliases": [
+        "临汾市洪洞大槐树寻根祭祖园旅游景区",
+        "洪洞大槐树寻根祭祖园旅游景区"
+      ],
+      "note": "临汾市的洪洞大槐树寻根祭祖园景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "yungang-grottoes",
+      "name": "云冈石窟",
+      "province_zh": "山西省",
+      "city_zh": "大同市",
+      "mctId": 34804,
+      "mctName": "大同市云冈石窟景区",
+      "aliases": [
+        "大同市云冈石窟景区",
+        "云冈石窟景区"
+      ],
+      "note": "大同市的云冈石窟主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "da-lian-lao-hu-tan-hai-yang-gong-yuan-lao-hu-tan-ji-di-guan",
+      "name": "大连老虎滩海洋公园.老虎滩极地馆",
+      "province_zh": "辽宁省",
+      "city_zh": "大连市",
+      "mctId": 34825,
+      "mctName": "大连市老虎滩海洋公园—老虎滩极地馆",
+      "aliases": [
+        "大连市老虎滩海洋公园—老虎滩极地馆",
+        "老虎滩海洋公园—老虎滩极地馆"
+      ],
+      "note": "现有主条目和文旅部条目均同时列出各组成部分，保留组合全名，不关联成员单点。"
+    },
+    {
+      "slug": "changchun-world-sculpture-park",
+      "name": "长春世界雕塑公园旅游景区",
+      "province_zh": "吉林省",
+      "city_zh": "长春市",
+      "mctId": 34836,
+      "mctName": "长春市世界雕塑公园景区",
+      "aliases": [
+        "长春市世界雕塑公园景区",
+        "世界雕塑公园景区"
+      ],
+      "note": "长春市的长春世界雕塑公园旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "changchun-movie-wonderland",
+      "name": "长影世纪城旅游区",
+      "province_zh": "吉林省",
+      "city_zh": "长春市",
+      "mctId": 34834,
+      "mctName": "长春市长影世纪城景区",
+      "aliases": [
+        "长春市长影世纪城景区",
+        "长影世纪城景区"
+      ],
+      "note": "长春市的长影世纪城旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "wei-man-huang-gong-bo-wu-yuan",
+      "name": "伪满皇宫博物院",
+      "province_zh": "吉林省",
+      "city_zh": "长春市",
+      "mctId": 34832,
+      "mctName": "长春市伪满皇宫博物馆",
+      "aliases": [
+        "长春市伪满皇宫博物馆",
+        "伪满皇宫博物馆"
+      ],
+      "note": "长春市的伪满皇宫博物院主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "bei-ji-village-tourist-area",
+      "name": "北极村旅游区",
+      "province_zh": "黑龙江省",
+      "city_zh": "大兴安岭地区",
+      "mctId": 34844,
+      "mctName": "大兴安岭地区北极村旅游景区",
+      "aliases": [
+        "大兴安岭地区北极村旅游景区",
+        "北极村旅游景区"
+      ],
+      "note": "大兴安岭地区的北极村旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "former-residence-of-zhou-enlai-huaian",
+      "name": "周恩来故里旅游景区",
+      "province_zh": "江苏省",
+      "city_zh": "淮安市",
+      "mctId": 34870,
+      "mctName": "淮安市周恩来故里景区",
+      "aliases": [
+        "淮安市周恩来故里景区",
+        "周恩来故里景区"
+      ],
+      "note": "淮安市的周恩来故里旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "yuantouzhu-scenic-area",
+      "name": "鼋头渚景区",
+      "province_zh": "江苏省",
+      "city_zh": "无锡市",
+      "mctId": 34865,
+      "mctName": "无锡市鼋头渚旅游风景区",
+      "aliases": [
+        "无锡市鼋头渚旅游风景区",
+        "鼋头渚旅游风景区"
+      ],
+      "note": "无锡市的鼋头渚景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "jinji-lake",
+      "name": "金鸡湖景区",
+      "province_zh": "江苏省",
+      "city_zh": "苏州市",
+      "mctId": 34863,
+      "mctName": "苏州市金鸡湖旅游区",
+      "aliases": [
+        "苏州市金鸡湖旅游区",
+        "金鸡湖旅游区"
+      ],
+      "note": "苏州市的金鸡湖景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "hao-river-scenic-area",
+      "name": "濠河景区",
+      "province_zh": "江苏省",
+      "city_zh": "南通市",
+      "mctId": 34861,
+      "mctName": "南通市濠河风景区",
+      "aliases": [
+        "南通市濠河风景区",
+        "濠河风景区"
+      ],
+      "note": "南通市的濠河景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "china-dinosaurs-park",
+      "name": "环球恐龙城景区",
+      "province_zh": "江苏省",
+      "city_zh": "常州市",
+      "mctId": 34859,
+      "mctName": "常州市环球恐龙城休闲旅游区",
+      "aliases": [
+        "常州市环球恐龙城休闲旅游区",
+        "环球恐龙城休闲旅游区"
+      ],
+      "note": "常州市的环球恐龙城景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "wujiang-tongli-ancient-town-scenic-area",
+      "name": "吴江同里古镇风景区",
+      "province_zh": "江苏省",
+      "city_zh": "苏州市",
+      "mctId": 34857,
+      "mctName": "苏州市同里古镇景区",
+      "aliases": [
+        "苏州市同里古镇景区",
+        "同里古镇景区"
+      ],
+      "note": "苏州市的吴江同里古镇风景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "china-central-television",
+      "name": "中央电视台无锡影视基地三国水浒景区",
+      "province_zh": "江苏省",
+      "city_zh": "无锡市",
+      "mctId": 34855,
+      "mctName": "无锡市中央电视台无锡影视基地三国水浒城景区",
+      "aliases": [
+        "无锡市中央电视台无锡影视基地三国水浒城景区",
+        "中央电视台无锡影视基地三国水浒城景区"
+      ],
+      "note": "无锡市的中央电视台无锡影视基地三国水浒景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "mount-jianglang",
+      "name": "江郎山·廿八都景区",
+      "province_zh": "浙江省",
+      "city_zh": "衢州市",
+      "mctId": 34893,
+      "mctName": "衢州市江郎山•廿八都旅游区",
+      "aliases": [
+        "衢州市江郎山•廿八都旅游区",
+        "江郎山•廿八都旅游区"
+      ],
+      "note": "现有主条目和文旅部条目均同时列出各组成部分，保留组合全名，不关联成员单点。"
+    },
+    {
+      "slug": "xikou-tengtou-tourist-area",
+      "name": "溪口滕头旅游区",
+      "province_zh": "浙江省",
+      "city_zh": "宁波市",
+      "mctId": 34883,
+      "mctName": "宁波市溪口－滕头旅游景区",
+      "aliases": [
+        "宁波市溪口－滕头旅游景区",
+        "溪口－滕头旅游景区"
+      ],
+      "note": "现有主条目和文旅部条目均同时列出各组成部分，保留组合全名，不关联成员单点。"
+    },
+    {
+      "slug": "mount-putuo",
+      "name": "普陀山风景名胜区",
+      "province_zh": "浙江省",
+      "city_zh": "舟山市",
+      "mctId": 34880,
+      "mctName": "舟山市普陀山风景区",
+      "aliases": [
+        "舟山市普陀山风景区",
+        "普陀山风景区"
+      ],
+      "note": "舟山市的普陀山风景名胜区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "yandang-mountains",
+      "name": "雁荡山风景名胜区",
+      "province_zh": "浙江省",
+      "city_zh": "温州市",
+      "mctId": 34879,
+      "mctName": "温州市雁荡山风景区",
+      "aliases": [
+        "温州市雁荡山风景区",
+        "雁荡山风景区"
+      ],
+      "note": "温州市的雁荡山风景名胜区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "west-lake",
+      "name": "西湖风景名胜区",
+      "province_zh": "浙江省",
+      "city_zh": "杭州市",
+      "mctId": 34878,
+      "mctName": "杭州市杭州西湖风景区",
+      "aliases": [
+        "杭州市杭州西湖风景区",
+        "杭州西湖风景区"
+      ],
+      "note": "杭州市的西湖风景名胜区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "ba-li-river-scenic-area",
+      "name": "八里河景区",
+      "province_zh": "安徽省",
+      "city_zh": "阜阳市",
+      "mctId": 34906,
+      "mctName": "阜阳市八里河风景区",
+      "aliases": [
+        "阜阳市八里河风景区",
+        "八里河风景区"
+      ],
+      "note": "阜阳市的八里河景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "mount-qingyuan",
+      "name": "清源山景区",
+      "province_zh": "福建省",
+      "city_zh": "泉州市",
+      "mctId": 34918,
+      "mctName": "泉州市清源山风景名胜区",
+      "aliases": [
+        "泉州市清源山风景名胜区",
+        "清源山风景名胜区"
+      ],
+      "note": "泉州市的清源山景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "gong-he-guo-yao-lan-tourist-area",
+      "name": "共和国摇篮旅游区",
+      "province_zh": "江西省",
+      "city_zh": "赣州市",
+      "mctId": 34931,
+      "mctName": "赣州市瑞金市共和国摇篮景区",
+      "aliases": [
+        "赣州市瑞金市共和国摇篮景区",
+        "共和国摇篮景区"
+      ],
+      "note": "赣州市的共和国摇篮旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "jingdezhen-ancient-kiln-folk-customs-museum-area",
+      "name": "景德镇古窑民俗博览区",
+      "province_zh": "江西省",
+      "city_zh": "景德镇市",
+      "mctId": 34930,
+      "mctName": "景德镇市昌江区古窑民俗博览区",
+      "aliases": [
+        "景德镇市昌江区古窑民俗博览区"
+      ],
+      "note": "景德镇市的景德镇古窑民俗博览区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "wu-yuan-jiang-wan-scenic-area",
+      "name": "婺源江湾景区",
+      "province_zh": "江西省",
+      "city_zh": "上饶市",
+      "mctId": 34929,
+      "mctName": "上饶市婺源县江湾景区",
+      "aliases": [
+        "上饶市婺源县江湾景区"
+      ],
+      "note": "上饶市的婺源江湾景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "mount-sanqing",
+      "name": "三清山旅游景区",
+      "province_zh": "江西省",
+      "city_zh": "上饶市",
+      "mctId": 34927,
+      "mctName": "上饶市玉山县三清山风景区",
+      "aliases": [
+        "上饶市玉山县三清山风景区",
+        "三清山风景区"
+      ],
+      "note": "上饶市的三清山旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "hua-xia-city-tourist-scenic-area",
+      "name": "华夏城旅游景区",
+      "province_zh": "山东省",
+      "city_zh": "威海市",
+      "mctId": 34950,
+      "mctName": "威海市威海华夏城景区",
+      "aliases": [
+        "威海市威海华夏城景区",
+        "威海华夏城景区"
+      ],
+      "note": "威海市的华夏城旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "qing-zhou-ancient-city-tourist-area",
+      "name": "青州古城旅游区",
+      "province_zh": "山东省",
+      "city_zh": "潍坊市",
+      "mctId": 34949,
+      "mctName": "潍坊市青州古城景区",
+      "aliases": [
+        "潍坊市青州古城景区",
+        "青州古城景区"
+      ],
+      "note": "潍坊市的青州古城旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "yi-meng-mountain-scenic-area",
+      "name": "沂蒙山景区",
+      "province_zh": "山东省",
+      "city_zh": "临沂市",
+      "mctId": 34948,
+      "mctName": "沂蒙山旅游区",
+      "aliases": [
+        "沂蒙山旅游区"
+      ],
+      "note": "山东名录已将沂蒙山旅游区关联至同一主条目，文旅部亦采用该名称。"
+    },
+    {
+      "slug": "temple-and-cemetery-of-confucius-and-the-kong-family-mansion-in-qufu",
+      "name": "曲阜明故城（三孔）旅游区",
+      "province_zh": "山东省",
+      "city_zh": "济宁市",
+      "mctId": 34942,
+      "mctName": "济宁市明故城三孔旅游区",
+      "aliases": [
+        "济宁市明故城三孔旅游区",
+        "明故城三孔旅游区"
+      ],
+      "note": "济宁市的曲阜明故城（三孔）旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "mount-mangdang",
+      "name": "芒砀山旅游景区",
+      "province_zh": "河南省",
+      "city_zh": "商丘市",
+      "mctId": 34968,
+      "mctName": "商丘市芒砀山汉文化旅游景区",
+      "aliases": [
+        "商丘市芒砀山汉文化旅游景区",
+        "芒砀山汉文化旅游景区"
+      ],
+      "note": "商丘市的芒砀山旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "qing-ming-shang-he-garden",
+      "name": "清明上河园",
+      "province_zh": "河南省",
+      "city_zh": "开封市",
+      "mctId": 34961,
+      "mctName": "开封市清明上河园景区",
+      "aliases": [
+        "开封市清明上河园景区",
+        "清明上河园景区"
+      ],
+      "note": "开封市的清明上河园主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "chang-yang-qing-jiang-hua-lang-scenic-area",
+      "name": "长阳清江画廊风景区",
+      "province_zh": "湖北省",
+      "city_zh": "宜昌市",
+      "mctId": 34979,
+      "mctName": "宜昌市清江画廊景区",
+      "aliases": [
+        "宜昌市清江画廊景区",
+        "清江画廊景区"
+      ],
+      "note": "宜昌市的长阳清江画廊风景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "overseas-chinese-town",
+      "name": "深圳华侨城旅游度假区",
+      "province_zh": "广东省",
+      "city_zh": "深圳市",
+      "mctId": 35002,
+      "mctName": "深圳市南山区华侨城旅游度假区",
+      "aliases": [
+        "深圳市南山区华侨城旅游度假区"
+      ],
+      "note": "深圳市的深圳华侨城旅游度假区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "qing-xiu-mountain-tourist-area",
+      "name": "青秀山旅游区",
+      "province_zh": "广西壮族自治区",
+      "city_zh": "南宁市",
+      "mctId": 35019,
+      "mctName": "南宁市青秀山风景名胜旅游区",
+      "aliases": [
+        "南宁市青秀山风景名胜旅游区",
+        "青秀山风景名胜旅游区"
+      ],
+      "note": "南宁市的青秀山旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "jingjiang-princes-palace",
+      "name": "独秀峰－王城景区",
+      "province_zh": "广西壮族自治区",
+      "city_zh": "桂林市",
+      "mctId": 35018,
+      "mctName": "桂林市独秀峰•靖江王城景区",
+      "aliases": [
+        "桂林市独秀峰•靖江王城景区",
+        "独秀峰•靖江王城景区"
+      ],
+      "note": "现有主条目和文旅部条目均同时列出各组成部分，保留组合全名，不关联成员单点。"
+    },
+    {
+      "slug": "li-river",
+      "name": "漓江景区",
+      "province_zh": "广西壮族自治区",
+      "city_zh": "桂林市",
+      "mctId": 35017,
+      "mctName": "桂林市漓江风景区",
+      "aliases": [
+        "桂林市漓江风景区",
+        "漓江风景区"
+      ],
+      "note": "桂林市的漓江景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "chong-qing-xiao-san-xia-xiao-xiao-san-gorge",
+      "name": "重庆小三峡-小小三峡",
+      "province_zh": "重庆市",
+      "city_zh": "重庆市",
+      "mctId": 35035,
+      "mctName": "小三峡－小小三峡旅游区",
+      "aliases": [
+        "小三峡－小小三峡旅游区"
+      ],
+      "note": "现有主条目和文旅部条目均同时列出各组成部分，保留组合全名，不关联成员单点。"
+    },
+    {
+      "slug": "jianmen-pass",
+      "name": "剑门蜀道剑门关旅游区",
+      "province_zh": "四川省",
+      "city_zh": "广元市",
+      "mctId": 35055,
+      "mctName": "广元市剑门蜀道剑门关旅游景区",
+      "aliases": [
+        "广元市剑门蜀道剑门关旅游景区",
+        "剑门蜀道剑门关旅游景区"
+      ],
+      "note": "广元市的剑门蜀道剑门关旅游区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "jiuzhaigou-tourist-scenic-area",
+      "name": "九寨沟旅游景区",
+      "province_zh": "四川省",
+      "city_zh": "阿坝藏族羌族自治州",
+      "mctId": 35048,
+      "mctName": "阿坝州九寨沟景区",
+      "aliases": [
+        "阿坝州九寨沟景区",
+        "九寨沟景区"
+      ],
+      "note": "阿坝藏族羌族自治州的九寨沟旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "libo-zhangjiang-scenic-area",
+      "name": "荔波樟江景区",
+      "province_zh": "贵州省",
+      "city_zh": "黔南布依族苗族自治州",
+      "mctId": 35067,
+      "mctName": "黔南布依族苗族自治州荔波县樟江景区",
+      "aliases": [
+        "黔南布依族苗族自治州荔波县樟江景区"
+      ],
+      "note": "黔南布依族苗族自治州的荔波樟江景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "huangguoshu-waterfall",
+      "name": "黄果树大瀑布景区",
+      "province_zh": "贵州省",
+      "city_zh": "安顺市",
+      "mctId": 35064,
+      "mctName": "安顺市黄果树瀑布景区",
+      "aliases": [
+        "安顺市黄果树瀑布景区",
+        "黄果树瀑布景区"
+      ],
+      "note": "安顺市的黄果树大瀑布景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "xishuangbanna-tropical-botanical-garden",
+      "name": "中国科学院西双版纳热带植物园",
+      "province_zh": "云南省",
+      "city_zh": "西双版纳傣族自治州",
+      "mctId": 35078,
+      "mctName": "西双版纳州中科院西双版纳热带植物园",
+      "aliases": [
+        "西双版纳州中科院西双版纳热带植物园",
+        "中科院西双版纳热带植物园"
+      ],
+      "note": "同一自治州的西双版纳热带植物园。文旅部采用“中国科学院”的简称“中科院”。"
+    },
+    {
+      "slug": "yarlung-tsangpo-grand-canyon-tourist-scenic-area",
+      "name": "雅鲁藏布大峡谷旅游景区",
+      "province_zh": "西藏自治区",
+      "city_zh": "林芝市",
+      "mctId": 35088,
+      "mctName": "林芝市雅鲁藏布大峡谷景区",
+      "aliases": [
+        "林芝市雅鲁藏布大峡谷景区",
+        "雅鲁藏布大峡谷景区"
+      ],
+      "note": "林芝市的雅鲁藏布大峡谷旅游景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "jokhang",
+      "name": "大昭寺",
+      "province_zh": "西藏自治区",
+      "city_zh": "拉萨市",
+      "mctId": 35085,
+      "mctName": "拉萨市大昭寺景区",
+      "aliases": [
+        "拉萨市大昭寺景区",
+        "大昭寺景区"
+      ],
+      "note": "拉萨市的大昭寺主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "mount-hua",
+      "name": "华山景区",
+      "province_zh": "陕西省",
+      "city_zh": "渭南市",
+      "mctId": 35093,
+      "mctName": "渭南市华山风景区",
+      "aliases": [
+        "渭南市华山风景区",
+        "华山风景区"
+      ],
+      "note": "渭南市的华山景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "hu-zhu-tu-zu-gu-tu-garden-scenic-area",
+      "name": "互助土族故土园景区",
+      "province_zh": "青海省",
+      "city_zh": "海东市",
+      "mctId": 35113,
+      "mctName": "海东市互助土族故土园旅游区",
+      "aliases": [
+        "海东市互助土族故土园旅游区",
+        "互助土族故土园旅游区"
+      ],
+      "note": "海东市的互助土族故土园景区主条目，按文旅部名录补充同一主体的全称写法。"
+    },
+    {
+      "slug": "qinghai-lake",
+      "name": "青海湖景区",
+      "province_zh": "青海省",
+      "city_zh": "海北藏族自治州",
+      "mctId": 35111,
+      "mctName": "青海湖风景区",
+      "aliases": [
+        "青海湖风景区"
+      ],
+      "note": "文旅部青海分组中的青海湖风景区与既有主条目仅差“风”字。"
+    },
+    {
+      "slug": "chagan-lake-china",
+      "name": "查干湖景区",
+      "province_zh": "吉林省",
+      "city_zh": "松原市",
+      "mctId": 34838,
+      "mctName": "松原市前郭查干湖景区",
+      "aliases": [
+        "松原市前郭查干湖景区",
+        "前郭查干湖景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "liu-ding-mountain-cultural-tourism-area",
+      "name": "六鼎山文化旅游区",
+      "province_zh": "吉林省",
+      "city_zh": "延边朝鲜族自治州",
+      "mctId": 34835,
+      "mctName": "延边州六鼎山文化旅游区",
+      "aliases": [
+        "延边州六鼎山文化旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "lushan-west-sea-scenic-area",
+      "name": "庐山西海景区",
+      "province_zh": "江西省",
+      "city_zh": "九江市",
+      "mctId": 34937,
+      "mctName": "九江市永修县庐山西海景区",
+      "aliases": [
+        "九江市永修县庐山西海景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "wugong-mountains",
+      "name": "武功山景区",
+      "province_zh": "江西省",
+      "city_zh": "萍乡市",
+      "mctId": 34936,
+      "mctName": "萍乡市芦溪县萍乡武功山景区",
+      "aliases": [
+        "萍乡市芦溪县萍乡武功山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "pavilion-of-prince-teng",
+      "name": "滕王阁旅游区",
+      "province_zh": "江西省",
+      "city_zh": "南昌市",
+      "mctId": 34935,
+      "mctName": "南昌市东湖区滕王阁旅游区",
+      "aliases": [
+        "南昌市东湖区滕王阁旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "gui-feng-scenic-area",
+      "name": "龟峰景区",
+      "province_zh": "江西省",
+      "city_zh": "上饶市",
+      "mctId": 34934,
+      "mctName": "上饶市弋阳县龟峰景区",
+      "aliases": [
+        "上饶市弋阳县龟峰景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mount-dajue",
+      "name": "大觉山景区",
+      "province_zh": "江西省",
+      "city_zh": "抚州市",
+      "mctId": 34933,
+      "mctName": "抚州市资溪县大觉山景区",
+      "aliases": [
+        "抚州市资溪县大觉山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mingyue-mountain-tourist-area",
+      "name": "明月山旅游区",
+      "province_zh": "江西省",
+      "city_zh": "宜春市",
+      "mctId": 34932,
+      "mctName": "宜春市袁州区明月山旅游区",
+      "aliases": [
+        "宜春市袁州区明月山旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "jinggang-mountains",
+      "name": "井冈山风景旅游区",
+      "province_zh": "江西省",
+      "city_zh": "吉安市",
+      "mctId": 34926,
+      "mctName": "吉安市井冈山市井冈山风景旅游区",
+      "aliases": [
+        "吉安市井冈山市井冈山风景旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mount-lu",
+      "name": "庐山风景名胜区",
+      "province_zh": "江西省",
+      "city_zh": "九江市",
+      "mctId": 34925,
+      "mctName": "九江市庐山市庐山风景名胜区",
+      "aliases": [
+        "九江市庐山市庐山风景名胜区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "tenglong-cave-scenic-area",
+      "name": "腾龙洞景区",
+      "province_zh": "湖北省",
+      "city_zh": "恩施土家族苗族自治州",
+      "mctId": 34985,
+      "mctName": "恩施州腾龙洞景区",
+      "aliases": [
+        "恩施州腾龙洞景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "enshi-grand-canyon-scenic-area",
+      "name": "恩施大峡谷景区",
+      "province_zh": "湖北省",
+      "city_zh": "恩施土家族苗族自治州",
+      "mctId": 34982,
+      "mctName": "恩施州恩施大峡谷景区",
+      "aliases": [
+        "恩施州恩施大峡谷景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "feng-huang-ancient-city-tourist-area",
+      "name": "凤凰古城旅游区",
+      "province_zh": "湖南省",
+      "city_zh": "湘西土家族苗族自治州",
+      "mctId": 35000,
+      "mctName": "湘西州凤凰古城旅游区",
+      "aliases": [
+        "湘西州凤凰古城旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "kai-ping-diao-lou-cultural-tourism-area",
+      "name": "开平碉楼文化旅游区",
+      "province_zh": "广东省",
+      "city_zh": "江门市",
+      "mctId": 35015,
+      "mctName": "江门市开平市开平碉楼文化旅游区",
+      "aliases": [
+        "江门市开平市开平碉楼文化旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "xing-lake-tourist-scenic-area",
+      "name": "星湖旅游景区",
+      "province_zh": "广东省",
+      "city_zh": "肇庆市",
+      "mctId": 35014,
+      "mctName": "肇庆市端州区星湖旅游景区",
+      "aliases": [
+        "肇庆市端州区星湖旅游景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "huizhou-west-lake-tourist-scenic-area",
+      "name": "惠州西湖旅游景区",
+      "province_zh": "广东省",
+      "city_zh": "惠州市",
+      "mctId": 35013,
+      "mctName": "惠州市惠城区惠州西湖旅游景区",
+      "aliases": [
+        "惠州市惠城区惠州西湖旅游景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "hailing-island-dajiao-bay-maritime-silk-road-tourist-area",
+      "name": "海陵岛大角湾海上丝路旅游区",
+      "province_zh": "广东省",
+      "city_zh": "阳江市",
+      "mctId": 35011,
+      "mctName": "阳江市江城区海陵岛大角湾海上丝路旅游区",
+      "aliases": [
+        "阳江市江城区海陵岛大角湾海上丝路旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "chang-lu-lv-you-xiu-bo-garden",
+      "name": "长鹿旅游休博园",
+      "province_zh": "广东省",
+      "city_zh": "佛山市",
+      "mctId": 35010,
+      "mctName": "佛山市顺德区长鹿旅游休博园",
+      "aliases": [
+        "佛山市顺德区长鹿旅游休博园"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mount-luofu",
+      "name": "罗浮山景区",
+      "province_zh": "广东省",
+      "city_zh": "惠州市",
+      "mctId": 35009,
+      "mctName": "惠州市博罗县罗浮山景区",
+      "aliases": [
+        "惠州市博罗县罗浮山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mount-xiqiao",
+      "name": "西樵山景区",
+      "province_zh": "广东省",
+      "city_zh": "佛山市",
+      "mctId": 35008,
+      "mctName": "佛山市南海区西樵山景区",
+      "aliases": [
+        "佛山市南海区西樵山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "danxia-mountain-scenic-area",
+      "name": "丹霞山景区",
+      "province_zh": "广东省",
+      "city_zh": "韶关市",
+      "mctId": 35007,
+      "mctName": "韶关市仁化县丹霞山景区",
+      "aliases": [
+        "韶关市仁化县丹霞山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mission-hills-resort",
+      "name": "观澜湖休闲旅游区",
+      "province_zh": "广东省",
+      "city_zh": "深圳市",
+      "mctId": 35005,
+      "mctName": "深圳市龙华区观澜湖休闲旅游区",
+      "aliases": [
+        "深圳市龙华区观澜湖休闲旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "yannanfei-tea-fields-scenic-area",
+      "name": "雁南飞茶田景区",
+      "province_zh": "广东省",
+      "city_zh": "梅州市",
+      "mctId": 35004,
+      "mctName": "梅州市梅县区雁南飞茶田景区",
+      "aliases": [
+        "梅州市梅县区雁南飞茶田景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "chang-long-tourist-resort",
+      "name": "长隆旅游度假区",
+      "province_zh": "广东省",
+      "city_zh": "广州市",
+      "mctId": 35001,
+      "mctName": "广州市番禺区长隆旅游度假区",
+      "aliases": [
+        "广州市番禺区长隆旅游度假区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "mount-siguniang",
+      "name": "四姑娘山景区",
+      "province_zh": "四川省",
+      "city_zh": "阿坝藏族羌族自治州",
+      "mctId": 35062,
+      "mctName": "阿坝州四姑娘山景区",
+      "aliases": [
+        "阿坝州四姑娘山景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "daocheng-yading-tourist-scenic-area",
+      "name": "稻城亚丁旅游景区",
+      "province_zh": "四川省",
+      "city_zh": "甘孜藏族自治州",
+      "mctId": 35060,
+      "mctName": "甘孜州稻城亚丁旅游景区",
+      "aliases": [
+        "甘孜州稻城亚丁旅游景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "hailuogou-scenic-area",
+      "name": "海螺沟景区",
+      "province_zh": "四川省",
+      "city_zh": "甘孜藏族自治州",
+      "mctId": 35057,
+      "mctName": "甘孜州海螺沟景区",
+      "aliases": [
+        "甘孜州海螺沟景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "wenchuan-special-tourist-area",
+      "name": "汶川特别旅游区",
+      "province_zh": "四川省",
+      "city_zh": "阿坝藏族羌族自治州",
+      "mctId": 35052,
+      "mctName": "阿坝州汶川特别旅游区",
+      "aliases": [
+        "阿坝州汶川特别旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "wan-feng-lin-scenic-area",
+      "name": "万峰林景区",
+      "province_zh": "贵州省",
+      "city_zh": "黔西南布依族苗族自治州",
+      "mctId": 35073,
+      "mctName": "黔西南州万峰林景区",
+      "aliases": [
+        "黔西南州万峰林景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "chi-shui-dan-xia-tourist-area",
+      "name": "赤水丹霞旅游区",
+      "province_zh": "贵州省",
+      "city_zh": "遵义市",
+      "mctId": 35071,
+      "mctName": "遵义市赤水市赤水丹霞旅游区",
+      "aliases": [
+        "遵义市赤水市赤水丹霞旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "zhenyuan-ancient-city-tourist-scenic-area",
+      "name": "镇远古城旅游景区",
+      "province_zh": "贵州省",
+      "city_zh": "黔东南苗族侗族自治州",
+      "mctId": 35070,
+      "mctName": "黔东南州镇远县镇远古城旅游景区",
+      "aliases": [
+        "黔东南州镇远县镇远古城旅游景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "fanjingshan-tourist-area",
+      "name": "梵净山旅游区",
+      "province_zh": "贵州省",
+      "city_zh": "铜仁市",
+      "mctId": 35069,
+      "mctName": "铜仁市江口县梵净山旅游区",
+      "aliases": [
+        "铜仁市江口县梵净山旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "qingyan-ancient-town-scenic-area",
+      "name": "青岩古镇景区",
+      "province_zh": "贵州省",
+      "city_zh": "贵阳市",
+      "mctId": 35068,
+      "mctName": "贵阳市花溪区青岩古镇景区",
+      "aliases": [
+        "贵阳市花溪区青岩古镇景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "baili-azalea-scenic-area",
+      "name": "百里杜鹃景区",
+      "province_zh": "贵州省",
+      "city_zh": "毕节市",
+      "mctId": 35066,
+      "mctName": "毕节市黔西县百里杜鹃景区",
+      "aliases": [
+        "毕节市黔西县百里杜鹃景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "dragon-palace-scenic-area",
+      "name": "龙宫景区",
+      "province_zh": "贵州省",
+      "city_zh": "安顺市",
+      "mctId": 35065,
+      "mctName": "安顺市西秀区龙宫景区",
+      "aliases": [
+        "安顺市西秀区龙宫景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "pu-zhe-hei-tourist-scenic-area",
+      "name": "普者黑旅游景区",
+      "province_zh": "云南省",
+      "city_zh": "文山壮族苗族自治州",
+      "mctId": 35082,
+      "mctName": "文山州普者黑旅游景区",
+      "aliases": [
+        "文山州普者黑旅游景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "three-pagodas",
+      "name": "崇圣寺三塔文化旅游区",
+      "province_zh": "云南省",
+      "city_zh": "大理白族自治州",
+      "mctId": 35077,
+      "mctName": "大理州崇圣寺三塔文化旅游区",
+      "aliases": [
+        "大理州崇圣寺三塔文化旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "huang-he-qian-kun-wan-scenic-area",
+      "name": "黄河乾坤湾景区",
+      "province_zh": "陕西省",
+      "city_zh": "延安市",
+      "mctId": 35101,
+      "mctName": "延安市延川黄河乾坤湾景区",
+      "aliases": [
+        "延安市延川黄河乾坤湾景区",
+        "延川黄河乾坤湾景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "ye-li-pass-tourist-area",
+      "name": "冶力关旅游区",
+      "province_zh": "甘肃省",
+      "city_zh": "甘南藏族自治州",
+      "mctId": 35110,
+      "mctName": "甘南州冶力关旅游区",
+      "aliases": [
+        "甘南州冶力关旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "bingling-temple",
+      "name": "炳灵寺世界文化遗产旅游区",
+      "province_zh": "甘肃省",
+      "city_zh": "临夏回族自治州",
+      "mctId": 35108,
+      "mctName": "临夏州炳灵寺世界文化遗产旅游区",
+      "aliases": [
+        "临夏州炳灵寺世界文化遗产旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "a-mi-dong-suo-scenic-area",
+      "name": "阿咪东索景区",
+      "province_zh": "青海省",
+      "city_zh": "海北藏族自治州",
+      "mctId": 35114,
+      "mctName": "海北州阿咪东索景区",
+      "aliases": [
+        "海北州阿咪东索景区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "huang-he-grand-canyon-tourist-area",
+      "name": "黄河大峡谷旅游区",
+      "province_zh": "宁夏回族自治区",
+      "city_zh": "吴忠市",
+      "mctId": 35119,
+      "mctName": "吴忠市青铜峡黄河大峡谷旅游区",
+      "aliases": [
+        "吴忠市青铜峡黄河大峡谷旅游区",
+        "青铜峡黄河大峡谷旅游区"
+      ],
+      "note": "同一省市的景区全名，文旅部另列所在地简称或县区前缀。"
+    },
+    {
+      "slug": "shen-long-xi-qian-fu-cultural-tourism-area",
+      "name": "神龙溪纤夫文化旅游区",
+      "province_zh": "湖北省",
+      "city_zh": "恩施土家族苗族自治州",
+      "mctId": 34977,
+      "mctName": "恩施州神农溪纤夫文化旅游区",
+      "aliases": [
+        "恩施州神农溪纤夫文化旅游区",
+        "神农溪纤夫文化旅游区",
+        "神农溪"
+      ],
+      "note": "保留原 ID 和原名写法，按文旅部名录补神农溪检索。"
+    }
+  ],
+  "heldAliases": [
+    {
+      "slug": "jie-xiu-mian-mountain-scenic-area",
+      "name": "介休绵山景区",
+      "publishedName": "介休绵山景区",
+      "province_zh": "山西省",
+      "city_zh": "晋中市",
+      "mctId": 34807,
+      "mctName": "晋中市绵山风景区",
+      "aliases": [
+        "晋中市绵山风景区",
+        "绵山风景区"
+      ],
+      "conflicts": [
+        [
+          "绵山风景区",
+          [
+            [
+              "绵山风景区",
+              "osm-n3446059949",
+              "晋中市",
+              "介休市"
+            ],
+            [
+              "绵山风景区",
+              "osm-w1304584149",
+              "晋中市",
+              "介休市"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "kai-hua-gen-gong-fo-guo-wen-hua-tourist-scenic-area",
+      "name": "开化根宫佛国文化旅游景区",
+      "publishedName": "开化根宫佛国文化旅游景区",
+      "province_zh": "浙江省",
+      "city_zh": "衢州市",
+      "mctId": 34888,
+      "mctName": "衢州市根宫佛国文化旅游区",
+      "aliases": [
+        "衢州市根宫佛国文化旅游区",
+        "根宫佛国文化旅游区"
+      ],
+      "conflicts": [
+        [
+          "根宫佛国文化旅游区",
+          [
+            [
+              "根宫佛国文化旅游区",
+              "osm-w759949402",
+              "衢州市",
+              "开化县"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "wan-fo-lake-scenic-area",
+      "name": "万佛湖景区",
+      "publishedName": "万佛湖景区",
+      "province_zh": "安徽省",
+      "city_zh": "六安市",
+      "mctId": 34910,
+      "mctName": "六安市万佛湖风景区",
+      "aliases": [
+        "六安市万佛湖风景区",
+        "万佛湖风景区"
+      ],
+      "conflicts": [
+        [
+          "万佛湖风景区",
+          [
+            [
+              "万佛湖风景区",
+              "osm-w1512884359",
+              "六安市",
+              "舒城县"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "mount-longhu",
+      "name": "龙虎山旅游景区",
+      "publishedName": "龙虎山旅游景区",
+      "province_zh": "江西省",
+      "city_zh": "鹰潭市",
+      "mctId": 34928,
+      "mctName": "鹰潭市贵溪市龙虎山风景名胜区",
+      "aliases": [
+        "鹰潭市贵溪市龙虎山风景名胜区",
+        "龙虎山风景名胜区"
+      ],
+      "conflicts": [
+        [
+          "龙虎山风景名胜区",
+          [
+            [
+              "龙虎山风景名胜区",
+              "osm-n13352650086",
+              "鹰潭市",
+              "贵溪市"
+            ],
+            [
+              "龙虎山风景名胜区",
+              "osm-w1004733939",
+              "南宁市",
+              "隆安县"
+            ],
+            [
+              "龙虎山风景名胜区",
+              "osm-w1469336753",
+              "南宁市",
+              "隆安县"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "baiyun-mountain-guangdong",
+      "name": "白云山风景区",
+      "publishedName": "白云山风景区",
+      "province_zh": "广东省",
+      "city_zh": "广州市",
+      "mctId": 35003,
+      "mctName": "广州市白云区白云山景区",
+      "aliases": [
+        "广州市白云区白云山景区",
+        "白云山景区"
+      ],
+      "conflicts": [
+        [
+          "白云山景区",
+          [
+            [
+              "白云山景区",
+              "baiyun-mountain-henan",
+              "洛阳市",
+              null
+            ],
+            [
+              "白云山景区",
+              "osm-w1051878590",
+              "宁德市",
+              "福安市"
+            ],
+            [
+              "白云山景区",
+              "osm-w736879537",
+              "梧州市",
+              "万秀区"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "huanglong-scenic-and-historic-interest-area",
+      "name": "黄龙景区",
+      "publishedName": "黄龙景区",
+      "province_zh": "四川省",
+      "city_zh": "阿坝藏族羌族自治州",
+      "mctId": 35050,
+      "mctName": "阿坝州黄龙风景名胜区",
+      "aliases": [
+        "阿坝州黄龙风景名胜区",
+        "黄龙风景名胜区"
+      ],
+      "conflicts": [
+        [
+          "黄龙风景名胜区",
+          [
+            [
+              "黄龙风景名胜区",
+              "overture-3b63c842-35a9-494a-83de-6e2cdec29c5f",
+              "阿坝藏族羌族自治州",
+              "松潘县"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "slug": "potatson-national-park",
+      "name": "香格里拉普达措景区",
+      "publishedName": "香格里拉普达措景区",
+      "province_zh": "云南省",
+      "city_zh": "迪庆藏族自治州",
+      "mctId": 35079,
+      "mctName": "迪庆州普达措国家公园",
+      "aliases": [
+        "迪庆州普达措国家公园",
+        "普达措国家公园"
+      ],
+      "conflicts": [
+        [
+          "普达措国家公园",
+          [
+            [
+              "普达措国家公园",
+              "osm-w832323147",
+              "迪庆藏族自治州",
+              "香格里拉市"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "themeAliases": [
+    {
+      "slug": "osm-n11243074638",
+      "name_zh": "东北虎豹国家公园",
+      "alias": "Northeast China Tiger and Leopard National Park",
+      "themeIds": [
+        "protected-landscapes"
+      ]
+    },
+    {
+      "slug": "osm-n12097107928",
+      "name_zh": "石门山石刻",
+      "alias": "Shimenshan Carvings",
+      "themeIds": [
+        "dazu-cliffs"
+      ]
+    },
+    {
+      "slug": "osm-n13073092479",
+      "name_zh": "格尔敖包沟岩画",
+      "alias": "Ge’er Aobao Valley Petroglyphs",
+      "themeIds": [
+        "rock-art"
+      ]
+    },
+    {
+      "slug": "osm-n13458238803",
+      "name_zh": "九溪烟树",
+      "alias": "Misty Trees at Nine Creeks",
+      "themeIds": [
+        "westlake-hills"
+      ]
+    },
+    {
+      "slug": "osm-n2688432363",
+      "name_zh": "琵琶亭",
+      "alias": "Pipa Pavilion",
+      "themeIds": [
+        "stamp-pavilions",
+        "brush-and-poem"
+      ]
+    },
+    {
+      "slug": "osm-n2751358256",
+      "name_zh": "白鹿洞书院",
+      "alias": "White Deer Grotto Academy",
+      "themeIds": [
+        "four-academies"
+      ]
+    },
+    {
+      "slug": "osm-n5033299218",
+      "name_zh": "云栖竹径",
+      "alias": "Bamboo Path at Yunqi",
+      "themeIds": [
+        "westlake-hills"
+      ]
+    },
+    {
+      "slug": "osm-n5281361521",
+      "name_zh": "齐云山",
+      "alias": "Mount Qiyun",
+      "themeIds": [
+        "daoist-peaks"
+      ]
+    },
+    {
+      "slug": "osm-w1016002075",
+      "name_zh": "崇明东滩湿地公园",
+      "alias": "Chongming Dongtan Wetland Park",
+      "themeIds": [
+        "yangtze-wetlands"
+      ]
+    },
+    {
+      "slug": "osm-w1354966308",
+      "name_zh": "苏州湾博物馆",
+      "alias": "Suzhou Bay Museum",
+      "themeIds": [
+        "suzhou-local-museums"
+      ]
+    },
+    {
+      "slug": "osm-w1484011513",
+      "name_zh": "长影旧址博物馆",
+      "alias": "Changchun Film Studio Museum",
+      "themeIds": [
+        "film-history"
+      ]
+    },
+    {
+      "slug": "osm-w162379494",
+      "name_zh": "梅兰芳纪念馆",
+      "alias": "Mei Lanfang Memorial Museum",
+      "themeIds": [
+        "opera-china"
+      ]
+    },
+    {
+      "slug": "osm-w205421877",
+      "name_zh": "江宁织造博物馆",
+      "alias": "Jiangning Imperial Silk Manufacturing Museum",
+      "themeIds": [
+        "nanjing-brocade-workshops"
+      ]
+    },
+    {
+      "slug": "osm-w347269365",
+      "name_zh": "吉林文庙",
+      "alias": "Jilin Confucian Temple",
+      "themeIds": [
+        "four-confucian-temples"
+      ]
+    },
+    {
+      "slug": "osm-w457632685",
+      "name_zh": "中国伞博物馆",
+      "alias": "China Umbrella Museum",
+      "themeIds": [
+        "hangzhou-tools"
+      ]
+    },
+    {
+      "slug": "osm-w457632686",
+      "name_zh": "中国刀剪剑博物馆",
+      "alias": "China Knives, Scissors and Swords Museum",
+      "themeIds": [
+        "hangzhou-tools"
+      ]
+    },
+    {
+      "slug": "osm-w457632695",
+      "name_zh": "中国扇博物馆",
+      "alias": "China Fan Museum",
+      "themeIds": [
+        "hangzhou-tools",
+        "hangzhou-canal"
+      ]
+    },
+    {
+      "slug": "osm-w529109531",
+      "name_zh": "三苏祠",
+      "alias": "Three Su Shrine",
+      "themeIds": [
+        "sichuan-poets"
+      ]
+    },
+    {
+      "slug": "osm-w620924456",
+      "name_zh": "桐泾公园",
+      "alias": "Tongjing Park",
+      "themeIds": [
+        "suzhou-city-parks"
+      ]
+    },
+    {
+      "slug": "osm-w630314151",
+      "name_zh": "东太湖生态园",
+      "alias": "East Taihu Ecological Park",
+      "themeIds": [
+        "suzhou-city-parks"
+      ]
+    },
+    {
+      "slug": "overture-0b034384-828b-481e-b5ea-aa5aa8b41a55",
+      "name_zh": "君山岛",
+      "alias": "Junshan Island",
+      "themeIds": [
+        "dongting"
+      ]
+    },
+    {
+      "slug": "overture-28d37ab8-1d0a-4a58-85f0-8521ccd4e47f",
+      "name_zh": "吴山天风",
+      "alias": "Sky Winds on Wushan",
+      "themeIds": [
+        "westlake-hills"
+      ]
+    },
+    {
+      "slug": "overture-3fbee04c-f9b6-49b4-bce7-2796c9f6253a",
+      "name_zh": "太仓博物馆",
+      "alias": "Taicang Museum",
+      "themeIds": [
+        "suzhou-local-museums"
+      ]
+    },
+    {
+      "slug": "overture-6aefd6b4-487a-4f5b-a5b4-e187e47d7dad",
+      "name_zh": "上海邮政博物馆",
+      "alias": "Shanghai Postal Museum",
+      "themeIds": [
+        "postal-ports"
+      ]
+    },
+    {
+      "slug": "overture-a5c718ae-13be-4780-9f20-1adcc8b42abc",
+      "name_zh": "元阳梯田",
+      "alias": "Yuanyang Terraces",
+      "themeIds": [
+        "terraces"
+      ]
+    },
+    {
+      "slug": "overture-c531a5f6-26af-46bd-be2a-bb3e7490e19d",
+      "name_zh": "北山石刻",
+      "alias": "Beishan Carvings",
+      "themeIds": [
+        "dazu-cliffs"
+      ]
+    },
+    {
+      "slug": "overture-dce29bb3-b4dd-4b0f-a265-14df3d80da28",
+      "name_zh": "湖南湘绣展览馆",
+      "alias": "Hunan Embroidery Exhibition Hall",
+      "themeIds": [
+        "china-embroidery"
+      ]
+    },
+    {
+      "slug": "overture-e9a9587b-4d0e-4db1-891a-1f78e8768a73",
+      "name_zh": "虎丘湿地公园",
+      "alias": "Huqiu Wetland Park",
+      "themeIds": [
+        "suzhou-city-parks"
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "slug": "osm-w360124815",
+      "name_zh": "兴城古城",
+      "sourceLanguage": "zh",
+      "text": "Once called Ningyuan, Xingcheng was a Ming garrison town. Its surviving Ming landmarks include the city walls, a Confucian temple, the Zu family’s stone arches and the Bell and Drum Tower.",
+      "sourceTextSha256": "d9e58d16e73ce546238c143e20e63f290a78b8ea8535cd4eb58b984ac722b1dc",
+      "revision": 93828838,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93828838"
+    },
+    {
+      "slug": "osm-w1183850588",
+      "name_zh": "湖西革命烈士陵园",
+      "sourceLanguage": "zh",
+      "text": "Work on this cemetery in Shan County, Shandong, began in July 1945 to honour Communist fighters who died in the Huxi resistance base during the war against Japan. The memorials include a tower, a hall, a pavilion and a stele bearing the names of the dead.",
+      "sourceTextSha256": "667565c2d511e0b7868011a88e8060db8419f5f18fdc86ed364ebd15174c855e",
+      "revision": 85838806,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=85838806"
+    },
+    {
+      "slug": "osm-w607445656",
+      "name_zh": "中国动漫博物馆",
+      "sourceLanguage": "zh",
+      "text": "The China Comic & Animation Museum stands on the shore of Baima Lake in Hangzhou’s Binjiang District. Its all-white building takes the shape of an auspicious cloud. The museum opened on 26 June 2021.",
+      "sourceTextSha256": "56e35e890837944c7ffde0004426e62c6f41542fc289415c2a109cf81f824726",
+      "revision": 94847860,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94847860"
+    },
+    {
+      "slug": "osm-n2476796988",
+      "name_zh": "广济桥",
+      "sourceLanguage": "zh",
+      "text": "Seven stone arches carry Guangji Bridge across the Grand Canal in Tangqi, Hangzhou. First built in the Tang dynasty, the bridge was rebuilt in 1489, a date carved into the arch masonry. Eighty steps lead up from each bank.",
+      "sourceTextSha256": "8c7631382ce117ab1e1a89f4083e072d9a6f5cbcea024d7dbfbdaa3e803ea36a",
+      "revision": 91930478,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=91930478"
+    },
+    {
+      "slug": "osm-w232143544",
+      "name_zh": "宁波美术馆",
+      "sourceLanguage": "zh",
+      "text": "The Ningbo Museum of Art stands on the Yong River in the Old Bund. Before the museum was completed in October 2005, the site had served as a steamship wharf for more than a century.",
+      "sourceTextSha256": "f24cfe8ae9bb1b2ab3ba73154efaba95c1feeff93b2e83209f83544c655f123d",
+      "revision": 94346984,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94346984"
+    },
+    {
+      "slug": "osm-w1032432800",
+      "name_zh": "河姆渡遗址博物馆",
+      "sourceLanguage": "zh",
+      "text": "The museum opened in May 1993 at the Hemudu archaeological site in Yuyao, Zhejiang. It focuses on the Hemudu culture. Jiang Zemin wrote the calligraphy for the museum’s name.",
+      "sourceTextSha256": "b472392edc5fd881659c94c6806d1bfa96909c5c1a7063c03b1afdb6c700c842",
+      "revision": 93929789,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93929789"
+    },
+    {
+      "slug": "osm-w1360148015",
+      "name_zh": "凌家滩遗址博物馆",
+      "sourceLanguage": "zh",
+      "text": "Most of the roughly 1,100 objects on display at the Lingjiatan Site Museum come from the adjoining archaeological site in Hanshan County, Anhui. The exhibition halls cover about 4,000 square metres.",
+      "sourceTextSha256": "e50b2bc045a8eed2d5e597c89eb0028117c18bb42a3bf866df630589c2970abe",
+      "revision": 95459567,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95459567"
+    },
+    {
+      "slug": "osm-r20113539",
+      "name_zh": "望丛祠",
+      "sourceLanguage": "zh",
+      "text": "Wangcong Temple in Chengdu’s Pidu District commemorates two rulers of the ancient state of Shu, Du Yu (Emperor Wang) and Bie Ling (Emperor Cong). Most of the surviving buildings date to the Qing dynasty.",
+      "sourceTextSha256": "08f43b380c5d7ad42b931088fda0522b62e653e5e5ed767e464b539e5cd933f2",
+      "revision": 92487768,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92487768"
+    },
+    {
+      "slug": "osm-n10777864067",
+      "name_zh": "什邡堂邛窑遗址",
+      "sourceLanguage": "zh",
+      "text": "The Shifangtang kilns in Qionglai, Sichuan, produced ceramics from the Sui to the Song dynasty. The remains of these privately run kilns are spread across the towns of Linqiong and Guyi.",
+      "sourceTextSha256": "5f46b8bf3a93c8c58ef73d60cbc7451bad8a86f5523b58e21431c26a5ac0d544",
+      "revision": 92333585,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92333585"
+    },
+    {
+      "slug": "osm-n10686948592",
+      "name_zh": "高颐阙",
+      "sourceLanguage": "zh",
+      "text": "Two stone gate towers mark Gao Yi’s tomb in Ya’an, Sichuan. The complex dates to the Jian’an era of the Eastern Han dynasty. The right tower is better preserved and still bears many relief carvings and inscriptions.",
+      "sourceTextSha256": "10d3cce550e476eb7fd1de65543260b8b39fe77f7435642f54b4a8e50bfc4856",
+      "revision": 86458815,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=86458815"
+    },
+    {
+      "slug": "osm-w800353733",
+      "name_zh": "兴文世界地质公园",
+      "sourceLanguage": "zh",
+      "text": "Xingwen Geopark covers about 156 square kilometres where the Sichuan Basin meets the Yunnan–Guizhou Plateau. Deep sinkholes, caves and gorges are features of the park’s limestone karst landscape.",
+      "sourceTextSha256": "afaf8d9af31f32efbc9fc35515f2ee95cecbe867b018dd61f07adc6855584ad8",
+      "revision": 92500741,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92500741"
+    },
+    {
+      "slug": "osm-r13495",
+      "name_zh": "泸沽湖",
+      "sourceLanguage": "zh",
+      "text": "Lugu Lake straddles the Sichuan–Yunnan border at 2,690 metres above sea level. The extensive wetlands in the southeast, thick with aquatic plants, are known as Caohai. The open water is called Lianghai.",
+      "sourceTextSha256": "456d76c5cc0e5c2731ee97d46abfcfb70f549efa11f021aa31079dbd32c3e3b2",
+      "revision": 92519312,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92519312"
+    },
+    {
+      "slug": "osm-r3069805",
+      "name_zh": "邛海",
+      "sourceLanguage": "zh",
+      "text": "Qionghai is a natural freshwater lake at the northeastern foot of Lushan in Xichang, Sichuan, seven kilometres from the city centre.",
+      "sourceTextSha256": "145d349d84d9779073f4bbaccdc2a9251a9769ca53d7f5d46011e8a4588f401f",
+      "revision": 89928647,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=89928647"
+    },
+    {
+      "slug": "osm-w312174169",
+      "name_zh": "南海子公园",
+      "sourceLanguage": "zh",
+      "text": "This wetland park in Beijing’s Daxing District lies within the former grounds of Nanyuan, an imperial garden of the Ming and Qing dynasties. The park takes its name from Nanhaizi, the Ming name for the garden.",
+      "sourceTextSha256": "ba451741254a2d3c0d91ec5c51e157a77bcba9d8fd29a21cb80cefa16ec81a05",
+      "revision": 93693943,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93693943"
+    },
+    {
+      "slug": "osm-n4471198291",
+      "name_zh": "沈从文故居",
+      "sourceLanguage": "zh",
+      "text": "Shen Congwen’s former home stands on Zhongying Street in the old town of Fenghuang, Hunan. The house follows a traditional southern Chinese layout, with buildings on all four sides of a central courtyard.",
+      "sourceTextSha256": "754286c50dc2c2a94ace4f2317b5c90a4e344f0094de91578ede76b5fe680958",
+      "revision": 93013816,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93013816"
+    },
+    {
+      "slug": "osm-w1390511517",
+      "name_zh": "炭河里青铜博物馆",
+      "sourceLanguage": "zh",
+      "text": "Established in 2013, the Tanheli Bronze Museum is also known as Ningxiang Museum. It sits in Tanheli National Archaeological Site Park in Hunan, where it preserves, studies and displays objects excavated at the site.",
+      "sourceTextSha256": "92ad81c1c044e04b4087585b0ac8f4540a74c6d7f11623e9854a6e4eee9bcb79",
+      "revision": 86843146,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=86843146"
+    },
+    {
+      "slug": "osm-w1019744036",
+      "name_zh": "丽江市博物院",
+      "sourceLanguage": "zh",
+      "text": "Lijiang Museum stands at the northern end of Black Dragon Pool Park. Its exhibitions focus on local history and the Dongba culture of the Naxi people. Work on the museum began in July 1984.",
+      "sourceTextSha256": "85a934e3d20c481cc3f0fdfba6fe4bec383e8c71c4dff99a928abc8ae6ee3a4b",
+      "revision": 94357490,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94357490"
+    },
+    {
+      "slug": "osm-w993108204",
+      "name_zh": "云南铁路博物馆",
+      "sourceLanguage": "zh",
+      "text": "The Yunnan Railway Museum and Kunming North Railway Station share a building on Beijing Road in Kunming’s Panlong District. China Railway Kunming Group funded and built the museum.",
+      "sourceTextSha256": "4991a367d41d64b955a774a53544a8557c5f8875675e6ab03a63b9159d056d55",
+      "revision": 94048113,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94048113"
+    },
+    {
+      "slug": "osm-w363560421",
+      "name_zh": "武夷山国家级风景名胜区",
+      "sourceLanguage": "zh",
+      "text": "Established in 1979, the scenic area in central Wuyishan, Fujian, forms part of the Mount Wuyi World Heritage site. In 1982 it became one of China’s first nationally designated scenic areas.",
+      "sourceTextSha256": "0a0e6db27cc1720cb9d394a2f877b6d20e26a09cace66a047722b89b27028ad8",
+      "revision": 95082056,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95082056"
+    },
+    {
+      "slug": "osm-w294978293",
+      "name_zh": "泉州博物馆",
+      "sourceLanguage": "zh",
+      "text": "Quanzhou Museum sits at the foot of Mount Qingyuan, just north of West Lake Park. Its collections, exhibitions and research focus on the history and culture of Quanzhou.",
+      "sourceTextSha256": "470a889bec3a05cbce289263ce1ca9c6b728cf8c2df90198ce8212cb8dc92234",
+      "revision": 94357942,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94357942"
+    },
+    {
+      "slug": "osm-w403383419",
+      "name_zh": "青岛德国监狱博物馆",
+      "sourceLanguage": "zh",
+      "text": "The former German prison in Qingdao stands east of Tianhou Temple on Changzhou Road. It began taking prisoners in November 1900 and remained in use as a prison or detention centre until 1995.",
+      "sourceTextSha256": "5f35437a5ad58f0fe3eb82255a0ea2e322b5fea792120db76e35745d6d281abc",
+      "revision": 92888962,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92888962"
+    },
+    {
+      "slug": "osm-w412996775",
+      "name_zh": "青岛德国总督楼旧址",
+      "sourceLanguage": "zh",
+      "text": "At the foot of Signal Hill, the former German governor’s residence overlooks the sea. Its architecture combines the style of Wilhelmine Germany with elements of Jugendstil, the German form of Art Nouveau. The building now houses a museum.",
+      "sourceTextSha256": "c679439b50885c180404dfa74c9edc531fd8e7b4e3b8bced6aaea5b6360cb085",
+      "revision": 93490379,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93490379"
+    },
+    {
+      "slug": "osm-w730839879",
+      "name_zh": "十笏园博物馆",
+      "sourceLanguage": "zh",
+      "text": "Built in 1885 in Weifang, Shihu Garden covers just 2,000 square metres. Its name likens the small plot to ten hu, the tablets carried by court officials. It is also known as the Ding Family Garden.",
+      "sourceTextSha256": "ff204c19d00c59d8b9f787819fdbc9378b0ff7337032625c1d3e8ddd7c91c4a9",
+      "revision": 92194708,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92194708"
+    },
+    {
+      "slug": "osm-w1212560875",
+      "name_zh": "八路军西安办事处纪念馆",
+      "sourceLanguage": "zh",
+      "text": "The Eighth Route Army’s former office in Xi’an became a memorial museum in 1959. The museum spans four courtyards at Qixianzhuang, numbered 1, 3, 4 and 7. The site received national heritage protection in 1988.",
+      "sourceTextSha256": "007ea6269d278f2770cc3c4e914291b124af78909a825d0fcb41911159f2c5d8",
+      "revision": 91364234,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=91364234"
+    },
+    {
+      "slug": "osm-r5721857",
+      "name_zh": "国立台湾博物馆南门园区",
+      "sourceLanguage": "zh",
+      "text": "The National Taiwan Museum opened its Nanmen branch in Taipei on 30 November 2013. The site once housed the Nanmen factory, where the monopoly bureau processed camphor and opium during the period of Japanese rule.",
+      "sourceTextSha256": "4df0c4fd2660060066ccd4c22754a9c70124b9c5d73f17ac2e40ba52045d2956",
+      "revision": 94650365,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94650365"
+    },
+    {
+      "slug": "osm-r20130442",
+      "name_zh": "鸿恩寺公园",
+      "sourceLanguage": "zh",
+      "text": "Hong’en Temple Forest Park opened on Mount Longji in Chongqing on 1 May 2009. The seven-storey Hong’en Pavilion, built in a traditional style, stands at the summit.",
+      "sourceTextSha256": "c7e244a8a7e787a9b7368be18b9b02badd399b167063a421986098a009db9cdf",
+      "revision": 93505590,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93505590"
+    },
+    {
+      "slug": "osm-w1449292975",
+      "name_zh": "关林",
+      "sourceLanguage": "zh",
+      "text": "Guanlin in Luoyang brings together a burial mound, a temple and a grove. According to tradition, the head of Guan Yu, a general of the late Eastern Han dynasty, was buried here. The complex was rebuilt in 1592.",
+      "sourceTextSha256": "9e160ef7db33df8b412aec7cf15ae4ea26a99a54de95112ad4ee90fb198ee71b",
+      "revision": 94656951,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94656951"
+    },
+    {
+      "slug": "osm-w1546933736",
+      "name_zh": "独库公路博物馆",
+      "sourceLanguage": "zh",
+      "text": "The Duku Highway Museum in Karamay’s Dushanzi District tells the story of how the highway was built and introduces landmarks along the route. It was the first museum in Xinjiang devoted to highways.",
+      "sourceTextSha256": "00cd3ca5fdfbfd0d92adf1d167e79f8de9051f794d274e9a57db1b0d723f99d0",
+      "revision": 94371784,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94371784"
+    },
+    {
+      "slug": "osm-w1523898842",
+      "name_zh": "余荫山房",
+      "sourceLanguage": "zh",
+      "text": "Yuyin Shanfang in Guangzhou’s Panyu District was the private garden of Wu Bin, who passed the provincial civil service examination during the Daoguang reign of the Qing dynasty. It is also known as Yuyin Garden.",
+      "sourceTextSha256": "437dedbacd659383cf2c0ebf36bb4b6b12b49be5340ae696049bbcff5e295ef0",
+      "revision": 93686876,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93686876"
+    },
+    {
+      "slug": "osm-w640908719",
+      "name_zh": "广州地铁博物馆",
+      "sourceLanguage": "zh",
+      "text": "Guangzhou Metro Museum traces the growth of the city and its urban rail system. Guangzhou Metro Group established the museum in Pazhou, in Haizhu District. It opened on 20 December 2016.",
+      "sourceTextSha256": "ef43f26b7ea290cf59ca4a71da36adae580a97f9b5cd2cc4ca199e656c6ea341",
+      "revision": 95410849,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95410849"
+    },
+    {
+      "slug": "osm-r18336657",
+      "name_zh": "云萝植物园",
+      "sourceLanguage": "zh",
+      "text": "Yunluo Botanical Garden covers 86.6 hectares at the southern foot of Baiyun Mountain in Guangzhou. Alongside its horticultural displays, the garden supports research and the conservation of plants outside their natural habitats.",
+      "sourceTextSha256": "67f76e88ff73fb0d2366d609b61560bfb43d77ebb36f481c60f0304053e83760",
+      "revision": 93932635,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93932635"
+    },
+    {
+      "slug": "osm-n6316326097",
+      "name_zh": "桂海碑林博物馆",
+      "sourceLanguage": "zh",
+      "text": "The museum lies on the southwestern slopes of Crescent Hill in Guilin’s Seven Star Park. The cliff faces at Longyin Rock and Longyin Cave hold one of the city’s largest concentrations of stone inscriptions.",
+      "sourceTextSha256": "2f905953978e4dc6e05633afd3f541b34ea5c6ffe23dfef988fa80166823399a",
+      "revision": 92397723,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92397723"
+    },
+    {
+      "slug": "osm-w62381499",
+      "name_zh": "雨花台风景名胜区",
+      "sourceLanguage": "zh",
+      "text": "Yuhuatai is a hill outside Zhonghua Gate in southern Nanjing. Its name, meaning “Terrace of Raining Flowers”, comes from a legend that flowers rained down as the Buddhist monk Yunguang preached here in 503.",
+      "sourceTextSha256": "de1083a39014fee192e45b7f3e8facabe72549a2b07d30b648b6f92bc708ff87",
+      "revision": 92932806,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92932806"
+    },
+    {
+      "slug": "osm-w1387458584",
+      "name_zh": "苏州考古博物馆",
+      "sourceLanguage": "zh",
+      "text": "Suzhou Archaeological Museum stands in the Shihu scenic area of Gusu District. It was the first museum in Jiangsu devoted to archaeology. Most of its collection comes from the Suzhou Institute of Archaeology.",
+      "sourceTextSha256": "5c014f358ccd3549a0b0768ae5b6c9e6155345ec2d7db1a98a38be2f8ea93356",
+      "revision": 93940134,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93940134"
+    },
+    {
+      "slug": "osm-w98947100",
+      "name_zh": "嘉峪关",
+      "sourceLanguage": "zh",
+      "text": "Jiayuguan is the first fortified pass at the western end of the Ming Great Wall. It was a key point on the ancient Silk Road in what is now Gansu Province.",
+      "sourceTextSha256": "90dd42831e4ae3918cd70b03dd4ec0ecec5ecaf82a0e06df11596fefbf0e71a5",
+      "revision": 90815807,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=90815807"
+    },
+    {
+      "slug": "osm-n12068719418",
+      "name_zh": "马家窑遗址",
+      "sourceLanguage": "zh",
+      "text": "The Majiayao site in Lintao County, Gansu, preserves remains spanning the Neolithic and Bronze Age. The site came under provincial protection in 1981 and national protection in 1988.",
+      "sourceTextSha256": "656f7323b12a116f672e45e86e64a21d7e4718161e8d27949786d17bb3b43f47",
+      "revision": 86545785,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=86545785"
+    },
+    {
+      "slug": "osm-w99465606",
+      "name_zh": "武汉动物园",
+      "sourceLanguage": "zh",
+      "text": "Wuhan Zoo stands on the shore of Moshui Lake in Hanyang District. Its collection has a particular focus on primates, especially the golden snub-nosed monkeys of Shennongjia.",
+      "sourceTextSha256": "6e76fc03f4f0ec02f456cc3437eb50e8a0d2d03b6303e1f24251ef5f760a2495",
+      "revision": 94114686,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94114686"
+    },
+    {
+      "slug": "osm-w249409201",
+      "name_zh": "方塔园",
+      "sourceLanguage": "zh",
+      "text": "Fangta Park was laid out around the Square Pagoda in 1978. This part of Shanghai’s old Songjiang town was once a busy commercial district of Huating County during the Tang and Song dynasties.",
+      "sourceTextSha256": "9a84da4e57a960b3cd1836e45ac4d4758052a36772e29a7f70ccb70849ca0837",
+      "revision": 95295850,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95295850"
+    },
+    {
+      "slug": "osm-r18069663",
+      "name_zh": "世博文化公园",
+      "sourceLanguage": "zh",
+      "text": "Shanghai Expo Cultural Park in Pudong combines the former Houtan Park with land redeveloped from Zone C of the Expo site. The park covers about two square kilometres. Its northern section opened in 2021 and the rest in September 2024.",
+      "sourceTextSha256": "dd55a976dde8f357714a3bfde2b69db3d4d750e6a4d3220c064ed23754e208ee",
+      "revision": 95211601,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95211601"
+    },
+    {
+      "slug": "osm-w742068823",
+      "name_zh": "纯阳宫",
+      "sourceLanguage": "zh",
+      "text": "Chunyang Palace, also known as Lüzu Temple, stands at the northwestern corner of Wuyi Square in Taiyuan. The temple is dedicated to Lü Dongbin, whose Taoist name was Chunyangzi. It also houses the Shanxi Art Museum.",
+      "sourceTextSha256": "beaa569c24f59428dd6928608852b39a87ac8d58b44d3ef8ee92c47939d3626b",
+      "revision": 93653829,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93653829"
+    },
+    {
+      "slug": "osm-w298995014",
+      "name_zh": "罗蒙环球乐园",
+      "sourceLanguage": "en",
+      "text": "罗蒙环球乐园位于宁波南部，占地约 20 万平方米，园内设有大型室内游乐区。",
+      "sourceTextSha256": "c9c3fb9732ff1e8f48a4f0e6c6c88d8f5029b94b565959fb83c4e0370ac515c9",
+      "revision": 1364355289,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1364355289"
+    },
+    {
+      "slug": "osm-w239424429",
+      "name_zh": "四川科技馆",
+      "sourceLanguage": "en",
+      "text": "四川科技馆在成都青羊区，紧邻天府广场北侧，是一座省级公共科学博物馆。",
+      "sourceTextSha256": "f68fda2ea9f41efef57f97521c3dd750988eb0239b864564b11bb87d271b3f96",
+      "revision": 1370294842,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1370294842"
+    },
+    {
+      "slug": "osm-w472331821",
+      "name_zh": "中国大熊猫保护研究中心雅安碧峰峡基地",
+      "sourceLanguage": "en",
+      "text": "碧峰峡基地位于四川雅安碧峰峡镇，2004 年启用，主要开展大熊猫研究和繁育工作。",
+      "sourceTextSha256": "ad777b521e8f931d57eb9e760d6c4cfcd84824c11d212716767c0a7f338516ea",
+      "revision": 1378660769,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1378660769"
+    },
+    {
+      "slug": "osm-w117703454",
+      "name_zh": "世界公园",
+      "sourceLanguage": "en",
+      "text": "世界公园位于北京丰台区，占地约 46.7 公顷，园中汇集了世界各地的代表性景观。",
+      "sourceTextSha256": "f2f5f7ab960d46f044e960cd7fc42b00430b219f519231a610f20cdb992e2ab0",
+      "revision": 1364349256,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1364349256"
+    },
+    {
+      "slug": "osm-w447939893",
+      "name_zh": "鲁迅博物馆",
+      "sourceLanguage": "en",
+      "text": "北京鲁迅博物馆于 1956 年建馆。馆内保留着鲁迅在北京的故居。",
+      "sourceTextSha256": "287924edb6d42a4f12fc62de4ec35ecb73ba1c01902e25821f5e34b07f5fd177",
+      "revision": 1363275932,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363275932"
+    },
+    {
+      "slug": "osm-r9054321",
+      "name_zh": "中山公园",
+      "sourceLanguage": "en",
+      "text": "北京中山公园在故宫西南侧。这里曾是皇家祭坛，后来改为公共公园。",
+      "sourceTextSha256": "2fb16634d1357a0e11588368708f599f796cb79f5af833b788a10cebb9258434",
+      "revision": 1362684156,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1362684156"
+    },
+    {
+      "slug": "osm-w683493246",
+      "name_zh": "北京松山国家级自然保护区",
+      "sourceLanguage": "en",
+      "text": "松山国家级自然保护区靠近北京延庆冬奥村，距官厅水库约 13 公里。",
+      "sourceTextSha256": "45c20a0bcb83e3663acda1199e4c4002927f6386112c8ea0004b9f2d69d090d6",
+      "revision": 1366333692,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1366333692"
+    },
+    {
+      "slug": "osm-n11454280669",
+      "name_zh": "百龙天梯",
+      "sourceLanguage": "en",
+      "text": "百龙天梯沿张家界武陵源的崖壁而建，是一座双层玻璃电梯。当地有三千多座石英砂岩峰柱。",
+      "sourceTextSha256": "2a351657f7aaad7621ae142143b4c810eb233087ba41b1bf010720109bb097c3",
+      "revision": 1327532288,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1327532288"
+    },
+    {
+      "slug": "osm-n1746159711",
+      "name_zh": "天门山",
+      "sourceLanguage": "en",
+      "text": "天门山坐落在湘西北的张家界市，位于天门山国家森林公园内。",
+      "sourceTextSha256": "8900b43acf302485bac7b14c5b590a586b277d35d234f57f1bf56e1ff59323b1",
+      "revision": 1385236663,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1385236663"
+    },
+    {
+      "slug": "osm-w1353292044",
+      "name_zh": "中国南方长城（苗疆长城）",
+      "sourceLanguage": "en",
+      "text": "苗疆长城是湘西土家族苗族自治州境内的一系列防御工事，绵延约 190 公里。",
+      "sourceTextSha256": "4ce8ee470e532cfedf69bf222caa089120b050e75867a8503218836d30a9368c",
+      "revision": 1354635888,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1354635888"
+    },
+    {
+      "slug": "osm-r7082008",
+      "name_zh": "长沙简牍博物馆",
+      "sourceLanguage": "en",
+      "text": "长沙简牍博物馆位于天心区白沙路，收藏、整理和展出竹简、木牍。附近有白沙井和天心阁。",
+      "sourceTextSha256": "80fad3ad3e1f5eb63e41a5ee64b3605297a89cce098244f8720baf292c48afde",
+      "revision": 1363276842,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363276842"
+    },
+    {
+      "slug": "osm-r13751688",
+      "name_zh": "大观公园",
+      "sourceLanguage": "en",
+      "text": "大观公园在昆明西南的湖畔。园中的大观楼是一座方形三层楼阁，楼内留有许多题咏当地景色的书法作品。",
+      "sourceTextSha256": "d808a8f6aa49080c8518657fbe351f9ea81ae88ec6f7608532b363e6b9dd816c",
+      "revision": 1323614006,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1323614006"
+    },
+    {
+      "slug": "osm-r16237244",
+      "name_zh": "金殿公园",
+      "sourceLanguage": "en",
+      "text": "金殿公园位于昆明盘龙区的鸣凤山。园中有一座始建于明末的道教殿宇，屋面铺着铜瓦。",
+      "sourceTextSha256": "40336fcf99f6edb3cdf1e6ccdd61fb6d013ae7a88548dde8b9263afd7de167e3",
+      "revision": 1363644464,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363644464"
+    },
+    {
+      "slug": "osm-w294951078",
+      "name_zh": "海外交通博物馆",
+      "sourceLanguage": "en",
+      "text": "泉州海外交通史博物馆于 1959 年成立，馆址在丰泽区。馆藏文物记录了中世纪刺桐港与海外往来的历史。",
+      "sourceTextSha256": "0e7205639b4d0f2444acbe03ca8ca326f46e392cb257339f340f5d0abd670cd1",
+      "revision": 1356141765,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1356141765"
+    },
+    {
+      "slug": "osm-w1416050971",
+      "name_zh": "大慈恩寺",
+      "sourceLanguage": "en",
+      "text": "大慈恩寺位于西安雁塔区。寺内有大雁塔，寺院也与中国佛教唯识学的发展密切相关。",
+      "sourceTextSha256": "21e4db7e11d90432c34e4cc27f042dd838afba6f21bf6413de7edfc2e74f0c25",
+      "revision": 1366915226,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1366915226"
+    },
+    {
+      "slug": "osm-w100010202",
+      "name_zh": "香港电影资料馆",
+      "sourceLanguage": "en",
+      "text": "香港电影资料馆的筹划工作始于 1993 年。资料馆收藏和保存香港电影及相关资料，也放映香港电影。",
+      "sourceTextSha256": "d4c74527ee363295af1a3dd62ac4cd92decda4fcc430c45a00be642eba44293f",
+      "revision": 1382330271,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1382330271"
+    },
+    {
+      "slug": "wd-q7894834",
+      "name_zh": "香港大学美术博物馆",
+      "sourceLanguage": "en",
+      "text": "香港大学美术博物馆毗邻香港大学东门，展厅分布在冯平山楼和徐展堂楼。",
+      "sourceTextSha256": "2c05c9ce11539cd6b8910e92bae7ac0d39e828a16b56249a62346dec61db16aa",
+      "revision": 1363579031,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363579031"
+    },
+    {
+      "slug": "osm-r13452982",
+      "name_zh": "嘉道理农场暨植物园",
+      "sourceLanguage": "en",
+      "text": "嘉道理农场最初为帮助香港新界的农户而设，后来逐渐转向香港及华南地区的生物多样性保护和环境教育。",
+      "sourceTextSha256": "efbba98b6544848c14009f85f33c88253e733310eab4e9a3dfc09b04e4c6a501",
+      "revision": 1372604723,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1372604723"
+    },
+    {
+      "slug": "osm-w203122000",
+      "name_zh": "高雄市立历史博物馆",
+      "sourceLanguage": "en",
+      "text": "高雄市立历史博物馆位于高雄市盐埕区，由高雄市政府管理。",
+      "sourceTextSha256": "61ef8a3c90ac441c4ff7e38d8911006a1cc26655cdee6bd6029ab989c9320e1b",
+      "revision": 1363434623,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1363434623"
+    },
+    {
+      "slug": "wd-q16890300",
+      "name_zh": "七星潭",
+      "sourceLanguage": "en",
+      "text": "七星潭是花莲县新城乡面向太平洋的一片海滩，撒奇莱雅语称 Malongayangay。",
+      "sourceTextSha256": "31776142b7687c4f4d8c42972a0c67303e2166ca64d33f2c4a0d9d2c29b76a53",
+      "revision": 1340719606,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1340719606"
+    },
+    {
+      "slug": "osm-w1381391995",
+      "name_zh": "云林故事馆",
+      "sourceLanguage": "en",
+      "text": "云林故事馆位于云林县虎尾镇，馆舍是一座历史建筑。",
+      "sourceTextSha256": "eef14f7243a75dcfc5976b42cd1afd3209b10d88ccf117102c15e5196e0c946b",
+      "revision": 1345629644,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1345629644"
+    },
+    {
+      "slug": "osm-w538683907",
+      "name_zh": "五当召",
+      "sourceLanguage": "en",
+      "text": "五当召位于内蒙古，是一座藏传佛教格鲁派寺院，1996 年列入全国重点文物保护单位。",
+      "sourceTextSha256": "148413609337c9fa17375db8caa34eec2fc47ff89400294a830d14e867d9242a",
+      "revision": 1367326554,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1367326554"
+    },
+    {
+      "slug": "osm-w539485816",
+      "name_zh": "天生三桥",
+      "sourceLanguage": "en",
+      "text": "天生三桥位于重庆武隆的喀斯特地貌区。天龙桥、青龙桥和黑龙桥都是天然形成的石灰岩桥。",
+      "sourceTextSha256": "736ca9e522e6e9c17b92c3c3ee18eecbc3fe67b7dff4c10747d439e700c3609c",
+      "revision": 1370225811,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1370225811",
+      "keepThrough": "World Heritage Site.",
+      "excerptReason": "The last sentence runs two bridge names together.",
+      "excerptSha256": "9a3002263c227f57c63e7ea82ea0c4d0cf0993ed10338243c5b177e03254645b"
+    },
+    {
+      "slug": "osm-n9836514671",
+      "name_zh": "白石山",
+      "sourceLanguage": "en",
+      "text": "白石山位于河北保定涞源县，最高峰海拔 2096 米，主山脊绵延超过 7 公里。",
+      "sourceTextSha256": "33a97609ceec986e03a15be0adcacdc249f4c3e99931c8d38ad168a45c73e233",
+      "revision": 1302637491,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1302637491"
+    },
+    {
+      "slug": "osm-w288489004",
+      "name_zh": "农民运动讲习所纪念馆",
+      "sourceLanguage": "en",
+      "text": "广州农民运动讲习所旧址曾是一座建于 14 世纪的孔庙，如今的纪念馆在这里展示广州的革命历史。",
+      "sourceTextSha256": "9b7c630ec4c411968403587a05c1592c88179ef9341b1c1f8c15eecc21515f34",
+      "revision": 1353054701,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1353054701"
+    },
+    {
+      "slug": "osm-w207170378",
+      "name_zh": "深圳国际园林花卉博览园",
+      "sourceLanguage": "en",
+      "text": "深圳国际园林花卉博览园位于福田区竹子林西侧，南临深南大道，占地约 66 万平方米。",
+      "sourceTextSha256": "588eba67a38c3e79f1b7d101f8eb7313a768a85e8c6b33863ae6b63700639740",
+      "revision": 1372260621,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1372260621"
+    },
+    {
+      "slug": "osm-n4778324847",
+      "name_zh": "龙岗客家民俗博物馆",
+      "sourceLanguage": "en",
+      "text": "龙岗客家民俗博物馆位于深圳市龙岗区，馆内保留着一组由兴宁客家人修建的传统建筑。",
+      "sourceTextSha256": "fd6375dedb9d6ecc4b29c4b78f3114b2bb86887038ce9b7b750ed97d98da8789",
+      "revision": 1353056242,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1353056242"
+    },
+    {
+      "slug": "osm-w306468083",
+      "name_zh": "黔灵山公园",
+      "sourceLanguage": "en",
+      "text": "黔灵山地处贵阳市区，山名中的“黔”取自贵州的简称。山间有林地和湖泊。",
+      "sourceTextSha256": "82687d3ddc8cc4a2b2528a79c4c617b70bdf0d105b8c75c0c93f9411214c27ff",
+      "revision": 1229506470,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1229506470"
+    },
+    {
+      "slug": "osm-w1490016117",
+      "name_zh": "芦笛岩",
+      "sourceLanguage": "en",
+      "text": "芦笛岩位于广西桂林，也有“大自然的艺术宫殿”之称。",
+      "sourceTextSha256": "f504fd10abf37f0ac110f1aba9d23282b340408b95581af4811526834f08e51d",
+      "revision": 1361757825,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1361757825"
+    },
+    {
+      "slug": "osm-n1364118179",
+      "name_zh": "月亮山",
+      "sourceLanguage": "en",
+      "text": "月亮山位于阳朔城外几公里处。山体上有一个天然形成的半圆形穿洞，山名由此而来。",
+      "sourceTextSha256": "ae7c50353345664a69acfb0038bd1ef6799a585958c14420a30f2db8ea09632e",
+      "revision": 1304515612,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1304515612"
+    },
+    {
+      "slug": "osm-w461360184",
+      "name_zh": "中华恐龙园",
+      "sourceLanguage": "en",
+      "text": "中华恐龙园是江苏常州的一座主题公园，于 2000 年 9 月开园。",
+      "sourceTextSha256": "bd738e1b4c69fc465eabf62daa06a2720715916a52be2fd7449acaf8abfb0063",
+      "revision": 1385240980,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1385240980",
+      "keepThrough": "September 2000.",
+      "excerptReason": "The last sentence gives incompatible areas in mu and square kilometres.",
+      "excerptSha256": "357883799f4efde84b6cd9d51db554998e26b80790d9878d52b344d783508097"
+    }
+  ],
+  "geometryInputs": {
+    "scripts/data/official-ratings.json": "206d6df944cf9786b5d74ab159959082e2b21586c77f3dbc9d639b6eb68d83d7",
+    ".cache/osm/china-travel.osm.pbf": "751223ce9e8af0f0697028694783e00e920046d43b8d307cde58392c0e419ac9",
+    ".cache/osm/assigned-places.json": "895b9975d6bad57c7a7539549bb32f6bfcbfe0ec0d237560741306ab0dd2e675",
+    ".cache/additional/assigned-additional.json": "d4a074517859678c19b315c01bb5e3f57d95d6a7d96d0df2683740985c9ab1ed"
+  },
+  "parkGeometry": [
+    {
+      "slug": "osm-w1226615713",
+      "siteCoordinates": [
+        120.37935580051335,
+        41.598187749999994
+      ],
+      "pointSlug": "overture-8dcba9b3-e54c-4eec-ace7-7709d3b56085",
+      "pointCoordinates": [
+        120.37946319580078,
+        41.59555435180664
+      ],
+      "covers": true,
+      "bounds": [
+        120.3756149,
+        41.5929169,
+        120.3827665,
+        41.6033311
+      ],
+      "nodes": 28
+    },
+    {
+      "slug": "osm-w1339413922",
+      "siteCoordinates": [
+        121.60197579582082,
+        38.87993815
+      ],
+      "pointSlug": "osm-n11114408105",
+      "pointCoordinates": [
+        121.6119208,
+        38.8750123
+      ],
+      "covers": true,
+      "bounds": [
+        121.5899562,
+        38.8710908,
+        121.6237521,
+        38.8889843
+      ],
+      "nodes": 72
+    },
+    {
+      "slug": "osm-w267927792",
+      "siteCoordinates": [
+        119.27490522628287,
+        26.16539435
+      ],
+      "pointSlug": "overture-eb67a66a-acec-49b8-925f-8849f51cccb9",
+      "pointCoordinates": [
+        119.29344177246094,
+        26.153459548950195
+      ],
+      "covers": true,
+      "bounds": [
+        119.2552368,
+        26.1447317,
+        119.296244,
+        26.1856225
+      ],
+      "nodes": 162
+    },
+    {
+      "slug": "osm-w53625036",
+      "siteCoordinates": [
+        123.42469433872697,
+        41.84852585
+      ],
+      "pointSlug": "osm-n1005994065",
+      "pointCoordinates": [
+        123.4212937,
+        41.8508869
+      ],
+      "covers": true,
+      "bounds": [
+        123.4120795,
+        41.8369133,
+        123.4328506,
+        41.8605947
+      ],
+      "nodes": 82
+    }
+  ]
+}

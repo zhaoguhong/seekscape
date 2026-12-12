@@ -24,4 +24,8 @@ Regional outing profiles:
 Seventh national heritage register (2013), State Council: https://www.gov.cn/guoqing/2014-07/21/dqpqgzdwwbhdwmd.pdf
 Digitized table: https://zh.wikisource.org/w/index.php?oldid=2541669. Only factual identifiers, dates, categories and locations are used. Chinese and English summaries by Seekscape.
 Ministry of Culture and Tourism and regional visitor profiles: Seekscape summaries of public facts. Each profile links to its individual government or cultural source.
+Locality review (2026-12-12) by Seekscape. City assignments use © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright), Wikidata (CC0), GeoNames (CC BY 4.0) and the Macau guide on Wikivoyage (revision 5430897, CC BY-SA 4.0). See scripts/data/city-gaps.json for source IDs and geometry versions.
+Reviewed scenic area names and ratings use the ministry and local rosters recorded in scripts/data/coverage-review-2026-12.json. Official records do not rate the individual features inside a scenic area.
+Chinese and English adaptations by Seekscape of texts by Wikipedia contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The description source in each record links to the credited article revision.
+Selected visitor profiles also adapt individual listings by Wikivoyage contributors under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Each adaptation by Seekscape credits the original language edition and article revision. See scripts/data/rated-visitor-profiles.json.
 Additional Chinese excerpts from Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Individual article revisions are linked in each entry.

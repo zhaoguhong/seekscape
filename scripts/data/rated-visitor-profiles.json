@@ -1,0 +1,534 @@
+{
+  "inputs": {
+    ".cache/additional/wikivoyage-en-cities-2d1f74f7ee14.json": "e60924f62d96469032111a5ea6de4c3a59cc2dede4dd1b789c9cbb96c4e3bdd9",
+    ".cache/data/wp-intros-zh-e74603afdc655dad.json": "3ecfc5cebbfcb8d32e6e049c1d850693ee4b03ae9c4c60e52aede67485473cc6",
+    ".cache/data/wp-sparse-zh-3733fe5b59aeef5c.json": "5e34bd99e71de7233f8e5b751e9dde6189c28af7624a6c9ff8ead0b07842b4ff",
+    ".cache/data/wp-intros-zh-be4f916b46b99d91.json": "1b2317b7e3f6cc9812946f4d35cec6f0bbe3bd58dc93b84eb906232a183fc0af",
+    ".cache/additional/wikivoyage-en-zhejiang.json": "e591d68b0fb5662848f0fecd97800abdf0fe77949178f578412d0493a5eb40a8",
+    ".cache/data/wp-intros-zh-1e5c9a927866729b.json": "aae21819a37a823b1fc92d671ab9b1a2bfe1eb3aceac1bb53a94a5b992aa457d",
+    ".cache/additional/wikivoyage-zh-zhejiang.json": "ea7e1ac2ac88da3cfe5f3048e8ba61d60ecef5e2244c2c01abec08fd1edbd4b2",
+    ".cache/additional/wikivoyage-zh-cities-bf00c4a4a673.json": "6b9517355ed2a3b0789098449caee7a17b99fbc4979baebeff86c4a7da136a42",
+    ".cache/additional/wikivoyage-en-cities-3214b584d621.json": "c6f4a478a8d8341020e34014b65f66c3ed84098d92eef9e470d2c2ae4399ef26",
+    ".cache/data/wp-sparse-zh-a2d3fad4b75096dd.json": "3e528e64d18d9bb15466777a6da42caac4aadb6a18a330db01a58ec57b4faeda",
+    ".cache/data/wp-intros-zh-26e2b2c7fd5ee5d4.json": "413071ac516ea3e64c5de138a9a61fec8f00477b8dad14a8c8ce10c0abd68743"
+  },
+  "pages": {
+    "jinan": {
+      "path": ".cache/additional/wikivoyage-en-cities-2d1f74f7ee14.json",
+      "title": "Jinan",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 16356,
+      "revision": 5405851,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5405851"
+    },
+    "chengshantou": {
+      "path": ".cache/data/wp-intros-zh-e74603afdc655dad.json",
+      "title": "成山头",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 1245033,
+      "revision": 95599182,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95599182"
+    },
+    "dongying": {
+      "path": ".cache/data/wp-sparse-zh-3733fe5b59aeef5c.json",
+      "title": "东营市历史博物馆",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 3608149,
+      "revision": 93806869,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93806869"
+    },
+    "linyi": {
+      "path": ".cache/data/wp-intros-zh-be4f916b46b99d91.json",
+      "title": "临沂市博物馆",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 7872555,
+      "revision": 94351444,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94351444"
+    },
+    "hangzhou": {
+      "path": ".cache/additional/wikivoyage-en-zhejiang.json",
+      "title": "Hangzhou",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 14030,
+      "revision": 5376378,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5376378"
+    },
+    "silk": {
+      "path": ".cache/data/wp-intros-zh-1e5c9a927866729b.json",
+      "title": "中国丝绸博物馆",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 1242193,
+      "revision": 94994213,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94994213"
+    },
+    "taizhou": {
+      "path": ".cache/additional/wikivoyage-en-zhejiang.json",
+      "title": "Taizhou (Zhejiang)",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 35129,
+      "revision": 5238612,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5238612"
+    },
+    "island": {
+      "path": ".cache/additional/wikivoyage-en-zhejiang.json",
+      "title": "Wenzhou",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 38829,
+      "revision": 5365038,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5365038"
+    },
+    "fort": {
+      "path": ".cache/additional/wikivoyage-zh-zhejiang.json",
+      "title": "温州",
+      "source": "wikivoyage",
+      "language": "zh",
+      "pageId": 1959,
+      "revision": 204903,
+      "url": "https://zh.wikivoyage.org/w/index.php?oldid=204903"
+    },
+    "mausoleum": {
+      "path": ".cache/additional/wikivoyage-en-zhejiang.json",
+      "title": "Shaoxing",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 32380,
+      "revision": 5356340,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5356340"
+    },
+    "dongpu": {
+      "path": ".cache/additional/wikivoyage-zh-zhejiang.json",
+      "title": "绍兴",
+      "source": "wikivoyage",
+      "language": "zh",
+      "pageId": 2048,
+      "revision": 205255,
+      "url": "https://zh.wikivoyage.org/w/index.php?oldid=205255"
+    },
+    "science": {
+      "path": ".cache/additional/wikivoyage-zh-cities-bf00c4a4a673.json",
+      "title": "沈阳",
+      "source": "wikivoyage",
+      "language": "zh",
+      "pageId": 4545,
+      "revision": 224553,
+      "url": "https://zh.wikivoyage.org/w/index.php?oldid=224553"
+    },
+    "aviation": {
+      "path": ".cache/additional/wikivoyage-en-cities-3214b584d621.json",
+      "title": "Shenyang",
+      "source": "wikivoyage",
+      "language": "en",
+      "pageId": 32465,
+      "revision": 5417958,
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5417958"
+    },
+    "guangyou": {
+      "path": ".cache/data/wp-sparse-zh-a2d3fad4b75096dd.json",
+      "title": "广佑寺",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 8128490,
+      "revision": 95398012,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95398012"
+    },
+    "dahei": {
+      "path": ".cache/data/wp-intros-zh-26e2b2c7fd5ee5d4.json",
+      "title": "大黑山 (大连)",
+      "source": "wikipedia",
+      "language": "zh",
+      "pageId": 1050561,
+      "revision": 92027402,
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92027402"
+    }
+  },
+  "records": [
+    {
+      "slug": "osm-w522854650",
+      "name": "济南国际园博园",
+      "province": "山东省",
+      "city": "济南市",
+      "district": "长清区",
+      "coordinates": [
+        116.8021825,
+        36.5380605
+      ],
+      "officialName": "济南国际园博园",
+      "page": "jinan",
+      "markers": [
+        "济南国际园博园",
+        "Haitang Rd, Changqing District",
+        "different themed gardens"
+      ],
+      "match": "中英文景点名与长清区相符，取园内景观。",
+      "zh": "济南国际园博园位于长清区海棠路，园内分布着多座主题各异的花园。",
+      "en": "Jinan International Garden Expo Park on Haitang Road in Changqing District brings together gardens designed around different themes."
+    },
+    {
+      "slug": "osm-w724329740",
+      "name": "济南野生动物世界",
+      "province": "山东省",
+      "city": "济南市",
+      "district": "章丘区",
+      "coordinates": [
+        117.4565816,
+        36.6157657
+      ],
+      "officialName": "济南野生动物世界",
+      "page": "jinan",
+      "markers": [
+        "济南野生动物世界",
+        "章丘区埠村镇埠西村",
+        "over 200 species in a 150-hectare park"
+      ],
+      "match": "地点名和章丘区相符，物种数按指南记载表述。",
+      "zh": "济南野生动物世界位于章丘区埠西村，占地约 150 公顷。维基导游记载，园内有 200 多种动物。",
+      "en": "Jinan Wildlife World occupies about 150 hectares in Buxi Village, Zhangqiu District. Wikivoyage lists more than 200 animal species at the park."
+    },
+    {
+      "slug": "osm-w39517928",
+      "name": "千佛山景区",
+      "province": "山东省",
+      "city": "济南市",
+      "district": "历下区",
+      "coordinates": [
+        117.0323222,
+        36.6388309
+      ],
+      "officialName": "济南千佛山风景名胜区",
+      "page": "jinan",
+      "markers": [
+        "Qianfo Mountain Scenic Spot",
+        "千佛山",
+        "Lixia District",
+        "ancient Buddha statues set into stone grottoes"
+      ],
+      "match": "济南千佛山景区条目，核对历下区和景区本名，排除浙江遂昌同名景区。",
+      "zh": "济南千佛山有园林、亭阁和寺院，寺院里的石窟中留有古代佛像。从山顶可以俯瞰济南城区。",
+      "en": "Gardens, pavilions and temples dot Jinan’s Qianfo Mountain. The temples have stone grottoes with ancient Buddhist statues, and the summit overlooks the city."
+    },
+    {
+      "slug": "osm-r11132735",
+      "name": "成山头风景区",
+      "province": "山东省",
+      "city": "威海市",
+      "district": "荣成市",
+      "coordinates": [
+        122.6996789,
+        37.3930871
+      ],
+      "officialName": "荣成市成山头风景名胜区",
+      "page": "chengshantou",
+      "markers": [
+        "山东省威海市荣成市成山镇",
+        "三面环海",
+        "始皇庙、秦代立石"
+      ],
+      "match": "正文直称成山头风景区，荣成市相符。只描述景区，不把评级写到同名点。",
+      "zh": "成山头在荣成市成山镇，地处山东半岛最东端，三面环海。景区内有始皇庙、秦代立石等遗迹。",
+      "en": "Chengshantou lies at the eastern tip of the Shandong Peninsula in Rongcheng, with the sea on three sides. The site includes a temple to the First Emperor and a standing stone from the Qin dynasty."
+    },
+    {
+      "slug": "osm-w1385710795",
+      "name": "东营市历史博物馆",
+      "province": "山东省",
+      "city": "东营市",
+      "district": "广饶县",
+      "coordinates": [
+        118.40017761061037,
+        37.05743475
+      ],
+      "officialName": "东营市历史博物馆",
+      "page": "dongying",
+      "markers": [
+        "东营市历史博物馆",
+        "东营市广饶县",
+        "1993年5月以广饶县博物馆为基础成立"
+      ],
+      "match": "同名点与建筑均位于广饶县，百科位置偏东约 0.5 公里。仅对已评级的同名馆舍使用机构沿革，不以文章定位。",
+      "zh": "东营市历史博物馆位于广饶县。这座地志综合性博物馆于 1993 年 5 月在广饶县博物馆的基础上成立。",
+      "en": "The Dongying History Museum in Guangrao County grew out of the former county museum. Established in May 1993, it focuses on the history and geography of the area."
+    },
+    {
+      "slug": "osm-n1818976008",
+      "name": "银雀山汉墓竹简博物馆",
+      "province": "山东省",
+      "city": "临沂市",
+      "district": "兰山区",
+      "coordinates": [
+        118.3412941,
+        35.0560387
+      ],
+      "officialName": "临沂银雀山汉墓竹简博物馆旅游区",
+      "page": "linyi",
+      "markers": [
+        "山东省临沂市兰山区",
+        "临沂市博物馆主馆、银雀山汉墓竹简博物馆和临沂孔庙"
+      ],
+      "match": "主馆介绍明确列出分馆全名，仅说明组成关系，不沿用主馆位置或等级。",
+      "zh": "银雀山汉墓竹简博物馆位于临沂市兰山区。它与临沂市博物馆主馆、临沂孔庙共同组成临沂市博物馆。",
+      "en": "The Yinqueshan Han Tomb Bamboo Slips Museum in Lanshan District is part of Linyi Museum, along with its main museum building and the Linyi Confucian Temple."
+    },
+    {
+      "slug": "osm-w424289940",
+      "name": "京杭大运河博物馆",
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "拱墅区",
+      "coordinates": [
+        120.1369894,
+        30.3197192
+      ],
+      "officialName": "杭州京杭大运河博物馆",
+      "page": "hangzhou",
+      "markers": [
+        "中国京杭大运河博物馆",
+        "拱墅区运河文化广场1号",
+        "Grand Canal of China"
+      ],
+      "match": "拱墅区运河文化广场，条目位置与博物馆相距约 30 米。",
+      "zh": "中国京杭大运河博物馆位于杭州拱墅区运河文化广场 1 号，馆内展览以中国大运河为主题。",
+      "en": "The Beijing–Hangzhou Grand Canal Museum at 1 Grand Canal Cultural Square in Hangzhou’s Gongshu District is devoted to China’s Grand Canal."
+    },
+    {
+      "slug": "osm-r8281187",
+      "name": "中国丝绸博物馆",
+      "province": "浙江省",
+      "city": "杭州市",
+      "district": "西湖区",
+      "coordinates": [
+        120.14650830285095,
+        30.225126
+      ],
+      "officialName": "中国丝绸博物馆",
+      "page": "silk",
+      "markers": [
+        "中国丝绸博物馆",
+        "玉皇山路",
+        "第一座全国性的丝绸专业博物馆"
+      ],
+      "match": "同名馆舍与文章 Q569019 相距约 70 米，均在杭州。区名不一致，不采用文章中的行政区。",
+      "zh": "杭州的中国丝绸博物馆坐落在玉皇山路，靠近南山路，是中国第一座以丝绸为主题的全国性博物馆。",
+      "en": "The China National Silk Museum stands on Yuhuangshan Road near Nanshan Road in Hangzhou. It was the country’s first national museum devoted to silk."
+    },
+    {
+      "slug": "overture-381c499c-c45e-4506-aad6-9cd3dc6f57ba",
+      "name": "长屿硐天",
+      "province": "浙江省",
+      "city": "台州市",
+      "district": "温岭市",
+      "coordinates": [
+        121.4396515,
+        28.440176
+      ],
+      "officialName": "长屿硐天旅游区",
+      "page": "taizhou",
+      "markers": [
+        "温岭长屿硐天国家级风景名胜区",
+        "quarrying sites",
+        "Southern and Northern Dynasties",
+        "28 groups, 1314 caves"
+      ],
+      "match": "温岭市和景区全名相符。大型景区内的不同取点不作为入口。",
+      "zh": "温岭长屿硐天的石洞是历代采石留下的。从南北朝起，人们在这里开山取石，形成了 28 个硐群、1,314 个石硐。",
+      "en": "Quarrying at Changyu Dongtian in Wenling dates back to the Northern and Southern dynasties. Generations of quarry workers left behind 1,314 rock chambers in 28 groups."
+    },
+    {
+      "slug": "osm-r20249420",
+      "name": "江心屿景区",
+      "province": "浙江省",
+      "city": "温州市",
+      "district": "鹿城区",
+      "coordinates": [
+        120.6417358,
+        28.0315358
+      ],
+      "officialName": "浙江省温州市鹿城区江心屿景区",
+      "page": "island",
+      "markers": [
+        "Jiangxin Island",
+        "江心屿",
+        "Lucheng District",
+        "garden",
+        "Oujiang river"
+      ],
+      "match": "温州鹿城区瓯江中的同名岛，取岛上园林与塔的介绍。",
+      "zh": "江心屿坐落在流经温州的瓯江中。岛上有两座年代不同的塔，还有大片园林和湖泊。",
+      "en": "Jiangxin Island sits in the Ou River as it flows through Wenzhou. Its two pagodas date from different periods, and gardens and lakes cover much of the island."
+    },
+    {
+      "slug": "osm-w1315345999",
+      "name": "永昌堡",
+      "province": "浙江省",
+      "city": "温州市",
+      "district": "龙湾区",
+      "coordinates": [
+        120.8119413,
+        27.908233
+      ],
+      "officialName": "温州永昌堡",
+      "page": "fort",
+      "markers": [
+        "温州永昌堡",
+        "温州市龙湾区永中街道新城村",
+        "1558年的抗倭堡垒"
+      ],
+      "match": "景点条目含龙湾区及新城村，名称与官方名一致。",
+      "zh": "永昌堡坐落在温州市龙湾区永中街道新城村。1558 年，当地为抵御倭寇修建了这座堡垒。",
+      "en": "Yongchang Fort stands in Xincheng Village in Wenzhou’s Longwan District. It was built in 1558 to defend the area against coastal raids."
+    },
+    {
+      "slug": "osm-w732307941",
+      "name": "大禹陵景区",
+      "province": "浙江省",
+      "city": "绍兴市",
+      "district": "越城区",
+      "coordinates": [
+        120.6086368,
+        29.9578017
+      ],
+      "officialName": "绍兴市大禹陵景区",
+      "page": "mausoleum",
+      "markers": [
+        "Dayu Mausoleum",
+        "southeastern part of Shaoxing",
+        "Mausoleum of Yu situated at the mountain's base"
+      ],
+      "match": "指南会稽山条目直接说明大禹陵所在，与原别名「会稽山(大禹陵)景区」一致，不引入会稽山其他地点。",
+      "zh": "大禹陵位于绍兴城东南的会稽山脚下。相传，这里是古代治水英雄大禹的安葬地。",
+      "en": "The Mausoleum of Yu stands at the foot of Mount Kuaiji in southeastern Shaoxing. Tradition holds that Yu the Great, remembered for his work controlling floods, was buried here."
+    },
+    {
+      "slug": "osm-w1466252767",
+      "name": "黄酒小镇",
+      "province": "浙江省",
+      "city": "绍兴市",
+      "district": "越城区",
+      "coordinates": [
+        120.5318827,
+        30.0554035
+      ],
+      "officialName": "浙江省绍兴市越城区黄酒小镇景区",
+      "page": "dongpu",
+      "markers": [
+        "东浦黄酒小镇",
+        "东浦镇（以锡麟路为中心）",
+        "黄酒小镇展示馆"
+      ],
+      "match": "绍兴越城区，景区范围内另有黄酒文化馆和黄酒酒器展示馆。与市内的中国黄酒博物馆分开。",
+      "zh": "绍兴东浦的黄酒小镇以锡麟路为中心，镇上有黄酒小镇展示馆。",
+      "en": "In Dongpu, Shaoxing, the town known for its yellow rice wine centres on Xilin Road. Its sights include the Yellow Wine Town exhibition hall."
+    },
+    {
+      "slug": "osm-w168872533",
+      "name": "沈阳科学宫",
+      "province": "辽宁省",
+      "city": "沈阳市",
+      "district": "沈河区",
+      "coordinates": [
+        123.4301771,
+        41.7589236
+      ],
+      "officialName": "沈阳科学宫",
+      "page": "science",
+      "markers": [
+        "沈阳科学宫",
+        "沈阳市沈河区青年大街201号",
+        "建成于2000年6月",
+        "科普展示"
+      ],
+      "match": "沈河区同名场馆，指南列明青年大街地址。",
+      "zh": "沈阳科学宫于 2000 年 6 月建成，坐落在沈河区青年大街。馆内设有科普展览，也举办培训和会议。",
+      "en": "Completed in June 2000, the Shenyang Science Palace stands on Qingnian Avenue in Shenhe District. It hosts science exhibitions, training sessions and conferences."
+    },
+    {
+      "slug": "osm-w988816962",
+      "name": "沈飞航空博览园",
+      "province": "辽宁省",
+      "city": "沈阳市",
+      "district": "皇姑区",
+      "coordinates": [
+        123.4272988,
+        41.8625542
+      ],
+      "officialName": "沈飞航空博览园",
+      "page": "aviation",
+      "markers": [
+        "沈飞航空博览园",
+        "皇姑区陵北街1号",
+        "Civilian aircraft were also produced here",
+        "Chinese space flights"
+      ],
+      "match": "沈阳皇姑区同名展馆，取民用航空和航天展览内容。",
+      "zh": "沈飞航空博览园位于沈阳市皇姑区陵北街，展览中有当地生产的民用飞机，也有介绍中国航天飞行的内容。",
+      "en": "The aviation museum on Lingbei Street in Shenyang’s Huanggu District features locally built civilian aircraft and exhibits on China’s space flights."
+    },
+    {
+      "slug": "osm-w621953563",
+      "name": "广佑寺",
+      "province": "辽宁省",
+      "city": "辽阳市",
+      "district": "白塔区",
+      "coordinates": [
+        123.1713143,
+        41.2767906
+      ],
+      "officialName": "辽阳市广佑寺景区",
+      "page": "guangyou",
+      "markers": [
+        "辽宁省辽阳市白塔公园旁",
+        "2002年",
+        "樟木鎏金坐像"
+      ],
+      "match": "条目没有坐标。核对辽阳白塔区和距白塔公园 osm-w621945536 约 120 米的相邻关系。",
+      "zh": "广佑寺坐落在辽阳白塔公园旁，俗称白塔寺。寺院于 2002 年在原址重建，殿内供有一尊樟木雕成的鎏金释迦牟尼坐像。",
+      "en": "Guangyou Temple, also known as White Pagoda Temple, stands beside Baita Park in Liaoyang. Rebuilt on its original site in 2002, it houses a gilded statue of the seated Buddha carved from camphor wood."
+    },
+    {
+      "slug": "overture-0d9d9812-37a2-43d0-91d6-e92ecf0b274a",
+      "name": "大黑山风景区",
+      "province": "辽宁省",
+      "city": "大连市",
+      "district": "金州区",
+      "coordinates": [
+        121.7813721,
+        39.0960159
+      ],
+      "officialName": "大连大黑山景区",
+      "page": "dahei",
+      "markers": [
+        "辽宁省大连市金州区",
+        "山石多为黑色",
+        "观音阁、朝阳寺、响水寺"
+      ],
+      "match": "大连金州区同名山体。只取名称和山上古迹，不把景区评级用于山峰。",
+      "zh": "大连金州区的大黑山因山上多黑色岩石而得名。山间的古迹有观音阁、朝阳寺、响水寺和唐王殿。",
+      "en": "Dahei Mountain in Dalian’s Jinzhou District takes its name from its dark rocks. Historic sites on the mountain include Guanyin Pavilion, Chaoyang Temple, Xiangshui Temple and Tangwang Hall."
+    }
+  ],
+  "held": [
+    {
+      "slug": "osm-w1314282293",
+      "reason": "同市有多座黄酒主题场馆，英文条目定位与中国黄酒博物馆相距约 1 公里，未确认对应。"
+    },
+    {
+      "slug": "osm-w494807542",
+      "reason": "台州博物馆条目仅列地址、网站和参观信息，无可复用景观或展览描述。"
+    },
+    {
+      "slug": "osm-w100658083",
+      "reason": "鸭绿江断桥的介绍不代表鸭绿江风景名胜区。"
+    },
+    {
+      "slug": "osm-w1411859760",
+      "reason": "上林湖越窑遗址与上林湖青瓷文化传承园的对象范围不同。"
+    }
+  ]
+}

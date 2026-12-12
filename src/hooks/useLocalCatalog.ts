@@ -63,7 +63,7 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     const regional = region ? complete.lookup.byRegion.get(region) ?? emptyAreas : complete.areas
     return city ? regional.filter(area => area.city_zh === city) : regional
   }, [active, complete, ids, region, city])
-  const quick = useQueryPreview(term, active && !!term && !complete, directory)
+  const quick = useQueryPreview(term, active && !scoped && !complete, directory)
   const national = useCatalog(!!options.mapReady, options.urgent, !!options.seedOnly,
     active && !scoped && (!!complete || !term || quick.released || !!directoryFailed))
   const [local, setLocal] = useState<LocalResult>()

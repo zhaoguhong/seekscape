@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Check, Download, FolderPlus, LoaderCircle, Pencil, RotateCcw, Trash2, Upload } from 'lucide-react'
 import { t, type Language } from '../lib/i18n.ts'
-import { MAX_BACKUP_BYTES, MAX_COLLECTIONS, MAX_NOTE_LENGTH, mergeSavedPlans, parseSavedBackup, removeCollection, serializeSavedBackup, type SavedPlans } from '../lib/saved-plans.ts'
+import { MAX_BACKUP_BYTES, MAX_COLLECTIONS, MAX_NOTE_LENGTH, SAVED_PLANS_KEY, mergeSavedPlans, parseSavedBackup, removeCollection, savedPlace, serializeSavedBackup, type SavedPlans } from '../lib/saved-plans.ts'
+import { FAVORITES_KEY } from '../lib/favorites.ts'
 import { restoreCollection, snapshotCollection, type RemovedCollection } from '../lib/saved-collections.ts'
 import { ShareListButton, SharedListPreview } from './SharedList.tsx'
 import Footprints from './Footprints.tsx'
@@ -12,6 +13,9 @@ import './SavedTools.css'
 
 interface SharedProps { language: Language; plans: SavedPlans; onPlansChange: (plans: SavedPlans) => boolean }
 interface SavedToolsProps extends SharedProps {
+  protectedStorage: boolean
+  footprintRegion?: string
+  onFootprintRegion: (region?: string) => void
   collectionIds: string[]
   lineVisible: boolean
   onToggleLine: () => void
@@ -25,7 +29,7 @@ interface SavedToolsProps extends SharedProps {
 }
 type SavedStatus = 'savedImportStorageError' | 'savedStorageError' | 'savedImportError' | 'savedImportSuccess' | 'savedExportError' | 'collectionDuplicate' | 'savedCollectionLimit' | 'collectionRenamed' | 'collectionRestored'
 
-export default function SavedTools({ collectionIds, lineVisible, onToggleLine, byId, sources, ready, favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
+export default function SavedTools({ protectedStorage, footprintRegion, onFootprintRegion, collectionIds, lineVisible, onToggleLine, byId, sources, ready, favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
   const [name, setName] = useState('')
   const [status, setStatus] = useState<SavedStatus | ''>('')
   const [importing, setImporting] = useState(false)
@@ -38,9 +42,9 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
   const undoButton = useRef<HTMLButtonElement>(null)
   const pendingFocus = useRef<'collection' | 'rename' | 'undo' | null>(null)
   const mounted = useRef(true)
-  const latest = useRef({ plans, onPlansChange, onImportBackup })
+  const latest = useRef({ plans, favorites, onPlansChange, onImportBackup })
   const id = useId()
-  useLayoutEffect(() => { latest.current = { plans, onPlansChange, onImportBackup } })
+  useLayoutEffect(() => { latest.current = { plans, favorites, onPlansChange, onImportBackup } })
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => { setEditingName(null) }, [selectedCollection])
   useEffect(() => { if (editingName !== null) renameInput.current?.focus() }, [editingName !== null])
@@ -50,7 +54,7 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
   })
   const collectionCounts = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const slug of favorites) for (const collectionId of plans.places[slug]?.collectionIds ?? []) counts.set(collectionId, (counts.get(collectionId) ?? 0) + 1)
+    for (const slug of favorites) for (const collectionId of savedPlace(plans, slug)?.collectionIds ?? []) counts.set(collectionId, (counts.get(collectionId) ?? 0) + 1)
     return counts
   }, [favorites, plans.places])
   const currentCollection = plans.collections.find(collection => collection.id === selectedCollection)
@@ -102,14 +106,18 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
     setStatus(persisted ? 'collectionRestored' : 'savedStorageError')
   }
 
-  const exportBackup = () => {
+  const exportBackup = (original = false) => {
     let url: string | undefined
     try {
-      const contents = serializeSavedBackup(favorites, plans)
+      // Preserve malformed values as strings. This download is for manual
+      // recovery, never an instruction to replace either of the storage keys.
+      const contents = original
+        ? JSON.stringify({ [FAVORITES_KEY]: localStorage.getItem(FAVORITES_KEY), [SAVED_PLANS_KEY]: localStorage.getItem(SAVED_PLANS_KEY) }, null, 2)
+        : serializeSavedBackup(favorites, plans)
       url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }))
       const link = document.createElement('a')
       link.href = url
-      link.download = `seekscape-backup-${new Date().toISOString().slice(0, 10)}.json`
+      link.download = `seekscape-${original ? 'original' : 'backup'}-${new Date().toISOString().slice(0, 10)}.json`
       link.hidden = true
       document.body.append(link)
       try { link.click() } finally { link.remove() }
@@ -132,7 +140,7 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
       // Reading a file is asynchronous: merge with the latest committed state,
       // including edits and cross-tab storage updates made while it was read.
       const current = latest.current
-      const merged = mergeSavedPlans(current.plans, backup.plans)
+      const merged = mergeSavedPlans(current.plans, backup.plans, current.favorites)
       setStatus(current.onImportBackup(backup.favorites, merged) ? 'savedImportSuccess' : 'savedImportStorageError')
     } catch { if (mounted.current) setStatus('savedImportError') }
     finally { if (mounted.current) setImporting(false) }
@@ -141,13 +149,17 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
   const statusIsError = status && !['savedImportSuccess', 'collectionRenamed', 'collectionRestored'].includes(status)
 
   return <section className="saved-tools" aria-label={t(language, 'savedCollections')} aria-busy={importing}>
-    <SharedListPreview plans={plans} language={language} onImport={onImportBackup} onSelect={onSelectCollection}/>
+    <SharedListPreview plans={plans} favorites={favorites} protectedStorage={protectedStorage} language={language} onImport={onImportBackup} onSelect={onSelectCollection}/>
+    {protectedStorage && <div className="saved-recovery">
+      <p className="saved-tools-status is-error" role="alert">{t(language, 'savedProtected')}</p>
+      <button type="button" className="text-button" onClick={() => exportBackup(true)}>{t(language, 'downloadOriginal')}</button>
+    </div>}
     <label className="saved-collection-select" htmlFor={`${id}-collection`}><span>{t(language, 'savedCollections')}</span><select ref={collectionSelect} id={`${id}-collection`} value={selectedCollection} onChange={event => onSelectCollection(event.target.value)}>
       <option value="">{t(language, 'allSavedPlaces')} ({favorites.size})</option>
       {plans.collections.map(collection => <option key={collection.id} value={collection.id}>{collection.name} ({collectionCounts.get(collection.id) ?? 0})</option>)}
     </select></label>
     {removed && <div className="saved-undo"><p role="status">{t(language, 'collectionDeleted')}</p><button ref={undoButton} type="button" onClick={undoDelete}><RotateCcw size={14} aria-hidden="true" />{t(language, 'undoAction')}</button></div>}
-    <Footprints visits={plans.visited ?? []} saved={favorites} byId={byId} language={language}/>
+    <Footprints visits={plans.visited ?? []} saved={favorites} byId={byId} language={language} region={footprintRegion} onRegion={onFootprintRegion}/>
     {currentCollection && collectionIds.length > 1 && <CollectionOrder key={currentCollection.id} ids={collectionIds} byId={byId} language={language}
       visible={lineVisible} onToggle={onToggleLine} onOrder={order => {
         if (!onPlansChange({ ...plans, collections: plans.collections.map(item => item.id === currentCollection.id ? { ...item, order } : item) })) setStatus('savedStorageError')
@@ -166,7 +178,7 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
       <ShareListButton key={selectedCollection} ids={collectionIds} name={currentCollection?.name ?? t(language, 'allSavedPlaces')} plans={plans} language={language}/>
       <CollectionFiles ids={collectionIds} byId={byId} sources={sources}
         ready={ready} plans={plans} language={language} title={currentCollection?.name ?? t(language, 'allSavedPlaces')}/>
-      <div className="saved-backup-actions"><button type="button" onClick={exportBackup}><Download size={15} aria-hidden="true" />{t(language, 'savedBackupExport')}</button><button type="button" disabled={importing} onClick={() => fileInput.current?.click()}>{importing ? <LoaderCircle size={15} className="saved-loading-icon" aria-hidden="true" /> : <Upload size={15} aria-hidden="true" />}{t(language, importing ? 'savedImporting' : 'savedBackupImport')}</button></div>
+      <div className="saved-backup-actions"><button type="button" onClick={() => exportBackup()}><Download size={15} aria-hidden="true" />{t(language, 'savedBackupExport')}</button><button type="button" disabled={importing || protectedStorage} onClick={() => fileInput.current?.click()}>{importing ? <LoaderCircle size={15} className="saved-loading-icon" aria-hidden="true" /> : <Upload size={15} aria-hidden="true" />}{t(language, importing ? 'savedImporting' : 'savedBackupImport')}</button></div>
       <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={event => { void importBackup(event) }} />
       <p className="saved-tools-help">{t(language, 'savedBackupHelp')}</p>
     </details>
@@ -175,7 +187,7 @@ export default function SavedTools({ collectionIds, lineVisible, onToggleLine, b
 }
 
 export function SavedPlaceEditor({ slug, plans, language, onPlansChange }: SharedProps & { slug: string }) {
-  const storedNote = plans.places[slug]?.note ?? ''
+  const storedNote = savedPlace(plans, slug)?.note ?? ''
   const [note, setNote] = useState(storedNote)
   const [status, setStatus] = useState<'savedNoteSuccess' | 'savedStorageError' | 'savedNoteSaving' | 'savedCollectionsUpdated' | ''>('')
   const draft = useRef({ slug, note: storedNote, dirty: false })
@@ -195,7 +207,7 @@ export function SavedPlaceEditor({ slug, plans, language, onPlansChange }: Share
     const current = latest.current
     const next: SavedPlans = { ...current.plans, places: { ...current.plans.places, [pending.slug]: {
       note: pending.note,
-      collectionIds: nextIds ?? current.plans.places[pending.slug]?.collectionIds ?? [],
+      collectionIds: nextIds ?? savedPlace(current.plans, pending.slug)?.collectionIds ?? [],
     } } }
     pending.dirty = false
     latest.current = { ...current, plans: next }
@@ -208,7 +220,7 @@ export function SavedPlaceEditor({ slug, plans, language, onPlansChange }: Share
     latest.current = { plans, onPlansChange }
     if (draft.current.slug !== slug) {
       persist()
-      const nextNote = latest.current.plans.places[slug]?.note ?? ''
+      const nextNote = savedPlace(latest.current.plans, slug)?.note ?? ''
       draft.current = { slug, note: nextNote, dirty: false }
       failedSave.current = false
       setNote(nextNote)
@@ -234,7 +246,7 @@ export function SavedPlaceEditor({ slug, plans, language, onPlansChange }: Share
     }
   }, [persist])
 
-  const collectionIds = plans.places[slug]?.collectionIds ?? []
+  const collectionIds = savedPlace(plans, slug)?.collectionIds ?? []
 
   return <div className="saved-place-editor">
     <form onSubmit={event => { event.preventDefault(); persist() }}>

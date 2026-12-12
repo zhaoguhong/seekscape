@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { LANGUAGE_KEY, readLanguage, type Language } from './i18n.ts'
-import { FAVORITES_KEY, readFavorites } from './favorites.ts'
+import { checkSavedSource, FAVORITES_KEY, readFavoriteRecord, type SavedRecord } from './favorites.ts'
 
 const listeners = new Set<() => void>()
-let favorites = new Set<string>()
+let favorites: SavedRecord<Set<string>> = { value: new Set(), source: undefined }
 let language: Language = 'zh'
 let explicitlyChosen: Language | undefined
 
@@ -28,11 +28,14 @@ export function restoreLanguage() {
   notify()
 }
 export function initializePreferences() {
-  try { favorites = readFavorites(localStorage) } catch { /* Storage is optional. */ }
+  favorites = readFavoriteRecord()
   restoreLanguage()
   window.addEventListener('storage', event => {
     if (event.storageArea !== localStorage) return
-    if (event.key === FAVORITES_KEY || event.key === null) favorites = readFavorites(localStorage)
+    if (event.key === FAVORITES_KEY || event.key === null) {
+      const incoming = readFavoriteRecord()
+      favorites = incoming.source === undefined ? { ...favorites, source: undefined } : incoming
+    }
     if (event.key === LANGUAGE_KEY || event.key === null) {
       explicitlyChosen = readLanguage(localStorage)
       restoreLanguage()
@@ -46,11 +49,20 @@ export function toggleLanguage() {
 }
 
 export function useLanguage() { return useSyncExternalStore(subscribe, () => language) }
-export function useFavorites() { return useSyncExternalStore(subscribe, () => favorites) }
-export function currentFavorites() { return favorites }
-export function publishFavorites(value: Set<string>) { favorites = value; notify() }
+export function useFavorites() { return useSyncExternalStore(subscribe, () => favorites.value) }
+export function useFavoritesProtected() { return useSyncExternalStore(subscribe, () => favorites.source === undefined) }
+export function currentFavorites() { return favorites.value }
+export function currentFavoriteRecord() { return favorites }
+export function publishFavorites(value: Set<string>, source: SavedRecord<Set<string>>['source']) { favorites = { value, source }; notify() }
 export function persistFavorites(value: Set<string>) {
-  publishFavorites(value)
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...value])); return true }
-  catch { return false }
+  try {
+    const encoded = JSON.stringify([...value])
+    checkSavedSource(localStorage, FAVORITES_KEY, favorites.source)
+    localStorage.setItem(FAVORITES_KEY, encoded)
+    publishFavorites(value, encoded)
+    return true
+  } catch {
+    publishFavorites(value, favorites.source)
+    return false
+  }
 }

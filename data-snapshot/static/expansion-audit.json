@@ -1,39 +1,39 @@
 {
   "retrievedAt": "2026-11-20T03:48:36.478Z",
   "officialRecords": 3615,
-  "matchedRatings": 485,
-  "ratingPatches": 434,
-  "unresolvedRatings": 3130,
+  "matchedRatings": 503,
+  "ratingPatches": 442,
+  "unresolvedRatings": 3112,
   "ratingSnapshots": [
     {
       "province": "浙江省",
       "date": "2024-12-31",
       "total": 940,
-      "matched": 160
+      "matched": 162
     },
     {
       "province": "辽宁省",
       "date": "2025-12-31",
       "total": 600,
-      "matched": 70
+      "matched": 76
     },
     {
       "province": "山东省",
       "date": "2025-12-31",
       "total": 1271,
-      "matched": 143
+      "matched": 149
     },
     {
       "province": "福建省",
       "date": "2025-12-31",
       "total": 554,
-      "matched": 61
+      "matched": 64
     },
     {
       "province": "西藏自治区",
       "date": "2026-08",
       "total": 209,
-      "matched": 37
+      "matched": 38
     },
     {
       "province": "河北省",
@@ -55,7 +55,7 @@
   "zhejiang": 11118,
   "gradeCounts": {
     "5A": 372,
-    "4A": 202,
+    "4A": 210,
     "3A": 197,
     "2A": 29,
     "1A": 6
@@ -107,16 +107,16 @@
       "gzipBytes": 15175
     },
     "additional-enrichments.json": {
-      "bytes": 2149784,
-      "gzipBytes": 506248
+      "bytes": 2652342,
+      "gzipBytes": 583583
     },
     "grade-enrichments.json": {
-      "bytes": 89522,
-      "gzipBytes": 10173
+      "bytes": 91219,
+      "gzipBytes": 10444
     },
     "ratings-catalog.json": {
-      "bytes": 1242238,
-      "gzipBytes": 80752
+      "bytes": 1244803,
+      "gzipBytes": 81547
     }
   },
   "datasetSizeNote": "Static UTF-8 JSON / gzip bytes, not runtime RAM usage",
@@ -276,5 +276,20 @@
         "status": "unverified"
       }
     ]
-  }
+  },
+  "coverageUpdate": {
+    "cityAssignments": 6330,
+    "translations": 71,
+    "officialNames": 136,
+    "themeAliases": 28,
+    "ratingDecisions": 19,
+    "ratedVisitorProfiles": 17
+  },
+  "ratingSubjectHolds": [
+    {
+      "slug": "osm-n4171015213",
+      "reason": "facility-name-conflict",
+      "reviewDate": "2026-12-12"
+    }
+  ]
 }

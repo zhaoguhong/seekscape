@@ -1,3 +1,4 @@
+import { validatePlace } from './catalog-validation.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -158,7 +159,7 @@ test('ordinary place descriptions carry language-specific evidence in both local
   assert.ok(excerpts.length > 100)
   for (const s of excerpts) {
     assert.equal(s.license, 'CC BY-SA 4.0')
-    assert.match(s.url, /^https:\/\/(?:zh|en)\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/)
+    assert.match(s.url, /^https:\/\/(?:zh|en)\.(?:wikipedia|wikivoyage)\.org\/w\/index\.php\?oldid=\d+$/)
   }
   const officialTranslations = sources.filter(s => s.license === 'Government Data Open License 1.0')
   assert.ok(officialTranslations.length >= 25)
@@ -173,4 +174,37 @@ test('ordinary place descriptions carry language-specific evidence in both local
   const register = Object.entries(info).filter(([,p]) => p.description_sources?.en?.provider === 'State Council')
   assert.ok(register.length > 0)
   for (const [,p] of register) assert.equal(p.grade, undefined)
+})
+
+test('the Jinan mountain profile credits its specific travel listing in both languages without adding a city guide link', async () => {
+  const entry = (await read('additional-enrichments.json'))['osm-w39517928']
+  assert.equal(byId.get('osm-w39517928')?.name_zh, '千佛山景区')
+  assert.match(entry.description_zh, /石窟/)
+  assert.match(entry.description_en, /grottoes/)
+  assert.equal(entry.guide_links, undefined)
+  for (const lang of ['zh', 'en']) {
+    const credit = entry.description_sources[lang]
+    assert.equal(credit.url, 'https://en.wikivoyage.org/w/index.php?oldid=5405851')
+    assert.equal(credit.source_language, 'en')
+    assert.equal(credit.license, 'CC BY-SA 4.0')
+    assert.equal(credit.translation_by, lang === 'zh' ? 'Seekscape' : undefined)
+  }
+})
+
+test('Daming Mountain keeps the roster and ID separate until its map subject is verified', async () => {
+  const slug = 'osm-n4171015213'
+  const place = byId.get(slug)!
+  assert.equal(place.name_en, 'Daming Mountain Scenic Area Ticket Office')
+  assert.equal(place.grade, null)
+  assert.equal(patches[slug], undefined)
+  assert.equal((await read('additional-enrichments.json'))[slug].coordinate_status, 'unverified')
+  const row = catalog.find((entry: {candidates?: string[]}) => entry.candidates?.includes(slug))
+  assert.equal(row.status, 'unresolved')
+  assert.equal(row.reason, 'facility-name-conflict')
+  assert.equal(row.slug, undefined)
+  assert.equal(row.grade, '4A')
+  assert.equal(row.snapshot, '2024-12-31')
+  const rated = { ...place, grade: row.grade, grade_source_url: row.source_url, grade_snapshot: row.snapshot }
+  assert.doesNotThrow(() => validatePlace({ ...rated, name_en: 'Daming Mountain Scenic Area' }))
+  assert.throws(() => validatePlace(rated), /grade scope/)
 })

@@ -1,4 +1,5 @@
 import type { ScenicArea } from './scenic.ts'
+import { validateCatalogBatch } from './catalog-assembly.ts'
 
 const DATABASE = 'seekscape:catalog-cache'
 const STORE = 'catalog'
@@ -45,29 +46,37 @@ async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjec
   }).catch(() => { database.close(); return undefined })
 }
 
-export async function readCatalogCache(version: string) {
+// Staged rows are private until the transaction commits and returns a count.
+// Only the unique IDs survive between reads in the worker.
+export async function scanCatalogCache(version: string, expectedCount: number | undefined, stage: (rows: ScenicArea[]) => void) {
   if (!version) return
-  return transaction<ScenicArea[]>('readonly', (store, accept) => {
+  return transaction<number>('readonly', (store, accept) => {
     const manifest = store.get('manifest')
     manifest.onsuccess = () => {
       const record = manifest.result
       if (record?.schema !== SCHEMA || record.version !== version || !Number.isSafeInteger(record.count) || record.count < 1) return
-      const areas: ScenicArea[] = []
+      if (expectedCount !== undefined && record.count !== expectedCount) return
+      const ids = new Set<string>()
       function readChunk() {
-        const request = store.get(Math.floor(areas.length / chunkSize))
+        const request = store.get(ids.size / chunkSize)
         request.onsuccess = () => {
           const rows = request.result
-          if (!Array.isArray(rows) || rows.length !== Math.min(record.count - areas.length, chunkSize)) return
-          if (!rows.every(area => area && typeof area.slug === 'string' && typeof area.name_zh === 'string' &&
-            Number.isFinite(area.latitude) && Number.isFinite(area.longitude))) return
-          areas.push(...rows)
-          if (areas.length === record.count) accept(areas)
-          else readChunk()
+          if (!Array.isArray(rows) || rows.length !== Math.min(record.count - ids.size, chunkSize) ||
+              !validateCatalogBatch(rows, ids)) return
+          stage(rows)
+          if (ids.size < record.count) readChunk()
+          else accept(ids.size)
         }
       }
       readChunk()
     }
   })
+}
+
+export async function readCatalogCache(version: string, expectedCount?: number) {
+  const areas: ScenicArea[] = []
+  const count = await scanCatalogCache(version, expectedCount, rows => areas.push(...rows))
+  return count === undefined ? undefined : areas
 }
 
 export async function writeCatalogCache(version: string, areas: ScenicArea[]) {

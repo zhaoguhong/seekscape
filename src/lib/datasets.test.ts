@@ -1,11 +1,30 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gzipSync } from 'node:zlib'
-import { assembleCatalog, datasetRequest, decodeDatasetResponse, loadDataset, seedPlaces, type CatalogSeed } from './datasets.ts'
+import { applyGradeEnrichments, assembleCatalog, datasetRequest, decodeDatasetResponse, loadDataset, seedPlaces, type CatalogSeed } from './datasets.ts'
+import { validatePlace } from './catalog-validation.ts'
 import { mobileMapPadding } from './map-layout.ts'
 import type { ScenicArea } from './scenic.ts'
 
 const sample = { name: '九溪十八涧', coordinates: [120.1, 30.2], tags: ['trail', '溪谷'] }
+
+test('grade patches cannot promote internal features, and the roster date retains its actual precision', () => {
+  const source: ScenicArea = { slug: 'site', name_zh: '景区', name_en: 'Scenic area', pinyin: 'jing qu',
+    province_zh: '浙江省', province_en: 'Zhejiang', city_zh: '杭州市', latitude: 30, longitude: 120,
+    grade: null, coordinate_source: 'openstreetmap', profile_url: '', guide_url: '' }
+  const patch = { grade: '4A' as const, grade_snapshot: '2026-08', grade_source_url: 'https://ct.zj.gov.cn/list' }
+  for (const feature of [{ scope: 'trail' as const }, { subtype: 'peak' }, { subtype: 'pavilion' },
+    { subtype: 'cave_entrance' }, { subtype: 'lake' }]) {
+    assert.throws(() => applyGradeEnrichments([{ ...source, ...feature }], { site: patch }), /grade target/)
+    assert.throws(() => validatePlace({ ...source, ...feature, ...patch }), /grade/)
+  }
+  const [site] = applyGradeEnrichments([source], { site: patch })
+  validatePlace(site)
+  assert.equal(site.grade_snapshot, '2026-08')
+  validatePlace({ ...site, grade_snapshot: '2024-02-29' })
+  for (const value of ['2026-00', '2026-02-29', '2026-06-31', 'pending'])
+    assert.throws(() => validatePlace({ ...site, grade_snapshot: value }), /grade/)
+})
 
 test('stream loader handles gzip and JSON already decoded by the hosting service', async () => {
   const json = JSON.stringify(sample)

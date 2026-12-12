@@ -44,7 +44,8 @@ test('local packages reproduce the national catalog, including unknown cities an
   }
   for (const [region, city] of Object.entries(review.municipalities)) {
     const oldFile = 'local/v2/' + region + '-1.json'
-    const oldIds = unpackPlaces(JSON.parse(assets.get(oldFile)!.source)).map(p => p.slug)
+    const oldPlaces = unpackPlaces(JSON.parse(assets.get(oldFile)!.source))
+    const oldIds = oldPlaces.map(p => p.slug)
     const rows = review.records.filter(row => row.region === region)
     assert.deepEqual(oldIds.sort(), rows.map(row => row.slug).sort())
     for (const row of rows) {
@@ -56,6 +57,9 @@ test('local packages reproduce the national catalog, including unknown cities an
         const prior = unpackPlaces(JSON.parse(assets.get('local/v2/chongqing-1-remaining.json')!.source))
         assert.equal(prior.length, 6)
         assert.equal(prior.find(p => p.slug === row.slug)?.province_zh, '重庆市')
+        const legacy = unpackPlaces(JSON.parse(assets.get('local/v1/chongqing-1.json')!.source))
+        for (const previous of [prior, oldPlaces, legacy])
+          assert.equal(previous.find(p => p.slug === row.slug)?.coordinate_status, 'unverified')
       } else {
         assert.deepEqual([place.city_zh, place.city_en], row.decision === 'fill' ? [city.zh, city.en] : ['', ''], row.slug)
       }
@@ -72,6 +76,67 @@ test('local packages reproduce the national catalog, including unknown cities an
     assert.equal(ids[id],bySlug.get(id))
   }
   const legacy = JSON.parse(assets.get('local/v1/directory.json')!.source)
+  const assignments = JSON.parse(await readFile(new URL('../../scripts/data/city-gaps.json', import.meta.url), 'utf8'))
+  const older = new Map<string, Set<string>>()
+  for (const row of assignments.records) {
+    const place = original.get(row.slug)!
+    assert.deepEqual([place.name_zh, place.longitude, place.latitude, place.city_zh, place.city_en],
+      [row.name, ...row.coordinates, row.city, row.city_en], row.slug)
+    assert.equal(placeRegion(place)?.id, row.region)
+    assert.match(bySlug.get(row.slug)!, /-assigned(-[0-9]+)?\.json$/)
+    if (!older.has(row.region)) {
+      const old = legacy.regions[row.region].find((entry: {city: string}) => !entry.city)
+      const stem = old.file.replace('/v1/', '/v2/').slice(0, -5)
+      const ids = new Set<string>()
+      for (let n = 0; ; n++) {
+        const part = assets.get(stem + (n ? '-' + n : '') + '.json')
+        if (!part) break
+        for (const previous of unpackPlaces(JSON.parse(part.source))) ids.add(previous.slug)
+      }
+      assert.equal(ids.size, old.count, row.region)
+      older.set(row.region, ids)
+    }
+    assert.ok(older.get(row.region)?.has(row.slug), row.slug)
+  }
+  for (const row of assignments.conflicts) {
+    const place = original.get(row.slug)!
+    assert.equal(place.city_zh, '', row.slug)
+    assert.equal(place.coordinate_status, row.coordinate_status, row.slug)
+  }
+  assert.equal(original.get('overture-b493c9a3-e6ea-4196-a228-a6852468c252')?.coordinate_status, 'unverified')
+  assert.equal(original.get('geonames-1915714')?.city_zh, '')
+  assert.equal(original.get('osm-w203122000')?.city_zh, '高雄市')
+  assert.equal(original.get('wd-q716206')?.city_zh, '南投县')
+  const changes = JSON.parse(await readFile(new URL('../../scripts/data/coverage-review-2026-12.json', import.meta.url), 'utf8'))
+  for (const row of changes.ratings) {
+    const place = original.get(row.slug)!
+    assert.equal(place.grade, row.grade)
+    if (row.decision === 'matched') {
+      assert.equal(place.grade_snapshot, row.snapshot)
+      assert.equal(place.grade_source_url, row.source_url)
+      assert.equal(place.grade_official_name, row.name_zh)
+    } else assert.equal(place.grade_snapshot, metadata.snapshot)
+    if (row.pointSlug) {
+      assert.ok(original.has(row.pointSlug))
+      assert.ok(!original.get(row.pointSlug)?.grade)
+    }
+  }
+  for (const row of changes.translations) {
+    const place = original.get(row.slug)!
+    const language = row.sourceLanguage === 'zh' ? 'en' : 'zh'
+    assert.equal(language === 'zh' ? place.description_zh : place.description_en, row.text)
+    const credit = place.description_sources?.[language]
+    assert.equal(credit?.url, row.url)
+    assert.equal(credit?.license, 'CC BY-SA 4.0')
+    assert.equal(credit?.translation_by, 'Seekscape')
+  }
+  for (const row of [...changes.aliases, ...changes.themeAliases]) {
+    for (const alias of row.aliases ?? [row.alias]) {
+      const name = normalizeSearch(alias)
+      const shard = JSON.parse(assets.get('local/v2/names-' + lookupShard(name) + '.json')!.source)
+      assert.ok(shard[name].some((card: SearchCard) => card[0] === row.slug), alias)
+    }
+  }
   const legacyCity = legacy.regions.jiangsu.find((item: {city: string}) => item.city === '苏州市')
   const legacyRows = unpackPlaces(JSON.parse(assets.get(legacyCity.file)!.source))
   assert.equal(legacyRows.length, legacyCity.count)
@@ -81,6 +146,10 @@ test('local packages reproduce the national catalog, including unknown cities an
   assert.equal(suzhou.city, '苏州市')
   assert.equal(suzhou.count, all.filter(p => p.city_zh === suzhou.city && p.province_zh === '江苏省').length)
   assert.equal(matchingCities(directory, '布达拉宫').length, 0)
+  assert.deepEqual(matchingCities(directory, 'hangzhouxihu').map(c => c.city), ['杭州市'])
+  assert.deepEqual(matchingCities(directory, "Xi'an").map(c => c.city), ['西安市'])
+  assert.deepEqual(matchingCities(directory, 'xianyang').map(c => c.city), ['咸阳市'])
+  assert.deepEqual(matchingCities(directory, 'Suzhou Museum').map(c => c.city).sort(), ['宿州市', '苏州市'].sort())
   for (const id of ['jinji-lake', 'potala-palace', 'west-lake', 'wd-q243', 'wd-q79961', 'wd-q44440', 'osm-r17918221', 'osm-n10542338836']) {
     const place = original.get(id)!
     const term = normalizeSearch(place.name_zh)

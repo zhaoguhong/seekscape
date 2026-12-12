@@ -31,8 +31,8 @@ export function useExactPlaceSearch(term: string, active: boolean) {
 export function useQueryPreview(term: string, active: boolean, directory?: LocalDirectory) {
   const key = normalizeSearch(term.trim())
   const exact = useExactPlaceSearch(term, active)
-  const [preview, setPreview] = useState<{ key: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup> }>()
-  const [released, setReleased] = useState('')
+  const [preview, setPreview] = useState<{ term: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup> }>()
+  const [released, setReleased] = useState(false)
   const city = useMemo(() => {
     const matches = active && key && directory ? matchingCities(directory, term) : []
     return matches.length === 1 ? matches[0] : undefined
@@ -51,33 +51,58 @@ export function useQueryPreview(term: string, active: boolean, directory?: Local
     if (!active || !key || !exact.resolved) return []
     const localExact = city && exact.cards.filter(card => card[3] === city.region && card[4] === city.city)
     if (localExact?.length) return [...new Set(localExact.map(card => card[11]))].slice(0, 4)
-    const files = city ? cityParts(city).slice(0, 4).map(item => item.file) : []
+    // A city prefix can also be part of an official name in another city.
+    // Keep room for that exact hit, e.g. Shanghai's 南京路步行街.
+    const files = city ? cityParts(city).slice(0, exact.cards.length ? 3 : 4).map(item => item.file) : []
     for (const card of exact.cards) {
       if (files.length >= 4) break
       if (!files.includes(card[11])) files.push(card[11])
     }
     return files
   }, [active, key, exact.resolved, exact.cards, city])
-  const fileKey = JSON.stringify(files)
   const enabled = active && !!key && exact.resolved && !!directory
   useEffect(() => {
     if (!enabled) return
     const controller = new AbortController()
-    const filesToRead: string[] = JSON.parse(fileKey)
-    void Promise.all(filesToRead.map(file => readRows({file}, controller.signal))).then(batches => {
-      if (!controller.signal.aborted) {
-        const areas = batches.flat().filter(p => matchesSearch(p, term))
-        setPreview({key, areas, lookup: createCatalogLookup(areas)})
-      }
-    }).catch(() => { if (!controller.signal.aborted) setPreview({key, areas: [], lookup: createCatalogLookup()}) })
+    const local = new Set(city ? cityParts(city).map(item => item.file) : [])
+    const batches = new Map<string, ScenicArea[]>()
+    const publish = () => {
+      if (controller.signal.aborted) return
+      // Don't promote a distant namesake before the requested city's
+      // partitions settle. A failed or slow unrelated shard is independent.
+      if (files.some(file => local.has(file) && !batches.has(file))) return
+      const areas = files.flatMap(file => batches.get(file) ?? [])
+      if (areas.length || batches.size === files.length)
+        setPreview({ term, areas, lookup: createCatalogLookup(areas) })
+    }
+    if (!files.length) publish()
+    for (const file of files) {
+      void readRows({ file }, controller.signal).then(rows => {
+        batches.set(file, rows.filter(p => matchesSearch(p, term)))
+      }).catch(() => { batches.set(file, []) }).then(publish)
+    }
     return () => controller.abort()
-  }, [enabled, key, term, fileKey])
-  const result = active && preview?.key === key ? preview : undefined
+  }, [enabled, city, term, files])
+  // Spacing can change which words belong to the place and the location,
+  // even when the compact lookup key is unchanged.
+  const result = active && preview?.term === term ? preview : undefined
   useEffect(() => {
-    if (!result) return
-    // Allow the preview commit and one paint before starting the national path.
-    const timer = setTimeout(() => setReleased(key), 160)
+    if (!active) { setReleased(false); return }
+    if (released) return
+    if (!key) { setReleased(true); return }
+    // Keep a fixed upper bound across keystrokes, slow shards and partial
+    // results. Once released, the national worker survives later queries.
+    const timer = setTimeout(() => setReleased(true), 1200)
     return () => clearTimeout(timer)
-  }, [result, key])
-  return { result: result?.areas.length ? result : indexed ?? result, released: released === key && !!result }
+  }, [active, released, !!key])
+  // A click on the sole exact match switches to an ID lookup. Give the
+  // visitor a moment to open it without starting a redundant national read.
+  const soleMatch = exact.cards.length === 1 && result?.areas.length === 1 &&
+    result.areas[0].slug === exact.cards[0][0]
+  useEffect(() => {
+    if (!active || released || !result) return
+    const timer = setTimeout(() => setReleased(true), soleMatch ? 650 : 160)
+    return () => clearTimeout(timer)
+  }, [active, released, !!result, soleMatch])
+  return { result: result?.areas.length ? result : indexed ?? result, released: !key || released }
 }

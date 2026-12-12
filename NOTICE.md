@@ -14,9 +14,9 @@
 | 台湾官方观光数据 | 政府资料开放授权条款 1.0；保留官方来源与描述署名 | [SOURCES-extra.txt](data-snapshot/static/SOURCES-extra.txt) |
 | GeoNames | CC BY 4.0，保留来源并说明修改 | [SOURCES-additional.txt](data-snapshot/static/SOURCES-additional.txt)、[许可全文](data-snapshot/static/LICENSE-CC-BY-4.0.txt) |
 | Overture Maps Places | 按逐条 `upstream_sources` 保留来源与许可；当前记录含 CDLA-Permissive-2.0、Apache-2.0 | [SOURCES-additional.txt](data-snapshot/static/SOURCES-additional.txt)、[CDLA](data-snapshot/static/LICENSE-CDLA-Permissive-2.0.txt)、[Apache](data-snapshot/static/LICENSE-Apache-2.0.txt) |
-| 维基百科地点简介 | 原语言编者署名与固定修订链接随每条摘录显示；节选完整句，中文转简体。摘录适用 CC BY-SA 4.0 | [补充字段](data-snapshot/additional-enrichments.json.zst)、[许可全文](data-snapshot/static/LICENSE-CC-BY-SA-4.0.txt) |
+| 维基百科地点简介 | 详情保留编者署名和固定修订链接。摘录可转为简体，寻境译写的条目另标明原文语言和译写者。摘录与译写均适用 CC BY-SA 4.0 | [补充字段](data-snapshot/additional-enrichments.json.zst)、[译写记录](scripts/data/coverage-review-2026-12.json)、[已评级地点补录](scripts/data/rated-visitor-profiles.json)、[许可全文](data-snapshot/static/LICENSE-CC-BY-SA-4.0.txt) |
 | 苏州官方场馆、公园与文保资料，第八批全国重点文物保护单位 | 寻境据名录事实及发布机构资料撰写双语摘要，逐条标注来源与原文语言 | [来源注册表](data-records/sources.json) |
-| Wikivoyage / 维基导游 | CC BY-SA 4.0；保留原文页面和已有 revision ID | [地点](data-snapshot/wikivoyage-places.json.zst)、[补充链接](data-snapshot/additional-enrichments.json.zst)、[许可全文](data-snapshot/static/LICENSE-CC-BY-SA-4.0.txt) |
+| Wikivoyage / 维基导游 | CC BY-SA 4.0。保留原文页面和已有修订号。新增双语简介保留维基导游编者署名、原文语言与改写说明 | [地点](data-snapshot/wikivoyage-places.json.zst)、[补充字段](data-snapshot/additional-enrichments.json.zst)、[逐条依据](scripts/data/rated-visitor-profiles.json)、[许可全文](data-snapshot/static/LICENSE-CC-BY-SA-4.0.txt) |
 | 省级文旅部门 A 级名录 | 记录事实名称、评级、日期与官方出处；不对原政府附件声称开放授权 | [ratings-catalog.json](data-snapshot/ratings-catalog.json.zst)、[清洗用事实表](scripts/data/official-ratings.json) |
 | geoBoundaries CHN ADM1 | 当前所用快照声明 Public Domain；仅用于行政归属回退 | [SOURCES-osm.txt](data-snapshot/static/SOURCES-osm.txt) |
 

@@ -33,11 +33,12 @@ try {
   // Source rebuilds may reintroduce empty city fields. Reapply the frozen
   // review after imports and before re-creating theme projections.
   if (pipeline.includes('destination-review')) pipeline.splice(pipeline.indexOf('destination-review') + 1, 0, 'municipal-city-apply')
+  if (mode === 'review' && argumentsForScript.includes('--coverage-evidence')) pipeline.unshift('city-gap-evidence', 'rating-geometry-evidence')
   if (mode === 'municipalities' && argumentsForScript.includes('--evidence')) pipeline.unshift('municipal-city-evidence', 'municipal-followup-evidence')
   for (const id of pipeline) {
     const step = definitions.steps.find(step => step.id === id)
     if (step.script.endsWith('.py')) {
-      await recorder.runStep(id, '.cache/import-env/bin/python', [step.script, ...argumentsForScript])
+      await recorder.runStep(id, '.cache/import-env/bin/python', [step.script, ...(mode === 'review' ? [] : argumentsForScript)])
     } else {
       await recorder.runStep(id, process.execPath, ['--use-env-proxy', step.script, ...argumentsForScript])
     }

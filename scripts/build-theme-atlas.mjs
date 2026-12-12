@@ -4,7 +4,7 @@ import { recorder } from './lib/provenance.mjs'
 import { assembleCatalog } from '../src/lib/datasets.ts'
 import { addHongKongTrailThemes } from './lib/hk-trail-themes.mjs'
 import { TOPICS } from '../src/lib/themes.ts'
-import { getRegion } from '../src/lib/regions.ts'
+import { getRegion, REGIONS } from '../src/lib/regions.ts'
 
 const read = async name => JSON.parse(await readFile(`public/data/${name}.json`, 'utf8'))
 const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches] = await Promise.all(
@@ -45,6 +45,19 @@ for (const area of catalog) {
     grade: null, name_zh: note.name.zh, name_en: note.name.en, description_zh: note.description.zh, description_en: note.description.en }
 
 }
+
+// The compact OSM index carries only a guide flag. Reuse the exact language
+// links already published for this ID, keeping any curated link for that language.
+const osmMembers = Object.values(places).filter(place => place.source_id === 'openstreetmap')
+for (const region of REGIONS) {
+  const details = await read('osm-details/' + region.id)
+  for (const place of osmMembers) {
+    if (getRegion(place.province_zh)?.id !== region.id) continue
+    const links = details[place.slug]?.guide_links
+    if (links) place.guide_links = { ...links, ...place.guide_links }
+  }
+}
+
 for (const members of Object.values(sections).map(s => s.include ?? [])) {
   for (const id of members.filter(id => !/^Q\d+$/.test(id))) assert.ok(places[id], 'Unresolved shared domestic place: ' + id)
 }

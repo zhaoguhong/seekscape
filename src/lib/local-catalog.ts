@@ -51,13 +51,26 @@ export function unpackPlaces(table: PlaceTable): ScenicArea[] {
     table.schemas[schema].map((key, index) => [key, values[index]])) as unknown as ScenicArea)
 }
 export function matchingCities(directory: LocalDirectory, query: string, region = '') {
-  const term = query.trim().toLowerCase()
-  if (term.length < 2) return []
-  const spelling = normalizeSearch(term)
-  return Object.entries(directory.regions).flatMap(([id, cities]) =>
-    region && id !== region ? [] : cities.filter(({city, en}) =>
-      city && (spelling.startsWith(normalizeSearch(city.replace(/市$/, ''))) || (en && (term === en.toLowerCase() || term.startsWith(en.toLowerCase() + ' ')))))
-      .map(city => ({ ...city, region: id })))
+  const spelling = normalizeSearch(query)
+  if (spelling.length < 2) return []
+  // Use the same folding as the name index for joined pinyin and Xi'an /
+  // Xi’an. Prefer Xianyang over Xian, but preserve both cities named Suzhou.
+  const matches: (CityFile & { region: string })[] = []
+  let longest = 0
+  for (const [id, cities] of Object.entries(directory.regions)) {
+    if (region && id !== region) continue
+    for (const city of cities) {
+      if (!city.city) continue
+      const local = normalizeSearch(city.city.replace(/市$/, ''))
+      const english = normalizeSearch(city.en)
+      const length = Math.max(spelling.startsWith(local) ? local.length : 0,
+        spelling.startsWith(english) ? english.length : 0)
+      if (!length || length < longest) continue
+      if (length > longest) { matches.length = 0; longest = length }
+      matches.push({ ...city, region: id })
+    }
+  }
+  return matches
 }
 
 // A saved ID or a complete search term needs only one small, deterministic shard.

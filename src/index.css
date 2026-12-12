@@ -9,6 +9,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   --forest: #2b5a48;
+  --focus-color: #327452;
   --muted: #50664f;
   --border: #e6eae2;
   --paper: #fbfcf8;
@@ -23,7 +24,7 @@ button:disabled { cursor: default; opacity: .45; }
 button, a { touch-action: manipulation; }
 a { color: inherit; text-decoration: none; }
 button { border: 0; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #91b9a4; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 button { transition: background .18s, color .18s, box-shadow .18s; }
 svg { flex-shrink: 0; }
 .app-shell { height: var(--visible-height, 100dvh); min-height: 400px; overflow: hidden; display: flex; flex-direction: column; }
@@ -444,7 +445,7 @@ input::placeholder { color: #70806f; }
 .detail-source-record { border: 1px solid #e0e7d9; border-radius: 9px; padding: 0 12px; }
 .detail-source-record > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; min-height: 46px; font-size: 13px; color: #4b6949; }
 .detail-source-record > summary::-webkit-details-marker { display: none; }
-.detail-source-record > summary:focus-visible { outline: 3px solid #91b9a4; outline-offset: 3px; }
+.detail-source-record > summary:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 .detail-source-record[open] > summary svg { transform: rotate(180deg); }
 .detail-source-record .detail-facts > div:last-child { border-bottom: 0; }
 .map-tools { min-width: 56px; align-items: center; }
@@ -545,7 +546,7 @@ input::placeholder { color: #70806f; }
 .map-layers { position: absolute; z-index: 2; top: 18px; right: 20px; }
 .map-layers summary { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid #d7dfd4; border-radius: 8px; background: #fff; color: #375b43; list-style: none; font-size: 13px; cursor: pointer; }
 .map-layers summary::-webkit-details-marker { display: none; }
-.map-layers summary:focus-visible { outline: 3px solid #91b9a4; }
+.map-layers summary:focus-visible { outline: 3px solid var(--focus-color); }
 .map-layers .map-display-switch { top: calc(100% + 5px); left: auto; right: 0; white-space: nowrap; z-index: 3; }
 .workspace .map-search-view { top: 78px; }
 .workspace .map-location-status { top: 134px; }
@@ -599,3 +600,6 @@ input::placeholder { color: #70806f; }
     .app-shell[data-has-query="true"] .mobile-sheet-actions { padding-bottom: 4px; }
   }
 }
+
+.search-form:focus-within, .mobile-search:focus-within { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+.search-form input:focus-visible { outline: none; }

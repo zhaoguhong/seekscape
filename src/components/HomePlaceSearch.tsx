@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { followsInPlace, followSiteLink } from '../lib/site-navigation.ts'
+import PlaceSuggestion from './PlaceSuggestion.tsx'
+import { followSiteLink } from '../lib/site-navigation.ts'
 import { useCityDirectory, useExactPlaceSearch, usePlaceCatalog } from '../hooks/useLocalCatalog.ts'
 import { matchingCities } from '../lib/local-catalog.ts'
 import { DISCOVERY_KEY, readDiscoveryMode } from '../lib/discovery.ts'
 import { rankPlaceSuggestions } from '../lib/home-search.ts'
 import { getRegion, placeRegion, regionName } from '../lib/regions.ts'
-import { locationName, placeName, hasVerifiedPosition, type ScenicArea } from '../lib/scenic.ts'
+import { normalizeSearch, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
 
 export { loadCityDirectory } from '../hooks/useLocalCatalog.ts'
@@ -26,7 +27,7 @@ export default function HomePlaceSearch({ query, region, language, active, favor
   const city = matches.length === 1 ? matches[0] : undefined
   const localRegion = !directoryFailed ? city?.region || region : ''
   const noExact = resolved && (namesFailed || !cards.some(row => !region || row[3] === region))
-  const needsFuzzy = !localRegion && noExact && [...term].length > 1
+  const needsFuzzy = !localRegion && noExact && [...normalizeSearch(term)].length > 1
   const [settled, setSettled] = useState('')
   useEffect(() => {
     if (!active || !needsFuzzy) return
@@ -52,17 +53,14 @@ export default function HomePlaceSearch({ query, region, language, active, favor
   if (region) params.set('region', region)
   const zh = language === 'zh'
   return <section className="home-places" aria-label={zh ? '地点搜索结果' : 'Place search results'}>
-    <h2>{onlyCity ? (zh ? city.city + '地点' : 'Places in ' + city.en) : zh ? '地点' : 'Places'}</h2>
+    <h2 aria-live="polite">{onlyCity ? (zh ? city.city + '地点' : 'Places in ' + city.en) : zh ? '地点' : 'Places'}</h2>
+    {results.map(area => <PlaceSuggestion key={area.slug} area={area} language={language} onLeave={onLeave}/>)}
     {matches.slice(0, 4).map(row => <a className="atlas-link" key={row.file} onClick={followSiteLink}
       href={'?' + new URLSearchParams({ view: 'explore', region: row.region, city: row.city, lang: language })}>
       {zh ? '浏览' + row.city + '地点' : 'Explore places in ' + row.en}{matches.length > 1 && ' · ' + regionName(getRegion(row.region)!, language)} →
     </a>)}
-    {results.map(area => <a data-search-place={area.slug} onClick={event => { if (followsInPlace(event)) onLeave(area.slug); followSiteLink(event) }} key={area.slug}
-      href={'?' + new URLSearchParams({ place: area.slug, lang: language, region: placeRegion(area)!.id, ...(area.city_zh ? {city: area.city_zh} : {}) })}>
-      <strong>{placeName(area, language)}</strong><small>{locationName(area, language)}{!hasVerifiedPosition(area) && ' · ' + t(language, 'coordinatePending')}</small>
-    </a>)}
     {loadState.includes('error') && (!!localRegion || national) ? <button onClick={retryCatalog}>{t(language, 'moreDataError')} · {t(language, 'retry')}</button>
       : !results.length && <small role="status">{loading ? (zh ? '正在检索地点目录…' : 'Searching the catalog…') : noExact && !localRegion && !needsFuzzy ? (zh ? '可继续输入，或查看全部搜索结果' : 'Keep typing or search all places') : (zh ? '未找到匹配地点' : 'No matching places')}</small>}
-    <a onClick={followSiteLink} className="atlas-link" href={'?' + params}>{region ? (zh ? '查看本地区全部搜索结果' : 'See all regional results') : (zh ? '搜索全部地点中的「' + term + '」' : 'Search all places for “' + term + '”')} →</a>
+    <a onClick={followSiteLink} className="atlas-link" href={'?' + params}>{region ? (zh ? '查看本地区全部搜索结果' : 'See all regional results') : (zh ? '在全部地点中搜索' : 'Search all places')} →</a>
   </section>
 }

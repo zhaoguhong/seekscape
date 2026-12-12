@@ -15,7 +15,7 @@ test('theme, saved and search screens meet automated accessibility checks in bot
     for (const mode of ['light', 'dark']) {
       if (await page.locator('html').getAttribute('data-appearance') !== mode) await page.locator('.appearance-toggle:visible').click()
       await expect(page.locator('html')).toHaveAttribute('data-appearance', mode)
-      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
       expect(result.violations.map(v => [v.id, v.nodes.map(n => n.target)]), query + ' ' + mode).toEqual([])
     }
   }

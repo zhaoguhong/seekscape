@@ -18,6 +18,7 @@ export interface ExplorerSnapshot {
   withinView: boolean
   selectedSlug?: string
   selectedCollection: string
+  footprintRegion?: string
   visibleCount: number
   scrollTop: number
   focusSlug?: string
@@ -96,5 +97,8 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   if (finite(saved.scrollTop, 0, Number.MAX_SAFE_INTEGER)) shared.scrollTop = saved.scrollTop
   if (typeof saved.focusSlug === 'string') shared.focusSlug = saved.focusSlug
   if (typeof saved.selectedCollection === 'string') shared.selectedCollection = saved.selectedCollection
+  if (shared.view === 'saved' && typeof saved.footprintRegion === 'string') {
+    shared.footprintRegion = getRegion(saved.footprintRegion)?.id ?? ''
+  }
   return shared
 }

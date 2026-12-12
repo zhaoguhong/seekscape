@@ -6,7 +6,7 @@ import { rankPlaceSuggestions } from './home-search.ts'
 import { searchCard } from './local-catalog.ts'
 import { REGIONS, getRegion } from './regions.ts'
 import { isTravelPlace, matchesExactPlaceName, readDiscoveryMode, visibleInDiscovery } from './discovery.ts'
-import { matchesSearch, sortSearchResults } from './scenic.ts'
+import { matchesSearch, searchPlaces, sortSearchResults } from './scenic.ts'
 import type { ScenicArea } from './scenic.ts'
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../public/data/${name}.json`, import.meta.url), 'utf8'))
 const places = assembleCatalog({base:read('scenic-areas'),extra:read('open-places'),enrichments:read('enrichments'),metadata:read('metadata')},{index:read('osm-index'),additional:read('additional-places'),ratedOsm:read('rated-osm-places'),grades:read('grade-enrichments'),voyage:read('wikivoyage-places'),voyagePatches:read('additional-enrichments')})
@@ -54,6 +54,32 @@ test('bundled catalog returns the Hangzhou West Lake destination first for joine
   for (const query of ['杭州西湖', '杭州市西湖', '杭州 西湖']) {
     const found = places.filter(place => matchesSearch(place, query) && visibleInDiscovery(place, 'travel', query))
     assert.equal(sortSearchResults(found, query)[0]?.slug, 'west-lake', query)
+  }
+})
+
+test('whole-location searches and joined spellings agree across the home and nationwide paths', () => {
+  const all: ScenicArea[] = [...places, ...read('world-places')]
+  assert.equal(searchPlaces(all, '___'), all)
+  assert.deepEqual(rankPlaceSuggestions('——', all, [], ''), [])
+  for (const [term, id] of [
+    ['hangzhouxihu', 'osm-r2308774'], ['蘇州博物館西館', 'osm-r17918221'],
+    ['suzhoubowuguanxiguan', 'osm-r17918221'], ['Paris', 'wd-q243'], ['法国', 'wd-q243'],
+    ['巴黎铁塔', 'wd-q243'], ['南京路步行街', 'osm-w27041875'], ['吉林省博物院', 'osm-w235016362'],
+  ]) {
+    const rows = searchPlaces(all, term)
+    assert.deepEqual(rows, all.filter(area => matchesSearch(area, term)), term)
+    const results = sortSearchResults(rows.filter(place => visibleInDiscovery(place, 'travel', term)), term)
+    assert.equal(results[0]?.slug, id, term)
+    assert.equal(rankPlaceSuggestions(term, all, [], '')[0]?.slug, id, term)
+    if (term === 'Paris') assert.ok(results.some(p => p.slug === 'osm-w442462675'))
+    if (term === '法国') assert.ok(results.some(p => p.slug === 'osm-w1456261874'))
+    if (term === 'hangzhouxihu') {
+      const city = { region: 'zhejiang', city: '杭州市' }
+      const local = all.filter(p => p.city_zh === city.city)
+      const other = rows.filter(p => p.name_zh === '杭州西湖' && p.city_zh !== city.city).map(p => searchCard(p))
+      assert.ok(other.length > 1)
+      assert.equal(rankPlaceSuggestions(term, local, other, '', city)[0]?.slug, id)
+    }
   }
 })
 

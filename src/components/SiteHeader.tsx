@@ -40,7 +40,7 @@ export default function SiteHeader({ language, view, toggleLanguage, onAbout }: 
       <button type="button" className="appearance-toggle" onClick={toggleAppearance} aria-label={appearanceLabel} title={appearanceLabel}>
         {dark ? <Sun size={18} aria-hidden="true"/> : <Moon size={18} aria-hidden="true"/>}
       </button>
-      <button className="language-button" onClick={toggleLanguage} aria-label={t(language, 'language')} title={t(language, 'language')}>{zh ? 'EN' : '中文'}</button>
+      <button className="language-button" onClick={toggleLanguage} aria-label={(zh ? 'EN · ' : '中文 · ') + t(language, 'language')} title={t(language, 'language')}>{zh ? 'EN' : '中文'}</button>
       {onAbout && <button className="about-button" onClick={onAbout} aria-label={t(language, 'about')} title={t(language, 'about')}><Info size={16}/></button>}
     </div>
   </header>

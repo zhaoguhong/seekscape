@@ -228,7 +228,8 @@
         "public/data/wikivoyage-places.json",
         "public/data/additional-enrichments.json",
         "scripts/data/world-landmarks.json",
-        "public/data/world-places.json"
+        "public/data/world-places.json",
+        "public/data/osm-details/*.json"
       ],
       "outputs": [
         "public/data/theme-atlas.json"
@@ -241,11 +242,13 @@
         "scripts/lib/hk-trail-themes.mjs",
         "src/lib/datasets.ts",
         "src/lib/scenic.ts",
-        "scripts/lib/provenance.mjs"
+        "scripts/lib/provenance.mjs",
+        "src/lib/regions.ts"
       ],
       "rules": [
         "编辑逐条确认成员与现有地点 ID；仅以 ID 关联已发布目录，缺失、重复或缺少双语简介时停止生成",
-        "保留原始坐标及其来源；传统名录和编辑选题分别标记。参考页仅作事实核对与链接，不复制原文"
+        "保留原始坐标及其来源；传统名录和编辑选题分别标记。参考页仅作事实核对与链接，不复制原文",
+        "Supplement missing theme guide languages from the same OSM ID and region. Keep existing links on conflicts."
       ]
     },
     {
@@ -748,6 +751,7 @@
         "scripts/import-additional.mjs",
         "scripts/lib/additional-match.mjs",
         "scripts/lib/rating-match.mjs",
+        "src/lib/rating-subject.ts",
         "src/lib/scenic.ts",
         "src/lib/regions.ts",
         "scripts/data/place-exclusions.json",
@@ -947,7 +951,28 @@
         "scripts/data/heritage-2013-matches.json",
         "scripts/data/sparse-city-profiles.json",
         "scripts/data/mct-visitor-profiles.json",
-        "scripts/data/regional-visitor-profiles.json"
+        "scripts/data/regional-visitor-profiles.json",
+        "scripts/data/city-gaps.json",
+        "scripts/data/coverage-review-2026-12.json",
+        "scripts/data/rating-subject-holds.json",
+        "scripts/data/rated-visitor-profiles.json",
+        ".cache/additional/wikivoyage-en-cities-2d1f74f7ee14.json",
+        ".cache/additional/wikivoyage-en-cities-3214b584d621.json",
+        ".cache/additional/wikivoyage-en-zhejiang.json",
+        ".cache/additional/wikivoyage-zh-cities-bf00c4a4a673.json",
+        ".cache/additional/wikivoyage-zh-zhejiang.json",
+        ".cache/data/wp-intros-zh-e74603afdc655dad.json",
+        ".cache/data/wp-intros-zh-be4f916b46b99d91.json",
+        ".cache/data/wp-intros-zh-1e5c9a927866729b.json",
+        ".cache/data/wp-intros-zh-26e2b2c7fd5ee5d4.json",
+        ".cache/data/wp-sparse-zh-3733fe5b59aeef5c.json",
+        ".cache/data/wp-sparse-zh-a2d3fad4b75096dd.json",
+        "scripts/data/theme-guide.json",
+        ".cache/data/review-wanfo.html",
+        ".cache/additional/fujian-2025.xlsx",
+        ".cache/data-research-2026-10-04/shandong-a-scenic-areas-2025.xlsx",
+        ".cache/data-research-2026-10-04/liaoning-a-scenic-areas-2025.xlsx",
+        ".cache/additional/rating-geometry-audit.json"
       ],
       "outputs": [
         "public/data/enrichments.json",
@@ -961,6 +986,7 @@
       ],
       "reports": [
         "scripts/data/destinations-2026-11.json",
+        "scripts/data/rated-visitor-profiles.json",
         "public/data/ratings-catalog.json",
         "public/data/expansion-audit.json"
       ],
@@ -968,15 +994,22 @@
         "scripts/apply-destination-review.mjs",
         "scripts/data/destinations-2026-11.json",
         "scripts/lib/rating-match.mjs",
+        "src/lib/rating-subject.ts",
         "src/lib/catalog-assembly.ts",
         "src/lib/regions.ts",
         "src/lib/scenic.ts",
-        "scripts/data/search-and-rating-review.json"
+        "scripts/data/search-and-rating-review.json",
+        "scripts/lib/rated-visitor-profiles.mjs",
+        "scripts/lib/reviewed-gaps.mjs"
       ],
       "rules": [
         "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。",
+        "对中英文标注冲突的售票处等设施，按原 ID、双语名称、行政区、经纬度、OSM 来源和完整名录行交叉核验。仅撤回已复核的评级关联，保留原名录日期、候选和冲突原因，暂缓空间操作。",
         "按稳定 ID 合入已核对的搜索别名；上游汇编评级与后发官方拟评公示冲突时保留原始快照，在展示补丁中暂缓该评级，并保留公示日期和来源。",
-        "按名称、区县及稳定 ID 复核第七批文保转录匹配，仅给缺少简介的语言补充名录事实。"
+        "按名称、区县及稳定 ID 复核第七批文保转录匹配，仅给缺少简介的语言补充名录事实。",
+        "按地点 ID、中英文材料中的名称、城市、区县、既有坐标与名录原名逐条复核双语介绍。离线重放人工核对清单，原缓存可用时校验响应 SHA-256、页名、修订号和事实片段。维基导游仅取明确提到该景点的段落，维基百科按条目摘编。两种语言均保留编者署名、永久修订链接、来源语言与 CC BY-SA 4.0 许可。清单记录暂缓对象及原因，遇已有其他正文时停止，不改指南链接、评级或位置。",
+        "Reapply the December 12 review using frozen IDs, coordinates, administrative units and source names. Fill only missing localities. Match official ratings only for individually reviewed designated entities. Preserve later 5A records. Check the theme identity and source article digest before adding reviewed aliases and translations. Keep all source attribution and reject any conflicting target.",
+        "Remove only a withdrawn city patch with the verified old fields. Retain the original revision and digest of each article. For two English excerpts, omit a faulty final sentence after checking both the original and shortened digests."
       ]
     },
     {
@@ -1177,6 +1210,62 @@
       "rules": [
         "Apply accepted bilingual city names only on exact IDs, source, province and unchanged coordinates. Update the two theme projections, preserve unknown cities and all other fields, and keep compressed and plain records consistent.",
         "Apply the seven-record follow-up against the exact original or reviewed fields. Correct the documented township hierarchy, flag its conflicting source position, and recalculate regional catalog counts. Keep cross-border and unresolved city fields empty."
+      ]
+    },
+    {
+      "id": "city-gap-evidence",
+      "script": "scripts/review-city-gaps.py",
+      "inputs": [
+        "data-records/inventory.json",
+        ".cache/osm/china-travel.osm.pbf",
+        ".cache/osm/taiwan-travel.osm.pbf",
+        ".cache/osm/assignment-audit.json",
+        ".cache/osm/admin-parents.json",
+        ".cache/osm/province-identities.json",
+        ".cache/osm/regions.json",
+        ".cache/additional/MO.zip",
+        ".cache/additional/wikivoyage-en-cities-3ccfa71b9981.json",
+        ".cache/additional/CN.zip",
+        ".cache/additional/TW.zip",
+        ".cache/additional/geonames-candidates.json",
+        ".cache/additional/overture-candidates.json"
+      ],
+      "outputs": [
+        "scripts/data/city-gaps.json",
+        ".cache/additional/city-gaps-audit.json"
+      ],
+      "reports": [
+        "scripts/data/city-gaps.json",
+        ".cache/additional/city-gaps-audit.json"
+      ],
+      "code": [
+        "scripts/review-city-gaps.py"
+      ],
+      "rules": [
+        "Use the frozen city-less cohort in Git c7f09bac38dcee84e52e8f7eb2e101c515bb818b:data-snapshot/ (manifest and compressed inputs). Verify local cache hashes. Only accept uniquely supported city or equivalent county-level jurisdictions and named regional subdivisions with documented evidence. Retain rejected candidates and reasons. No network.",
+        "Reconcile the original GeoNames county codes and available local Overture identity and coordinate fields. Withhold conflicting localities."
+      ]
+    },
+    {
+      "id": "rating-geometry-evidence",
+      "script": "scripts/review-rating-geometry.py",
+      "inputs": [
+        "scripts/data/official-ratings.json",
+        ".cache/osm/china-travel.osm.pbf",
+        ".cache/osm/assigned-places.json",
+        ".cache/additional/assigned-additional.json"
+      ],
+      "outputs": [
+        ".cache/additional/rating-geometry-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/rating-geometry-audit.json"
+      ],
+      "code": [
+        "scripts/review-rating-geometry.py"
+      ],
+      "rules": [
+        "Verify frozen source hashes and approved park identities. Check point-in-polygon evidence for four separately reviewed roster entries. Do not transfer grades to the points or combine their IDs."
       ]
     }
   ]
