@@ -5,7 +5,8 @@
 
 /* The location action works even when the underlying map cannot load. */
 .map-section:not([data-map-status="ready"]) :is(.map-layers, .map-context, .map-legend, .map-tool-divider, .map-tool:not(.nearby-map-tool)),
-.atlas-map:has(.map-section:not([data-map-status="ready"])) :is(.atlas-fit, .map-tools, .atlas-no-points) { display: none; }
+.atlas-map .map-section:not([data-map-status="ready"]) .map-tools,
+.atlas-map .map-section:not([data-map-status="ready"]) ~ :is(.atlas-fit, .atlas-no-points) { display: none; }
 
 .map-network {
   position: absolute;
@@ -32,7 +33,7 @@
   .map-section .map-status { top: 50%; gap: 6px; padding: 10px 14px; }
   .workspace .map-section:not([data-map-status="ready"]) :is(.map-tools, .map-location-status) { top: 74px; }
   .workspace .map-status { top: calc((100% - var(--sheet-height) + 132px) / 2); }
-  .workspace:has(.explorer-panel.expanded) .map-status {
+  .workspace[data-sheet-expanded="true"] .map-status {
     top: 72px;
     transform: translateX(-50%);
     width: calc(100% - 32px);
@@ -42,8 +43,8 @@
     border-radius: 9px;
     text-align: start;
   }
-  .workspace:has(.explorer-panel.expanded) .map-status > :is(p, svg) { display: none; }
-  .workspace:has(.explorer-panel.expanded) .map-status strong { font-size: 12px; }
+  .workspace[data-sheet-expanded="true"] .map-status > :is(p, svg) { display: none; }
+  .workspace[data-sheet-expanded="true"] .map-status strong { font-size: 12px; }
   .map-status .text-button { flex: none; }
   .workspace .map-network {
     left: 48px;

@@ -10,6 +10,9 @@ export default defineConfig(async ({ command }) => {
   const version = command === 'build' ? await dataVersion(directory) : ''
   return {
     plugins: [react(), tailwindcss(), startupAssets(directory, version)],
+    // Keep min/max-width queries readable by older in-app WebViews (e.g. DingTalk).
+    // Chromium before 104 ignores the range syntax otherwise emitted by the minifier.
+    build: { cssTarget: ['chrome102', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
     server: {
       fs: {
         // A custom deny list replaces Vite's defaults. Keep them alongside local-only files.

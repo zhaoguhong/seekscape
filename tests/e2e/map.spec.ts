@@ -122,3 +122,27 @@ test('location is requested once on demand and its coordinates stay out of the U
   expect(calls).toBe(1)
   expect(page.url()).not.toMatch(/120\.1442|30\.2468/)
 })
+
+test('portrait maps and bottom sheets work in WebViews without range queries or :has()', async ({ page }) => {
+  await page.setViewportSize({ width: 376, height: 710 })
+  await page.route('**/*.css', async route => {
+    const response = await route.fetch()
+    // Simulate the rules an older engine drops, even when the test browser is current.
+    const body = (await response.text()).replace(/@media[^{]*[<>][^{]*\{/gi, '@media not all{')
+      .replaceAll(':has(', ':unsupported-has(')
+    await route.fulfill({ response, body })
+  })
+  await page.goto('/?theme=west-lake-ten&lang=zh')
+  await expect(page.locator('.atlas-map')).toHaveCSS('width', '376px')
+  await expect(page.locator('.atlas-panel .sheet-grabber')).toBeInViewport()
+  await expect(page.locator('.atlas-map .panel-edge')).toBeHidden()
+
+  await page.goto('/?view=explore&lang=zh')
+  await page.locator('button[aria-controls="place-filters"]').click()
+  await expect(page.locator('.filter-row .region-select select')).toBeInViewport({ ratio: 0.95 })
+  await page.goto('/?place=west-lake&lang=zh')
+  const expand = page.locator('.mobile-place-preview .primary-button')
+  await expect(expand).toBeInViewport({ ratio: 0.95 })
+  await expand.click()
+  await expect(page.locator('.area-detail h2')).toBeInViewport()
+})

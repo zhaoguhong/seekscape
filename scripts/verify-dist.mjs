@@ -192,6 +192,9 @@ for (const name of ['osm-places.json.gz', 'ratings-catalog.json', ...REGIONS.map
 for (const name of await readdir(path.join(root, 'assets'))) {
   if (!/\.(css|js)$/.test(name)) continue
   const file = path.join(root, 'assets', name)
-  assert.deepEqual(gunzipSync(await readFile(file + '.gz')), await readFile(file), name)
+  const content = await readFile(file)
+  assert.deepEqual(gunzipSync(await readFile(file + '.gz')), content, name)
+  // Older in-app browsers ignore range queries, leaving only the desktop layout.
+  if (name.endsWith('.css')) assert(!/@media[^{]*[<>]/i.test(content.toString()), 'Unsupported media range syntax: ' + name)
 }
 console.log('构建目录、专题、分片及发布 ID 检查通过。')

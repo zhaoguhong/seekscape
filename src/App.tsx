@@ -481,7 +481,8 @@ export default function App({ active }: { active: boolean }) {
     <div ref={appShellRef} className="app-shell" data-has-query={!!query.trim()} data-language={language} data-catalog-state={loadState} data-discovery-mode={discoveryMode}>
       <a className="skip-link" href="#place-results" onClick={() => { setPanelHidden(false); setPlace(undefined); setSheetTab('results'); setSheetExpanded(true); requestAnimationFrame(() => listRef.current?.focus()) }}>{t(language, 'skipToResults')}</a>
       <SiteHeader view={view} language={language} toggleLanguage={toggleLanguage} onAbout={() => setSourcesOpen(true)}/>
-      <main className="workspace" data-panel-hidden={panelHidden} data-sheet-full={sheetFull && sheetExpanded} data-empty-saved={emptySavedView}>
+      <main className="workspace" data-panel-hidden={panelHidden} data-sheet-expanded={sheetExpanded && !panelHidden}
+        data-has-detail={!!selected} data-sheet-full={sheetFull && sheetExpanded} data-empty-saved={emptySavedView}>
         <aside id="explorer-panel" className={`explorer-panel ${sheetExpanded ? 'expanded' : ''} ${selected ? 'has-detail' : ''} ${query || filterCount || view === 'saved' ? 'is-browsing' : ''}`} data-sheet-tab={sheetTab} aria-label={t(language, 'destinations')}>
           <SheetHandle controls="explorer-panel" language={language} size={panelHidden ? 'peek' : sheetFull && sheetExpanded ? 'full' : 'default'}
             onChange={size => { setPanelHidden(size === 'peek'); setSheetFull(size === 'full'); setSheetExpanded(size !== 'peek') }}/>
