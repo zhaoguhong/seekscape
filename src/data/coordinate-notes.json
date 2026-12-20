@@ -1,0 +1,91 @@
+{
+  "osm-n4171015213": {
+    "zh": "原资料的中文名指景区，英文名却指售票处。",
+    "en": "The Chinese name refers to the scenic area, but the English name identifies a ticket office."
+  },
+  "fujian-tulou-nanjing-tourist-scenic-area": {
+    "zh": "南靖土楼分布在多个村落，单座土楼无法代表整个景区。",
+    "en": "The Nanjing tulou span several villages. No single building represents the whole scenic area.",
+    "places": [
+      {
+        "slug": "osm-w491630282",
+        "zh": "田螺坑土楼群",
+        "en": "Tianluokeng Tulou Cluster"
+      },
+      {
+        "slug": "osm-w1085706624",
+        "zh": "河坑土楼群",
+        "en": "Hekeng Tulou Cluster"
+      },
+      {
+        "slug": "osm-r14445584",
+        "zh": "怀远楼",
+        "en": "Huaiyuan Lou"
+      }
+    ]
+  },
+  "overture-f576b386-f959-49b1-8ef2-b9933a765f64": {
+    "zh": "阿里山可以指山系、乡或森林游乐区，原记录没有区分。",
+    "en": "Alishan can refer to the mountains, the township or the forest recreation area. The record does not specify which."
+  },
+  "overture-d926a582-ce83-4368-a6e0-10fecca242a9": {
+    "zh": "原记录缺少能确认南平站位置的站点资料。",
+    "en": "The available records do not locate Nanping Station precisely enough."
+  },
+  "overture-3afb9531-dede-47b3-9391-baa1a7f8fc98": {
+    "zh": "大鹏湾周边有多座湿地公园，原记录没有注明是哪一座。",
+    "en": "Several wetland parks surround Dapeng Bay. The record does not identify a particular park."
+  },
+  "overture-5e53b25c-75e4-4fd5-a636-ba70b09dcb57": {
+    "zh": "原记录只写了垦丁，无法确定指的是哪一处海滩。",
+    "en": "The record only says Kenting and does not identify a beach."
+  },
+  "overture-a4bb220f-7ce2-490d-b73d-2746002f7c13": {
+    "zh": "原记录中的山名和海拔都无法核实。",
+    "en": "The peak name and elevation in the original record could not be verified."
+  },
+  "overture-a6175543-2cef-41e6-8b9c-dd3a92e5be1c": {
+    "zh": "原记录同时提到公园和农庄，无法确定指的是哪一处。",
+    "en": "The record names both a park and a farm without identifying which place it refers to."
+  },
+  "overture-aa2134cf-95e5-446a-8e31-16a8231358b9": {
+    "zh": "原记录指一段海岸线，沿岸公园和步道都无法代表全段。",
+    "en": "This record covers a stretch of coastline. A park or trail along it would identify only part of the coast."
+  },
+  "funiu-mountains": {
+    "zh": "老界岭和恐龙遗迹园相距约 46 公里，单个标点容易误导。",
+    "en": "Laojieling and the dinosaur park are about 46 km apart. A single marker could be misleading.",
+    "places": [
+      {
+        "slug": "osm-w1539368129",
+        "zh": "老界岭旅游度假风景区",
+        "en": "Laojieling"
+      },
+      {
+        "slug": "osm-w1222536690",
+        "zh": "中国西峡恐龙遗迹园",
+        "en": "Xixia Dinosaur Relics Park"
+      }
+    ]
+  },
+  "mount-yao-lushan-county": {
+    "zh": "尧山和中原大佛相距约 17 公里，单个标点容易误导。",
+    "en": "Mount Yao and the Spring Temple Buddha are about 17 km apart. A single marker could be misleading.",
+    "places": [
+      {
+        "slug": "osm-w1253165150",
+        "zh": "尧山风景区",
+        "en": "Mount Yao"
+      },
+      {
+        "slug": "osm-n2539817164",
+        "zh": "中原大佛",
+        "en": "Spring Temple Buddha"
+      }
+    ]
+  },
+  "overture-ee112a72-6e15-49cb-8b12-32bc91b99b0a": {
+    "zh": "原位置距贺兰山岩画遗址公园约 38 公里，尚不能确认是同一地点。",
+    "en": "The original point lies about 38 km from the rock art park. It may refer to a different site."
+  }
+}

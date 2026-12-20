@@ -12,26 +12,38 @@ export function datasetRequest(file: string, signal?: AbortSignal, environment: 
   return [url, { signal, cache }]
 }
 
-// Precompressed static files keep a national catalog inexpensive to download.
-// Hosting does not need gzip configuration or a backend; older browsers use JSON.
-export async function loadDataset<T>(file: string, signal?: AbortSignal): Promise<T> {
+// A successful HTTP response can still contain a broken archive or the
+// wrong kind of JSON. Bypass that URL's HTTP cache on the next attempt.
+const invalidResponses = new Set<string>()
+
+export function loadDataset<T>(file: string, signal?: AbortSignal): Promise<T>
+export function loadDataset<T, R>(file: string, signal: AbortSignal | undefined, parse: (value: T) => R): Promise<R>
+export async function loadDataset<T, R>(file: string, signal?: AbortSignal, parse?: (value: T) => R) {
+  async function read(path: string, compressed: boolean) {
+    const [url, options] = datasetRequest(path, signal)
+    if (invalidResponses.has(url)) options.cache = 'reload'
+    const response = await fetch(url, options)
+    if (!response.ok) throw new Error(`Data unavailable: ${path}`)
+    try {
+      const data = compressed ? await decodeDatasetResponse<T>(response) : await response.json() as T
+      const value = parse ? parse(data) : data
+      invalidResponses.delete(url)
+      return value
+    } catch (error) {
+      if (!signal?.aborted) invalidResponses.add(url)
+      throw error
+    }
+  }
   if ('DecompressionStream' in globalThis) {
     try {
-      const compressed = await fetch(...datasetRequest(`${file}.gz`, signal))
-      if (compressed.ok && compressed.body) {
-        // Inspect the stream header without buffering/cloning the entire archive.
-        // Some hosts already decompress .gz via Content-Encoding.
-        return await decodeDatasetResponse<T>(compressed)
-      }
+      return await read(`${file}.gz`, true)
     } catch (error) {
       // A stale/broken archive or a host rejecting .gz must not hide a valid
       // JSON counterpart. Cancellation, however, must never start a retry.
       if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) throw error
     }
   }
-  const response = await fetch(...datasetRequest(file, signal))
-  if (!response.ok) throw new Error(`Data unavailable: ${file}`)
-  return await response.json() as T
+  return read(file, false)
 }
 
 export async function decodeDatasetResponse<T>(response: Response): Promise<T> {

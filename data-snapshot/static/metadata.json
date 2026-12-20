@@ -76,7 +76,7 @@
       "name": "Wikivoyage / 维基导游",
       "url": "https://www.wikivoyage.org/",
       "license": "CC BY-SA 4.0",
-      "count": 195
+      "count": 200
     },
     {
       "id": "official-a-zhejiang",
@@ -147,7 +147,7 @@
   ],
   "osmCount": 169664,
   "osmSnapshot": "2026-10-02T20:21:34Z",
-  "totalCount": 200134,
+  "totalCount": 200139,
   "regionCounts": {
     "beijing": 9035,
     "tianjin": 840,
@@ -169,7 +169,7 @@
     "hunan": 2870,
     "guangdong": 14495,
     "guangxi": 3483,
-    "hainan": 816,
+    "hainan": 821,
     "chongqing": 1802,
     "sichuan": 6887,
     "guizhou": 1100,
@@ -184,7 +184,7 @@
     "hong-kong": 8220,
     "macao": 681
   },
-  "expansionCount": 29786,
+  "expansionCount": 29791,
   "ratedOsmCount": 23,
   "ratingMatchCount": 503,
   "ratingCatalogCount": 3615,
@@ -531,11 +531,11 @@
     ]
   },
   "destinationReview": {
-    "date": "2026-11-25",
-    "profiles": 50,
+    "date": "2026-12-20",
+    "profiles": 61,
     "ratingDecisions": 50,
     "cityCandidates": 20,
-    "newPlaces": 2,
+    "newPlaces": 7,
     "coordinateSources": [
       {
         "slug": "wan-fo-lake-scenic-area",
@@ -547,6 +547,64 @@
       {
         "slug": "wuling-mountains",
         "identitySource": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5389593",
+        "source": "wikivoyage",
+        "record": "Wuling Mountain Great Rift Valley",
+        "license": "CC BY-SA 4.0",
+        "revision": 5389593,
+        "sourceSnapshot": "2026-10-14T13:53:46Z"
+      },
+      {
+        "slug": "taihang-mountains",
+        "identitySource": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+        "coordinateSource": "https://www.openstreetmap.org/way/1197614528",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hukou-waterfalls-shaanxi-huang-he-hu-kou-pu-bu-lv",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1429104877",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hukou-waterfalls-shanxi-huang-he-hu-kou-pu-bu-lv",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1427835145",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "heavenly-lake-of-tianshan-scenic-area",
+        "identitySource": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+        "coordinateSource": "https://www.openstreetmap.org/way/261159583",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hongze-lake",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5248759",
+        "source": "wikivoyage",
+        "record": "Hongze Lake Wetland Park",
+        "license": "CC BY-SA 4.0",
+        "revision": 5248759,
+        "sourceSnapshot": "2026-03-31T07:55:06Z"
+      },
+      {
+        "slug": "funiu-mountains",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "status": "unverified"
+      },
+      {
+        "slug": "mount-yao-lushan-county",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "status": "unverified"
+      },
+      {
+        "slug": "fujian-tulou-nanjing-tourist-scenic-area",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
         "status": "unverified"
       }
     ]

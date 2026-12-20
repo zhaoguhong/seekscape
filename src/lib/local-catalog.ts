@@ -84,13 +84,18 @@ export type SearchCard = [slug: string, zh: string, en: string, region: string, 
   longitude: number, latitude: number, rank: number, coordinateSource: ScenicArea['coordinate_source'],
   grade: ScenicArea['grade'], file: string, coordinateStatus: 'unverified' | null,
   categories: ScenicArea['categories'] | null, subtype: string | null, scope: ScenicArea['scope'] | null,
-  source: string | null, importance: number | null, guide: boolean, countries?: string[]]
+  source: string | null, importance: number | null, guide: boolean, countries?: string[] | null, district?: string, districtEn?: string]
 export function searchCard(place: ScenicArea, file = ''): SearchCard {
   const card: SearchCard = [place.slug, place.name_zh, place.name_en, placeRegion(place)!.id, place.city_zh, place.city_en || place.city_zh,
     place.longitude, place.latitude, placeRank(place), place.coordinate_source, place.grade, file, place.coordinate_status ?? null,
     place.categories ?? null, place.subtype ?? null, place.scope ?? null, place.source_id ?? null,
     place.importance ?? null, !!place.has_guide]
-  if (place.country_codes) card.push(place.country_codes)
+  // Append fields so cached v2 cards and older readers keep their original offsets.
+  if (place.district_zh && place.district_zh !== place.city_zh) {
+    card.push(place.country_codes ?? null, place.district_zh)
+    if (place.district_en) card.push(place.district_en)
+  }
+  else if (place.country_codes) card.push(place.country_codes)
   return card
 }
 
@@ -98,10 +103,11 @@ export function searchCard(place: ScenicArea, file = ''): SearchCard {
 // filters. The full row is still loaded by stable ID before opening details.
 export function previewFromCard(card: SearchCard): ScenicArea {
   const [slug, name_zh, name_en, regionId, city_zh, city_en, longitude, latitude, , coordinate_source, grade, ,
-    status, categories, subtype, scope, source, importance, has_guide, country_codes] = card
+    status, categories, subtype, scope, source, importance, has_guide, countries, district_zh, district_en] = card
+  const country_codes = countries ?? undefined
   const region = getRegion(regionId)!
   return { slug, name_zh, name_en, country_codes, province_zh: country_codes ? '' : region.name_zh, province_en: country_codes ? '' : region.name_en, city_zh, city_en,
-    longitude, latitude, coordinate_source, coordinate_status: status ?? undefined, grade, pinyin: '', profile_url: '', guide_url: '',
+    district_zh, district_en, longitude, latitude, coordinate_source, coordinate_status: status ?? undefined, grade, pinyin: '', profile_url: '', guide_url: '',
     categories: categories ?? undefined, subtype: subtype ?? undefined, scope: scope ?? undefined,
     source_id: source ?? undefined, importance: importance ?? undefined, has_guide }
 }

@@ -7,7 +7,7 @@ import { createLocalCatalogAssets } from '../../scripts/lib/startup-assets.ts'
 import { assembleCatalog } from './catalog-assembly.ts'
 import { lookupShard, cityParts, nearbyTiles, nearbyFileNames, matchingCities, previewFromCard, unpackPlaces, type LocalDirectory, type SearchCard } from './local-catalog.ts'
 import { placeRegion, REGIONS } from './regions.ts'
-import { getCategories, getScope, nearbyPlaces, normalizeSearch, placeRank } from './scenic.ts'
+import { getCategories, getScope, locationWithDistrict, nearbyPlaces, normalizeSearch, placeRank } from './scenic.ts'
 
 test('local packages reproduce the national catalog, including unknown cities and cross-border neighbors', async () => {
   const root = new URL('../../public/data/', import.meta.url)
@@ -53,7 +53,9 @@ test('local packages reproduce the national catalog, including unknown cities an
       const biancheng = row.slug === 'overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7'
       if (biancheng) {
         assert.deepEqual([place.province_zh, place.city_zh, place.city_en, place.district_zh, place.coordinate_status],
-          ['湖南省', '湘西土家族苗族自治州', 'Xiangxi', '花垣县', 'unverified'])
+          ['湖南省', '湘西土家族苗族自治州', 'Xiangxi', '花垣县', undefined])
+        assert.deepEqual([place.longitude, place.latitude], [109.2747069, 28.5047819])
+        assert.equal(place.coordinate_source_url, 'https://www.openstreetmap.org/node/2167042542')
         const prior = unpackPlaces(JSON.parse(assets.get('local/v2/chongqing-1-remaining.json')!.source))
         assert.equal(prior.length, 6)
         assert.equal(prior.find(p => p.slug === row.slug)?.province_zh, '重庆市')
@@ -98,12 +100,54 @@ test('local packages reproduce the national catalog, including unknown cities an
     }
     assert.ok(older.get(row.region)?.has(row.slug), row.slug)
   }
+  const pointReview = JSON.parse(await readFile(new URL('../../scripts/data/coordinate-followup.json', import.meta.url), 'utf8'))
+  const notes = JSON.parse(await readFile(new URL('../data/coordinate-notes.json', import.meta.url), 'utf8'))
+  assert.deepEqual(Object.keys(notes).sort(), [...original.values()].filter(p => p.coordinate_status === 'unverified').map(p => p.slug).sort())
+  const restored = new Set<string>()
+  const prior = unpackPlaces(JSON.parse(assets.get('local/v2/taiwan-0-remaining.json')!.source))
+  for (const row of pointReview.records) {
+    const place = original.get(row.slug)!
+    if (row.decision === 'hold') {
+      assert.equal(place.coordinate_status, 'unverified', row.slug)
+      assert.match(notes[row.slug].zh, /\p{Script=Han}/u)
+      assert.match(notes[row.slug].en, /[a-z]/)
+      for (const link of notes[row.slug].places ?? []) {
+        const target = original.get(link.slug)!
+        assert.equal(target.name_zh, link.zh)
+        assert.equal(target.city_zh, place.city_zh)
+        assert.equal(target.coordinate_status, undefined)
+        assert.ok(!target.grade && !target.duplicate_of && link.en)
+      }
+      assert.deepEqual([place.latitude, place.longitude], row.previous)
+      continue
+    }
+    assert.equal(place.coordinate_status, undefined, row.slug)
+    assert.deepEqual([place.latitude, place.longitude], row.position, row.slug)
+    assert.equal(place.coordinate_source_url, row.url)
+    assert.equal(place.duplicate_of, row.target)
+    if (!row.city) continue
+    restored.add(row.slug)
+    assert.equal(place.city_zh, row.city)
+    assert.match(bySlug.get(row.slug)!, row.round === 2 ? /-restored-2\.json$/ : /-restored\.json$/)
+    if (row.round === 2) {
+      assert.equal(place.coordinate_review_url, row.identity)
+      const former = unpackPlaces(JSON.parse(assets.get('local/v2/taiwan-0-remaining-2.json')!.source))
+      const found = former.find(item => item.slug === row.slug)!
+      assert.deepEqual([found.latitude, found.longitude], row.position)
+      assert.equal(found.city_zh, '')
+    }
+    const old = prior.find(item => item.slug === row.slug)!
+    assert.deepEqual([old.latitude, old.longitude], row.position)
+    assert.equal(old.city_zh, '')
+  }
+  assert.equal(restored.size, 15)
   for (const row of assignments.conflicts) {
+    if (restored.has(row.slug)) continue
     const place = original.get(row.slug)!
     assert.equal(place.city_zh, '', row.slug)
     assert.equal(place.coordinate_status, row.coordinate_status, row.slug)
   }
-  assert.equal(original.get('overture-b493c9a3-e6ea-4196-a228-a6852468c252')?.coordinate_status, 'unverified')
+  assert.equal(original.get('overture-b493c9a3-e6ea-4196-a228-a6852468c252')?.city_zh, '台东县')
   assert.equal(original.get('geonames-1915714')?.city_zh, '')
   assert.equal(original.get('osm-w203122000')?.city_zh, '高雄市')
   assert.equal(original.get('wd-q716206')?.city_zh, '南投县')
@@ -147,6 +191,23 @@ test('local packages reproduce the national catalog, including unknown cities an
   assert.equal(suzhou.count, all.filter(p => p.city_zh === suzhou.city && p.province_zh === '江苏省').length)
   assert.equal(matchingCities(directory, '布达拉宫').length, 0)
   assert.deepEqual(matchingCities(directory, 'hangzhouxihu').map(c => c.city), ['杭州市'])
+  const lakes = JSON.parse(assets.get('local/v2/names-' + lookupShard('西湖') + '.json')!.source)['西湖'] as SearchCard[]
+  for (const [slug, district] of [['osm-r2308774', '西湖区'], ['osm-w765145034', '建德市']]) {
+    const card = lakes.find(row => row[0] === slug)!
+    const lake = previewFromCard(card)
+    assert.equal(locationWithDistrict(lake, 'zh'), '浙江 · 杭州市 · ' + district)
+    assert.equal(locationWithDistrict(lake, 'en'), 'Zhejiang · Hangzhou')
+    assert.equal(locationWithDistrict(previewFromCard(card.slice(0, 19) as SearchCard), 'zh'), '浙江 · 杭州市')
+  }
+  for (const [term, slug, location] of [
+    ['台北探索馆', 'osm-n5162506699', 'Taiwan · Taipei · Xinyi District'],
+    ['灵泉禅寺', 'osm-w337176567', 'Taiwan · Keelung · Xinyi'],
+  ]) {
+    const matches = JSON.parse(assets.get('local/v2/names-' + lookupShard(term) + '.json')!.source)[term] as SearchCard[]
+    const card = matches.find(row => row[0] === slug)!
+    assert.equal(locationWithDistrict(previewFromCard(card), 'en'), location)
+    assert.equal(previewFromCard(card.slice(0, 21) as SearchCard).district_en, undefined)
+  }
   assert.deepEqual(matchingCities(directory, "Xi'an").map(c => c.city), ['西安市'])
   assert.deepEqual(matchingCities(directory, 'xianyang').map(c => c.city), ['咸阳市'])
   assert.deepEqual(matchingCities(directory, 'Suzhou Museum').map(c => c.city).sort(), ['宿州市', '苏州市'].sort())

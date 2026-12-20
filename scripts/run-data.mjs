@@ -35,6 +35,9 @@ try {
   if (pipeline.includes('destination-review')) pipeline.splice(pipeline.indexOf('destination-review') + 1, 0, 'municipal-city-apply')
   if (mode === 'review' && argumentsForScript.includes('--coverage-evidence')) pipeline.unshift('city-gap-evidence', 'rating-geometry-evidence')
   if (mode === 'municipalities' && argumentsForScript.includes('--evidence')) pipeline.unshift('municipal-city-evidence', 'municipal-followup-evidence')
+  if (mode === 'review' && argumentsForScript.includes('--location-evidence')) pipeline.unshift('location-evidence')
+  if (mode === 'review' && argumentsForScript.includes('--osm-subareas')) pipeline.unshift('osm-subarea-evidence', 'osm-subarea-apply')
+  if (mode === 'review' && argumentsForScript.includes('--point-evidence')) pipeline.unshift('coordinate-followup-evidence')
   for (const id of pipeline) {
     const step = definitions.steps.find(step => step.id === id)
     if (step.script.endsWith('.py')) {

@@ -6,6 +6,9 @@
 // Only isolated adds a GC immediately after the warm navigation. Both modes
 // keep the same page and IndexedDB. The ordinary warm summary then reports
 // heap after collection, so use default runs for uninstrumented timings.
+// NATIONAL_ONLY=1 limits ordinary runs to the national search. Use a
+// separate MEMORY_CHECK=peak run for frame samples of the page JS heap.
+// These samples exclude worker heaps and can miss between-frame spikes.
 import { chromium } from 'playwright'
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
@@ -45,6 +48,8 @@ const host = 'http://127.0.0.1:' + server.address().port
 const quickOpen = process.env.QUICK_OPEN === '1'
 const memoryMode = quickOpen ? undefined : process.env.MEMORY_CHECK
 const measureMemory = memoryMode === '1' || memoryMode === 'isolated'
+const samplePeak = memoryMode === 'peak'
+const nationalOnly = quickOpen || measureMemory || samplePeak || process.env.NATIONAL_ONLY === '1'
 const scenarios = {
 	home: ['/', '[data-theme="five-peaks"]'],
 	theme: ['/themes/west-lake-ten/', '[data-member]'],
@@ -54,12 +59,13 @@ const scenarios = {
 }
 const browser = await chromium.launch({
 	channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || 'chrome',
-	args: ['--enable-unsafe-swiftshader', '--host-resolver-rules=MAP tiles.openfreemap.org ~NOTFOUND'],
+	args: ['--enable-unsafe-swiftshader', '--host-resolver-rules=MAP tiles.openfreemap.org ~NOTFOUND',
+		...(samplePeak ? ['--enable-precise-memory-info'] : [])],
 })
 try {
 	for (let run = 1; run <= Number(process.env.ROUNDS || 3); run++) {
 		for (const [scenario, [path, selector]] of Object.entries(scenarios)) {
-			if ((quickOpen || measureMemory) && scenario !== 'national') continue
+			if (nationalOnly && scenario !== 'national') continue
 			const context = await browser.newContext({
 				viewport: { width: 1360, height: 900 },
 				reducedMotion: 'reduce',
@@ -69,7 +75,7 @@ try {
 			const cdp = await context.newCDPSession(page)
 			await cdp.send('Emulation.setCPUThrottlingRate', { rate: 3 })
 			await page.addInitScript(
-				({ selector, quickOpen }) => {
+				({ selector, quickOpen, samplePeak }) => {
 					if (quickOpen) document.addEventListener('click', () => performance.mark('result-click'), {capture: true, once: true})
 					window.tasks = []
 					new PerformanceObserver((list) =>
@@ -83,6 +89,7 @@ try {
 								)
 							: original(input, options)
 					function check() {
+						if (samplePeak) window.peak = Math.max(window.peak || 0, performance.memory.usedJSHeapSize)
 						const element = document.querySelector(selector)
 						if (!window.first && element?.getClientRects().length) window.first = Math.round(performance.now())
 						if (!window.mapTime && document.querySelector('[data-map-status="ready"]'))
@@ -94,7 +101,7 @@ try {
 					}
 					requestAnimationFrame(check)
 				},
-				{ selector, quickOpen },
+				{ selector, quickOpen, samplePeak },
 			)
 			for (const visit of ['cold', 'warm']) {
 				// Runtime heap/total are the used/allocated page JS heap in MiB.
@@ -147,6 +154,7 @@ try {
 					first: window.first,
 					map: window.mapTime,
 					ready: window.allTime,
+					...(window.peak && { peakMiB: Math.round(window.peak / 1048576) }),
 					longest: Math.max(0, ...window.tasks),
 					tasks: window.tasks.length,
 					dom: document.getElementsByTagName('*').length,

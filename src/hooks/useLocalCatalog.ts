@@ -1,11 +1,11 @@
 import { missingHighlightIds } from '../lib/nearby-discovery.ts'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadDataset } from '../lib/datasets.ts'
 import { createCatalogLookup } from '../lib/catalog-lookup.ts'
 import { hasVerifiedPosition, sortAreas, type ScenicArea } from '../lib/scenic.ts'
 import { readSavedPreviews } from '../lib/saved-preview.ts'
 import { cityParts, type Center, type LocalDirectory, type PlaceFile } from '../lib/local-catalog.ts'
-import { checkActive, idFiles, spatialFiles, readRows } from '../lib/catalog-files.ts'
+import { checkActive, checkDirectory, idFiles, spatialFiles, readIdCatalog, readRows } from '../lib/catalog-files.ts'
 import { useCatalog, useCompletedCatalog } from './useCatalog.tsx'
 import { useQueryPreview } from './useQueryPreview.ts'
 export { useExactPlaceSearch } from './useQueryPreview.ts'
@@ -13,7 +13,7 @@ import type { CatalogLoadState } from './useCatalogLoader.ts'
 
 let directoryRequest: Promise<LocalDirectory> | undefined
 export function loadCityDirectory() {
-  directoryRequest ??= loadDataset<LocalDirectory>('local/v2/directory.json').catch(error => {
+  directoryRequest ??= loadDataset('local/v2/directory.json', undefined, checkDirectory).catch(error => {
     directoryRequest = undefined
     throw error
   })
@@ -50,6 +50,9 @@ interface Options {
 export function usePlaceCatalog(region: string, city: string, directory: LocalDirectory | undefined, options: Options) {
   const { ids, center, selectedSlug, directoryFailed, retryDirectory } = options
   const active = options.active && options.enabled !== false
+  // A single shared destination also needs the rest of its local package
+  // for site highlights. Avoid separate ID lookups for those neighbors.
+  const direct = ids?.length === 1 && ids[0] === selectedSlug
   const scoped = !!region || !!city || !!ids || !!center
   const term = !scoped ? options.query?.trim() || '' : ''
   const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude, center?.radius])
@@ -63,10 +66,11 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     const regional = region ? complete.lookup.byRegion.get(region) ?? emptyAreas : complete.areas
     return city ? regional.filter(area => area.city_zh === city) : regional
   }, [active, complete, ids, region, city])
-  const quick = useQueryPreview(term, active && !scoped && !complete, directory)
+  const quick = useQueryPreview(term, active && !scoped && !complete, directory, allFiles)
   const national = useCatalog(!!options.mapReady, options.urgent, !!options.seedOnly,
     active && !scoped && (!!complete || !term || quick.released || !!directoryFailed))
   const [local, setLocal] = useState<LocalResult>()
+  const previousIds = useRef(new Map<string, ScenicArea>())
   const [attempt, setAttempt] = useState(0)
   const retryLocal = useCallback(() => { if (directoryFailed) retryDirectory?.(); setAttempt(n => n+1) }, [directoryFailed, retryDirectory])
   const result = local?.key === key ? local : undefined
@@ -79,17 +83,29 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     const signal = controller.signal
     const manifest = directory
     async function load() {
+      if (ids && !direct) {
+        const available = new Map(allFiles.map(file => [file.file, file]))
+        const { found, failed } = await readIdCatalog(ids, available, previousIds.current, signal,
+          rows => setLocal(localResult(key, rows, new Set(), 'partial')))
+        checkActive(signal)
+        previousIds.current = found
+        // A filtered ID result never represents a full city file for nearby searches.
+        const areas = sortAreas([...found.values()])
+        setLocal(localResult(key, areas, new Set(), failed ? (areas.length ? 'partial-error' : 'error') : 'ready'))
+        return
+      }
       let files: PlaceFile[]
+      let failed = false
       if (ids || center) {
-        const filenames = ids ? await idFiles(ids, signal) : await spatialFiles(manifest, center!, signal)
-        files = allFiles.filter(item => filenames.has(item.file))
+        const selection = ids ? await idFiles(ids, signal) : await spatialFiles(manifest, center!, signal)
+        files = allFiles.filter(item => selection.files.has(item.file))
+        failed = selection.failed || files.length !== selection.files.size
       } else {
         const cities = region ? manifest.regions[region] ?? [] : Object.values(manifest.regions).flat()
         files = cities.filter(item => !city || item.city === city).flatMap(cityParts)
       }
       const batches = new Map<string, ScenicArea[]>()
       const loaded = new Set<string>()
-      let failed = false
       // Publish the first usable package immediately. Keep a small queue so a
       // user selecting a city doesn't leave every province package in flight.
       let next = 0
@@ -116,7 +132,7 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     }
     void load().catch(() => { if (!signal.aborted) setLocal(localResult(key, [], new Set(), 'error')) })
     return () => controller.abort()
-  }, [active, complete, scoped, directory, allFiles, key, ids, region, city, center?.latitude, center?.longitude, attempt])
+  }, [active, complete, scoped, directory, allFiles, key, ids, direct, region, city, center?.latitude, center?.longitude, attempt])
 
   const selected = selectedSlug && result?.lookup.byId.get(selectedSlug)
   // A valid historical share can carry a stale city/region. Resolve its ID
@@ -127,12 +143,14 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     if (!active || complete || !missing || !selectedSlug) return
     const controller = new AbortController()
     const signal = controller.signal
-    void idFiles([selectedSlug], signal).then(async files => {
-      const rows = await Promise.all([...files].map(file => readRows({file}, signal)))
-      if (!signal.aborted) setOutside({key, slug: selectedSlug, area: rows.flat().find(p => p.slug === selectedSlug)})
+    void idFiles([selectedSlug], signal).then(async ({ files, failed }) => {
+      const parts = allFiles.filter(item => files.has(item.file))
+      const rows = await Promise.all(parts.map(part => readRows(part, signal)))
+      const area = rows.flat().find(p => p.slug === selectedSlug)
+      if (!signal.aborted) setOutside({ key, slug: selectedSlug, area, failed: failed || (files.size > 0 && !area) })
     }).catch(() => { if (!signal.aborted) setOutside({key, slug: selectedSlug, failed: true}) })
     return () => controller.abort()
-  }, [active, complete, missing, selectedSlug, key, attempt])
+  }, [active, complete, missing, selectedSlug, key, attempt, allFiles])
   const external = missing && outside?.key === key && outside.slug === selectedSlug ? outside : undefined
   const primary = selected || external?.area
   const lookup = useMemo(() => {
@@ -149,13 +167,16 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     const manifest = directory, current = result, place = primary
     async function load() {
       const missing = missingHighlightIds(place, current.lookup.byId)
-      const batches = await Promise.allSettled([spatialFiles(manifest, place, signal), idFiles(missing, signal)])
-      const filenames = new Set(batches.flatMap(batch => batch.status === 'fulfilled' ? [...batch.value] : []))
-      const files = allFiles.filter(f => filenames.has(f.file) && !current.files.has(f.file))
+      const batches = await Promise.all([spatialFiles(manifest, place, signal), idFiles(missing, signal)])
+      const filenames = new Set(batches.flatMap(batch => [...batch.files]))
+      for (const file of current.files) filenames.delete(file)
+      const files = allFiles.filter(f => filenames.has(f.file))
       const responses = await Promise.allSettled(files.map(f => readRows(f, signal)))
       if (signal.aborted) return
-      const areas = current.areas.concat(...responses.flatMap(r => r.status === 'fulfilled' ? [r.value] : []))
-      setNeighbors({key, slug: place.slug, areas, failed: batches.some(r => r.status === 'rejected') || responses.some(r => r.status === 'rejected')})
+      const loaded = responses.flatMap(r => r.status === 'fulfilled' ? r.value : [])
+      const areas = current.areas.concat(loaded.filter(row => !current.lookup.byId.has(row.slug)))
+      const failed = files.length !== filenames.size || batches.some(batch => batch.failed) || responses.some(r => r.status === 'rejected')
+      setNeighbors({key, slug: place.slug, areas, failed})
     }
     void load().catch(() => {
       if (!signal.aborted) setNeighbors({key, slug: primary.slug, areas: result.areas, failed:true})

@@ -1,5 +1,5 @@
 import type { FeatureCollection, LineString } from 'geojson'
-import { hasVerifiedPosition } from './geo.ts'
+import { distanceKm, hasVerifiedPosition } from './geo.ts'
 import type { ScenicArea } from './place-types.ts'
 
 export function connectionLines(places: readonly (ScenicArea | undefined)[]): FeatureCollection<LineString> {
@@ -14,4 +14,20 @@ export function connectionLines(places: readonly (ScenicArea | undefined)[]): Fe
     } })
   }
   return { type: 'FeatureCollection', features }
+}
+
+// The index of the second stop is also the one-based number of the first.
+// Missing or unverified members break the sequence just as they do on the map.
+export function widestGap(ids: string[], places: Map<string, ScenicArea>) {
+  let widest: { index: number; km: number } | undefined
+  let pairs = 0
+  for (let i = 1; i < ids.length; i++) {
+    const a = places.get(ids[i - 1]), b = places.get(ids[i])
+    if (!a || !b) continue
+    const km = distanceKm(a, b)
+    if (!Number.isFinite(km)) continue
+    pairs++
+    if (!widest || widest.km < km) widest = { index: i, km }
+  }
+  return pairs > 1 && widest?.km ? widest : undefined
 }

@@ -178,7 +178,9 @@
       ],
       "cleaningSteps": [
         "extra-places",
-        "additional-import"
+        "additional-import",
+        "coordinate-followup-evidence",
+        "destination-review"
       ]
     },
     {
@@ -207,7 +209,12 @@
         "osm-pavilions",
         "osm-assignment",
         "osm-import",
-        "rated-osm-extraction"
+        "osm-subarea-evidence",
+        "osm-subarea-apply",
+        "rated-osm-extraction",
+        "location-evidence",
+        "coordinate-followup-evidence",
+        "destination-review"
       ]
     },
     {
@@ -269,7 +276,8 @@
       "version": "2026-09-23.1",
       "rawPatterns": [
         ".cache/additional/overture-part-*.json",
-        ".cache/additional/overture-listing-*.xml"
+        ".cache/additional/overture-listing-*.xml",
+        ".cache/additional/overture-address-review-*.json"
       ],
       "publishedPatterns": [
         "public/data/additional-places.json*"
@@ -277,9 +285,10 @@
       "cleaningSteps": [
         "additional-extraction",
         "additional-assignment",
-        "additional-import"
+        "additional-import",
+        "coordinate-followup-evidence"
       ],
-      "notes": "缓存是远程 Parquet 范围查询选出的 JSON；没有下载整个全球 Parquet。confidence 是数据存在置信度，不是游客评分。"
+      "notes": "缓存是远程 Parquet 范围查询选出的 JSON；没有下载整个全球 Parquet。confidence 是数据存在置信度，不是游客评分。 新增 2026-12-16.0 单分区按 ID 核验的选择结果，仅作交叉检查，未替换发布地点来源版本。"
     },
     {
       "id": "wikivoyage",
@@ -301,7 +310,9 @@
       "cleaningSteps": [
         "wikivoyage-extraction",
         "additional-import",
-        "city-guide-extraction"
+        "city-guide-extraction",
+        "coordinate-followup-evidence",
+        "destination-review"
       ]
     },
     {
@@ -898,6 +909,251 @@
       "cleaningSteps": [
         "municipal-followup-evidence",
         "municipal-city-apply"
+      ]
+    },
+    {
+      "id": "review-tianchi",
+      "name": "新疆维吾尔自治区政府 · 天山天池景区介绍",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+      "downloadUrls": [
+        "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-tianchi.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "阜康市"
+    },
+    {
+      "id": "review-helan",
+      "name": "文化和旅游部 · 贺兰口岩画遗址",
+      "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html",
+      "downloadUrls": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-helan.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "贺兰口"
+    },
+    {
+      "id": "review-hongze",
+      "name": "文化和旅游部 · 泗洪洪泽湖湿地",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+      "downloadUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-hongze.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "泗洪县"
+    },
+    {
+      "id": "review-yunlong",
+      "name": "北京市退役军人事务局 · 国务院第一批国家级抗战纪念设施、遗址名录",
+      "url": "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html",
+      "downloadUrls": [
+        "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-yunlong.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "云龙墟"
+    },
+    {
+      "id": "review-qiujun",
+      "name": "海口市公共资源交易中心 · 丘浚故居及周边区域保护提升项目",
+      "url": "https://ggzy.haikou.gov.cn/xiangmu/66239",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/xiangmu/66239"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-qiujun.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "金花村三巷"
+    },
+    {
+      "id": "review-baquan",
+      "name": "长治市人民政府 · 八泉峡航线",
+      "url": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+      "downloadUrls": [
+        "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-baquan.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "八泉峡"
+    },
+    {
+      "id": "review-haikou-planning",
+      "name": "海口市公共资源交易中心 · 海南省规划展览馆生态资源厅改造项目",
+      "url": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-haikou-planning.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "海南省海口市美兰区国兴大道9号省政府办公区会展楼西侧附楼"
+    },
+    {
+      "id": "review-yixing-street",
+      "name": "海口市公共资源交易中心 · 海口骑楼建筑历史文化街区保护提升项目",
+      "url": "https://ggzy.haikou.gov.cn/gonggao/82967",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/gonggao/82967"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-yixing-street.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "西天庙至武圣庙"
+    },
+    {
+      "id": "review-xitian",
+      "name": "海南日报 · 丝路遗迹三庙三塔",
+      "url": "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm",
+      "downloadUrls": [
+        "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-xitian.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "义兴街75号"
+    },
+    {
+      "id": "review-hainan-library",
+      "name": "海南日报 · 楮墨留真迹 千年传遗风",
+      "url": "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm",
+      "downloadUrls": [
+        "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-hainan-library.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "海南省图书馆主楼展厅"
+    },
+    {
+      "id": "review-haikou-halls",
+      "name": "海南省通信管理局 · 海南省规划展览馆展厅介绍",
+      "url": "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html",
+      "downloadUrls": [
+        "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-haikou-halls.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "历史足迹厅"
+    },
+    {
+      "id": "nps-xizaikou",
+      "name": "国家公园季刊《在地人獻寶，漫遊溪仔口海岸》",
+      "url": "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+      "downloadUrls": [
+        "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html"
+      ],
+      "license": "Identity and geographic context only. Source rights retained. Article and photographs are not redistributed.",
+      "version": "Article 9809, content SHA-256 in the coordinate review",
+      "rawPatterns": [
+        ".cache/data/review-xizaikou.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "coordinate-followup-evidence",
+        "destination-review"
+      ]
+    },
+    {
+      "id": "ligang-name",
+      "name": "台湾施旅行 第 4063 篇（里港公园异名及所在路段）",
+      "url": "https://yingtingshih.com/2021-11-14-4073/",
+      "downloadUrls": [
+        "https://yingtingshih.com/2021-11-14-4073/"
+      ],
+      "license": "Identity cross-check only. Rights retained by the publisher. No text or photos redistributed.",
+      "version": "Article 4063, content SHA-256 in the coordinate review",
+      "rawPatterns": [
+        ".cache/data/review-ligang.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "coordinate-followup-evidence",
+        "destination-review"
       ]
     }
   ]

@@ -1,0 +1,533 @@
+{
+  "date": "2026-12-20",
+  "order": "latitude, longitude",
+  "inputs": {
+    ".cache/data/taiwan-official.zip": "3a6292d8580fd2f2ce191a8b8d9a294b45a2e299b5a9b74df4e3c2d6e6f7a3ea",
+    ".cache/osm/place-boundaries.json": "f094977299f2cf05271f7c4e6a4307965378e9e4105a7153cb89ab6d643d24b8",
+    ".cache/osm/taiwan.osm.pbf": "84e79887656581b3420af137eebe2a65daac7b9e247c8ae5d564a43d931a8004",
+    ".cache/additional/wikivoyage-en-points-d8d3dad92013.json": "c3cc0267a76f727606e5cc740b55b634bb50f895a8d22a1d7d44f50617d2f22b",
+    ".cache/additional/wikivoyage-zh-points-fd6678828241.json": "a0272e9f44101113cc5d33a67b1b4b2654cb6bc5324876e0d110b7b84ed50cad",
+    ".cache/data/review-ligang.html": "36dec713506beda861a39d7eaf7cfaace3f76889bc50f562383700d0a24a3ff9",
+    ".cache/data/review-xizaikou.html": "e09565194eceabf6aeb9392f2a909852e47341b84135787e412ce6b65db4d1f7",
+    ".cache/additional/overture-address-review-27ddee632026.json": "43d216d90b057776e3bc158f99e390c7cdcb35eacdf5b02da3d6c379089a32f5"
+  },
+  "records": [
+    {
+      "slug": "osm-n4171015213",
+      "name": "大明山风景区",
+      "previous": [
+        30.0601615,
+        118.9898922
+      ],
+      "decision": "hold",
+      "reason": "OSM 中文名为风景区，英文标明售票处。临安大明山山体及环线都不是景区主体，保留评级隔离。"
+    },
+    {
+      "slug": "fujian-tulou-nanjing-tourist-scenic-area",
+      "name": "土楼南靖（土楼（永定·南靖）旅游景区）",
+      "previous": [
+        24.6587,
+        116.975
+      ],
+      "decision": "hold",
+      "reason": "原点落在龙岩。维基导游南靖修订 227436 分列田螺坑、河坑、怀远楼等，均不是整个联合景区。"
+    },
+    {
+      "slug": "overture-f576b386-f959-49b1-8ef2-b9933a765f64",
+      "name": "阿里山, 台湾",
+      "previous": [
+        22.6140213,
+        120.3053207
+      ],
+      "decision": "hold",
+      "reason": "阿里山可指山系、乡或森林游乐区。观光记录 Attraction_345040000G_000012 仅指森林游乐区，不能由此确定旧山名的代表点。"
+    },
+    {
+      "slug": "overture-d926a582-ce83-4368-a6e0-10fecca242a9",
+      "name": "大鹏湾南平站",
+      "previous": [
+        22.5358467,
+        120.4009476
+      ],
+      "decision": "hold",
+      "reason": "旧点在高雄。大鹏湾南平站缺少可对应的站点编号和具名位置，不采用同名加油站或游客中心。"
+    },
+    {
+      "slug": "overture-3afb9531-dede-47b3-9391-baa1a7f8fc98",
+      "name": "大鹏湾湿地公园",
+      "previous": [
+        22.6166668,
+        120.3352203
+      ],
+      "decision": "hold",
+      "reason": "潟湖周边有多座湿地公园。旧名未指明具体园区，不以大鹏湾湖面或其中一园代替。"
+    },
+    {
+      "slug": "overture-f49110be-5ed8-4443-8672-1fa4de8d2652",
+      "name": "东港镇 镇海公园",
+      "previous": [
+        22.6146698,
+        120.4047546
+      ],
+      "decision": "link",
+      "target": "osm-w556155100",
+      "targetName": "镇海公园",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/way/556155100",
+      "position": [
+        22.4595972,
+        120.4415151
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "东港镇内具名公园面，排除高雄旧点。"
+    },
+    {
+      "slug": "overture-889b0f27-588c-414a-adab-8c2e654b2486",
+      "name": "合欢山武岭",
+      "previous": [
+        22.6799393,
+        120.3226089
+      ],
+      "decision": "link",
+      "target": "osm-n4178258752",
+      "targetName": "武岭",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/4178258752",
+      "position": [
+        24.1371101,
+        121.2761354
+      ],
+      "city": "南投县",
+      "cityEn": "Nantou County",
+      "reason": "合欢山武岭对应仁爱乡的鞍部，非同名车站。"
+    },
+    {
+      "slug": "overture-5e53b25c-75e4-4fd5-a636-ba70b09dcb57",
+      "name": "垦丁",
+      "previous": [
+        22.7078762,
+        120.30233
+      ],
+      "decision": "hold",
+      "reason": "旧记录只写垦丁，类别为海滩。无法在大湾、小湾和国家公园之间唯一对应。"
+    },
+    {
+      "slug": "overture-2f6aae07-cce4-4fb5-87b3-67d4963764dd",
+      "name": "垦丁白沙湾",
+      "previous": [
+        22.6375484,
+        120.3376465
+      ],
+      "decision": "link",
+      "target": "osm-w218924801",
+      "targetName": "白沙湾海滩",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/way/218924801",
+      "position": [
+        21.9340356,
+        120.7183345
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "恒春镇白沙湾海滩。与垦丁指南修订 5406989 的 White Sand Bay 对照，排除新北同名海湾。"
+    },
+    {
+      "slug": "overture-885c99d4-04e6-42b8-8abc-8642c4fcdea5",
+      "name": "垦丁南湾",
+      "previous": [
+        22.7253246,
+        120.3140869
+      ],
+      "decision": "link",
+      "target": "osm-w146792507",
+      "targetName": "南湾沙滩",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/way/146792507",
+      "position": [
+        21.959091,
+        120.7620826
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "恒春镇南湾沙滩。与垦丁指南修订 5406989 的 South Bay 对照，排除更东侧同名沙滩。"
+    },
+    {
+      "slug": "overture-d4940321-dfbb-48d3-837e-8f4ef6727f15",
+      "name": "里港河滨公园",
+      "previous": [
+        22.6351929,
+        120.3276825
+      ],
+      "decision": "link",
+      "priorReason": "阿里港河堤公园（OSM way/750961253）和里港周边其他河滨公园均为候选，旧记录缺少河段和别名证据。",
+      "round": 2,
+      "identity": "https://yingtingshih.com/2021-11-14-4073/",
+      "source": "openstreetmap",
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "evidence": ".cache/data/review-ligang.html",
+      "position": [
+        22.785458,
+        120.4940909
+      ],
+      "subarea": 2421953,
+      "url": "https://www.openstreetmap.org/way/750961253",
+      "target": "osm-w750961253",
+      "targetName": "阿里港河堤公园",
+      "reason": "实地记录将里港河滨公园和阿里港河堤公园并列为同一地点，位于过江路。采用里港乡公所管理的同名公园面内代表点，排除高雄旧点。"
+    },
+    {
+      "slug": "overture-09f1c537-be40-4491-b0c6-5858bee64d47",
+      "name": "玛家乡佳义村笠顶山",
+      "previous": [
+        22.6195774,
+        120.3049469
+      ],
+      "decision": "link",
+      "target": "osm-n2482554923",
+      "targetName": "笠顶山",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/2482554923",
+      "position": [
+        22.6501011,
+        120.6439581
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "玛家乡笠顶山主峰，排除泰武乡的笠顶山南峰。"
+    },
+    {
+      "slug": "overture-0d8b2392-cd2a-4042-88d7-4a98c406550e",
+      "name": "满州溪仔口",
+      "previous": [
+        22.6105099,
+        120.3926163
+      ],
+      "decision": "correct",
+      "priorReason": "溪仔口地名点（GeoNames 6603017）、溪仔口山和垦丁导览服务点指向不同对象。未找到小海湾本身的可靠代表点。",
+      "round": 2,
+      "identity": "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+      "source": "openstreetmap",
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "evidence": ".cache/data/review-xizaikou.html",
+      "position": [
+        22.012501,
+        120.8777313
+      ],
+      "district": "满州乡",
+      "districtEn": "Manzhou",
+      "subarea": 2756710,
+      "url": "https://www.openstreetmap.org/node/2066548966",
+      "record": "node/2066548966",
+      "mouth": {
+        "stream": 342964389,
+        "coast": 9410681,
+        "node": 2066548966
+      },
+      "reason": "国家公园季刊明确指出满州乡里德村的海湾位于溪仔口溪出海口。采用溪仔口溪末节点与海岸线共用的河口点，恰在满州乡与屏东县陆地边界上。该点不表示道路、入口或允许进入的位置。"
+    },
+    {
+      "slug": "overture-7b5832ef-daaa-47fe-9489-f0e910d39e39",
+      "name": "苗栗西湖度假村",
+      "previous": [
+        22.6228771,
+        120.3772278
+      ],
+      "decision": "correct",
+      "source": "taiwan-tourism",
+      "url": "https://data.gov.tw/dataset/7777",
+      "record": "Attraction_376450000A_000033",
+      "sourceName": "西湖渡假村",
+      "town": "三義鄉",
+      "subarea": 3333229,
+      "position": [
+        24.38964,
+        120.7617
+      ],
+      "city": "苗栗县",
+      "cityEn": "Miaoli County",
+      "district": "三义乡",
+      "districtEn": "Sanyi",
+      "reason": "三义乡西湖渡假村，使用度假村本身的代表点，不使用村内池塘。"
+    },
+    {
+      "slug": "overture-a4bb220f-7ce2-490d-b73d-2746002f7c13",
+      "name": "那玛夏山脉主峰9987公尺",
+      "previous": [
+        23.2388287,
+        120.6974792
+      ],
+      "decision": "hold",
+      "reason": "那玛夏山脉主峰9987公尺缺少可核实的山名和对应高程，不根据数字猜测山峰。"
+    },
+    {
+      "slug": "overture-f0bfe50d-c9a8-4775-9afe-1f731801bcfe",
+      "name": "屏东万安亲水公园",
+      "previous": [
+        22.9387894,
+        120.462059
+      ],
+      "decision": "link",
+      "target": "overture-4315dd32-1374-485c-9c77-6422ee46af72",
+      "targetName": "万安亲水公园",
+      "source": "overture",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "position": [
+        22.6231728,
+        120.6489334
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "同名公园位于屏东县泰武乡，与万安村相符，排除高雄旧点。不将农庄并入。",
+      "subarea": 2458769
+    },
+    {
+      "slug": "overture-a6175543-2cef-41e6-8b9c-dd3a92e5be1c",
+      "name": "屏东万安清水公园-多阿隆农庄",
+      "previous": [
+        22.6206512,
+        120.3188858
+      ],
+      "decision": "hold",
+      "reason": "名称同时含清水公园和多阿隆农庄。万安亲水公园不足以证明农庄与公园同一位置。"
+    },
+    {
+      "slug": "overture-0850c9a7-60d2-49b3-91d3-452b3eea1001",
+      "name": "屏东万峦北大武山",
+      "previous": [
+        22.6561794,
+        120.3199615
+      ],
+      "decision": "link",
+      "target": "osm-n2299246284",
+      "targetName": "北大武山",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/2299246284",
+      "position": [
+        22.627061,
+        120.7613809
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "原名中的万峦是错误的乡名。北大武山山顶和峰顶标志 12468295179 相距不足 3 米。峰顶临界，仅沿用主条目的县级归属。",
+      "correctName": true
+    },
+    {
+      "slug": "overture-0197d6b8-448d-41d9-a020-3f1b424cc632",
+      "name": "屏东县春日乡大汉山",
+      "previous": [
+        22.6574554,
+        120.3255386
+      ],
+      "decision": "link",
+      "target": "osm-n4160378207",
+      "targetName": "大汉山",
+      "source": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/4160378207",
+      "position": [
+        22.4077911,
+        120.751111
+      ],
+      "city": "屏东县",
+      "cityEn": "Pingtung County",
+      "reason": "春日乡大汉山山顶与山顶标志 12468292697 同坐标。"
+    },
+    {
+      "slug": "overture-aa2134cf-95e5-446a-8e31-16a8231358b9",
+      "name": "台东大武海岸线",
+      "previous": [
+        22.5899868,
+        120.3299637
+      ],
+      "decision": "hold",
+      "reason": "台东大武海岸线是线状地带。公园面 758319008、758319009 和观海步道都不足以代表全段。"
+    },
+    {
+      "slug": "overture-b493c9a3-e6ea-4196-a228-a6852468c252",
+      "name": "台东海滨公园",
+      "previous": [
+        22.5955143,
+        120.3327637
+      ],
+      "decision": "correct",
+      "source": "taiwan-tourism",
+      "url": "https://data.gov.tw/dataset/7777",
+      "record": "Attraction_376540000A_000308",
+      "sourceName": "海濱公園",
+      "town": "臺東市",
+      "subarea": 3323169,
+      "position": [
+        22.74927,
+        121.15755
+      ],
+      "city": "台东县",
+      "cityEn": "Taitung County",
+      "district": "台东市",
+      "districtEn": "Taitung City",
+      "reason": "台东县台东市海滨公园，排除同名外县公园。"
+    },
+    {
+      "slug": "overture-e63775d4-13b3-49e3-b807-05cb0bba346f",
+      "name": "台东三仙台风景区",
+      "previous": [
+        22.587101,
+        120.3593674
+      ],
+      "decision": "correct",
+      "source": "taiwan-tourism",
+      "url": "https://data.gov.tw/dataset/7777",
+      "record": "Attraction_376540000A_000333",
+      "sourceName": "三仙台風景區",
+      "town": "成功鎮",
+      "subarea": 3349252,
+      "position": [
+        23.12331,
+        121.40826
+      ],
+      "city": "台东县",
+      "cityEn": "Taitung County",
+      "district": "成功镇",
+      "districtEn": "Chenggong",
+      "reason": "成功镇三仙台风景区，采用景区记录，不用游客中心或离岸岛。"
+    },
+    {
+      "slug": "overture-dda13823-1efd-4330-87d7-c8cc1697eab4",
+      "name": "台南黄金海岸",
+      "previous": [
+        22.9080582,
+        120.1773148
+      ],
+      "decision": "correct",
+      "source": "taiwan-tourism",
+      "url": "https://data.gov.tw/dataset/7777",
+      "record": "Attraction_395000000A_000805",
+      "sourceName": "黃金海岸",
+      "town": "南區",
+      "subarea": 2153465,
+      "position": [
+        22.93147,
+        120.17641
+      ],
+      "city": "台南市",
+      "cityEn": "Tainan",
+      "district": "南区",
+      "districtEn": "South District",
+      "reason": "南区黄金海岸，排除同名楼房和旅店。"
+    },
+    {
+      "slug": "overture-05f1015e-fa22-4457-8df2-3d4cd6364d66",
+      "name": "天池、长青祠 - 南横公路",
+      "previous": [
+        22.635994,
+        120.386734
+      ],
+      "decision": "correct",
+      "source": "taiwan-tourism",
+      "url": "https://data.gov.tw/dataset/7777",
+      "record": "Attraction_A15010900H_000139",
+      "sourceName": "南橫天池",
+      "town": "桃源區",
+      "subarea": 2124744,
+      "position": [
+        23.27748,
+        120.91693
+      ],
+      "city": "高雄市",
+      "cityEn": "Kaohsiung",
+      "district": "桃源区",
+      "districtEn": "Taoyuan District",
+      "reason": "南横天池条目明确写到长青祠，湖面及祠堂另有独立的 OSM 对象。"
+    },
+    {
+      "slug": "wuling-mountains",
+      "name": "武陵山大裂谷景区",
+      "previous": [
+        27.9025,
+        108.742778
+      ],
+      "decision": "correct",
+      "source": "wikivoyage",
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5389593",
+      "article": "Fuling",
+      "record": "Wuling Mountain Great Rift Valley",
+      "revision": 5389593,
+      "revisionTime": "2026-10-14T13:53:46Z",
+      "position": [
+        29.49684,
+        107.567556
+      ],
+      "relations": [
+        913069,
+        2693277
+      ],
+      "identity": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+      "reason": "指南同时列出峡谷中文名和森林公园，取峡谷条目。涪陵区范围和重庆市政府介绍一致，不用镇区附近的 Overture 候选或原贵州山脉点。"
+    },
+    {
+      "slug": "funiu-mountains",
+      "name": "伏牛山老界岭·恐龙遗址园旅游区",
+      "previous": [
+        33.662617,
+        111.786686
+      ],
+      "decision": "hold",
+      "reason": "老界岭旅游度假风景区和中国西峡恐龙遗迹园分别有 OSM 面 1539368129 和 1222536690，相距约 46 公里。不以其中一面或中点代表联合景区。"
+    },
+    {
+      "slug": "mount-yao-lushan-county",
+      "name": "尧山—中原大佛景区",
+      "previous": [
+        33.713611,
+        112.228056
+      ],
+      "decision": "hold",
+      "reason": "维基导游平顶山修订 5414427 分列尧山与中原大佛，两个对象相距约 17 公里，不能代表联合景区。"
+    },
+    {
+      "slug": "hongze-lake",
+      "name": "洪泽湖湿地景区",
+      "previous": [
+        33.3075,
+        118.71
+      ],
+      "decision": "correct",
+      "source": "wikivoyage",
+      "url": "https://en.wikivoyage.org/w/index.php?oldid=5248759",
+      "article": "Suqian",
+      "record": "Hongze Lake Wetland Park",
+      "revision": 5248759,
+      "revisionTime": "2026-03-31T07:55:06Z",
+      "position": [
+        33.2474,
+        118.32896
+      ],
+      "relations": [
+        913012,
+        3293941,
+        3293937
+      ],
+      "identity": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+      "reason": "指南指向泗洪县城头一带的湿地景区，和文旅部的景区身份相符，排除大湖中心、自然保护区和温泉度假村。"
+    },
+    {
+      "slug": "overture-ee112a72-6e15-49cb-8b12-32bc91b99b0a",
+      "name": "贺兰山岩画",
+      "previous": [
+        38.4680939,
+        106.2729874
+      ],
+      "decision": "hold",
+      "reason": "兴庆区旧点和贺兰县贺兰山岩画遗址公园（OSM way/687881233）相距约 38 公里。缺少旧点为该遗址的证据，保留两个 ID。"
+    }
+  ],
+  "addressCheck": {
+    "release": "2026-12-16.0",
+    "file": ".cache/additional/overture-address-review-27ddee632026.json",
+    "unmatched": [
+      "overture-d926a582-ce83-4368-a6e0-10fecca242a9"
+    ],
+    "result": "按 10 个旧 ID 对单个分区作地址交叉核对，范围内返回 9 个。8 条 locality 为高雄市，贺兰山岩画仅指到银川。没有采用这些地址或点位。南平站未在本次查询中命中，不能由此推断地点已消失。"
+  }
+}

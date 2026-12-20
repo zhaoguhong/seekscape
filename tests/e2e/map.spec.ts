@@ -11,6 +11,37 @@ test.beforeEach(async ({ page }) => {
     ? route.fulfill({ json: style }) : route.fulfill({ body: Buffer.alloc(0) }))
 })
 
+test('the map worker decodes a vector tile and the renderer paints it', async ({ page }) => {
+  // Synthetic MVT layer "fixture" with one square covering [0, 4096] on both axes.
+  const tile = Buffer.from('GiR4AQoHZml4dHVyZSiAIBIUEgAYAyIOCQAAGoBAAACAQP8/AA8=', 'base64')
+  await page.route(styleUrl, route => route.fulfill({ json: {
+    ...style,
+    sources: { test: { type: 'vector', tiles: ['https://tiles.openfreemap.org/test/{z}/{x}/{y}.pbf'], maxzoom: 5 } },
+    layers: [...style.layers, { id: 'fixture', type: 'fill', source: 'test', 'source-layer': 'fixture',
+      paint: { 'fill-color': '#ee1155' } }],
+  } }))
+  await page.route('https://tiles.openfreemap.org/test/**', route => route.fulfill({ body: tile }))
+  await page.goto('/?view=saved&lang=en')
+  await expect(page.locator('[data-map-status="ready"]')).toBeVisible()
+  // A loaded background alone would not exercise decoding or the fill shader.
+  await expect.poll(async () => {
+    const png = await page.screenshot()
+    return page.evaluate(async url => {
+      const image = new Image()
+      image.src = url
+      await image.decode()
+      const context = document.createElement('canvas').getContext('2d')!
+      context.drawImage(image, 0, 0, 80, 60)
+      const pixels = context.getImageData(0, 0, 80, 60).data
+      let filled = 0
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] > 220 && pixels[i + 1] < 40 && Math.abs(pixels[i + 2] - 85) < 20) filled++
+      }
+      return filled
+    }, 'data:image/png;base64,' + png.toString('base64'))
+  }).toBeGreaterThan(100)
+})
+
 test('a missing map module leaves both the theme directory and place search usable', async ({ page }) => {
   await page.route(/\/TravelMap(?:-[\w-]+\.js|\.tsx)(?:\?.*)?$/, route => route.abort())
   await page.goto('/?theme=west-lake-ten&lang=en')
@@ -145,4 +176,49 @@ test('portrait maps and bottom sheets work in WebViews without range queries or 
   await expect(expand).toBeInViewport({ ratio: 0.95 })
   await expand.click()
   await expect(page.locator('.area-detail h2')).toBeInViewport()
+})
+
+test('nearby results identify both sides of the Yellow River across the province boundary', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ longitude: 110.445, latitude: 36.127, accuracy: 25 })
+  await page.goto('/?view=explore&lang=zh&region=shaanxi')
+  await expect(page.locator('.map-section')).toHaveAttribute('data-map-status', 'ready')
+  const results = page.locator('button[aria-controls="place-results"]:visible')
+  if (await results.count() && await results.getAttribute('aria-expanded') === 'true') await results.tap()
+  await page.locator('.nearby-map-tool').click()
+  await page.getByRole('button', { name: '查看附近全部地点' }).click()
+  for (const [bank, city] of [['shaanxi', '延安市'], ['shanxi', '临汾市']]) {
+    const card = page.locator('[data-place-id="hukou-waterfalls-' + bank + '-huang-he-hu-kou-pu-bu-lv"]')
+    await expect(card).toContainText(city)
+    await expect(card).toContainText('直线约')
+  }
+  expect(page.url()).not.toMatch(/110\.445|36\.127/)
+})
+
+test('nearby search keeps one side of a tile boundary usable while the other retries', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ longitude: 120, latitude: 30.25, accuracy: 25 })
+  let offline = true
+  await page.route(/near-120-30\.json/, route => offline ? route.fulfill({ status: 503 }) : route.continue())
+  await page.goto('/?view=explore&lang=zh&region=zhejiang&city=杭州市')
+  await expect(page.locator('.map-section')).toHaveAttribute('data-map-status', 'ready')
+  const results = page.locator('button[aria-controls="place-results"]:visible')
+  if (await results.count() && await results.getAttribute('aria-expanded') === 'true') await results.tap()
+  await page.locator('.nearby-map-tool').click()
+  await page.getByRole('button', { name: '查看附近全部地点' }).click()
+  const shell = page.locator('.app-shell')
+  const label = page.locator('.results-heading h2 span')
+  await expect(shell).toHaveAttribute('data-catalog-state', 'partial-error')
+  await expect(label).toHaveText(/^[1-9][\d,]*\+$/)
+  const partial = Number((await label.innerText()).replace(/[,\+]/g, ''))
+  const card = page.locator('[data-place-id]').first()
+  await expect(card).toContainText('直线约')
+  const place = await card.getAttribute('data-place-id')
+  offline = false
+  await page.locator('.catalog-notice button').click()
+  await expect(shell).toHaveAttribute('data-catalog-state', 'ready')
+  await expect(page.locator('.catalog-notice')).toHaveCount(0)
+  expect(Number((await label.innerText()).replaceAll(',', ''))).toBeGreaterThan(partial)
+  await expect(page.locator('[data-place-id="' + place + '"]')).toHaveCount(1)
+  expect(page.url()).not.toContain('30.25')
 })

@@ -23,6 +23,7 @@ export function createCatalogPool() {
       area.city_zh = intern(area.city_zh)
       if (area.city_en) area.city_en = intern(area.city_en)
       if (area.district_zh) area.district_zh = intern(area.district_zh)
+      if (area.district_en) area.district_en = intern(area.district_en)
       area.coordinate_source = intern(area.coordinate_source)
       if (area.source_id) area.source_id = intern(area.source_id)
       if (area.subtype) area.subtype = intern(area.subtype)

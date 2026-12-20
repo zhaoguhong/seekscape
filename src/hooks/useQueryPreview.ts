@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createCatalogLookup } from '../lib/catalog-lookup.ts'
 import { loadNames, peekNames, readRows } from '../lib/catalog-files.ts'
-import { cityParts, lookupShard, matchingCities, previewFromCard, type ExactNames, type LocalDirectory, type SearchCard } from '../lib/local-catalog.ts'
+import { cityParts, lookupShard, matchingCities, previewFromCard, type ExactNames, type LocalDirectory, type PlaceFile, type SearchCard } from '../lib/local-catalog.ts'
 import { normalizeSearch, matchesSearch, type ScenicArea } from '../lib/scenic.ts'
 
 const emptyCards: SearchCard[] = []
@@ -28,7 +28,7 @@ export function useExactPlaceSearch(term: string, active: boolean) {
 // Resolve exact identities with the same small dictionary as the theme page.
 // Load actual source rows so aliases, rating filters, coordinates and saves
 // work even if the visitor opens a suggestion before the national worker ends.
-export function useQueryPreview(term: string, active: boolean, directory?: LocalDirectory) {
+export function useQueryPreview(term: string, active: boolean, directory: LocalDirectory | undefined, allFiles: PlaceFile[]) {
   const key = normalizeSearch(term.trim())
   const exact = useExactPlaceSearch(term, active)
   const [preview, setPreview] = useState<{ term: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup> }>()
@@ -75,14 +75,18 @@ export function useQueryPreview(term: string, active: boolean, directory?: Local
       if (areas.length || batches.size === files.length)
         setPreview({ term, areas, lookup: createCatalogLookup(areas) })
     }
-    if (!files.length) publish()
+    // A preview can populate the same cache a later city visit uses. Apply
+    // the manifest count here too, even for files picked by the name index.
     for (const file of files) {
-      void readRows({ file }, controller.signal).then(rows => {
+      const part = allFiles.find(item => item.file === file)
+      if (!part) { batches.set(file, []); continue }
+      void readRows(part, controller.signal).then(rows => {
         batches.set(file, rows.filter(p => matchesSearch(p, term)))
       }).catch(() => { batches.set(file, []) }).then(publish)
     }
+    if (batches.size === files.length) publish()
     return () => controller.abort()
-  }, [enabled, city, term, files])
+  }, [enabled, city, term, files, allFiles])
   // Spacing can change which words belong to the place and the location,
   // even when the compact lookup key is unchanged.
   const result = active && preview?.term === term ? preview : undefined

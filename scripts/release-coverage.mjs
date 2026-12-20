@@ -4,7 +4,8 @@ import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { cityParts, unpackPlaces } from '../src/lib/local-catalog.ts'
 import { BROWSE_REGIONS, placeRegion } from '../src/lib/regions.ts'
-import { getCategories, chooseGuide, ratingSourceUrl } from '../src/lib/scenic.ts'
+import outings from '../src/data/outing-groups.json' with { type: 'json' }
+import { getScope, getCategories, chooseGuide, ratingSourceUrl } from '../src/lib/scenic.ts'
 import { validatePlace } from '../src/lib/catalog-validation.ts'
 import { verifyPublishedIds } from './lib/published-ids.ts'
 import { isTravelPlace } from '../src/lib/discovery.ts'
@@ -26,6 +27,9 @@ const header = ['地区', '类型', '类型键', '全部地点', '默认旅行�
   '主题成员', '有逐点政府评级链接', '有评级日期']
 const lines = [header.join('\t')]
 const seen = new Set()
+const childGroups = outings.groups.filter(group => group.parent && group.relationSource)
+const highlightIds = new Set(childGroups.flatMap(group => group.ids))
+const kinds = { site: 0, spot: 0, trail: 0, segments: 0, routes: 0, otherTrails: 0, pending: 0, linkedDuplicates: 0 }
 const totals = Array(header.length - 3).fill(0)
 function hasGuide(place, language) {
   const guide = chooseGuide(place, language)
@@ -50,6 +54,15 @@ for (const region of BROWSE_REGIONS) {
         const more = detail[place.slug]
         const area = more ? { ...place, ...more, guide_links: { ...place.guide_links, ...more.guide_links } } : place
         validatePlace(area)
+        const scope = getScope(area)
+        kinds[scope]++
+        if (scope === 'trail') {
+          if (area.trail_kind === 'segment') kinds.segments++
+          else if (area.trail_kind === 'route') kinds.routes++
+          else kinds.otherTrails++
+        }
+        if (area.coordinate_status === 'unverified') kinds.pending++
+        if (area.duplicate_of) kinds.linkedDuplicates++
         const travel = isTravelPlace(place)
         const zh = !!area.description_zh?.trim(), en = !!area.description_en?.trim()
         const guideZh = hasGuide(area, 'zh'), guideEn = hasGuide(area, 'en')
@@ -73,8 +86,13 @@ for (const region of BROWSE_REGIONS) {
   for (const [key, counts] of buckets) lines.push([region.name_zh, t('zh', key), key, ...counts].join('\t'))
 }
 assert.equal(seen.size, metadata.totalCount)
+assert.equal(kinds.site + kinds.spot + kinds.trail, seen.size)
+assert.equal(kinds.segments + kinds.routes + kinds.otherTrails, kinds.trail)
+for (const id of highlightIds) assert(seen.has(id), 'Missing scenic highlight ' + id)
 await verifyPublishedIds([...seen])
 const summary = Object.fromEntries(header.slice(3).map((name, index) => [name, totals[index]]))
+// Relationships overlap scopes. Never count every small geographic feature as a park highlight.
+Object.assign(summary, { ...kinds, highlightGroups: childGroups.length, highlightIds: highlightIds.size })
 if (process.argv.includes('--update-docs') || process.argv.includes('--check-docs')) {
   const number = (key) => summary[key].toLocaleString('en-US')
   const block = [

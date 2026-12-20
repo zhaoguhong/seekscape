@@ -115,6 +115,25 @@ test('static theme page and random discovery resolve to sourced member details',
   await expect(page.locator('[data-member] .atlas-member-body p').first()).toBeVisible()
 })
 
+test('old Ligang and Xizaikou links have their reviewed coordinates and separate identity evidence', async ({ page }) => {
+  for (const [id, coordinates, source, identity] of [
+    ['overture-0d8b2392-cd2a-4042-88d7-4a98c406550e', '22.012501, 120.8777313', 'node/2066548966', 'www.taiwan.nps.gov.tw'],
+    ['overture-d4940321-dfbb-48d3-837e-8f4ef6727f15', '22.785458, 120.4940909', 'way/750961253', 'yingtingshih.com'],
+  ]) {
+    await page.goto('/?place=' + id + '&lang=zh')
+    if (page.viewportSize()!.width < 600) await page.locator('.mobile-place-preview .primary-button').click()
+    await page.locator('.place-map-links summary').click()
+    await expect(page.locator('.place-map-links code')).toHaveText(coordinates)
+    const facts = page.locator('.detail-source-record')
+    await facts.locator('summary').click()
+    await expect(facts.locator('a[href="https://www.openstreetmap.org/' + source + '"]')).toBeVisible()
+    await expect(facts.locator('a[href^="https://' + identity + '/"]')).toBeVisible()
+  }
+  await page.getByRole('button', { name: '查看同一地点的主条目' }).click()
+  await expect(page).toHaveURL(/[?&]place=osm-w750961253(?:&|$)/)
+  await expect(page.locator('.area-detail h2')).toHaveText('阿里港河堤公园')
+})
+
 test('place details expose representative maps only for verified coordinates', async ({ page }) => {
   await page.goto('/?place=west-lake&lang=en')
   const more = page.getByRole('button', { name: 'View details', exact: true })
@@ -124,9 +143,22 @@ test('place details expose representative maps only for verified coordinates', a
   await expect(page.locator('.place-map-links a', { hasText: 'OpenStreetMap' })).toHaveAttribute('href', /openstreetmap.org/)
   await page.getByRole('button', { name: 'Copy coordinates' }).click()
   await expect(page.locator('.place-map-links [role=status]')).toBeVisible()
-  await page.goto('/?place=wuling-mountains&lang=en')
-  await expect(page.locator('.area-detail h2')).toBeAttached()
+  for (const [slug, latitude, longitude] of [['wuling-mountains', '29.49684', '107.567556'], ['hongze-lake', '33.2474', '118.32896']]) {
+    await page.goto('/?place=' + slug + '&lang=en')
+    if (page.viewportSize()!.width < 600) await more.click()
+    await page.locator('.place-map-links summary').click()
+    await expect(page.locator('.place-map-links code')).toHaveText(latitude + ', ' + longitude)
+    await expect(page.locator('.place-map-links a', { hasText: 'OpenStreetMap' })).toHaveAttribute('href', new RegExp(latitude + '.*' + longitude))
+  }
+  await page.goto('/?place=funiu-mountains&lang=en')
+  if (page.viewportSize()!.width < 600) await more.click()
+  await expect(page.locator('.area-detail .detail-note').filter({ hasText: '46 km apart' })).toBeVisible()
   await expect(page.locator('.place-map-links')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Xixia Dinosaur Relics Park', exact: true }).click()
+  await expect(page).toHaveURL(/[?&]place=osm-w1222536690(?:&|$)/)
+  await expect(page.locator('.area-detail h2')).toHaveText('Xixia Dinosaur Relics Park')
+  await expect(page.locator('.area-detail .area-grade')).toHaveCount(0)
+  await expect(page.locator('.place-map-links')).toBeAttached()
 })
 
 test('exports and prints selected places and shares a read-only list without private notes', async ({ page, browser }) => {
@@ -141,10 +173,21 @@ test('exports and prints selected places and shares a read-only list without pri
   const file = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
   expect(file.features.map((f: {id: string}) => f.id)).toEqual(['west-lake'])
   expect(file.features[0].properties.attribution).toContain('CC BY-SA')
+  expect(file.features[0].properties).not.toHaveProperty('note')
+  expect(JSON.stringify(file)).not.toContain('Private note')
   await page.evaluate(() => { window.print = () => {} })
   await page.getByRole('button', { name: 'Print list' }).click()
   await page.emulateMedia({ media: 'print' })
   await expect(page.locator('.travel-print')).toBeVisible()
+  await expect(page.locator('.travel-print')).not.toContainText('Private note')
+  await page.emulateMedia({ media: 'screen' })
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')))
+  await expect(page.locator('.travel-print')).toHaveCount(0)
+  const include = page.locator('.export-notes input')
+  await include.check()
+  await page.getByRole('button', { name: 'Print list' }).click()
+  await expect(include).not.toBeChecked()
+  await page.emulateMedia({ media: 'print' })
   await expect(page.locator('.travel-print')).toContainText('Private note')
   await page.emulateMedia({ media: 'screen' })
   await page.locator('.share-list summary').click()
@@ -251,7 +294,7 @@ test('previously saved municipal IDs, notes and lists open after the city migrat
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('seekscape:favorites:v1')!))).toEqual(ids)
 })
 
-test('Xiangxi city selection opens the corrected township with its original ID and pending position', async ({ page }) => {
+test('Xiangxi city selection opens the corrected township with its original ID and reviewed town position', async ({ page }) => {
   const slug = 'overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7'
   const mobile = page.viewportSize()!.width < 600
   await page.goto('/?' + new URLSearchParams({ view: 'explore', region: 'hunan', q: '花垣县边城镇', lang: 'zh' }))
@@ -263,5 +306,7 @@ test('Xiangxi city selection opens the corrected township with its original ID a
   if (mobile) await page.locator('.mobile-place-preview .primary-button').click()
   await expect(page.locator('.area-detail h2')).toContainText('花垣县边城镇')
   await expect(page.locator('.area-detail')).toContainText('湘西土家族苗族自治州')
-  await expect(page.locator('.coordinate-value')).toHaveText('地图位置待核实。')
+  await page.locator('.detail-source-record summary').click()
+  await expect(page.locator('.coordinate-value')).toHaveText('109.2747° E · 28.5048° N')
+  await expect(page.locator('.area-detail a[href="https://www.openstreetmap.org/node/2167042542"]')).toBeVisible()
 })

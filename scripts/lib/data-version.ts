@@ -9,8 +9,8 @@ import { join } from 'node:path'
 const derivedRules = [
   '../../src/lib/rating-subject.ts', '../../src/lib/catalog-validation.ts', '../data/rating-subject-holds.json',
   '../../src/lib/search-normalize.ts', '../data/published-city-slots.json', '../data/municipal-city-review.json', '../data/municipal-city-followup.json',
-  '../data/city-gaps.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
-  '../../src/lib/place-types.ts', '../../src/lib/place-rank.ts', '../../src/lib/geo.ts', '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
+  '../data/city-gaps.json', '../data/coordinate-followup.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
+  '../../src/lib/place-types.ts', '../../src/lib/place-filters.ts', '../../src/lib/place-rank.ts', '../../src/lib/geo.ts', '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
 ]
 export function dictionaryVersions(packages: Record<string, {version?: string}>) {
   return ['opencc-js', 'pinyin-pro'].map(name => {

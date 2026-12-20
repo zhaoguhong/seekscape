@@ -43,15 +43,15 @@
       "matched": 14
     }
   ],
-  "addedPlaces": 29809,
+  "addedPlaces": 29814,
   "addedBySource": {
     "geonames": 6225,
     "overture": 23366,
-    "wikivoyage": 195,
+    "wikivoyage": 200,
     "openstreetmap-rated": 23
   },
-  "guideEnrichmentCount": 1020,
-  "totalPlaces": 200134,
+  "guideEnrichmentCount": 1022,
+  "totalPlaces": 200139,
   "zhejiang": 11118,
   "gradeCounts": {
     "5A": 372,
@@ -103,12 +103,12 @@
       "gzipBytes": 2314
     },
     "wikivoyage-places.json": {
-      "bytes": 141319,
-      "gzipBytes": 15175
+      "bytes": 145228,
+      "gzipBytes": 15626
     },
     "additional-enrichments.json": {
-      "bytes": 2652342,
-      "gzipBytes": 583583
+      "bytes": 2665821,
+      "gzipBytes": 588619
     },
     "grade-enrichments.json": {
       "bytes": 91219,
@@ -123,11 +123,11 @@
   "categories": {
     "water": 17976,
     "mountain": 50293,
-    "museum": 8833,
-    "culture": 27248,
+    "museum": 8834,
+    "culture": 27251,
     "attraction": 13752,
     "park": 40887,
-    "religious": 29009,
+    "religious": 29010,
     "hiking": 7763,
     "viewpoint": 4372,
     "transport": 1
@@ -257,11 +257,11 @@
     ]
   },
   "destinationReview": {
-    "date": "2026-11-25",
-    "profiles": 50,
+    "date": "2026-12-20",
+    "profiles": 61,
     "ratingDecisions": 50,
     "cityCandidates": 20,
-    "newPlaces": 2,
+    "newPlaces": 7,
     "coordinateSources": [
       {
         "slug": "wan-fo-lake-scenic-area",
@@ -273,6 +273,64 @@
       {
         "slug": "wuling-mountains",
         "identitySource": "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5389593",
+        "source": "wikivoyage",
+        "record": "Wuling Mountain Great Rift Valley",
+        "license": "CC BY-SA 4.0",
+        "revision": 5389593,
+        "sourceSnapshot": "2026-10-14T13:53:46Z"
+      },
+      {
+        "slug": "taihang-mountains",
+        "identitySource": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+        "coordinateSource": "https://www.openstreetmap.org/way/1197614528",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hukou-waterfalls-shaanxi-huang-he-hu-kou-pu-bu-lv",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1429104877",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hukou-waterfalls-shanxi-huang-he-hu-kou-pu-bu-lv",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "coordinateSource": "https://www.openstreetmap.org/way/1427835145",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "heavenly-lake-of-tianshan-scenic-area",
+        "identitySource": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+        "coordinateSource": "https://www.openstreetmap.org/way/261159583",
+        "license": "ODbL 1.0",
+        "sourceSnapshot": "2026-10-02"
+      },
+      {
+        "slug": "hongze-lake",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5248759",
+        "source": "wikivoyage",
+        "record": "Hongze Lake Wetland Park",
+        "license": "CC BY-SA 4.0",
+        "revision": 5248759,
+        "sourceSnapshot": "2026-03-31T07:55:06Z"
+      },
+      {
+        "slug": "funiu-mountains",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "status": "unverified"
+      },
+      {
+        "slug": "mount-yao-lushan-county",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "status": "unverified"
+      },
+      {
+        "slug": "fujian-tulou-nanjing-tourist-scenic-area",
+        "identitySource": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
         "status": "unverified"
       }
     ]
@@ -291,5 +349,126 @@
       "reason": "facility-name-conflict",
       "reviewDate": "2026-12-12"
     }
-  ]
+  ],
+  "coordinateFollowup": {
+    "date": "2026-12-20",
+    "restored": [
+      {
+        "slug": "overture-f49110be-5ed8-4443-8672-1fa4de8d2652",
+        "coordinateSource": "https://www.openstreetmap.org/way/556155100",
+        "source": "openstreetmap",
+        "record": "osm-w556155100"
+      },
+      {
+        "slug": "overture-889b0f27-588c-414a-adab-8c2e654b2486",
+        "coordinateSource": "https://www.openstreetmap.org/node/4178258752",
+        "source": "openstreetmap",
+        "record": "osm-n4178258752"
+      },
+      {
+        "slug": "overture-2f6aae07-cce4-4fb5-87b3-67d4963764dd",
+        "coordinateSource": "https://www.openstreetmap.org/way/218924801",
+        "source": "openstreetmap",
+        "record": "osm-w218924801"
+      },
+      {
+        "slug": "overture-885c99d4-04e6-42b8-8abc-8642c4fcdea5",
+        "coordinateSource": "https://www.openstreetmap.org/way/146792507",
+        "source": "openstreetmap",
+        "record": "osm-w146792507"
+      },
+      {
+        "slug": "overture-d4940321-dfbb-48d3-837e-8f4ef6727f15",
+        "coordinateSource": "https://www.openstreetmap.org/way/750961253",
+        "source": "openstreetmap",
+        "record": "osm-w750961253"
+      },
+      {
+        "slug": "overture-09f1c537-be40-4491-b0c6-5858bee64d47",
+        "coordinateSource": "https://www.openstreetmap.org/node/2482554923",
+        "source": "openstreetmap",
+        "record": "osm-n2482554923"
+      },
+      {
+        "slug": "overture-0d8b2392-cd2a-4042-88d7-4a98c406550e",
+        "coordinateSource": "https://www.openstreetmap.org/node/2066548966",
+        "source": "openstreetmap",
+        "record": "node/2066548966"
+      },
+      {
+        "slug": "overture-7b5832ef-daaa-47fe-9489-f0e910d39e39",
+        "coordinateSource": "https://data.gov.tw/dataset/7777",
+        "source": "taiwan-tourism",
+        "record": "Attraction_376450000A_000033"
+      },
+      {
+        "slug": "overture-f0bfe50d-c9a8-4775-9afe-1f731801bcfe",
+        "coordinateSource": "https://docs.overturemaps.org/guides/places/",
+        "source": "overture",
+        "record": "overture-4315dd32-1374-485c-9c77-6422ee46af72"
+      },
+      {
+        "slug": "overture-0850c9a7-60d2-49b3-91d3-452b3eea1001",
+        "coordinateSource": "https://www.openstreetmap.org/node/2299246284",
+        "source": "openstreetmap",
+        "record": "osm-n2299246284"
+      },
+      {
+        "slug": "overture-0197d6b8-448d-41d9-a020-3f1b424cc632",
+        "coordinateSource": "https://www.openstreetmap.org/node/4160378207",
+        "source": "openstreetmap",
+        "record": "osm-n4160378207"
+      },
+      {
+        "slug": "overture-b493c9a3-e6ea-4196-a228-a6852468c252",
+        "coordinateSource": "https://data.gov.tw/dataset/7777",
+        "source": "taiwan-tourism",
+        "record": "Attraction_376540000A_000308"
+      },
+      {
+        "slug": "overture-e63775d4-13b3-49e3-b807-05cb0bba346f",
+        "coordinateSource": "https://data.gov.tw/dataset/7777",
+        "source": "taiwan-tourism",
+        "record": "Attraction_376540000A_000333"
+      },
+      {
+        "slug": "overture-dda13823-1efd-4330-87d7-c8cc1697eab4",
+        "coordinateSource": "https://data.gov.tw/dataset/7777",
+        "source": "taiwan-tourism",
+        "record": "Attraction_395000000A_000805"
+      },
+      {
+        "slug": "overture-05f1015e-fa22-4457-8df2-3d4cd6364d66",
+        "coordinateSource": "https://data.gov.tw/dataset/7777",
+        "source": "taiwan-tourism",
+        "record": "Attraction_A15010900H_000139"
+      },
+      {
+        "slug": "wuling-mountains",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5389593",
+        "source": "wikivoyage",
+        "record": "Wuling Mountain Great Rift Valley"
+      },
+      {
+        "slug": "hongze-lake",
+        "coordinateSource": "https://en.wikivoyage.org/w/index.php?oldid=5248759",
+        "source": "wikivoyage",
+        "record": "Hongze Lake Wetland Park"
+      }
+    ],
+    "held": [
+      "osm-n4171015213",
+      "fujian-tulou-nanjing-tourist-scenic-area",
+      "overture-f576b386-f959-49b1-8ef2-b9933a765f64",
+      "overture-d926a582-ce83-4368-a6e0-10fecca242a9",
+      "overture-3afb9531-dede-47b3-9391-baa1a7f8fc98",
+      "overture-5e53b25c-75e4-4fd5-a636-ba70b09dcb57",
+      "overture-a4bb220f-7ce2-490d-b73d-2746002f7c13",
+      "overture-a6175543-2cef-41e6-8b9c-dd3a92e5be1c",
+      "overture-aa2134cf-95e5-446a-8e31-16a8231358b9",
+      "funiu-mountains",
+      "mount-yao-lushan-county",
+      "overture-ee112a72-6e15-49cb-8b12-32bc91b99b0a"
+    ]
+  }
 }

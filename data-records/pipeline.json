@@ -388,6 +388,60 @@
       ]
     },
     {
+      "id": "osm-subarea-evidence",
+      "script": "scripts/osm_subareas.py",
+      "inputs": [
+        ".cache/osm/taiwan.osm.pbf",
+        "public/data/osm-places.json.gz",
+        "public/data/metadata.json"
+      ],
+      "outputs": [
+        ".cache/osm/subarea-evidence.json"
+      ],
+      "reports": [
+        ".cache/osm/subarea-evidence.json"
+      ],
+      "code": [
+        "scripts/osm_subareas.py",
+        "scripts/requirements-import.txt",
+        "scripts/data_provenance.py"
+      ],
+      "rules": [
+        "只读同版 OSM 快照。台湾省县市取 level 4 及其明确列为 subarea 的区（7）或乡镇市（8），不取村里。",
+        "仅处理 OSM 地点和看点，现有县市须吻合，代表点唯一落入完整父子边界，避开距边界 0.0001 度以内的点。逐 ID 保存子关系编号或留空原因。"
+      ]
+    },
+    {
+      "id": "osm-subarea-apply",
+      "script": "scripts/apply-osm-subareas.mjs",
+      "inputs": [
+        ".cache/osm/subarea-evidence.json",
+        "public/data/osm-places.json.gz",
+        "public/data/metadata.json",
+        "public/data/SOURCES-osm.txt"
+      ],
+      "outputs": [
+        "public/data/osm-places.json.gz",
+        "public/data/osm-index.json*",
+        "public/data/osm-details/taiwan.json*",
+        "public/data/SOURCES-osm.txt",
+        ".cache/osm/subarea-audit.json"
+      ],
+      "reports": [
+        ".cache/osm/subarea-audit.json"
+      ],
+      "code": [
+        "scripts/apply-osm-subareas.mjs",
+        "scripts/lib/osm-views.mjs",
+        "scripts/lib/provenance.mjs",
+        "src/lib/geo.ts"
+      ],
+      "rules": [
+        "复核输入哈希、上级城市及关系类型后，简化中文地名并填入空白区乡镇。英文只采用本关系的 name:en。只在 ODbL 记录中保留来源关系 ID，不改坐标、评级和地点 ID，不改其他来源。",
+        "保留原值、新值、行政关系版本及未采用原因，按省、市、区三级为 OSM 英文区名建表，逐行校验可还原后再生成索引。"
+      ]
+    },
+    {
       "id": "osm-download",
       "inputs": [],
       "outputs": [
@@ -972,7 +1026,30 @@
         ".cache/additional/fujian-2025.xlsx",
         ".cache/data-research-2026-10-04/shandong-a-scenic-areas-2025.xlsx",
         ".cache/data-research-2026-10-04/liaoning-a-scenic-areas-2025.xlsx",
-        ".cache/additional/rating-geometry-audit.json"
+        ".cache/additional/rating-geometry-audit.json",
+        "scripts/data/location-review.json",
+        ".cache/additional/city-guide-listings.json",
+        ".cache/data/review-tianchi.html",
+        ".cache/data/review-helan.html",
+        ".cache/data/review-hongze.html",
+        ".cache/data/review-yunlong.html",
+        ".cache/data/review-qiujun.html",
+        ".cache/data/review-baquan.html",
+        ".cache/data/municipal-followup-biancheng.html",
+        ".cache/data/review-haikou-planning.html",
+        ".cache/data/review-yixing-street.html",
+        ".cache/data/review-xitian.html",
+        ".cache/data/review-hainan-library.html",
+        ".cache/data/review-haikou-halls.html",
+        "scripts/data/coordinate-followup.json",
+        ".cache/data/taiwan-official.zip",
+        ".cache/osm/place-boundaries.json",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/additional/wikivoyage-en-points-d8d3dad92013.json",
+        ".cache/additional/wikivoyage-zh-points-fd6678828241.json",
+        ".cache/data/review-ligang.html",
+        ".cache/data/review-xizaikou.html",
+        ".cache/additional/overture-address-review-27ddee632026.json"
       ],
       "outputs": [
         "public/data/enrichments.json",
@@ -988,7 +1065,9 @@
         "scripts/data/destinations-2026-11.json",
         "scripts/data/rated-visitor-profiles.json",
         "public/data/ratings-catalog.json",
-        "public/data/expansion-audit.json"
+        "public/data/expansion-audit.json",
+        "scripts/data/location-review.json",
+        "scripts/data/coordinate-followup.json"
       ],
       "code": [
         "scripts/apply-destination-review.mjs",
@@ -1000,7 +1079,9 @@
         "src/lib/scenic.ts",
         "scripts/data/search-and-rating-review.json",
         "scripts/lib/rated-visitor-profiles.mjs",
-        "scripts/lib/reviewed-gaps.mjs"
+        "scripts/lib/reviewed-gaps.mjs",
+        "scripts/lib/location-review.mjs",
+        "scripts/lib/coordinate-followup.mjs"
       ],
       "rules": [
         "核验既有身份、原文摘要哈希、记录时间和对象范围。保留原 ID、审核过的各候选、原坐标、名录版本和明确拒绝原因；已审核模板可离线重跑。",
@@ -1009,7 +1090,10 @@
         "按名称、区县及稳定 ID 复核第七批文保转录匹配，仅给缺少简介的语言补充名录事实。",
         "按地点 ID、中英文材料中的名称、城市、区县、既有坐标与名录原名逐条复核双语介绍。离线重放人工核对清单，原缓存可用时校验响应 SHA-256、页名、修订号和事实片段。维基导游仅取明确提到该景点的段落，维基百科按条目摘编。两种语言均保留编者署名、永久修订链接、来源语言与 CC BY-SA 4.0 许可。清单记录暂缓对象及原因，遇已有其他正文时停止，不改指南链接、评级或位置。",
         "Reapply the December 12 review using frozen IDs, coordinates, administrative units and source names. Fill only missing localities. Match official ratings only for individually reviewed designated entities. Preserve later 5A records. Check the theme identity and source article digest before adding reviewed aliases and translations. Keep all source attribution and reject any conflicting target.",
-        "Remove only a withdrawn city patch with the verified old fields. Retain the original revision and digest of each article. For two English excerpts, omit a faulty final sentence after checking both the original and shortened digests."
+        "Remove only a withdrawn city patch with the verified old fields. Retain the original revision and digest of each article. For two English excerpts, omit a faulty final sentence after checking both the original and shortened digests.",
+        "按地点 ID 和原始经纬度复核景区身份。点位不明则暂停空间操作。同主体只关联旧 ID，独立湖泊保留原 ID 和评级状态。按固定导游版本、区县和现有名称排重，核对名录与地方资料后补写双语介绍。",
+        "海口西天庙和武圣庙按市级项目分别核对。规划展览馆按市级地址与现有边界确认美兰区，保留指南旧区名供对照。图书馆按既有展厅核准，不把往届展览当作当前展讯。",
+        "复核 29 个历史待核点。按旧 ID、原名称和原坐标校验，保留 12 个待核项。8 个采用独立来源代表点，9 个指向同一地点的已有条目。第二轮保留首轮暂缓原因，新增两处身份来源。保留原始数据和全部地点 ID，不转移评级。"
       ]
     },
     {
@@ -1194,7 +1278,8 @@
         "public/data/open-places.json",
         "public/data/theme-atlas.json",
         "scripts/data/municipal-city-followup.json",
-        "public/data/metadata.json"
+        "public/data/metadata.json",
+        "scripts/data/location-review.json"
       ],
       "outputs": [
         "public/data/additional-places.json",
@@ -1209,7 +1294,8 @@
       ],
       "rules": [
         "Apply accepted bilingual city names only on exact IDs, source, province and unchanged coordinates. Update the two theme projections, preserve unknown cities and all other fields, and keep compressed and plain records consistent.",
-        "Apply the seven-record follow-up against the exact original or reviewed fields. Correct the documented township hierarchy, flag its conflicting source position, and recalculate regional catalog counts. Keep cross-border and unresolved city fields empty."
+        "Apply the seven-record follow-up against the exact original or reviewed fields. Correct the documented township hierarchy, flag its conflicting source position, and recalculate regional catalog counts. Keep cross-border and unresolved city fields empty.",
+        "边城镇按稳定 ID 和原值核对后采用花垣县同名镇区代表点，附 OSM 节点与湖南省民宗委资料。原值和分歧留在复核记录。"
       ]
     },
     {
@@ -1266,6 +1352,62 @@
       ],
       "rules": [
         "Verify frozen source hashes and approved park identities. Check point-in-polygon evidence for four separately reviewed roster entries. Do not transfer grades to the points or combine their IDs."
+      ]
+    },
+    {
+      "id": "location-evidence",
+      "script": "scripts/review-location-evidence.py",
+      "inputs": [
+        "scripts/data/location-review.json",
+        "scripts/data/destinations-2026-11.json",
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/china-travel.osm.pbf",
+        ".cache/osm/place-boundaries.json",
+        ".cache/additional/wikivoyage-en-cities-859148a2f64b.json"
+      ],
+      "outputs": [
+        ".cache/additional/location-evidence.json"
+      ],
+      "reports": [
+        ".cache/additional/location-evidence.json"
+      ],
+      "code": [
+        "scripts/review-location-evidence.py"
+      ],
+      "rules": [
+        "校验 Geofabrik 2026-10-02 快照文件哈希、节点版本和镇名、旧名、区县及上级边界。要求景区代表点、湖面代表点和指南点在具名闭合面内。",
+        "复核海口指南原始修订及相应地址、经纬度。检查每条新增记录的市区归属、图书馆面、义兴街及武圣庙位置、省政府办公区参照点。道路和邻近地点不替代指南代表点。"
+      ]
+    },
+    {
+      "id": "coordinate-followup-evidence",
+      "script": "scripts/check-coordinate-followup.py",
+      "inputs": [
+        "scripts/data/coordinate-followup.json",
+        ".cache/data/taiwan-official.zip",
+        ".cache/osm/place-boundaries.json",
+        ".cache/osm/taiwan.osm.pbf",
+        ".cache/additional/wikivoyage-en-points-d8d3dad92013.json",
+        ".cache/additional/wikivoyage-zh-points-fd6678828241.json",
+        ".cache/data/review-ligang.html",
+        ".cache/data/review-xizaikou.html",
+        ".cache/additional/overture-address-review-27ddee632026.json",
+        ".cache/additional/overture-listing-review-78ab47af353c7ec1.xml",
+        ".cache/additional/overture-listing-review-1fe7742b4d26b037.xml"
+      ],
+      "outputs": [
+        ".cache/additional/coordinate-followup-audit.json"
+      ],
+      "reports": [
+        ".cache/additional/coordinate-followup-audit.json"
+      ],
+      "code": [
+        "scripts/check-coordinate-followup.py",
+        "scripts/osm_subareas.py"
+      ],
+      "rules": [
+        "离线比对已归档维基导游页面、修订号和同一条目的经纬度，核对景区点所在行政区。检查观光开放数据的 ID、乡镇及坐标，复核 OSM 具名节点、封闭面、行政区划和明确的上级关系。里港须同时核对两个名称、所在路段与公园面。溪仔口须有国家公园对河口的说明，且河流末节点、海岸线、乡镇和县界精确重合。仅生成本地核验报告。",
+        "仅核对 Overture Places 2026-12-16.0 第 15 分区针对 10 个旧 ID 的范围查询结果，保留 9 个命中、1 个未命中和拒绝原因。查询参数、SQL、对象地址和签名见 inventory.json。仅用来排除不可靠地址，不导入或重新发布地址。"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { LANGUAGE_KEY, readLanguage, type Language } from './i18n.ts'
-import { checkSavedSource, FAVORITES_KEY, readFavoriteRecord, type SavedRecord } from './favorites.ts'
+import { checkSavedSource, FAVORITES_KEY, readFavoriteRecord, receiveSavedRecord, type SavedRecord } from './favorites.ts'
 
 const listeners = new Set<() => void>()
 let favorites: SavedRecord<Set<string>> = { value: new Set(), source: undefined }
@@ -33,8 +33,7 @@ export function initializePreferences() {
   window.addEventListener('storage', event => {
     if (event.storageArea !== localStorage) return
     if (event.key === FAVORITES_KEY || event.key === null) {
-      const incoming = readFavoriteRecord()
-      favorites = incoming.source === undefined ? { ...favorites, source: undefined } : incoming
+      favorites = receiveSavedRecord(favorites, readFavoriteRecord())
     }
     if (event.key === LANGUAGE_KEY || event.key === null) {
       explicitlyChosen = readLanguage(localStorage)
@@ -62,7 +61,8 @@ export function persistFavorites(value: Set<string>) {
     publishFavorites(value, encoded)
     return true
   } catch {
-    publishFavorites(value, favorites.source)
+    favorites = { ...favorites, value, unsaved: true }
+    notify()
     return false
   }
 }

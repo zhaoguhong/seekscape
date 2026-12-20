@@ -20,3 +20,24 @@ test('theme, saved and search screens meet automated accessibility checks in bot
     }
   }
 })
+
+test('place details keep readable notices and the visible name of the save button', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', route => route.fulfill({ status: 503 }))
+  await page.goto('/?lang=zh&place=wikivoyage-hainan-planning-exhibition-hall')
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
+  if (page.viewportSize()!.width < 600) await page.locator('.mobile-place-preview .primary-button').click()
+  const save = page.locator('.detail-actions .primary-button')
+  await expect(save).toHaveAccessibleName('加入想去')
+  await expect(save).toHaveAccessibleDescription('海南省规划展览馆')
+  await save.click()
+  await expect(save).toHaveAccessibleName('已加入想去')
+  await expect(save).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.area-detail .link-fallback')).toBeAttached()
+  for (const mode of ['light', 'dark']) {
+    if (await page.locator('html').getAttribute('data-appearance') !== mode) await page.locator('.appearance-toggle:visible').click()
+    await expect(page.locator('html')).toHaveAttribute('data-appearance', mode)
+    const result = await new AxeBuilder({ page }).include('.area-detail')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+    expect(result.violations.map(v => [v.id, v.nodes.map(n => n.target)]), mode).toEqual([])
+  }
+})

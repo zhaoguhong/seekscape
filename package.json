@@ -9,6 +9,9 @@
   },
   "type": "module",
   "scripts": {
+    "check:compat": "node scripts/check-compat.mjs",
+    "check:compat:static": "node scripts/check-compat.mjs --static",
+    "check:compat:live": "node scripts/check-compat.mjs --live",
     "predev": "node scripts/data-snapshot.mjs restore",
     "dev": "vite",
     "prebuild": "node scripts/data-snapshot.mjs restore",

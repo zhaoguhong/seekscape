@@ -4,7 +4,7 @@ import { createCatalogPool } from '../lib/catalog-pool.ts'
 import { scheduleCatalogLoad } from '../lib/catalog-startup.ts'
 import { appendCatalogLookup, createCatalogLookup, type CatalogLookup } from '../lib/catalog-lookup.ts'
 import { MOBILE_LAYOUT_QUERY } from '../lib/map-layout.ts'
-import { prepareSearchIndex, sortAreas, type DatasetMetadata, type ScenicArea } from '../lib/scenic.ts'
+import { appendSearchBatch, prepareSearchIndex, sortAreas, type DatasetMetadata, type ScenicArea } from '../lib/scenic.ts'
 
 export type CatalogLoadState = 'loading' | 'partial' | 'partial-error' | 'ready' | 'error'
 export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: boolean, seedOnly: boolean) {
@@ -46,9 +46,8 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
       let reportedCount = 0
       let fallbackStarted = false
       const receive = (areas: ScenicArea[], names?: string[]) => {
-        prepareSearchIndex(areas, names)
+        appendSearchBatch(staged, areas, names)
         appendCatalogLookup(lookup, areas)
-        staged.push(...areas)
         const count = staged.length
         if (count - reportedCount >= 10000) { reportedCount = count; setReceivedCount(count) }
       }

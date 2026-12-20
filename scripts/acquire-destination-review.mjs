@@ -12,14 +12,18 @@ const reviews = {
   'review-zhenshan': '镇山村',
 }
 const { sources } = await recorder.json('data-records/sources.json')
+for (const source of sources) if (source.marker && source.id.startsWith('review-')) reviews[source.id] = source.marker
 for (const [id, landmark] of Object.entries(reviews)) {
   const source = sources.find(item => item.id === id)
   await recorder.acquire({
     path: source.rawPatterns[0], url: source.url, sourceId: id, sourceVersion: source.version,
     timeout: 25000, refresh: process.argv.includes('--refresh'),
     validate(bytes) {
-      const utf8 = new TextDecoder().decode(bytes)
-      if (!utf8.includes(landmark) && !new TextDecoder('gb18030').decode(bytes).includes(landmark)) {
+      // The procurement portal sometimes puts a street number in a
+      // separate span. Only strip formatting for comparison, never storage.
+      const contains = text => text.includes(landmark) || (source.rawPatterns[0].endsWith('.html') &&
+        text.replace(/<\/?(?:span|u|b|strong|font)\b[^>]*>/gi, '').replace(/&nbsp;|\s/gi, '').includes(landmark))
+      if (!contains(new TextDecoder().decode(bytes)) && !contains(new TextDecoder('gb18030').decode(bytes))) {
         throw Error('Missing expected evidence in '+source.url)
       }
     },

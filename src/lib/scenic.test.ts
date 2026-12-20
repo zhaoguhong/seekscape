@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { FAVORITES_KEY, makeGeoJSON, matchesExactSearchName, matchesSearch, nearbyPlaces, prepareSearchIndex, readFavorites, safeGuideUrl, shortProvince, sortAreas, sortSearchResults } from './scenic.ts'
+import { appendSearchBatch, FAVORITES_KEY, makeGeoJSON, matchesExactSearchName, matchesSearch, nearbyPlaces, prepareSearchIndex, readFavorites, safeGuideUrl, searchPlaces, shortProvince, sortAreas, sortSearchResults } from './scenic.ts'
 import { REGIONS } from './regions.ts'
 import type { ScenicArea } from './scenic.ts'
 
@@ -74,6 +74,67 @@ test('catalog batches can prewarm search without changing immutable records or e
   assert.equal(matchesSearch(lake, '北京西湖'), false)
   assert.equal(matchesSearch({ ...lake, name_zh: '杭州植物园', name_en: 'Hangzhou Botanical Garden', pinyin: 'hang zhou zhi wu yuan', aliases: [] }, '杭州西湖'), false, 'A district suffix must not turn the city qualifier into a different place name')
   assert.equal(JSON.stringify(batch), before)
+})
+
+test('national search batches preserve matching order including aliases, collisions and abandoned cache rows', () => {
+  const staged: ScenicArea[] = []
+  const lake = { ...areas.find(p => p.slug === 'west-lake')!, district_zh: '西湖区', city_en: 'Hangzhou',
+    aliases: ['西湖', 'Ｘī Ｈú', '莊園', '🌊岸', 'a'] }
+  appendSearchBatch(staged, [{ ...lake, slug: 'stale', aliases: ['obsolete'] }])
+  assert.equal(searchPlaces(staged, 'obsolete').length, 1)
+  staged.length = 0
+  appendSearchBatch(staged, [lake, { ...lake, slug: 'second', aliases: ['b'] }])
+  appendSearchBatch(staged, areas.slice(0, 22))
+  appendSearchBatch(staged, areas.slice(22))
+  for (const term of ['obsolete', '湖杭', '杭州西湖', '西湖 杭州', '浙江省杭州市西湖区西湖', '杭州市 West Lake',
+    'west lake zhejiang', 'hangzhouxihu', '杭州市 杭州', 'Ｘī Ｈú', '庄园', '🌊岸', '湖', 'a', '___', '台灣', '浙江']) {
+    assert.deepEqual(searchPlaces(staged, term), staged.filter(row => matchesSearch(row, term)), term)
+  }
+})
+
+test('same-name districts, different spellings and country labels keep independent search terms across batches', () => {
+  const first = { ...areas[0], slug: 'nj', name_zh: '玉兰园', name_en: 'Magnolia', pinyin: 'yulan yuan', aliases: [],
+    province_zh: '江苏省', province_en: 'Jiangsu', city_zh: '南京市', city_en: 'Nanjing', district_zh: '鼓楼区' }
+  const second = { ...first, slug: 'fz', province_zh: '福建省', province_en: 'Fujian', city_zh: '福州市', city_en: 'Fuzhou' }
+  const staged: ScenicArea[] = []
+  appendSearchBatch(staged, [first, second])
+  const find = (query: string) => searchPlaces(staged, query).map(p => p.slug)
+  assert.deepEqual(find('南京鼓楼玉兰园'), ['nj'])
+  appendSearchBatch(staged, [{ ...first, slug: 'nj-two' }, { ...second, slug: 'other-spelling', city_en: 'Foochow' }])
+  assert.deepEqual(find('南京鼓楼玉兰园'), ['nj', 'nj-two'])
+  assert.deepEqual(find('福州鼓楼区玉兰园'), ['fz', 'other-spelling'])
+  assert.deepEqual(find('福州鼓楼区'), ['fz', 'other-spelling'])
+  assert.deepEqual(find('南京市鼓樓區'), ['nj', 'nj-two'])
+  assert.deepEqual(find('江苏省南京市鼓楼区'), find('江苏省 南京市 鼓楼区'))
+  assert.deepEqual(find('鼓楼区 南京市'), ['nj', 'nj-two'])
+  assert.deepEqual(find('南京鼓楼'), [])
+  assert.equal(matchesExactSearchName(first, '南京鼓楼区'), false)
+  assert.deepEqual(find('Fuzhou Magnolia'), ['fz'])
+  assert.deepEqual(find('Foochow Magnolia'), ['other-spelling'])
+  appendSearchBatch(staged, [
+    { ...first, slug: 'tw-town', province_zh: '台湾省', city_zh: '彰化县', district_zh: '鹿港镇' },
+    { ...first, slug: 'tw-village', province_zh: '台湾省', city_zh: '台东县', district_zh: '兰屿乡' },
+  ])
+  assert.deepEqual(find('彰化縣鹿港鎮'), ['tw-town'])
+  assert.deepEqual(find('彰化鹿港玉兰园'), ['tw-town'])
+  assert.deepEqual(find('臺東蘭嶼鄉'), ['tw-village'])
+  const taipei = { ...first, name_zh: '探索馆', city_zh: '台北市', city_en: 'Taipei', province_zh: '台湾省',
+    province_en: 'Taiwan', district_zh: '信义区', district_en: 'Xinyi District' }
+  appendSearchBatch(staged, [
+    { ...taipei, slug: 'museum' },
+    { ...taipei, slug: 'other-district', district_zh: '中正区', district_en: 'Zhongzheng District', name_zh: '信义公园', name_en: 'Xinyi Park' },
+    { ...taipei, slug: 'no-source', district_en: undefined },
+  ])
+  assert.deepEqual(find('Taipei Xinyi District'), ['museum'])
+  assert.deepEqual(find('TaipeiXinyiDistrict'), ['museum'])
+  assert.deepEqual(find('Taipei Xinyi 探索馆'), ['museum'])
+  assert.deepEqual(find('Taipei Xinyi District 探索馆'), ['museum'])
+  assert.deepEqual(find('Taipei Xinyi 公园'), ['other-district'])
+  assert.deepEqual(find('臺北信義區'), ['museum', 'no-source'])
+  const abroad = { ...first, city_zh: '', city_en: '', district_zh: '', province_zh: '', province_en: '' }
+  appendSearchBatch(staged, [{ ...abroad, slug: 'fr', country_codes: ['FR'] }, { ...abroad, slug: 'jp', country_codes: ['JP'] }])
+  assert.deepEqual(find('法国玉兰园'), ['fr'])
+  assert.deepEqual(find('Japan Magnolia'), ['jp'])
 })
 
 test('nearby grid preserves brute-force distance, boundary coverage and stable ties across repeated selections', () => {

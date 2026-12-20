@@ -102,7 +102,12 @@ test('city guide additions, date precision and verified trail aliases survive ca
       const segment = {...byId.get(slug)!, ...patch}
       const canonical = byId.get(patch.duplicate_of)!
       const route = { ...canonical, ...seedInfo[canonical.slug] }
-      if (patch.duplicate_kind === 'scenic-area') {
+      if (patch.duplicate_kind === 'location') {
+        assert.equal(segment.city_zh, route.city_zh)
+        assert.equal(segment.grade, null)
+        assert.ok(extraInfo[route.slug].aliases?.includes(byId.get(slug)!.name_zh))
+        assert.equal(segment.coordinate_source, route.coordinate_source)
+      } else if (patch.duplicate_kind === 'scenic-area') {
         assert.equal(segment.city_zh, route.city_zh)
         assert.equal(route.coordinate_source_url, 'https://www.openstreetmap.org/' + segment.osm_id)
       } else {

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T04:36:23.701Z",
+  "generatedAt": "2026-12-20T05:01:38.531Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
-  "currentTotalPlaces": 200192,
+  "currentTotalPlaces": 200197,
   "publishedSources": [
     {
       "id": "lore-routes",
@@ -64,7 +64,7 @@
       "name": "Wikivoyage / 维基导游",
       "url": "https://www.wikivoyage.org/",
       "license": "CC BY-SA 4.0",
-      "count": 195
+      "count": 200
     },
     {
       "id": "official-a-zhejiang",
@@ -934,16 +934,20 @@
       ],
       "cleaningSteps": [
         "extra-places",
-        "additional-import"
+        "additional-import",
+        "coordinate-followup-evidence",
+        "destination-review"
       ],
       "licenseUrl": "https://data.gov.tw/license",
       "count": 47,
       "version": null,
       "files": [
+        ".cache/additional/coordinate-followup-audit.json",
         ".cache/additional/coverage-matches.json",
         ".cache/data/taiwan-official.zip",
         "data-snapshot/open-places.json.zst",
-        "public/data/open-places.json"
+        "public/data/open-places.json",
+        "scripts/data/coordinate-followup.json"
       ]
     },
     {
@@ -972,7 +976,12 @@
         "osm-pavilions",
         "osm-assignment",
         "osm-import",
-        "rated-osm-extraction"
+        "osm-subarea-evidence",
+        "osm-subarea-apply",
+        "rated-osm-extraction",
+        "location-evidence",
+        "coordinate-followup-evidence",
+        "destination-review"
       ],
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
       "count": 169664,
@@ -980,8 +989,10 @@
         ".cache/additional/additional-rejected.json",
         ".cache/additional/china-rated-signature.txt",
         ".cache/additional/china-rated.osm.pbf",
+        ".cache/additional/coordinate-followup-audit.json",
         ".cache/additional/download-envelopes.json",
         ".cache/additional/import-2026-10-04.log",
+        ".cache/additional/location-evidence.json",
         ".cache/additional/rated-osm-candidates.json",
         ".cache/additional/rating-ambiguities.json",
         ".cache/additional/taiwan-rated-signature.txt",
@@ -997,6 +1008,8 @@
         ".cache/osm/downloads.json",
         ".cache/osm/place-boundaries.json",
         ".cache/osm/rejected-places.json",
+        ".cache/osm/subarea-audit.json",
+        ".cache/osm/subarea-evidence.json",
         ".cache/osm/taiwan-candidates.json",
         ".cache/osm/taiwan-pavilion-candidates.json",
         ".cache/osm/taiwan-pavilions.osm.pbf",
@@ -1084,7 +1097,9 @@
         "public/data/osm-index.json.gz",
         "public/data/osm-places.json.gz",
         "public/data/rated-osm-places.json",
-        "public/data/rated-osm-places.json.gz"
+        "public/data/rated-osm-places.json.gz",
+        "scripts/data/coordinate-followup.json",
+        "scripts/data/location-review.json"
       ]
     },
     {
@@ -1170,7 +1185,8 @@
       "version": "2026-09-23.1",
       "rawPatterns": [
         ".cache/additional/overture-part-*.json",
-        ".cache/additional/overture-listing-*.xml"
+        ".cache/additional/overture-listing-*.xml",
+        ".cache/additional/overture-address-review-*.json"
       ],
       "publishedPatterns": [
         "public/data/additional-places.json*"
@@ -1178,19 +1194,24 @@
       "cleaningSteps": [
         "additional-extraction",
         "additional-assignment",
-        "additional-import"
+        "additional-import",
+        "coordinate-followup-evidence"
       ],
-      "notes": "缓存是远程 Parquet 范围查询选出的 JSON；没有下载整个全球 Parquet。confidence 是数据存在置信度，不是游客评分。",
+      "notes": "缓存是远程 Parquet 范围查询选出的 JSON；没有下载整个全球 Parquet。confidence 是数据存在置信度，不是游客评分。 新增 2026-12-16.0 单分区按 ID 核验的选择结果，仅作交叉检查，未替换发布地点来源版本。",
       "count": 23366,
       "snapshot": "2026-09-23.1",
       "files": [
         ".cache/additional/additional-rejected.json",
         ".cache/additional/assigned-additional.json",
         ".cache/additional/assignment-audit.json",
+        ".cache/additional/coordinate-followup-audit.json",
         ".cache/additional/extraction.json",
         ".cache/additional/import-2026-10-04.log",
+        ".cache/additional/overture-address-review-27ddee632026.json",
         ".cache/additional/overture-bbox-metadata.json",
         ".cache/additional/overture-candidates.json",
+        ".cache/additional/overture-listing-review-1fe7742b4d26b037.xml",
+        ".cache/additional/overture-listing-review-78ab47af353c7ec1.xml",
         ".cache/additional/overture-part-2026-09-23.1-97e11d71e9-0.json",
         ".cache/additional/overture-part-2026-09-23.1-97e11d71e9-1.json",
         ".cache/additional/overture-part-2026-09-23.1-97e11d71e9-10.json",
@@ -1213,7 +1234,9 @@
         ".cache/data-research-2026-10-04/overture-places-guide.html",
         "data-snapshot/additional-places.json.zst",
         "public/data/additional-places.json",
-        "public/data/additional-places.json.gz"
+        "public/data/additional-places.json.gz",
+        "scripts/data/coordinate-followup.json",
+        "scripts/data/location-review.json"
       ]
     },
     {
@@ -1236,16 +1259,20 @@
       "cleaningSteps": [
         "wikivoyage-extraction",
         "additional-import",
-        "city-guide-extraction"
+        "city-guide-extraction",
+        "coordinate-followup-evidence",
+        "destination-review"
       ],
-      "count": 195,
+      "count": 200,
       "version": null,
       "files": [
         ".cache/additional/additional-rejected.json",
         ".cache/additional/city-guide-extraction.json",
         ".cache/additional/city-guide-listings.json",
+        ".cache/additional/coordinate-followup-audit.json",
         ".cache/additional/coverage-matches.json",
         ".cache/additional/import-2026-10-04.log",
+        ".cache/additional/location-evidence.json",
         ".cache/additional/rating-ambiguities.json",
         ".cache/additional/wikivoyage-audit.json",
         ".cache/additional/wikivoyage-en-cities-17fdc69296d1.json",
@@ -1254,6 +1281,7 @@
         ".cache/additional/wikivoyage-en-cities-3ccfa71b9981.json",
         ".cache/additional/wikivoyage-en-cities-4c2ec8991e24.json",
         ".cache/additional/wikivoyage-en-cities-859148a2f64b.json",
+        ".cache/additional/wikivoyage-en-points-d8d3dad92013.json",
         ".cache/additional/wikivoyage-en-sample.json",
         ".cache/additional/wikivoyage-en-zhejiang.json",
         ".cache/additional/wikivoyage-listings.json",
@@ -1263,6 +1291,7 @@
         ".cache/additional/wikivoyage-zh-cities-a23c77c14671.json",
         ".cache/additional/wikivoyage-zh-cities-bf00c4a4a673.json",
         ".cache/additional/wikivoyage-zh-cities-fae3ebc9bf26.json",
+        ".cache/additional/wikivoyage-zh-points-fd6678828241.json",
         ".cache/additional/wikivoyage-zh-sample.json",
         ".cache/additional/wikivoyage-zh-zhejiang.json",
         ".cache/data-research-2026-10-04/wikivoyage-english-csv-sample.txt",
@@ -1272,6 +1301,8 @@
         "public/data/additional-enrichments.json.gz",
         "public/data/wikivoyage-places.json",
         "public/data/wikivoyage-places.json.gz",
+        "scripts/data/coordinate-followup.json",
+        "scripts/data/location-review.json",
         "scripts/data/reviewed-city-places.json"
       ]
     },
@@ -1691,7 +1722,8 @@
         "destination-review"
       ],
       "files": [
-        ".cache/data/review-wanfo.html"
+        ".cache/data/review-wanfo.html",
+        "scripts/data/location-review.json"
       ]
     },
     {
@@ -1712,7 +1744,8 @@
         "destination-review"
       ],
       "files": [
-        ".cache/data/review-wuling.html"
+        ".cache/data/review-wuling.html",
+        "scripts/data/location-review.json"
       ]
     },
     {
@@ -2153,7 +2186,307 @@
         ".cache/data/municipal-followup-hunan-codes.pdf",
         ".cache/data/municipal-followup-panshan.html",
         ".cache/data/municipal-followup-wushan.html",
+        "scripts/data/location-review.json",
         "scripts/data/municipal-city-followup.json"
+      ]
+    },
+    {
+      "id": "review-tianchi",
+      "name": "新疆维吾尔自治区政府 · 天山天池景区介绍",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+      "downloadUrls": [
+        "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-tianchi.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "阜康市",
+      "files": [
+        ".cache/data/review-tianchi.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-helan",
+      "name": "文化和旅游部 · 贺兰口岩画遗址",
+      "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html",
+      "downloadUrls": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-helan.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "贺兰口",
+      "files": [
+        ".cache/data/review-helan.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-hongze",
+      "name": "文化和旅游部 · 泗洪洪泽湖湿地",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+      "downloadUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-hongze.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "泗洪县",
+      "files": [
+        ".cache/data/review-hongze.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-yunlong",
+      "name": "北京市退役军人事务局 · 国务院第一批国家级抗战纪念设施、遗址名录",
+      "url": "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html",
+      "downloadUrls": [
+        "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-yunlong.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "云龙墟",
+      "files": [
+        ".cache/data/review-yunlong.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-qiujun",
+      "name": "海口市公共资源交易中心 · 丘浚故居及周边区域保护提升项目",
+      "url": "https://ggzy.haikou.gov.cn/xiangmu/66239",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/xiangmu/66239"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-qiujun.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "金花村三巷",
+      "files": [
+        ".cache/data/review-qiujun.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-baquan",
+      "name": "长治市人民政府 · 八泉峡航线",
+      "url": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+      "downloadUrls": [
+        "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No original government document redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-baquan.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "八泉峡",
+      "files": [
+        ".cache/data/review-baquan.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-haikou-planning",
+      "name": "海口市公共资源交易中心 · 海南省规划展览馆生态资源厅改造项目",
+      "url": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-haikou-planning.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "海南省海口市美兰区国兴大道9号省政府办公区会展楼西侧附楼",
+      "files": [
+        ".cache/data/review-haikou-planning.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-yixing-street",
+      "name": "海口市公共资源交易中心 · 海口骑楼建筑历史文化街区保护提升项目",
+      "url": "https://ggzy.haikou.gov.cn/gonggao/82967",
+      "downloadUrls": [
+        "https://ggzy.haikou.gov.cn/gonggao/82967"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-yixing-street.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "西天庙至武圣庙",
+      "files": [
+        ".cache/data/review-yixing-street.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-xitian",
+      "name": "海南日报 · 丝路遗迹三庙三塔",
+      "url": "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm",
+      "downloadUrls": [
+        "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-xitian.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "义兴街75号",
+      "files": [
+        ".cache/data/review-xitian.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-hainan-library",
+      "name": "海南日报 · 楮墨留真迹 千年传遗风",
+      "url": "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm",
+      "downloadUrls": [
+        "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-hainan-library.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "海南省图书馆主楼展厅",
+      "files": [
+        ".cache/data/review-hainan-library.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "review-haikou-halls",
+      "name": "海南省通信管理局 · 海南省规划展览馆展厅介绍",
+      "url": "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html",
+      "downloadUrls": [
+        "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html"
+      ],
+      "license": "Factual identity or original factual summary only. Source rights retained. No source article redistributed.",
+      "version": "Public page identified by URL and archived SHA-256",
+      "rawPatterns": [
+        ".cache/data/review-haikou-halls.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "destination-review-evidence",
+        "destination-review"
+      ],
+      "marker": "历史足迹厅",
+      "files": [
+        ".cache/data/review-haikou-halls.html",
+        "scripts/data/location-review.json"
+      ]
+    },
+    {
+      "id": "nps-xizaikou",
+      "name": "国家公园季刊《在地人獻寶，漫遊溪仔口海岸》",
+      "url": "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+      "downloadUrls": [
+        "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html"
+      ],
+      "license": "Identity and geographic context only. Source rights retained. Article and photographs are not redistributed.",
+      "version": "Article 9809, content SHA-256 in the coordinate review",
+      "rawPatterns": [
+        ".cache/data/review-xizaikou.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "coordinate-followup-evidence",
+        "destination-review"
+      ],
+      "files": [
+        ".cache/additional/coordinate-followup-audit.json",
+        ".cache/data/review-xizaikou.html",
+        "scripts/data/coordinate-followup.json"
+      ]
+    },
+    {
+      "id": "ligang-name",
+      "name": "台湾施旅行 第 4063 篇（里港公园异名及所在路段）",
+      "url": "https://yingtingshih.com/2021-11-14-4073/",
+      "downloadUrls": [
+        "https://yingtingshih.com/2021-11-14-4073/"
+      ],
+      "license": "Identity cross-check only. Rights retained by the publisher. No text or photos redistributed.",
+      "version": "Article 4063, content SHA-256 in the coordinate review",
+      "rawPatterns": [
+        ".cache/data/review-ligang.html"
+      ],
+      "publishedPatterns": [],
+      "cleaningSteps": [
+        "coordinate-followup-evidence",
+        "destination-review"
+      ],
+      "files": [
+        ".cache/additional/coordinate-followup-audit.json",
+        ".cache/data/review-ligang.html",
+        "scripts/data/coordinate-followup.json"
       ]
     }
   ],
@@ -2187,7 +2520,7 @@
       "addedBySource": {
         "geonames": 6225,
         "overture": 23366,
-        "wikivoyage": 195,
+        "wikivoyage": 200,
         "openstreetmap-rated": 23
       },
       "rejectedCount": 9010,
@@ -2218,8 +2551,8 @@
   },
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
-    "curated-rules-or-catalog": 23,
-    "derived-or-audit-cache": 59,
+    "curated-rules-or-catalog": 25,
+    "derived-or-audit-cache": 63,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
     "original-download": 14,
@@ -2228,12 +2561,12 @@
     "research-only-source-page": 1,
     "research-or-inspection": 9,
     "research-sample": 2,
-    "selected-remote-query-result": 17,
+    "selected-remote-query-result": 18,
     "source-distribution-snapshot": 28,
-    "source-response": 588,
+    "source-response": 605,
     "verification-artifact": 108
   },
-  "fileCount": 1062,
+  "fileCount": 1086,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -2654,17 +2987,60 @@
         "city-guide-extraction"
       ],
       "usedByCleaningSteps": [
-        "additional-import"
+        "additional-import",
+        "destination-review"
       ],
       "historyEventIds": []
     },
     {
+      "path": ".cache/additional/coordinate-followup-audit.json",
+      "bytes": 2776,
+      "mtimeNs": "1797742702553211265",
+      "ctimeNs": "1797742702553714096",
+      "sha256": "4cafdc8304c3e6f9c6d3b24a359a1a42d5f519e081a5939a1a1dbc6e0cc2e258",
+      "modifiedAt": "2026-12-20T04:58:22.553Z",
+      "role": "derived-or-audit-cache",
+      "sourceIds": [
+        "taiwan-tourism",
+        "openstreetmap",
+        "overture",
+        "wikivoyage",
+        "nps-xizaikou",
+        "ligang-name"
+      ],
+      "sourceUrls": [
+        "https://data.gov.tw/dataset/7777",
+        "https://download.geofabrik.de/asia/china.html",
+        "https://docs.overturemaps.org/guides/places/",
+        "https://www.wikivoyage.org/",
+        "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+        "https://yingtingshih.com/2021-11-14-4073/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-20T04:58:22.553Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z",
+        "2026-09-23.1",
+        "Article 9809, content SHA-256 in the coordinate review",
+        "Article 4063, content SHA-256 in the coordinate review"
+      ],
+      "cleaningSteps": [
+        "coordinate-followup-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/4cafdc8304c3e6f9c6d3b24a359a1a42d5f519e081a5939a1a1dbc6e0cc2e258/coordinate-followup-audit.json"
+    },
+    {
       "path": ".cache/additional/coverage-audit.json",
-      "bytes": 49496,
-      "mtimeNs": "1797050172557059375",
-      "ctimeNs": "1797050172557880583",
-      "sha256": "6c7cd16efe505da7db3f42a59f9474a2f870043b702d444bc278646bd40e896f",
-      "modifiedAt": "2026-12-12T04:36:12.557Z",
+      "bytes": 49659,
+      "mtimeNs": "1797742715716699465",
+      "ctimeNs": "1797742715717685251",
+      "sha256": "d2f3d5ed0c8654affe4c2096206b0a7ae0ccc001432295711bf16958f32b038d",
+      "modifiedAt": "2026-12-20T04:58:35.716Z",
       "role": "derived-or-audit-cache",
       "sourceIds": [],
       "sourceUrls": [],
@@ -2672,14 +3048,14 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:12.557Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:35.716Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-audit"
       ],
       "usedByCleaningSteps": [],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/6c7cd16efe505da7db3f42a59f9474a2f870043b702d444bc278646bd40e896f/coverage-audit.json"
+      "storedPath": ".cache/provenance/snapshots/d2f3d5ed0c8654affe4c2096206b0a7ae0ccc001432295711bf16958f32b038d/coverage-audit.json"
     },
     {
       "path": ".cache/additional/coverage-matches.json",
@@ -3034,6 +3410,36 @@
       "historyEventIds": []
     },
     {
+      "path": ".cache/additional/location-evidence.json",
+      "bytes": 2921,
+      "mtimeNs": "1797704680919662890",
+      "ctimeNs": "1797704680919859641",
+      "sha256": "2f4e7d12e30e595335222252f922f397e979efd3a2315be1b1865778095b78e9",
+      "modifiedAt": "2026-12-19T18:24:40.919Z",
+      "role": "derived-or-audit-cache",
+      "sourceIds": [
+        "openstreetmap",
+        "wikivoyage"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html",
+        "https://www.wikivoyage.org/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-19T18:24:40.919Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [
+        "location-evidence"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": []
+    },
+    {
       "path": ".cache/additional/national-heritage-intro-audit.json",
       "bytes": 140266,
       "mtimeNs": "1795146502112571592",
@@ -3128,6 +3534,58 @@
       "historyEventIds": []
     },
     {
+      "path": ".cache/additional/overture-address-review-27ddee632026.json",
+      "bytes": 10107,
+      "mtimeNs": "1797742599677058033",
+      "ctimeNs": "1797742599677440323",
+      "sha256": "43d216d90b057776e3bc158f99e390c7cdcb35eacdf5b02da3d6c379089a32f5",
+      "modifiedAt": "2026-12-20T04:56:39.677Z",
+      "role": "selected-remote-query-result",
+      "sourceIds": [
+        "overture"
+      ],
+      "sourceUrls": [
+        "https://docs.overturemaps.org/guides/places/"
+      ],
+      "requestUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:56:39.689Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:56:39.677Z",
+      "sourceVersion": "2026-12-16.0",
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-56-39.689Z-c8cf1109-f3a7-40de-bb46-748373c33e95"
+      ],
+      "query": {
+        "method": "PARQUET-RANGE-QUERY",
+        "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet",
+        "sql": "SELECT id, names.\"primary\" AS label, bbox.xmin AS lon, bbox.ymin AS lat, basic_category, sources, addresses FROM read_parquet(?)\nWHERE ((bbox.xmin BETWEEN 120.1 AND 121.2 AND bbox.ymin BETWEEN 21.85 AND 23.6)\nOR (bbox.xmin BETWEEN 105.9 AND 106.4 AND bbox.ymin BETWEEN 38.4 AND 38.85))\nAND id IN (SELECT unnest(?)) ORDER BY id",
+        "parameters": [
+          "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet",
+          [
+            "0d8b2392-cd2a-4042-88d7-4a98c406550e",
+            "3afb9531-dede-47b3-9391-baa1a7f8fc98",
+            "5e53b25c-75e4-4fd5-a636-ba70b09dcb57",
+            "a4bb220f-7ce2-490d-b73d-2746002f7c13",
+            "a6175543-2cef-41e6-8b9c-dd3a92e5be1c",
+            "aa2134cf-95e5-446a-8e31-16a8231358b9",
+            "d4940321-dfbb-48d3-837e-8f4ef6727f15",
+            "d926a582-ce83-4368-a6e0-10fecca242a9",
+            "ee112a72-6e15-49cb-8b12-32bc91b99b0a",
+            "f576b386-f959-49b1-8ef2-b9933a765f64"
+          ]
+        ],
+        "release": "2026-12-16.0",
+        "signature": "27ddee6320267661c7336e422136707763d664778d8ac32fdc76f8672b0376f1"
+      },
+      "storedPath": ".cache/provenance/snapshots/43d216d90b057776e3bc158f99e390c7cdcb35eacdf5b02da3d6c379089a32f5/overture-address-review-27ddee632026.json"
+    },
+    {
       "path": ".cache/additional/overture-bbox-metadata.json",
       "bytes": 1241349,
       "mtimeNs": "1791087185601180354",
@@ -3186,6 +3644,64 @@
       "historyEventIds": [
         "2026-10-04T05-04-38.993Z-caad4ea0-280a-411a-90b8-23c16f308b5e"
       ]
+    },
+    {
+      "path": ".cache/additional/overture-listing-review-1fe7742b4d26b037.xml",
+      "bytes": 6827,
+      "mtimeNs": "1797742348575411428",
+      "ctimeNs": "1797742348575512886",
+      "sha256": "a1ff798f780d61a27221b0bf9e1a9d03e9a401d2038623b314095ce0c62612f1",
+      "modifiedAt": "2026-12-20T04:52:28.575Z",
+      "role": "source-response",
+      "sourceIds": [
+        "overture"
+      ],
+      "sourceUrls": [
+        "https://docs.overturemaps.org/guides/places/"
+      ],
+      "requestUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release%2F2026-12-16.0%2Ftheme%3Dplaces%2Ftype%3Dplace%2F",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:52:28.576Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:52:28.575Z",
+      "sourceVersion": "Release listing: release/2026-12-16.0/theme=places/type=place/",
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-52-28.576Z-474857a2-38a5-46df-892c-fcb461f92e9b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a1ff798f780d61a27221b0bf9e1a9d03e9a401d2038623b314095ce0c62612f1/overture-listing-review-1fe7742b4d26b037.xml"
+    },
+    {
+      "path": ".cache/additional/overture-listing-review-78ab47af353c7ec1.xml",
+      "bytes": 498,
+      "mtimeNs": "1797742347856402270",
+      "ctimeNs": "1797742347856707893",
+      "sha256": "382d74d2fa40a4dd0fa29b3c7f4a4b0d3ae9a4c920775d9a328278adb11054cc",
+      "modifiedAt": "2026-12-20T04:52:27.856Z",
+      "role": "source-response",
+      "sourceIds": [
+        "overture"
+      ],
+      "sourceUrls": [
+        "https://docs.overturemaps.org/guides/places/"
+      ],
+      "requestUrl": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release%2F&delimiter=%2F",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:52:27.858Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:52:27.856Z",
+      "sourceVersion": "Release listing: release/",
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-52-27.858Z-042b1ff1-db3d-4eb6-9d64-5403646c786f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/382d74d2fa40a4dd0fa29b3c7f4a4b0d3ae9a4c920775d9a328278adb11054cc/overture-listing-review-78ab47af353c7ec1.xml"
     },
     {
       "path": ".cache/additional/overture-part-2026-09-23.1-97e11d71e9-0.json",
@@ -4416,7 +4932,8 @@
         "city-guide-extraction"
       ],
       "usedByCleaningSteps": [
-        "city-guide-extraction"
+        "city-guide-extraction",
+        "location-evidence"
       ],
       "historyEventIds": [
         "2026-11-19T14-33-03.812Z-2c89be1c-dd18-4e3c-a670-796551e63e55",
@@ -4431,6 +4948,36 @@
         "2026-11-20T03-48-05.377Z-25d77209-b75e-471c-8a35-f6f10d3670ce"
       ],
       "storedPath": ".cache/provenance/snapshots/a15cdb2a707589c7861980cb7d3e187526190083bfa0b618d020abe58b79fc53/wikivoyage-en-cities-859148a2f64b.json"
+    },
+    {
+      "path": ".cache/additional/wikivoyage-en-points-d8d3dad92013.json",
+      "bytes": 177431,
+      "mtimeNs": "1797739537639721750",
+      "ctimeNs": "1797739537640029326",
+      "sha256": "c3cc0267a76f727606e5cc740b55b634bb50f895a8d22a1d7d44f50617d2f22b",
+      "modifiedAt": "2026-12-20T04:05:37.639Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikivoyage"
+      ],
+      "sourceUrls": [
+        "https://www.wikivoyage.org/"
+      ],
+      "requestUrl": "https://en.wikivoyage.org/w/api.php?action=query&format=json&formatversion=2&titles=Fuling%7CSuqian%7CZhangzhou%7CNanyang%7CPingdingshan%7CKenting%7CPingtung+County%7CAlishan%7CKenting+National+Park%7CNanjing+%28Fujian%29%7CLin%E2%80%99an%7CSihong%7CXixia&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&redirects=1",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:05:37.641Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:05:37.639Z",
+      "sourceVersion": "MediaWiki revision IDs and timestamps in response",
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-05-37.641Z-c80c58eb-dc8f-44af-b152-fa38e44558c8"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c3cc0267a76f727606e5cc740b55b634bb50f895a8d22a1d7d44f50617d2f22b/wikivoyage-en-points-d8d3dad92013.json"
     },
     {
       "path": ".cache/additional/wikivoyage-en-sample.json",
@@ -4757,6 +5304,36 @@
         "2026-11-20T03-48-05.361Z-963cefad-605f-4c16-8fbe-2405c7f7ba1b"
       ],
       "storedPath": ".cache/provenance/snapshots/d1b0963e9f18137ff808d18bac66e92946f206f0a8da11629fe3deb0e0cbcfec/wikivoyage-zh-cities-fae3ebc9bf26.json"
+    },
+    {
+      "path": ".cache/additional/wikivoyage-zh-points-fd6678828241.json",
+      "bytes": 307287,
+      "mtimeNs": "1797739578828289299",
+      "ctimeNs": "1797739578828440962",
+      "sha256": "a0272e9f44101113cc5d33a67b1b4b2654cb6bc5324876e0d110b7b84ed50cad",
+      "modifiedAt": "2026-12-20T04:06:18.828Z",
+      "role": "source-response",
+      "sourceIds": [
+        "wikivoyage"
+      ],
+      "sourceUrls": [
+        "https://www.wikivoyage.org/"
+      ],
+      "requestUrl": "https://zh.wikivoyage.org/w/api.php?action=query&format=json&formatversion=2&titles=%E6%B6%AA%E9%99%B5%7C%E5%AE%BF%E8%BF%81%7C%E6%B3%97%E6%B4%AA%7C%E8%A5%BF%E5%B3%A1%7C%E9%B2%81%E5%B1%B1%7C%E5%8D%97%E9%9D%96%7C%E5%A4%A7%E6%98%8E%E5%B1%B1%7C%E8%87%A8%E5%AE%89%7C%E5%B1%8F%E6%9D%B1%E7%B8%A3%7C%E9%87%8C%E6%B8%AF%7C%E6%B3%B0%E6%AD%A6%7C%E6%BB%BF%E5%B7%9E%7C%E6%9D%B1%E6%B8%AF%7C%E5%A2%BE%E4%B8%81%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%7C%E9%98%BF%E9%87%8C%E5%B1%B1%7C%E5%A4%A7%E6%AD%A6%7C%E9%82%A3%E7%91%AA%E5%A4%8F%7C%E6%81%86%E6%98%A5%7C%E8%BB%8A%E5%9F%8E%7C%E5%A4%A7%E9%B5%AC%E7%81%A3&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&redirects=1",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:06:18.834Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:06:18.828Z",
+      "sourceVersion": "MediaWiki revision IDs and timestamps in response",
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-06-18.834Z-7563baed-63cd-436b-b74e-b80640d14955"
+      ],
+      "storedPath": ".cache/provenance/snapshots/a0272e9f44101113cc5d33a67b1b4b2654cb6bc5324876e0d110b7b84ed50cad/wikivoyage-zh-points-fd6678828241.json"
     },
     {
       "path": ".cache/additional/wikivoyage-zh-sample.json",
@@ -5682,7 +6259,10 @@
         "2026-12-02T15-18-13.320Z-bfa59024-2265-4f12-8632-ec1c5a502cfb",
         "2026-12-02T15-23-49.295Z-dd022a12-3f39-458f-9f81-824fc017b1e6",
         "2026-12-02T15-31-11.278Z-b39050ad-9826-45c0-b5bb-3ebbfeec96af",
-        "2026-12-02T15-33-10.990Z-fe22ac7e-b085-438d-8b51-f3dfb18cffc1"
+        "2026-12-02T15-33-10.990Z-fe22ac7e-b085-438d-8b51-f3dfb18cffc1",
+        "2026-12-19T18-20-09.993Z-23236543-c58a-4f3e-b478-60ae67a524a6",
+        "2026-12-19T18-20-50.905Z-91435387-49eb-4772-93e7-13ee31fe2fb0",
+        "2026-12-19T18-22-14.173Z-91389b86-9cfa-498d-8b7d-fae255671d64"
       ],
       "storedPath": ".cache/provenance/snapshots/5d21527d37275d063abc251222e2608242feeb06d5a349e992e24e8baf2ad069/gulangyu-landmarks.html"
     },
@@ -6438,7 +7018,9 @@
       "cleaningSteps": [
         "municipal-followup-evidence"
       ],
-      "usedByCleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
       "historyEventIds": [
         "2026-12-06T02-55-09.629Z-8a68e49f-036f-4663-b024-1631bb8b971f",
         "2026-12-06T02-56-30.067Z-a6a135df-aa8e-4462-836d-2eae70695c7e"
@@ -10133,6 +10715,40 @@
       "storedPath": ".cache/provenance/snapshots/dc3aa1715887c0872ff312d4d76269d53c0bbd345518aaeedddea95d5aa9b6b7/publisher-page-fc05d912d9ad99c5.json"
     },
     {
+      "path": ".cache/data/review-baquan.html",
+      "bytes": 34494,
+      "mtimeNs": "1797700142769128656",
+      "ctimeNs": "1797700142769266447",
+      "sha256": "296b09cc7218d700d2c697fad2ac8cc66cb7a8a6dd787662595afb3aa6fb3fc5",
+      "modifiedAt": "2026-12-19T17:09:02.769Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-baquan"
+      ],
+      "sourceUrls": [
+        "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml"
+      ],
+      "requestUrl": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:02.769Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:02.769Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-02.771Z-82599661-c223-4a84-8721-460f46093253",
+        "2026-12-19T18-20-10.071Z-d5e10d84-e830-4ef8-96df-446828204aec",
+        "2026-12-19T18-20-51.063Z-c1321727-0fe2-4a16-9e79-01798f66f9a7",
+        "2026-12-19T18-22-14.269Z-f0ac7665-115d-4a70-a01d-0c5f70c4c2fa"
+      ],
+      "storedPath": ".cache/provenance/snapshots/296b09cc7218d700d2c697fad2ac8cc66cb7a8a6dd787662595afb3aa6fb3fc5/review-baquan.html"
+    },
+    {
       "path": ".cache/data/review-feng-baiju.html",
       "bytes": 106646,
       "mtimeNs": "1795581221233522936",
@@ -10166,7 +10782,10 @@
         "2026-12-02T15-18-13.340Z-b320c27c-30a8-43f2-afd9-075261a35041",
         "2026-12-02T15-23-49.349Z-c2c22fa2-3585-457c-ac4a-709eb7a9cb27",
         "2026-12-02T15-31-11.323Z-de28667a-5aba-44e2-909b-975f290756f7",
-        "2026-12-02T15-33-11.015Z-7932e7b0-37fe-4f0d-a4e9-9f7fd8010476"
+        "2026-12-02T15-33-11.015Z-7932e7b0-37fe-4f0d-a4e9-9f7fd8010476",
+        "2026-12-19T18-20-10.046Z-aa492337-098b-48b8-b97b-7ff0a09e9a38",
+        "2026-12-19T18-20-50.975Z-3bfda7cc-78de-46d6-8936-c940d2bbe412",
+        "2026-12-19T18-22-14.207Z-822997ef-9228-4d3b-a632-e91985d296aa"
       ],
       "storedPath": ".cache/provenance/snapshots/eae119157eecd5dea5975e390345783988e1172d2fc5c76d811e731335688543/review-feng-baiju.html"
     },
@@ -10202,9 +10821,208 @@
         "2026-12-02T15-18-13.317Z-cd061cb0-ee9a-4d25-9470-ce525f9f691b",
         "2026-12-02T15-23-49.275Z-995eaa25-3dfb-49d2-808d-23b62d942972",
         "2026-12-02T15-31-11.258Z-90d6168b-28cf-4798-be4a-1b4690f717d3",
-        "2026-12-02T15-33-10.986Z-cc2f0e65-a1d4-4f11-ad08-54cd59d28983"
+        "2026-12-02T15-33-10.986Z-cc2f0e65-a1d4-4f11-ad08-54cd59d28983",
+        "2026-12-19T18-20-09.973Z-3371b9b1-0a06-4410-8882-eb87058d9538",
+        "2026-12-19T18-20-50.879Z-b41f8bbb-66b8-4c87-9287-8d5eb2411939",
+        "2026-12-19T18-22-14.166Z-c5c57434-d4c0-433c-bd13-a8d2606d9ac4"
       ],
       "storedPath": ".cache/provenance/snapshots/91e2ddab74d4ccd8f404454d08c7c3eef301cb83d3bc77b8709f7bb0cd6ea691/review-guan-gong.html"
+    },
+    {
+      "path": ".cache/data/review-haikou-halls.html",
+      "bytes": 7843,
+      "mtimeNs": "1797704534579682604",
+      "ctimeNs": "1797704534580341403",
+      "sha256": "96b6b8ca296ca949831b0bcba463e6ac4a8643731fe0a8abaf33146a8cafffd4",
+      "modifiedAt": "2026-12-19T18:22:14.579Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-haikou-halls"
+      ],
+      "sourceUrls": [
+        "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html"
+      ],
+      "requestUrl": "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T18:22:14.580Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T18:22:14.579Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T18-22-14.583Z-b2117a2c-201f-4e6f-97b0-2936a31a8bd6"
+      ],
+      "storedPath": ".cache/provenance/snapshots/96b6b8ca296ca949831b0bcba463e6ac4a8643731fe0a8abaf33146a8cafffd4/review-haikou-halls.html"
+    },
+    {
+      "path": ".cache/data/review-haikou-planning.html",
+      "bytes": 105026,
+      "mtimeNs": "1797704451263163972",
+      "ctimeNs": "1797704451263600172",
+      "sha256": "b614f495b78e96d2599c5c56e7a89a6c2af7ce43da074b5f144926e628157898",
+      "modifiedAt": "2026-12-19T18:20:51.263Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-haikou-planning"
+      ],
+      "sourceUrls": [
+        "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072"
+      ],
+      "requestUrl": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T18:20:51.263Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T18:20:51.263Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T18-20-51.283Z-989070bd-0332-4447-b8c6-b5a78c5a7a35",
+        "2026-12-19T18-22-14.274Z-6687ee2b-bfbc-45be-9b6b-fee7c7b4c6bd"
+      ],
+      "storedPath": ".cache/provenance/snapshots/b614f495b78e96d2599c5c56e7a89a6c2af7ce43da074b5f144926e628157898/review-haikou-planning.html"
+    },
+    {
+      "path": ".cache/data/review-hainan-library.html",
+      "bytes": 58102,
+      "mtimeNs": "1797704425605523950",
+      "ctimeNs": "1797704425606154826",
+      "sha256": "409612a96983877c11c0485fd3566cb4407e5241ea7f4c8e56d960b1e6501ace",
+      "modifiedAt": "2026-12-19T18:20:25.605Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-hainan-library"
+      ],
+      "sourceUrls": [
+        "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm"
+      ],
+      "requestUrl": "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T18:20:25.606Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T18:20:25.605Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T18-20-25.608Z-947260e4-bb9a-497f-9bf7-f5af18523a49",
+        "2026-12-19T18-20-51.327Z-7caee439-ff19-4007-8046-b21bc91761e6",
+        "2026-12-19T18-22-14.291Z-82203dbc-d904-48f1-9813-a0d82c3f27d1"
+      ],
+      "storedPath": ".cache/provenance/snapshots/409612a96983877c11c0485fd3566cb4407e5241ea7f4c8e56d960b1e6501ace/review-hainan-library.html"
+    },
+    {
+      "path": ".cache/data/review-helan.html",
+      "bytes": 16402,
+      "mtimeNs": "1797700141402264250",
+      "ctimeNs": "1797700141402758163",
+      "sha256": "06d117f1c53699beb509af57d4423c9a33c2cac9a0237a516c59c32c555a318f",
+      "modifiedAt": "2026-12-19T17:09:01.402Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-helan"
+      ],
+      "sourceUrls": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html"
+      ],
+      "requestUrl": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:01.402Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:01.402Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-01.428Z-c226e82b-609f-459b-a63e-1743d4824366",
+        "2026-12-19T18-20-10.056Z-4545ebb3-9035-4474-b8b3-a26087427c05",
+        "2026-12-19T18-20-51.017Z-68f49fd5-553e-426b-a721-1e2e92e5ee4c",
+        "2026-12-19T18-22-14.249Z-dd6313aa-bf7f-4bd7-9851-2e957acc18ec"
+      ],
+      "storedPath": ".cache/provenance/snapshots/06d117f1c53699beb509af57d4423c9a33c2cac9a0237a516c59c32c555a318f/review-helan.html"
+    },
+    {
+      "path": ".cache/data/review-hongze.html",
+      "bytes": 7758,
+      "mtimeNs": "1797700141818458100",
+      "ctimeNs": "1797700141819091804",
+      "sha256": "f5846d2d8b6bb7831f3a67c67838669508b62f20b1cf8ea98279fee301b09f7c",
+      "modifiedAt": "2026-12-19T17:09:01.818Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-hongze"
+      ],
+      "sourceUrls": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876"
+      ],
+      "requestUrl": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:01.819Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:01.818Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-01.822Z-fd0c0a2a-0b59-4f8f-8806-dcad13b8e46c",
+        "2026-12-19T18-20-10.059Z-362dd620-a280-4583-9701-74cf8f374cec",
+        "2026-12-19T18-20-51.023Z-9210ed28-f94f-4b72-bd02-3e7a293ab695",
+        "2026-12-19T18-22-14.252Z-5ea8c5bb-f382-4a82-8288-c4b5cbdcaec4"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f5846d2d8b6bb7831f3a67c67838669508b62f20b1cf8ea98279fee301b09f7c/review-hongze.html"
+    },
+    {
+      "path": ".cache/data/review-ligang.html",
+      "bytes": 150958,
+      "mtimeNs": "1797742475521548674",
+      "ctimeNs": "1797742475521711132",
+      "sha256": "36dec713506beda861a39d7eaf7cfaace3f76889bc50f562383700d0a24a3ff9",
+      "modifiedAt": "2026-12-20T04:54:35.521Z",
+      "role": "source-response",
+      "sourceIds": [
+        "ligang-name"
+      ],
+      "sourceUrls": [
+        "https://yingtingshih.com/2021-11-14-4073/"
+      ],
+      "requestUrl": "https://yingtingshih.com/2021-11-14-4073/",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:54:35.522Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:54:35.521Z",
+      "sourceVersion": "Article 4063, content SHA-256 in the coordinate review",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-54-35.522Z-df38d3b6-7753-4836-ba98-0e48d36499a9"
+      ],
+      "storedPath": ".cache/provenance/snapshots/36dec713506beda861a39d7eaf7cfaace3f76889bc50f562383700d0a24a3ff9/review-ligang.html"
     },
     {
       "path": ".cache/data/review-nancuiping.pdf",
@@ -10240,9 +11058,80 @@
         "2026-12-02T15-18-13.338Z-db6ef69c-6b09-4219-8fa3-dfad404255ef",
         "2026-12-02T15-23-49.331Z-ba75ffec-b0fd-477a-b203-813dbb5fcaa8",
         "2026-12-02T15-31-11.314Z-85df5dd8-f386-477d-8b24-962bea95d96a",
-        "2026-12-02T15-33-11.013Z-7913f4f5-b68d-47e5-935e-6c0a4d690737"
+        "2026-12-02T15-33-11.013Z-7913f4f5-b68d-47e5-935e-6c0a4d690737",
+        "2026-12-19T18-20-10.032Z-6190eca5-d479-47e9-a508-f973c008889d",
+        "2026-12-19T18-20-50.958Z-8a34455a-e71e-49df-ba52-34a7e32b9798",
+        "2026-12-19T18-22-14.199Z-a2a183f8-c3c4-4de6-86a8-2cc20a7360dd"
       ],
       "storedPath": ".cache/provenance/snapshots/c6e1a5466a73403bb07313997506e3da3986a951f94f4061366783926f471c22/review-nancuiping.pdf"
+    },
+    {
+      "path": ".cache/data/review-qiujun.html",
+      "bytes": 64692,
+      "mtimeNs": "1797700142339648938",
+      "ctimeNs": "1797700142339827395",
+      "sha256": "f2dd84b817effffa9ea1aea0f011023a4911b7f70a8ea119f32c199982f07cde",
+      "modifiedAt": "2026-12-19T17:09:02.339Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-qiujun"
+      ],
+      "sourceUrls": [
+        "https://ggzy.haikou.gov.cn/xiangmu/66239"
+      ],
+      "requestUrl": "https://ggzy.haikou.gov.cn/xiangmu/66239",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:02.339Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:02.339Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-02.341Z-c3e6f16d-1399-4c6c-bb61-062453d4a91a",
+        "2026-12-19T18-20-10.067Z-d55fe1d8-0b99-42ee-afb1-97dc3a9e02ae",
+        "2026-12-19T18-20-51.048Z-d2d3201f-47fb-484a-b7c7-fe49e590af64",
+        "2026-12-19T18-22-14.259Z-a006313e-ff73-4e55-baa3-ce91d073bf0f"
+      ],
+      "storedPath": ".cache/provenance/snapshots/f2dd84b817effffa9ea1aea0f011023a4911b7f70a8ea119f32c199982f07cde/review-qiujun.html"
+    },
+    {
+      "path": ".cache/data/review-tianchi.html",
+      "bytes": 75973,
+      "mtimeNs": "1797700141097272261",
+      "ctimeNs": "1797700141097482051",
+      "sha256": "99943b876af7257ae05088bf58c679ee64af209783d4bb495531688d47adf472",
+      "modifiedAt": "2026-12-19T17:09:01.097Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-tianchi"
+      ],
+      "sourceUrls": [
+        "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml"
+      ],
+      "requestUrl": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:01.097Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:01.097Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-01.101Z-11f279c4-6ca6-4aaa-826c-e70d46297554",
+        "2026-12-19T18-20-10.053Z-7641cb03-066d-4a28-b437-c498ad01e299",
+        "2026-12-19T18-20-51.003Z-38a23de9-c32a-40b8-ac0f-5362ea6f3858",
+        "2026-12-19T18-22-14.240Z-eb42e36a-2bb4-4e22-9a96-f35989fa6087"
+      ],
+      "storedPath": ".cache/provenance/snapshots/99943b876af7257ae05088bf58c679ee64af209783d4bb495531688d47adf472/review-tianchi.html"
     },
     {
       "path": ".cache/data/review-tianjin-science.html",
@@ -10278,7 +11167,10 @@
         "2026-12-02T15-18-13.339Z-b9507744-b64e-42de-af5d-c3c78fc57633",
         "2026-12-02T15-23-49.335Z-19531c5b-8d00-4c19-a00d-e6acd4586640",
         "2026-12-02T15-31-11.321Z-2e0bd0f8-e397-4723-9a67-0a48767a929f",
-        "2026-12-02T15-33-11.014Z-bc684ebe-90b5-4f1e-86ea-26e2eb65b8f4"
+        "2026-12-02T15-33-11.014Z-bc684ebe-90b5-4f1e-86ea-26e2eb65b8f4",
+        "2026-12-19T18-20-10.041Z-f1e54c2f-55bf-4b01-94c5-b5b5636bca38",
+        "2026-12-19T18-20-50.963Z-afbcacad-9423-4587-831d-b834b9fc4be2",
+        "2026-12-19T18-22-14.203Z-c8eaf1e0-9051-48cc-98f3-57382c810e27"
       ],
       "storedPath": ".cache/provenance/snapshots/28126ae40fe50c0b14467da7b235eccef3ef14558d50e84c0b9f8a42d841ee34/review-tianjin-science.html"
     },
@@ -10323,7 +11215,10 @@
         "2026-12-02T15-31-11.282Z-0fe3df6b-3570-456a-ad94-217e61647bdd",
         "2026-12-02T15-31-11.394Z-188ac06b-a3af-4893-8cf2-bac7765a859d",
         "2026-12-02T15-33-10.992Z-e04ae7ed-68e1-4345-9b8c-a1ea882febf2",
-        "2026-12-02T15-33-11.078Z-6c4b319a-eea4-4434-ae3a-0065b34aace7"
+        "2026-12-02T15-33-11.078Z-6c4b319a-eea4-4434-ae3a-0065b34aace7",
+        "2026-12-19T18-20-09.999Z-d88020d1-39a4-4f39-9eb8-31e54b1c2fdc",
+        "2026-12-19T18-20-50.919Z-dacce74e-71cd-4b48-bcdb-4f85ddb22159",
+        "2026-12-19T18-22-14.174Z-595eb1b8-10c8-4270-91c3-f564b39a810e"
       ],
       "storedPath": ".cache/provenance/snapshots/b6fb30aeccb43563edaf5f2cf840b194fb55f553800cffe13be5874ab44c3214/review-wanfo.html"
     },
@@ -10361,9 +11256,144 @@
         "2026-12-02T15-18-13.321Z-d702447d-8b77-4307-8415-f2a81fb8011d",
         "2026-12-02T15-23-49.300Z-714b1bfa-01da-4977-8dd3-63dcc06d12cf",
         "2026-12-02T15-31-11.288Z-c5e44737-59ba-45e1-9ee1-dbef99048661",
-        "2026-12-02T15-33-10.994Z-39b1c6d0-b0a8-43df-a1e6-a4c271cc54e5"
+        "2026-12-02T15-33-10.994Z-39b1c6d0-b0a8-43df-a1e6-a4c271cc54e5",
+        "2026-12-19T18-20-10.003Z-cb69ec96-85fa-4a9e-8f33-b420386c919f",
+        "2026-12-19T18-20-50.929Z-15c20209-ef46-4bea-98a7-add84511e35b",
+        "2026-12-19T18-22-14.177Z-2ab1c9bc-327f-4e6d-8849-a7ca6c2436fe"
       ],
       "storedPath": ".cache/provenance/snapshots/09114f9747bf207a4f73ccb280a71747b1e9e2523b71fe3e88df7b287bf1aa1b/review-wuling.html"
+    },
+    {
+      "path": ".cache/data/review-xitian.html",
+      "bytes": 81125,
+      "mtimeNs": "1797704425549056363",
+      "ctimeNs": "1797704425549323363",
+      "sha256": "348d41b9e46620170b2c50f76cac20fd8d93eab04b472f6c28c7a6102f45f48e",
+      "modifiedAt": "2026-12-19T18:20:25.549Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-xitian"
+      ],
+      "sourceUrls": [
+        "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm"
+      ],
+      "requestUrl": "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T18:20:25.549Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T18:20:25.549Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T18-20-25.551Z-fbafb8a4-7746-4700-a788-df09ed3f3319",
+        "2026-12-19T18-20-51.314Z-7ddc5c8e-a3d2-4726-9c10-ecb88be8c310",
+        "2026-12-19T18-22-14.285Z-656efcb1-f870-4de3-9091-ed3da05690fc"
+      ],
+      "storedPath": ".cache/provenance/snapshots/348d41b9e46620170b2c50f76cac20fd8d93eab04b472f6c28c7a6102f45f48e/review-xitian.html"
+    },
+    {
+      "path": ".cache/data/review-xizaikou.html",
+      "bytes": 621649,
+      "mtimeNs": "1797742425476113594",
+      "ctimeNs": "1797742425476280968",
+      "sha256": "e09565194eceabf6aeb9392f2a909852e47341b84135787e412ce6b65db4d1f7",
+      "modifiedAt": "2026-12-20T04:53:45.476Z",
+      "role": "source-response",
+      "sourceIds": [
+        "nps-xizaikou"
+      ],
+      "sourceUrls": [
+        "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html"
+      ],
+      "requestUrl": "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-20T04:53:45.478Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-20T04:53:45.476Z",
+      "sourceVersion": "Article 9809, content SHA-256 in the coordinate review",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [
+        "2026-12-20T04-53-45.478Z-1de508f3-9ede-4b82-baf4-b9fbbb3bfb06"
+      ],
+      "storedPath": ".cache/provenance/snapshots/e09565194eceabf6aeb9392f2a909852e47341b84135787e412ce6b65db4d1f7/review-xizaikou.html"
+    },
+    {
+      "path": ".cache/data/review-yixing-street.html",
+      "bytes": 80441,
+      "mtimeNs": "1797704425136321312",
+      "ctimeNs": "1797704425136587229",
+      "sha256": "c7421d57d601a71177ab99da525de60e20218d20a7e171b72d32645cd20cea8b",
+      "modifiedAt": "2026-12-19T18:20:25.136Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-yixing-street"
+      ],
+      "sourceUrls": [
+        "https://ggzy.haikou.gov.cn/gonggao/82967"
+      ],
+      "requestUrl": "https://ggzy.haikou.gov.cn/gonggao/82967",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T18:20:25.136Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T18:20:25.136Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T18-20-25.140Z-c6367e36-62e8-4c28-bdd5-ca7813268543",
+        "2026-12-19T18-20-51.308Z-9e94edbf-0031-4806-873f-3e88f2091007",
+        "2026-12-19T18-22-14.281Z-71d5ff6f-2f64-40b2-87c5-fbe47c861f6b"
+      ],
+      "storedPath": ".cache/provenance/snapshots/c7421d57d601a71177ab99da525de60e20218d20a7e171b72d32645cd20cea8b/review-yixing-street.html"
+    },
+    {
+      "path": ".cache/data/review-yunlong.html",
+      "bytes": 100546,
+      "mtimeNs": "1797700142068224844",
+      "ctimeNs": "1797700142068548800",
+      "sha256": "bf5fbf9ee935609a6046bd8bfe44286db668974c11c96f2599911727390c5f42",
+      "modifiedAt": "2026-12-19T17:09:02.068Z",
+      "role": "source-response",
+      "sourceIds": [
+        "review-yunlong"
+      ],
+      "sourceUrls": [
+        "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html"
+      ],
+      "requestUrl": "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html",
+      "requestEvidence": "recorded-acquisition",
+      "downloadedAt": "2026-12-19T17:09:02.068Z",
+      "downloadTimeEvidence": "recorded-network-response",
+      "lastLocalWriteAt": "2026-12-19T17:09:02.068Z",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "cleaningSteps": [
+        "destination-review-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "destination-review"
+      ],
+      "historyEventIds": [
+        "2026-12-19T17-09-02.070Z-46194f02-d98f-4423-8822-b230b345c807",
+        "2026-12-19T18-20-10.062Z-9f95134d-8162-419e-ba43-e6fd2ad5059a",
+        "2026-12-19T18-20-51.033Z-d11509f5-fe46-4998-9c0e-5c94a0f74887",
+        "2026-12-19T18-22-14.256Z-82e1e476-8481-4a54-88d9-ac52fef93ccc"
+      ],
+      "storedPath": ".cache/provenance/snapshots/bf5fbf9ee935609a6046bd8bfe44286db668974c11c96f2599911727390c5f42/review-yunlong.html"
     },
     {
       "path": ".cache/data/review-zhenshan.html",
@@ -10399,7 +11429,10 @@
         "2026-12-02T15-18-13.341Z-b335c741-b225-4667-8fda-7b65fa47ec85",
         "2026-12-02T15-23-49.353Z-7100f807-ee45-4418-be55-112b4702bdbe",
         "2026-12-02T15-31-11.327Z-42463dd3-f707-41af-8f79-73e83dfee96c",
-        "2026-12-02T15-33-11.017Z-9a0bb8cf-03bb-4cc6-b126-6d1b666ff419"
+        "2026-12-02T15-33-11.017Z-9a0bb8cf-03bb-4cc6-b126-6d1b666ff419",
+        "2026-12-19T18-20-10.050Z-2cb8cfdd-2147-4ff9-8068-ec4daf547760",
+        "2026-12-19T18-20-50.991Z-1770688b-e30b-4013-8605-0019a303c790",
+        "2026-12-19T18-22-14.211Z-1565cf30-3c46-442f-9180-9272e70ccd8c"
       ],
       "storedPath": ".cache/provenance/snapshots/5551c4e98671652114f71c84fd5ebc89a3b6f014f4b4138b44045d8c7323a80f/review-zhenshan.html"
     },
@@ -10436,7 +11469,10 @@
         "2026-12-02T15-31-11.271Z-44c45a5a-71c0-455f-9301-3d90f0d0c04d",
         "2026-12-02T15-31-11.464Z-e454e09b-6859-4869-aea0-ac42f6d1e092",
         "2026-12-02T15-33-10.989Z-2f5683b9-3559-415e-aad6-060654c7bcc0",
-        "2026-12-02T15-33-11.101Z-7af71876-64ed-4b1c-ac0c-bb890bbf5e3e"
+        "2026-12-02T15-33-11.101Z-7af71876-64ed-4b1c-ac0c-bb890bbf5e3e",
+        "2026-12-19T18-20-09.981Z-5b9d0c36-2ba5-4fc2-9801-25dac888c508",
+        "2026-12-19T18-20-50.892Z-77d0d2f2-1d65-4ce9-b907-5f4b755c471f",
+        "2026-12-19T18-22-14.170Z-af0e03fc-5da7-4502-a0b4-792871837e1d"
       ],
       "storedPath": ".cache/provenance/snapshots/6297fe3b752dda9d9810cb0911490f3914ec5a294c8d238bacd495b083b02323/shennongjia-landmarks.html"
     },
@@ -11132,7 +12168,9 @@
       ],
       "usedByCleaningSteps": [
         "extra-places",
-        "additional-import"
+        "additional-import",
+        "destination-review",
+        "coordinate-followup-evidence"
       ],
       "historyEventIds": [
         "2026-11-19T14-43-15.152Z-41492b05-16a0-44dd-8f9f-2a9f94a9c99c",
@@ -27475,7 +28513,8 @@
       "usedByCleaningSteps": [
         "trail-member-review",
         "city-gap-evidence",
-        "rating-geometry-evidence"
+        "rating-geometry-evidence",
+        "location-evidence"
       ],
       "historyEventIds": []
     },
@@ -27507,7 +28546,8 @@
       "usedByCleaningSteps": [
         "osm-extraction",
         "osm-pavilions",
-        "rated-osm-extraction"
+        "rated-osm-extraction",
+        "location-evidence"
       ],
       "historyEventIds": [
         "2026-10-04T05-04-08.728Z-72985828-c241-40a1-b723-b91cb71c4800"
@@ -27570,7 +28610,10 @@
         "city-guide-extraction",
         "wikivoyage-extraction",
         "additional-assignment",
-        "municipal-city-evidence"
+        "destination-review",
+        "municipal-city-evidence",
+        "location-evidence",
+        "coordinate-followup-evidence"
       ],
       "historyEventIds": []
     },
@@ -27695,6 +28738,65 @@
       "usedByCleaningSteps": [],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/61d0fb82ee335122e5dbbfdaaba3ebda818332e7c94dd251cd1c9ac5b73f03ae/rejected-places.json"
+    },
+    {
+      "path": ".cache/osm/subarea-audit.json",
+      "bytes": 6099189,
+      "mtimeNs": "1797706932666252715",
+      "ctimeNs": "1797706932666584130",
+      "sha256": "76032753ca5b0e47c6f14833c2a3f7e201c29df640bb25fcd9baba7fb9604005",
+      "modifiedAt": "2026-12-19T19:02:12.666Z",
+      "role": "derived-or-audit-cache",
+      "sourceIds": [
+        "openstreetmap"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-19T19:02:12.666Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [
+        "osm-subarea-apply"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/76032753ca5b0e47c6f14833c2a3f7e201c29df640bb25fcd9baba7fb9604005/subarea-audit.json"
+    },
+    {
+      "path": ".cache/osm/subarea-evidence.json",
+      "bytes": 1360515,
+      "mtimeNs": "1797706931794527309",
+      "ctimeNs": "1797706931794947015",
+      "sha256": "ba4305cf93d67c488b02603c3cd069cd7c85f7a668eaf4fe1c9f830ab5c80143",
+      "modifiedAt": "2026-12-19T19:02:11.794Z",
+      "role": "derived-or-audit-cache",
+      "sourceIds": [
+        "openstreetmap"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-19T19:02:11.794Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [
+        "osm-subarea-evidence"
+      ],
+      "usedByCleaningSteps": [
+        "osm-subarea-apply"
+      ],
+      "historyEventIds": []
     },
     {
       "path": ".cache/osm/taiwan-candidates.json",
@@ -27849,9 +28951,12 @@
         "osm-download"
       ],
       "usedByCleaningSteps": [
+        "osm-subarea-evidence",
         "osm-extraction",
         "osm-pavilions",
-        "rated-osm-extraction"
+        "rated-osm-extraction",
+        "destination-review",
+        "coordinate-followup-evidence"
       ],
       "historyEventIds": [
         "2026-10-04T05-04-08.728Z-9568329a-15e8-46e1-85d5-2d7754ea7cd2"
@@ -30243,11 +31348,11 @@
     },
     {
       "path": "data-snapshot/additional-enrichments.json.zst",
-      "bytes": 446102,
-      "mtimeNs": "1797050177311192118",
-      "ctimeNs": "1797050177311397327",
-      "sha256": "8434e91e9f7cc3871783054e0375517d5135821c45ecb85b58b1093ea66fe686",
-      "modifiedAt": "2026-12-12T04:36:17.311Z",
+      "bytes": 449884,
+      "mtimeNs": "1797742608426334358",
+      "ctimeNs": "1797742608426539481",
+      "sha256": "e656307ab43c5fe7e21bddc49e464f07d2ca49f34436c8829def37d294bdd282",
+      "modifiedAt": "2026-12-20T04:56:48.426Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "wikipedia",
@@ -30275,7 +31380,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:17.311Z",
+      "lastLocalWriteAt": "2026-12-20T04:56:48.426Z",
       "sourceVersion": [
         "国发〔2019〕22号",
         "Dated municipal articles and lake registers at the recorded URLs",
@@ -30292,11 +31397,11 @@
     },
     {
       "path": "data-snapshot/additional-places.json.zst",
-      "bytes": 2691830,
-      "mtimeNs": "1796525807472518705",
-      "ctimeNs": "1796525807472846997",
-      "sha256": "33d187d113a4c88bfd998f04bc98547013561071abca273a5bea7b6b7f11fb96",
-      "modifiedAt": "2026-12-06T02:56:47.472Z",
+      "bytes": 2690806,
+      "mtimeNs": "1797700425754835045",
+      "ctimeNs": "1797700425755007669",
+      "sha256": "b2e1590d7de73b3d0335419d6f520f7418f5806103ae90a844b320c886ac35d4",
+      "modifiedAt": "2026-12-19T17:13:45.754Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "geonames",
@@ -30310,7 +31415,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:56:47.472Z",
+      "lastLocalWriteAt": "2026-12-19T17:13:45.754Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -30323,11 +31428,11 @@
     },
     {
       "path": "data-snapshot/enrichments.json.zst",
-      "bytes": 17500,
-      "mtimeNs": "1797046354718172978",
-      "ctimeNs": "1797046354718316477",
-      "sha256": "7e3bb7f04be8e77bda82ac9128ab3a1fe3d03c0a3a1ad593201fbbb9046318b9",
-      "modifiedAt": "2026-12-12T03:32:34.718Z",
+      "bytes": 19070,
+      "mtimeNs": "1797739813204151737",
+      "ctimeNs": "1797739813204267401",
+      "sha256": "e5c8f31aea9e541e9b23bba4aaba2110c2cb8a29fafe9804c4cfab6994bc03d2",
+      "modifiedAt": "2026-12-20T04:10:13.204Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "wikidata",
@@ -30341,7 +31446,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T03:32:34.718Z",
+      "lastLocalWriteAt": "2026-12-20T04:10:13.204Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30397,10 +31502,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10374,
-      "mtimeNs": "1797050182881957942",
-      "ctimeNs": "1797050182882138775",
-      "sha256": "65ed2a39de931ed21c61d77afcbba7bd62777c34447200d37382933dfb6728e6",
-      "modifiedAt": "2026-12-12T04:36:22.881Z",
+      "mtimeNs": "1797742720941434018",
+      "ctimeNs": "1797742720941854974",
+      "sha256": "11fec24703281a642b43da199eceaea92d4c85831c99734030fe8ad4f55c96f4",
+      "modifiedAt": "2026-12-20T04:58:40.941Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30408,7 +31513,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:22.881Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:40.941Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30476,11 +31581,11 @@
     },
     {
       "path": "data-snapshot/osm-places.json.zst",
-      "bytes": 7925896,
-      "mtimeNs": "1795187433130929209",
-      "ctimeNs": "1795187433131945162",
-      "sha256": "842497afb45a15ab9468d127dcda0ac03944275f65c642a256d4cd0a5a9ff547",
-      "modifiedAt": "2026-11-20T15:10:33.130Z",
+      "bytes": 8021394,
+      "mtimeNs": "1797706862941683445",
+      "ctimeNs": "1797706862953582506",
+      "sha256": "6f695e69105ae1ba139dacf1204b3ede64c82d633bbf9957f545624524e4316d",
+      "modifiedAt": "2026-12-19T19:01:02.941Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "openstreetmap"
@@ -30492,7 +31597,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-20T15:10:33.130Z",
+      "lastLocalWriteAt": "2026-12-19T19:01:02.941Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
@@ -30505,11 +31610,11 @@
     },
     {
       "path": "data-snapshot/published-ids.txt.zst",
-      "bytes": 1198129,
-      "mtimeNs": "1796489115135996807",
-      "ctimeNs": "1796489115135996807",
-      "sha256": "4eb6e1e218d8955d2d70528ac039768745febaaa9e105ae90084f891418935be",
-      "modifiedAt": "2026-12-05T16:45:15.135Z",
+      "bytes": 1198212,
+      "mtimeNs": "1797704700672589989",
+      "ctimeNs": "1797704700672762865",
+      "sha256": "bf8bce8fd5f7d712c91b922671e848cdf28021ee6a3e3030f5408978717a6d24",
+      "modifiedAt": "2026-12-19T18:25:00.672Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30517,7 +31622,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-05T16:45:15.135Z",
+      "lastLocalWriteAt": "2026-12-19T18:25:00.672Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30750,11 +31855,11 @@
     },
     {
       "path": "data-snapshot/static/SOURCES-additional.txt",
-      "bytes": 5706,
-      "mtimeNs": "1797050177311919618",
-      "ctimeNs": "1797050177312013410",
-      "sha256": "36a6798e0114a483dd47346bcdfc72d387aaf0efd994dbb90830a819853e5d71",
-      "modifiedAt": "2026-12-12T04:36:17.311Z",
+      "bytes": 6523,
+      "mtimeNs": "1797739813204670850",
+      "ctimeNs": "1797739813204758557",
+      "sha256": "ecea29282ca8e9a3fa2fc71d569190f8126e6c575b8328ecc060f917ddc4720a",
+      "modifiedAt": "2026-12-20T04:10:13.204Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30762,7 +31867,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:17.311Z",
+      "lastLocalWriteAt": "2026-12-20T04:10:13.204Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30794,11 +31899,11 @@
     },
     {
       "path": "data-snapshot/static/SOURCES-osm.txt",
-      "bytes": 1225,
-      "mtimeNs": "1791051501450540205",
-      "ctimeNs": "1795188427670655507",
-      "sha256": "f5aaa035be54eab9b18be0d60abc5d48384d435dd149cd262c5cca9ccc14a008",
-      "modifiedAt": "2026-10-03T18:18:21.450Z",
+      "bytes": 1355,
+      "mtimeNs": "1797705860009899651",
+      "ctimeNs": "1797705860010099694",
+      "sha256": "5ea78760cfea3e7727497b8b367609c98408a6b2e515649eb8b057ed31fa3c29",
+      "modifiedAt": "2026-12-19T18:44:20.009Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30806,7 +31911,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:21.450Z",
+      "lastLocalWriteAt": "2026-12-19T18:44:20.009Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30861,11 +31966,11 @@
     },
     {
       "path": "data-snapshot/static/expansion-audit.json",
-      "bytes": 6972,
-      "mtimeNs": "1797050177312429077",
-      "ctimeNs": "1797050177312509618",
-      "sha256": "917b602a7a194ee994e885930484f7a702bc3cf2158c43357c3436f6c191ce43",
-      "modifiedAt": "2026-12-12T04:36:17.312Z",
+      "bytes": 14014,
+      "mtimeNs": "1797742608427276603",
+      "ctimeNs": "1797742608427414602",
+      "sha256": "638297691f10d925180d7bd5f1094904e646315993b1783c590109fcacd9eebb",
+      "modifiedAt": "2026-12-20T04:56:48.427Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30873,22 +31978,22 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:17.312Z",
+      "lastLocalWriteAt": "2026-12-20T04:56:48.427Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
       ],
       "usedByCleaningSteps": [],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/917b602a7a194ee994e885930484f7a702bc3cf2158c43357c3436f6c191ce43/expansion-audit.json"
+      "storedPath": ".cache/provenance/snapshots/638297691f10d925180d7bd5f1094904e646315993b1783c590109fcacd9eebb/expansion-audit.json"
     },
     {
       "path": "data-snapshot/static/metadata.json",
-      "bytes": 15893,
-      "mtimeNs": "1797048432186864423",
-      "ctimeNs": "1797048432187337254",
-      "sha256": "d611b3b7dfdd3f3b0d8721d920903710b7594600b73d0693e0b8bed6d447d806",
-      "modifiedAt": "2026-12-12T04:07:12.186Z",
+      "bytes": 18365,
+      "mtimeNs": "1797740327682169012",
+      "ctimeNs": "1797740327682256106",
+      "sha256": "c5ccafdd4e3c03f3e738676c8fa960188744449b68238762b0978fc3674674e5",
+      "modifiedAt": "2026-12-20T04:18:47.682Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -30896,7 +32001,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:07:12.186Z",
+      "lastLocalWriteAt": "2026-12-20T04:18:47.682Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -30906,11 +32011,11 @@
     },
     {
       "path": "data-snapshot/theme-atlas.json.zst",
-      "bytes": 144669,
-      "mtimeNs": "1797046599600226250",
-      "ctimeNs": "1797046599600640497",
-      "sha256": "6b5e7f78e8de21bae8f0839a0dd2791fa7572b92b04ed53093743dbb4b860edb",
-      "modifiedAt": "2026-12-12T03:36:39.600Z",
+      "bytes": 145014,
+      "mtimeNs": "1797706862970613207",
+      "ctimeNs": "1797706862971078412",
+      "sha256": "ee189b237b426cf892d50ccc24d1a6b7d4507f30cfbde5f1e254a43c23870380",
+      "modifiedAt": "2026-12-19T19:01:02.970Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "theme-editorial",
@@ -30924,7 +32029,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T03:36:39.600Z",
+      "lastLocalWriteAt": "2026-12-19T19:01:02.970Z",
       "sourceVersion": [
         "2026-11-19",
         "Per editorial catalog revision"
@@ -30938,11 +32043,11 @@
     },
     {
       "path": "data-snapshot/wikivoyage-places.json.zst",
-      "bytes": 13642,
-      "mtimeNs": "1795581464714154107",
-      "ctimeNs": "1795581464714283397",
-      "sha256": "bd00f3d212d8f681923afbfccb426143194c1a80113eaebfed701a20e4ec0d58",
-      "modifiedAt": "2026-11-25T04:37:44.714Z",
+      "bytes": 14065,
+      "mtimeNs": "1797704700671155565",
+      "ctimeNs": "1797704700671277899",
+      "sha256": "a691015732efde0c76080e11fdfd66f9ece5ff1ba2314c714ba9fb4d6cbac495",
+      "modifiedAt": "2026-12-19T18:25:00.671Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [
         "wikivoyage"
@@ -30954,7 +32059,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-11-25T04:37:44.714Z",
+      "lastLocalWriteAt": "2026-12-19T18:25:00.671Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -31116,11 +32221,11 @@
     },
     {
       "path": "public/data/SOURCES-additional.txt",
-      "bytes": 5706,
-      "mtimeNs": "1797050166585116284",
-      "ctimeNs": "1797050166585233867",
-      "sha256": "36a6798e0114a483dd47346bcdfc72d387aaf0efd994dbb90830a819853e5d71",
-      "modifiedAt": "2026-12-12T04:36:06.585Z",
+      "bytes": 6523,
+      "mtimeNs": "1797739801894521272",
+      "ctimeNs": "1797739801894653436",
+      "sha256": "ecea29282ca8e9a3fa2fc71d569190f8126e6c575b8328ecc060f917ddc4720a",
+      "modifiedAt": "2026-12-20T04:10:01.894Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31128,7 +32233,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.585Z",
+      "lastLocalWriteAt": "2026-12-20T04:10:01.894Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "additional-import",
@@ -31165,11 +32270,11 @@
     },
     {
       "path": "public/data/SOURCES-osm.txt",
-      "bytes": 1225,
-      "mtimeNs": "1791051501450540205",
-      "ctimeNs": "1791051501450540205",
-      "sha256": "f5aaa035be54eab9b18be0d60abc5d48384d435dd149cd262c5cca9ccc14a008",
-      "modifiedAt": "2026-10-03T18:18:21.450Z",
+      "bytes": 1355,
+      "mtimeNs": "1797705707161483263",
+      "ctimeNs": "1797705707161763973",
+      "sha256": "5ea78760cfea3e7727497b8b367609c98408a6b2e515649eb8b057ed31fa3c29",
+      "modifiedAt": "2026-12-19T18:41:47.161Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31177,12 +32282,14 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:21.450Z",
+      "lastLocalWriteAt": "2026-12-19T18:41:47.161Z",
       "sourceVersion": [],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
+        "osm-subarea-apply",
         "snapshot-pack"
       ],
       "historyEventIds": []
@@ -31237,11 +32344,11 @@
     },
     {
       "path": "public/data/additional-enrichments.json",
-      "bytes": 2652342,
-      "mtimeNs": "1797050166561599114",
-      "ctimeNs": "1797050166561983697",
-      "sha256": "838207a47084e3afbed1f734de698c4e9b9fc1cee31e49248cc112e75467c164",
-      "modifiedAt": "2026-12-12T04:36:06.561Z",
+      "bytes": 2665821,
+      "mtimeNs": "1797742708798656967",
+      "ctimeNs": "1797742708799058173",
+      "sha256": "8ce0856b4d9d6db942fb58998f343f850cf8a46b66a4e53e86095009b6b0fd72",
+      "modifiedAt": "2026-12-20T04:58:28.798Z",
       "role": "published-data",
       "sourceIds": [
         "wikipedia",
@@ -31269,7 +32376,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.561Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.798Z",
       "sourceVersion": [
         "国发〔2019〕22号",
         "Dated municipal articles and lake registers at the recorded URLs",
@@ -31293,11 +32400,11 @@
     },
     {
       "path": "public/data/additional-enrichments.json.gz",
-      "bytes": 583583,
-      "mtimeNs": "1797050166563037239",
-      "ctimeNs": "1797050166563227031",
-      "sha256": "cfd1c6957472d3c3b157efb8617b5d80abf0246577869b9fd735173b50a9ab72",
-      "modifiedAt": "2026-12-12T04:36:06.563Z",
+      "bytes": 588619,
+      "mtimeNs": "1797742708799738002",
+      "ctimeNs": "1797742708799954834",
+      "sha256": "b007f3a780651d63bb2dc55c449a62da52b95d8f289eebdb325c8bbd5c2dd0e0",
+      "modifiedAt": "2026-12-20T04:58:28.799Z",
       "role": "published-data",
       "sourceIds": [
         "wikipedia",
@@ -31325,7 +32432,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.563Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.799Z",
       "sourceVersion": [
         "国发〔2019〕22号",
         "Dated municipal articles and lake registers at the recorded URLs",
@@ -31344,11 +32451,11 @@
     },
     {
       "path": "public/data/additional-places.json",
-      "bytes": 33827963,
-      "mtimeNs": "1796525790854357795",
-      "ctimeNs": "1796525790854591087",
-      "sha256": "b5e5078d7c8056fd64699f9e95624255b6af7e4df9b2ca8df49e0a8553f706e2",
-      "modifiedAt": "2026-12-06T02:56:30.854Z",
+      "bytes": 33828107,
+      "mtimeNs": "1797700404795919417",
+      "ctimeNs": "1797700404796156165",
+      "sha256": "fc612a529a6e164003b9a14d62fb1c4adfbd0f40f8ca2d2c652b2a8ea92e437b",
+      "modifiedAt": "2026-12-19T17:13:24.795Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -31362,7 +32469,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:56:30.854Z",
+      "lastLocalWriteAt": "2026-12-19T17:13:24.795Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -31387,11 +32494,11 @@
     },
     {
       "path": "public/data/additional-places.json.gz",
-      "bytes": 3915736,
-      "mtimeNs": "1796525790868281046",
-      "ctimeNs": "1796525790868463379",
-      "sha256": "a357b8379dd6c226ee28bced5005c235a803f4464153e911a0857952fb0f3d48",
-      "modifiedAt": "2026-12-06T02:56:30.868Z",
+      "bytes": 3915816,
+      "mtimeNs": "1797700404806381220",
+      "ctimeNs": "1797700404806596427",
+      "sha256": "329178ac77321f5d30d4e9ee66384615481866f32ac63f85089a90b3dd464717",
+      "modifiedAt": "2026-12-19T17:13:24.806Z",
       "role": "published-data",
       "sourceIds": [
         "geonames",
@@ -31405,7 +32512,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-06T02:56:30.868Z",
+      "lastLocalWriteAt": "2026-12-19T17:13:24.806Z",
       "sourceVersion": [
         "2026-09-23.1"
       ],
@@ -31447,11 +32554,11 @@
     },
     {
       "path": "public/data/enrichments.json",
-      "bytes": 156130,
-      "mtimeNs": "1797050166583440534",
-      "ctimeNs": "1797050166583592325",
-      "sha256": "4fda9ef333353358163923e4b34bb4708ebbee69089ad1d0e75d13aac7da4777",
-      "modifiedAt": "2026-12-12T04:36:06.583Z",
+      "bytes": 161878,
+      "mtimeNs": "1797742708825841729",
+      "ctimeNs": "1797742708826068477",
+      "sha256": "323cb746e21b76e171f4c5268e9fea6aa783038d6f6815e5ab673e0b4016507d",
+      "modifiedAt": "2026-12-20T04:58:28.825Z",
       "role": "published-data",
       "sourceIds": [
         "wikidata",
@@ -31465,7 +32572,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.583Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.825Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "extra-places",
@@ -31493,11 +32600,11 @@
     },
     {
       "path": "public/data/expansion-audit.json",
-      "bytes": 6972,
-      "mtimeNs": "1797050166584338367",
-      "ctimeNs": "1797050166584447201",
-      "sha256": "917b602a7a194ee994e885930484f7a702bc3cf2158c43357c3436f6c191ce43",
-      "modifiedAt": "2026-12-12T04:36:06.584Z",
+      "bytes": 14014,
+      "mtimeNs": "1797742708828389881",
+      "ctimeNs": "1797742708828689296",
+      "sha256": "638297691f10d925180d7bd5f1094904e646315993b1783c590109fcacd9eebb",
+      "modifiedAt": "2026-12-20T04:58:28.828Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31505,7 +32612,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.584Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.828Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "expansion-pipeline",
@@ -31517,15 +32624,15 @@
         "destination-review"
       ],
       "historyEventIds": [],
-      "storedPath": ".cache/provenance/snapshots/917b602a7a194ee994e885930484f7a702bc3cf2158c43357c3436f6c191ce43/expansion-audit.json"
+      "storedPath": ".cache/provenance/snapshots/638297691f10d925180d7bd5f1094904e646315993b1783c590109fcacd9eebb/expansion-audit.json"
     },
     {
       "path": "public/data/grade-enrichments.json",
       "bytes": 91219,
-      "mtimeNs": "1797050166564749156",
-      "ctimeNs": "1797050166564887448",
+      "mtimeNs": "1797742708801881532",
+      "ctimeNs": "1797742708802210613",
       "sha256": "8a7736f7fda502b9c692ea1776193ca32b312e9eecea01e44328b844ca7df65f",
-      "modifiedAt": "2026-12-12T04:36:06.564Z",
+      "modifiedAt": "2026-12-20T04:58:28.801Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -31547,7 +32654,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.564Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.801Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -31573,10 +32680,10 @@
     {
       "path": "public/data/grade-enrichments.json.gz",
       "bytes": 10444,
-      "mtimeNs": "1797050166565083323",
-      "ctimeNs": "1797050166565202865",
+      "mtimeNs": "1797742708802727194",
+      "ctimeNs": "1797742708802877151",
       "sha256": "ee54156da41b257b8f4568186a6c67e42171029cdfa3378abc9c3f8a8f0f9687",
-      "modifiedAt": "2026-12-12T04:36:06.565Z",
+      "modifiedAt": "2026-12-20T04:58:28.802Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -31598,7 +32705,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.565Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.802Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -31618,11 +32725,11 @@
     },
     {
       "path": "public/data/metadata.json",
-      "bytes": 15893,
-      "mtimeNs": "1797050166583941242",
-      "ctimeNs": "1797050166584071534",
-      "sha256": "d611b3b7dfdd3f3b0d8721d920903710b7594600b73d0693e0b8bed6d447d806",
-      "modifiedAt": "2026-12-12T04:36:06.583Z",
+      "bytes": 18365,
+      "mtimeNs": "1797742708827155596",
+      "ctimeNs": "1797742708827605594",
+      "sha256": "c5ccafdd4e3c03f3e738676c8fa960188744449b68238762b0978fc3674674e5",
+      "modifiedAt": "2026-12-20T04:58:28.827Z",
       "role": "published-report-or-license",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31630,7 +32737,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.583Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.827Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "coverage-import",
@@ -31651,6 +32758,8 @@
         "theme-atlas",
         "base-5a",
         "base-coordinate-review",
+        "osm-subarea-evidence",
+        "osm-subarea-apply",
         "additional-import",
         "snapshot-pack",
         "destination-review",
@@ -33473,11 +34582,11 @@
     },
     {
       "path": "public/data/osm-details/taiwan.json",
-      "bytes": 6899458,
-      "mtimeNs": "1791051501119866293",
-      "ctimeNs": "1791051501119866293",
-      "sha256": "e1ffcfe0daed63787d4dace2899345b69adeaad2676750689c0e351ff4596f18",
-      "modifiedAt": "2026-10-03T18:18:21.119Z",
+      "bytes": 7703274,
+      "mtimeNs": "1797705706905587183",
+      "ctimeNs": "1797705706906659689",
+      "sha256": "b13316fe47108f74092de8689a7f49e67eefdd5e55a9da4ae41466878d382f0e",
+      "modifiedAt": "2026-12-19T18:41:46.905Z",
       "role": "published-data",
       "sourceIds": [
         "openstreetmap"
@@ -33489,11 +34598,12 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:21.119Z",
+      "lastLocalWriteAt": "2026-12-19T18:41:46.905Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
@@ -33505,11 +34615,11 @@
     },
     {
       "path": "public/data/osm-details/taiwan.json.gz",
-      "bytes": 577199,
-      "mtimeNs": "1791051501293854627",
-      "ctimeNs": "1791051501293854627",
-      "sha256": "47b5125bc3628ce1074a797b025c28d0e315433e5d7ac9e1ba43181b51a4a5e7",
-      "modifiedAt": "2026-10-03T18:18:21.293Z",
+      "bytes": 659529,
+      "mtimeNs": "1797705707097936037",
+      "ctimeNs": "1797705707099766880",
+      "sha256": "7b8fbe6d8c4be4b1c7202be5b82142723d5543b0a3197329233426d79f0dd366",
+      "modifiedAt": "2026-12-19T18:41:47.097Z",
       "role": "published-data",
       "sourceIds": [
         "openstreetmap"
@@ -33521,11 +34631,12 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:21.293Z",
+      "lastLocalWriteAt": "2026-12-19T18:41:47.097Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
@@ -33845,11 +34956,11 @@
     },
     {
       "path": "public/data/osm-index.json",
-      "bytes": 34380744,
-      "mtimeNs": "1791051496369894606",
-      "ctimeNs": "1791051496369894606",
-      "sha256": "0242a04a90ac7699843a0d4fe9a150bf9a91504b88b35226cd63920c869f800c",
-      "modifiedAt": "2026-10-03T18:18:16.369Z",
+      "bytes": 34664420,
+      "mtimeNs": "1797706933071640664",
+      "ctimeNs": "1797706933072138037",
+      "sha256": "64a6561f60f59c37cf1b39399897def0b380f9c0168e8836a7f4d2912482d80f",
+      "modifiedAt": "2026-12-19T19:02:13.071Z",
       "role": "published-data",
       "sourceIds": [
         "openstreetmap"
@@ -33861,11 +34972,12 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:16.369Z",
+      "lastLocalWriteAt": "2026-12-19T19:02:13.071Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
@@ -33879,11 +34991,11 @@
     },
     {
       "path": "public/data/osm-index.json.gz",
-      "bytes": 8909181,
-      "mtimeNs": "1791051496979209250",
-      "ctimeNs": "1791051496979209250",
-      "sha256": "cc974263a3687f26f94220a66524d271d8ebf061f11d5c425efe938ae07254c3",
-      "modifiedAt": "2026-10-03T18:18:16.979Z",
+      "bytes": 9011796,
+      "mtimeNs": "1797706933700570790",
+      "ctimeNs": "1797706933700831871",
+      "sha256": "d4327ea17b229249aa91d8dab822dfc47b00bc311644d6f12fdf2462bb79a25e",
+      "modifiedAt": "2026-12-19T19:02:13.700Z",
       "role": "published-data",
       "sourceIds": [
         "openstreetmap"
@@ -33895,11 +35007,12 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:16.979Z",
+      "lastLocalWriteAt": "2026-12-19T19:02:13.700Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
@@ -33909,11 +35022,11 @@
     },
     {
       "path": "public/data/osm-places.json.gz",
-      "bytes": 12658539,
-      "mtimeNs": "1791051499272149038",
-      "ctimeNs": "1791051499272149038",
-      "sha256": "365e13f5c20271064851ace195f51134730b21e59d1d69f96fbb61d5f6a4f4f8",
-      "modifiedAt": "2026-10-03T18:18:19.272Z",
+      "bytes": 13061272,
+      "mtimeNs": "1797706787416045096",
+      "ctimeNs": "1797706787417085840",
+      "sha256": "d8c806f5e73744036b64f1743a275dd330ddfe3e17d612ca85a2de4cca1c9b47",
+      "modifiedAt": "2026-12-19T18:59:47.416Z",
       "role": "published-data",
       "sourceIds": [
         "openstreetmap"
@@ -33925,17 +35038,20 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-10-03T18:18:19.272Z",
+      "lastLocalWriteAt": "2026-12-19T18:59:47.416Z",
       "sourceVersion": [
         "2026-10-02T20:21:34Z"
       ],
       "cleaningSteps": [
+        "osm-subarea-apply",
         "osm-import"
       ],
       "usedByCleaningSteps": [
         "coverage-audit",
         "trail-member-review",
         "place-profile-extraction",
+        "osm-subarea-evidence",
+        "osm-subarea-apply",
         "additional-import",
         "ordinary-profiles",
         "article-profiles",
@@ -34018,10 +35134,10 @@
     {
       "path": "public/data/ratings-catalog.json",
       "bytes": 1244803,
-      "mtimeNs": "1797050166577192741",
-      "ctimeNs": "1797050166577426491",
+      "mtimeNs": "1797742708815688620",
+      "ctimeNs": "1797742708816168534",
       "sha256": "a06bac9d5246d93399d4c0527f7ff0df2f4935761bb0f74bcb36ac15b6d9b382",
-      "modifiedAt": "2026-12-12T04:36:06.577Z",
+      "modifiedAt": "2026-12-20T04:58:28.815Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -34043,7 +35159,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.577Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.815Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -34066,10 +35182,10 @@
     {
       "path": "public/data/ratings-catalog.json.gz",
       "bytes": 81547,
-      "mtimeNs": "1797050166579363867",
-      "ctimeNs": "1797050166579464783",
+      "mtimeNs": "1797742708819887513",
+      "ctimeNs": "1797742708820147344",
       "sha256": "8c3e325a9a8f97e5026023e8e373a32361edc66e52d4fd5802b889b1a809fe66",
-      "modifiedAt": "2026-12-12T04:36:06.579Z",
+      "modifiedAt": "2026-12-20T04:58:28.819Z",
       "role": "published-data",
       "sourceIds": [
         "official-a-zhejiang",
@@ -34091,7 +35207,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.579Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.819Z",
       "sourceVersion": [
         "2024-12-31",
         "2025-12-31",
@@ -34161,11 +35277,11 @@
     },
     {
       "path": "public/data/theme-atlas.json",
-      "bytes": 768798,
-      "mtimeNs": "1797050169921504319",
-      "ctimeNs": "1797050169921815027",
-      "sha256": "40452d81efdf56cb3adc8085f60da76947e5e8e8aa4b4d64ba613f5d113ae7eb",
-      "modifiedAt": "2026-12-12T04:36:09.921Z",
+      "bytes": 770179,
+      "mtimeNs": "1797742712782844373",
+      "ctimeNs": "1797742712783085413",
+      "sha256": "3acb0387807d129e83b3a1beaef5288e9be1d233b75f3ba28ff2057e898baa1f",
+      "modifiedAt": "2026-12-20T04:58:32.782Z",
       "role": "published-data",
       "sourceIds": [
         "theme-editorial",
@@ -34179,7 +35295,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:09.921Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:32.782Z",
       "sourceVersion": [
         "2026-11-19",
         "Per editorial catalog revision"
@@ -34198,11 +35314,11 @@
     },
     {
       "path": "public/data/wikivoyage-places.json",
-      "bytes": 141319,
-      "mtimeNs": "1797050166581641284",
-      "ctimeNs": "1797050166581834200",
-      "sha256": "c0839993d164b02ff383d8673fe2a848d6540b12cb48ffc9a9aedd6ac528a798",
-      "modifiedAt": "2026-12-12T04:36:06.581Z",
+      "bytes": 145228,
+      "mtimeNs": "1797742708823129827",
+      "ctimeNs": "1797742708823372701",
+      "sha256": "480645d1d4905382587d2e51fbaf1132fdeb8aecb0ad1b122f67510acb64f312",
+      "modifiedAt": "2026-12-20T04:58:28.823Z",
       "role": "published-data",
       "sourceIds": [
         "wikivoyage"
@@ -34214,7 +35330,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.581Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.823Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "additional-import",
@@ -34236,11 +35352,11 @@
     },
     {
       "path": "public/data/wikivoyage-places.json.gz",
-      "bytes": 15175,
-      "mtimeNs": "1797050166582161825",
-      "ctimeNs": "1797050166582300825",
-      "sha256": "e3ea948506dc7bbec72df4cab151f6cb3d627443424a89e28d794c830189cb98",
-      "modifiedAt": "2026-12-12T04:36:06.582Z",
+      "bytes": 15626,
+      "mtimeNs": "1797742708823841823",
+      "ctimeNs": "1797742708824215654",
+      "sha256": "db6180bbbb0dfbdf55d6c8626d8846ca20f0fd7f69ff63d45ff4ab5f966ffa90",
+      "modifiedAt": "2026-12-20T04:58:28.823Z",
       "role": "published-data",
       "sourceIds": [
         "wikivoyage"
@@ -34252,7 +35368,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-12T04:36:06.582Z",
+      "lastLocalWriteAt": "2026-12-20T04:58:28.823Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "additional-import",
@@ -34348,6 +35464,49 @@
       "storedPath": ".cache/provenance/snapshots/a5eef39fa762725c80232a723a75a62c737a57a279a70b63ce5df3eeca794051/city-gaps.json"
     },
     {
+      "path": "scripts/data/coordinate-followup.json",
+      "bytes": 18266,
+      "mtimeNs": "1797742687841017714",
+      "ctimeNs": "1797742687841017714",
+      "sha256": "e0c6e6d536ff58242c3e6608960ca0189f390bffe83318e67d178972ff81d6eb",
+      "modifiedAt": "2026-12-20T04:58:07.841Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [
+        "taiwan-tourism",
+        "openstreetmap",
+        "overture",
+        "wikivoyage",
+        "nps-xizaikou",
+        "ligang-name"
+      ],
+      "sourceUrls": [
+        "https://data.gov.tw/dataset/7777",
+        "https://download.geofabrik.de/asia/china.html",
+        "https://docs.overturemaps.org/guides/places/",
+        "https://www.wikivoyage.org/",
+        "https://www.taiwan.nps.gov.tw/home/zh-tw/quarterly/32564/9809.html",
+        "https://yingtingshih.com/2021-11-14-4073/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-20T04:58:07.841Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z",
+        "2026-09-23.1",
+        "Article 9809, content SHA-256 in the coordinate review",
+        "Article 4063, content SHA-256 in the coordinate review"
+      ],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "coordinate-followup-evidence"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/e0c6e6d536ff58242c3e6608960ca0189f390bffe83318e67d178972ff81d6eb/coordinate-followup.json"
+    },
+    {
       "path": "scripts/data/coverage-review-2026-12.json",
       "bytes": 104229,
       "mtimeNs": "1797046945840775916",
@@ -34388,7 +35547,8 @@
       "sourceVersion": [],
       "cleaningSteps": [],
       "usedByCleaningSteps": [
-        "destination-review"
+        "destination-review",
+        "location-evidence"
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/778b307817e19b287fe668f412abc23aa929611b53727dc364ea4db71f9083ce/destinations-2026-11.json"
@@ -34417,6 +35577,84 @@
       ],
       "historyEventIds": [],
       "storedPath": ".cache/provenance/snapshots/147af37d55fc77a569da2f6c10c55e29f8bba3190e6d5da5689f9a90fc975106/heritage-2013-matches.json"
+    },
+    {
+      "path": "scripts/data/location-review.json",
+      "bytes": 22872,
+      "mtimeNs": "1797704610894766318",
+      "ctimeNs": "1797704610894766318",
+      "sha256": "8cc40e259ead47f14c5105bdb5dc44ffb49b84280c22db09b9c6e7c7518b1066",
+      "modifiedAt": "2026-12-19T18:23:30.894Z",
+      "role": "curated-rules-or-catalog",
+      "sourceIds": [
+        "openstreetmap",
+        "overture",
+        "wikivoyage",
+        "review-wanfo",
+        "review-wuling",
+        "municipal-followup-references",
+        "review-tianchi",
+        "review-helan",
+        "review-hongze",
+        "review-yunlong",
+        "review-qiujun",
+        "review-baquan",
+        "review-haikou-planning",
+        "review-yixing-street",
+        "review-xitian",
+        "review-hainan-library",
+        "review-haikou-halls"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html",
+        "https://docs.overturemaps.org/guides/places/",
+        "https://www.wikivoyage.org/",
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+        "https://www.cq.gov.cn/zjcq/cycq/zmjd/zqaaaaajjq/202606/t20260604_15729049.html",
+        "https://mzt.hunan.gov.cn/mzt/xxgk/tjsj/202512/33884260/files/ccbef5cb9c9d4aca860094483bc48145.pdf",
+        "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+        "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html",
+        "https://ggzy.haikou.gov.cn/xiangmu/66239",
+        "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+        "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072",
+        "https://ggzy.haikou.gov.cn/gonggao/82967",
+        "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm",
+        "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm",
+        "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-19T18:23:30.894Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z",
+        "2026-09-23.1",
+        "2025-03-11 (national list cutoff)",
+        "2026-06-04 (page publication)",
+        "Individual public document identified by URL and SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256",
+        "Public page identified by URL and archived SHA-256"
+      ],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "destination-review",
+        "municipal-city-apply",
+        "location-evidence"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/8cc40e259ead47f14c5105bdb5dc44ffb49b84280c22db09b9c6e7c7518b1066/location-review.json"
     },
     {
       "path": "scripts/data/mct-visitor-profiles.json",
@@ -34896,10 +36134,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 3010,
-    "acquisitionCount": 2459,
-    "networkAttempts": 588,
-    "reuseCount": 1871,
-    "processingRuns": 274
+    "eventCount": 3289,
+    "acquisitionCount": 2532,
+    "networkAttempts": 609,
+    "reuseCount": 1923,
+    "processingRuns": 377
   }
 }

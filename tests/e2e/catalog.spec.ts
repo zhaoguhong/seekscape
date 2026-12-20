@@ -4,16 +4,75 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', route => route.fulfill({ status: 503 }))
 })
 
+test('an incomplete compressed city directory falls back to the intact plain file', async ({ page }) => {
+  const requests: string[] = []
+  await page.route('**/data/local/v2/directory.json*', route => {
+    const path = new URL(route.request().url()).pathname
+    requests.push(path)
+    if (path.endsWith('.gz')) return route.fulfill({ json: { regions: {}, spatial: [], metadata: { totalCount: 0 } } })
+    return route.continue()
+  })
+  await page.goto('/?view=explore&region=zhejiang&city=杭州市')
+  await expect(page.locator('.app-shell')).toHaveAttribute('data-catalog-state', 'ready')
+  await expect(page.locator('[data-place-id="west-lake"]')).toBeVisible()
+  expect(requests).toContain('/data/local/v2/directory.json')
+})
+
 test('joined spellings, international locations and full street or museum names select the intended place', async ({ page }) => {
   await page.goto('/')
   const input = page.locator('input[type=search]:visible').first()
   for (const [term, slug] of [
     ['hangzhouxihu', 'osm-r2308774'], ['Paris', 'wd-q243'], ['法国', 'wd-q243'],
     ['南京路步行街', 'osm-w27041875'], ['吉林省博物院', 'osm-w235016362'],
+    ['海口西天庙', 'wikivoyage-xitian-temple'], ['海南省规划展览馆', 'wikivoyage-hainan-planning-exhibition-hall'],
+    ['Hainan Library', 'wikivoyage-hainan-provincial-library'],
   ]) {
     await input.fill(term)
     await expect(page.locator('[data-search-place]').first()).toHaveAttribute('data-search-place', slug)
+    if (term === 'hangzhouxihu') {
+      await expect(page.locator('[data-search-place="osm-r2308774"]')).toContainText('杭州市 · 西湖区')
+      await expect(page.locator('[data-search-place="osm-w765145034"]')).toContainText('杭州市 · 建德市')
+    }
   }
+})
+
+test('joined district searches distinguish cities and accept traditional township names', async ({ page }) => {
+  await page.goto('/')
+  const input = page.locator('input[type=search]:visible').first()
+  for (const [term, label] of [
+    ['福州鼓楼区', '福州市 · 鼓楼区'], ['南京市鼓樓區', '南京市 · 鼓楼区'],
+    ['杭州西湖区', '杭州市 · 西湖区'], ['臺北市信義區', '台北市 · 信义区'],
+    ['基隆信義區', '基隆市 · 信义区'], ['彰化縣鹿港鎮', '彰化县 · 鹿港镇'],
+    ['臺東蘭嶼鄉', '台东县 · 兰屿乡'],
+  ]) {
+    await input.fill(term)
+    await expect(page.locator('[data-search-place]').first()).toContainText(label)
+  }
+  await input.fill('基隆市信義區靈泉禪寺')
+  await expect(page.locator('[data-search-place]').first()).toHaveAttribute('data-search-place', 'osm-w337176567')
+  await page.goto('/?lang=en')
+  await input.fill('Taipei Xinyi District')
+  await expect(page.locator('[data-search-place]').first()).toContainText('Taipei · Xinyi District')
+  await input.fill('Discovery Center of Taipei')
+  const card = page.locator('[data-search-place="osm-n5162506699"]')
+  await expect(card).toContainText('Taipei · Xinyi District')
+  await card.click()
+  if (page.viewportSize()!.width < 600) await page.locator('.mobile-place-preview .primary-button').click()
+  await expect(page.locator('.detail-location')).toContainText('Taipei · Xinyi District')
+})
+
+test('search previews verify city counts before caching a successful but empty archive', async ({ page }) => {
+  const plain = new Set<string>()
+  await page.route('**/data/local/v2/zhejiang-*.json*', route => {
+    const path = new URL(route.request().url()).pathname
+    if (path.endsWith('.gz')) return route.fulfill({ json: { schemas: [], rows: [] } })
+    plain.add(path)
+    return route.continue()
+  })
+  await page.route('**/data/catalog-seed.json*', route => route.fulfill({ status: 503 }))
+  await page.goto('/?view=explore&q=杭州西湖')
+  await expect.poll(() => plain.size, { timeout: 6000 }).toBeGreaterThan(0)
+  await expect(page.locator('[data-place-id]').first()).toHaveAttribute('data-place-id', 'west-lake')
 })
 
 test('national and unrelated city failures leave the local search result available', async ({ page }) => {
@@ -63,7 +122,7 @@ test('the original Daming Mountain ID opens without a site rating or directions 
   const detail = page.locator('.area-detail')
   await expect(detail.locator('h2')).toHaveText('大明山风景区')
   await expect(page).toHaveURL(/[?&]place=osm-n4171015213(?:&|$)/)
-  await expect(detail.getByRole('paragraph').filter({ hasText: /^地图位置待核实。$/ })).toBeVisible()
+  await expect(detail.getByRole('paragraph').filter({ hasText: /^地图位置待核实。.*售票处。$/ })).toBeVisible()
   await detail.locator('.detail-source-record summary').click()
   await expect(detail.locator('.coordinate-value')).toHaveText('地图位置待核实。')
   await expect(detail).toContainText('未收录 A 级评级')

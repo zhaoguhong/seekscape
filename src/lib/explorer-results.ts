@@ -3,7 +3,7 @@ import { isTravelPlace, visibleInDiscovery, type DiscoveryMode } from './discove
 import type { ExplorerSnapshot } from './navigation.ts'
 import { placeRegion } from './regions.ts'
 import { isInCollection, type SavedPlans } from './saved-plans.ts'
-import { getCategories, getScope, matchesGrade, matchesSearch, type ScenicArea } from './scenic.ts'
+import { getCategories, getScope, matchesGrade, matchesSearch, searchPlaces, type ScenicArea } from './scenic.ts'
 
 export type ExplorerFilters = Pick<ExplorerSnapshot, 'province' | 'city' | 'category' | 'grade' | 'scope' | 'view' | 'selectedCollection'> & {
   favorites: Set<string>
@@ -20,6 +20,13 @@ export function matchesExplorerFilters(area: ScenicArea, filters: ExplorerFilter
     && matchesGrade(area, grade)
     && (view !== 'saved' || (favorites.has(area.slug) && isInCollection(plans, area.slug, selectedCollection)))
     && matchesSearch(area, query)
+}
+
+export function filterExplorerAreas(candidates: ScenicArea[], filters: ExplorerFilters, query: string) {
+  if (filters.view === 'explore' && !filters.province && !filters.city) return searchPlaces(candidates, query, filters)
+  // Local catalogs and ordered lists are much smaller and can change with
+  // every edit. Keep their geographic and membership checks explicit.
+  return candidates.filter(area => matchesExplorerFilters(area, filters, query))
 }
 
 export function discoveryResults(matched: ScenicArea[], areas: ScenicArea[], lookup: CatalogLookup,

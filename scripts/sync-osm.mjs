@@ -31,3 +31,5 @@ await recorder.runStep('admin-parents', process.execPath, ['--use-env-proxy', 's
 await recorder.runStep('osm-assignment', python, ['scripts/assign-osm.py'])
 await recorder.runStep('zhejiang-links', process.execPath, ['--use-env-proxy', 'scripts/verify-zhejiang-links.mjs', ...process.argv.slice(2)])
 await recorder.runStep('osm-import', process.execPath, ['scripts/import-osm.mjs'])
+await recorder.runStep('osm-subarea-evidence', python, ['scripts/osm_subareas.py'])
+await recorder.runStep('osm-subarea-apply', process.execPath, ['scripts/apply-osm-subareas.mjs'])

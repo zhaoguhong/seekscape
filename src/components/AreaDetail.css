@@ -1,9 +1,10 @@
 .area-detail .detail-topline { position: sticky; top: 0; z-index: 2; flex-shrink: 0; background: var(--paper, #fafbf6); border-bottom: 1px solid #e9ede3; margin-bottom: 14px; }
 .area-detail .detail-back { min-height: 40px; font-size: 12px; }
-.area-detail .detail-actions { align-items: stretch; gap: 10px; }
+.area-detail .detail-actions { align-items: stretch; gap: 10px; flex-wrap: wrap; }
 .area-detail .detail-actions button { min-height: 44px; }
 .area-detail .detail-actions .primary-button { flex: 1; }
 .area-detail .detail-actions .secondary-button { flex-shrink: 0; }
+.manual-place-link { display: grid; flex: 0 0 100%; min-width: 0; gap: 6px; font-size: 13px; }
 .area-detail .detail-copy h2 { overflow-wrap: anywhere; }
 .area-detail .guide-link { min-height: 62px; }
 .area-detail .guide-link > span { min-width: 0; }

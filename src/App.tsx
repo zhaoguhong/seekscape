@@ -28,7 +28,7 @@ import { emptyExplorerSnapshot, explorerUrl, readExplorerEntry, type ExplorerSna
 
 const SourcesDialog = lazy(() => import('./components/SourcesDialog.tsx'))
 const SavedTools = lazy(() => import('./components/SavedTools.tsx'))
-type ToastKey = 'addedToast' | 'removedToast' | 'storageToast' | 'sharedToast' | 'shareError' | 'savedStorageError' | 'restoredToast'
+type ToastKey = 'addedToast' | 'removedToast' | 'storageToast' | 'sharedToast' | 'savedStorageError' | 'restoredToast'
 
 export default function App({ active }: { active: boolean }) {
   const [initialSnapshot] = useState(() => readExplorerEntry(new URL(window.location.href), window.history.state))
@@ -417,27 +417,6 @@ export default function App({ active }: { active: boolean }) {
     setWithinView(true)
     openSheet('results')
   }
-  async function sharePlace() {
-    if (!selected) return
-    const shareUrl = new URL(location.pathname, location.origin)
-    shareUrl.searchParams.set('place', selected.slug)
-    if (origin?.slug === selected.slug) {
-      shareUrl.searchParams.set('fromTheme', origin.id)
-      shareUrl.searchParams.set('fromMember', origin.slug)
-    }
-    shareUrl.searchParams.set('lang', language)
-    const url = shareUrl.href
-    try {
-      if (window.matchMedia(MOBILE_LAYOUT_QUERY).matches && navigator.share) {
-        await navigator.share({ title: selected ? placeName(selected, language) : t(language, 'siteTitle'), url })
-      } else {
-        await navigator.clipboard.writeText(url)
-        showToast('sharedToast')
-      }
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === 'AbortError')) showToast('shareError')
-    }
-  }
   useEffect(() => {
     if (!active) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -493,7 +472,7 @@ export default function App({ active }: { active: boolean }) {
             nearby={nearby} highlights={highlights} neighborError={neighborError} onRetryNeighbors={retryNeighbors}
             detailsError={detailsError} onRetryDetails={retryDetails} onSelect={setPlace}
             onExploreAround={() => startNearby({ latitude: selected.latitude, longitude: selected.longitude, originSlug: selected.slug })}
-            onExpand={() => setSheetExpanded(true)} onClose={closeDetail} onShare={() => void sharePlace()}
+            onExpand={() => setSheetExpanded(true)} onClose={closeDetail} onCopied={() => showToast('sharedToast')}
           /> : <>
             <div className="mobile-sheet-actions" role="group" aria-label={t(language, 'destinations')}>
               <button className={`sheet-tab ${sheetExpanded && sheetTab === 'filters' ? 'active' : ''}`} aria-expanded={sheetExpanded && sheetTab === 'filters'} aria-controls="place-filters" onClick={() => { if (sheetExpanded && sheetTab === 'filters') collapseSheet(); else openSheet('filters') }}><SlidersHorizontal size={18} /><span>{t(language, 'filters')}</span>{filterCount > 0 && <span className="sheet-count">{filterCount}</span>}</button>
@@ -553,7 +532,9 @@ export default function App({ active }: { active: boolean }) {
               {view === 'explore' && province && query.trim() && <button className="text-button" onClick={() => {
                 pendingScopeFocus.current = { province: '', city: '' }; clearFilters(); setQuery(query)
               }}>{language === 'zh' ? '搜索全部地点中的「' + query.trim() + '」' : 'Search all places for “' + query.trim() + '”'}</button>}
-              {view === 'saved' && <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedTools protectedStorage={protectedStorage} footprintRegion={footprintRegion} onFootprintRegion={setFootprintRegion} collectionIds={collectionIds} lineVisible={showConnections} onToggleLine={() => {
+              {view === 'saved' && <Suspense fallback={<p role="status">{t(language, 'loadingInterface')}</p>}><SavedTools protectedStorage={protectedStorage} footprintRegion={footprintRegion} onFootprintRegion={setFootprintRegion} collectionIds={collectionIds}
+                outputResults={loadState === 'ready' && (filterCount || searchTerm) && deferredQuery === searchTerm && !nearbyView ? listed : undefined}
+                lineVisible={showConnections} onToggleLine={() => {
                 setLineCollection(showConnections ? '' : selectedCollection)
                 if (!showConnections) { setFocusAreas(collectionAreas); setFocusVersion(v => v + 1); collapseSheet() }
               }} byId={lookup.byId} ready={loadState === 'ready'} sources={metadata?.sources} favorites={favorites} plans={plans} language={language} selectedCollection={selectedCollection} onSelectCollection={setSelectedCollection} onPlansChange={changePlans} onImportBackup={importBackup} /></Suspense>}

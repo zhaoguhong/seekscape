@@ -6,6 +6,10 @@ export const MAX_COLLECTIONS = 100
 export const MAX_NOTE_LENGTH = 2000
 const MAX_PLACES = 200_000
 
+export class BackupSizeError extends Error {
+  constructor() { super('Backup exceeds ' + MAX_BACKUP_BYTES + ' bytes') }
+}
+
 export interface SavedCollection { id: string; name: string; order?: string[] }
 export interface SavedPlace { note: string; collectionIds: string[] }
 export interface SavedPlans { visited?: string[]; version: 1; collections: SavedCollection[]; places: Record<string, SavedPlace> }
@@ -68,6 +72,10 @@ export function savedPlace(plans: SavedPlans, slug: string): SavedPlace | undefi
   return Object.hasOwn(plans.places, slug) ? plans.places[slug] : undefined
 }
 
+export function collectionNameKey(name: string) {
+  return name.normalize('NFKC').trim().toLocaleLowerCase()
+}
+
 export function isInCollection(plans: SavedPlans, slug: string, collectionId: string): boolean {
   return !collectionId || !!savedPlace(plans, slug)?.collectionIds.includes(collectionId)
 }
@@ -88,7 +96,7 @@ export function removeCollection(plans: SavedPlans, collectionId: string): Saved
 }
 
 export function parseSavedBackup(text: string): SavedBackup {
-  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) invalid()
+  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) throw new BackupSizeError()
   const value: unknown = JSON.parse(text)
   // The original localStorage value was just an array of stable place IDs.
   if (Array.isArray(value)) return { format: 'seekscape-backup', version: 1, favorites: favoritesFrom(value), plans: emptySavedPlans() }
@@ -98,17 +106,38 @@ export function parseSavedBackup(text: string): SavedBackup {
 
 export function serializeSavedBackup(favorites: Set<string>, plans: SavedPlans): string {
   const backup: SavedBackup = { format: 'seekscape-backup', version: plans.visited?.length ? 2 : 1, exportedAt: new Date().toISOString(), favorites: favoritesFrom([...favorites]), plans: validateSavedPlans(plans) }
-  const text = JSON.stringify(backup, null, 2)
-  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) invalid()
-  return text
+  const encoder = new TextEncoder()
+  const readable = JSON.stringify(backup, null, 2)
+  if (encoder.encode(readable).length <= MAX_BACKUP_BYTES) return readable
+  // A valid compact import can exceed the byte limit when indented. Only
+  // remove JSON formatting here, preserving all user-entered whitespace.
+  const compact = JSON.stringify(backup)
+  if (encoder.encode(compact).length > MAX_BACKUP_BYTES) throw new BackupSizeError()
+  return compact
 }
 
-export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans, favorites?: Set<string>): SavedPlans {
+function differentNotes(local: string, incoming: string) {
+  // A previous import may now be in the middle of the local note. Only
+  // collapse a complete paragraph or group, never a fragment of a sentence.
+  return local && incoming && !('\n\n' + local + '\n\n').includes('\n\n' + incoming + '\n\n')
+}
+
+export function conflictingNotes(current: SavedPlans, incoming: SavedPlans) {
+  const conflicts: { slug: string; local: string; incoming: string; fits: boolean }[] = []
+  for (const [slug, place] of Object.entries(incoming.places)) {
+    const local = savedPlace(current, slug)?.note ?? ''
+    if (differentNotes(local, place.note)) {
+      conflicts.push({ slug, local, incoming: place.note, fits: local.length + place.note.length + 2 <= MAX_NOTE_LENGTH })
+    }
+  }
+  return conflicts
+}
+
+export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans, favorites?: Set<string>, appendNotes?: ReadonlySet<string>): SavedPlans {
   const collections = current.collections.map(collection => ({ ...collection }))
   const idMap = new Map<string, string>()
-  const normalizedName = (name: string) => name.normalize('NFKC').trim().toLocaleLowerCase()
   for (const collection of incoming.collections) {
-    const sameName = collections.find(existing => normalizedName(existing.name) === normalizedName(collection.name))
+    const sameName = collections.find(existing => collectionNameKey(existing.name) === collectionNameKey(collection.name))
     if (sameName) {
       idMap.set(collection.id, sameName.id)
       if (collection.order?.length) {
@@ -127,8 +156,10 @@ export function mergeSavedPlans(current: SavedPlans, incoming: SavedPlans, favor
   const places: Record<string, SavedPlace> = Object.fromEntries(Object.entries(current.places).map(([slug, place]) => [slug, { note: place.note, collectionIds: [...place.collectionIds] }]))
   for (const [slug, place] of Object.entries(incoming.places)) {
     const existing = savedPlace(current, slug)
+    const local = existing?.note ?? ''
     places[slug] = {
-      note: existing?.note || place.note,
+      note: appendNotes?.has(slug) && differentNotes(local, place.note)
+        ? local + '\n\n' + place.note : local || place.note,
       collectionIds: [...new Set([...(existing?.collectionIds ?? []), ...place.collectionIds.map(id => idMap.get(id)!)])],
     }
   }

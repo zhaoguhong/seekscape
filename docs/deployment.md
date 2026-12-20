@@ -10,6 +10,10 @@ npm run build
 npm run verify:dist
 ```
 
+首次运行浏览器检查前执行 `npx playwright install chromium webkit`。构建后用 `npm run check:compat` 验证西湖十景在手机和桌面上的布局，覆盖旧内核特性缺失、地图宽度和底部面板。测试只读取本地产物，外部地图瓦片可用性需另外验证。子目录构建加 `-- --base /seekscape/`。
+
+生产地图使用本地 Blob Worker。若站点或网关设置了内容安全策略，请在已有策略中允许同源 Worker 和 Blob Worker，例如 `worker-src 'self' blob:`。页面脚本无需启用 `unsafe-eval` 或 Blob 脚本。根路径构建可用 `node scripts/measure-map-assets.mjs dist --ephemeral --check` 检查临时会话的下载与缓存。
+
 上传整个 `dist/`，包括 `data/`、gzip 文件和 `THIRD-PARTY-NOTICES.txt`。不要上传源码目录、原始数据缓存、`.local/` 或抓取日志。公开 GitHub 仓库与部署网站是独立操作，当前 CI 仅验证，不会自动部署。
 
 重复构建时，Vite 可以复用本机 `.cache/seekscape-build/catalog.bin` 中的城市分片和检索索引。缓存仅保留一版，用数据版本、生成与校验规则、已发布 ID 基线和运行时版本校验。缓存缺失或损坏时自动重建。用 `SEEKSCAPE_BUILD_CACHE=0 npm run build` 可完全跳过缓存读写。测试仍会直接构造目录，发布前仍需校验完整产物。

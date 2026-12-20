@@ -1,9 +1,9 @@
 import { t, type Language } from './i18n.ts'
-import { hasVerifiedPosition, locationName, placeName, type DatasetMetadata, type ScenicArea } from './scenic.ts'
+import { hasVerifiedPosition, locationWithDistrict, placeName, type DatasetMetadata, type ScenicArea } from './scenic.ts'
 
 export type ExportFormat = 'geojson' | 'gpx' | 'kml'
 type Sources = NonNullable<DatasetMetadata['sources']>
-export function exportEntry(id: string, place: ScenicArea | undefined, note: string, sources: Sources, language: Language) {
+export function exportEntry(id: string, place: ScenicArea | undefined, note: string | undefined, sources: Sources, language: Language) {
   const sourceIds = new Set([place?.source_id ?? 'lore-routes', place?.coordinate_source])
   const providers = place ? sources.filter(s => sourceIds.has(s.id)).map(s => s.name + ' · ' + s.license + ' · ' + s.url) : []
   if (place?.coordinate_source === 'wikipedia') providers.push('Wikipedia contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/')
@@ -13,7 +13,7 @@ export function exportEntry(id: string, place: ScenicArea | undefined, note: str
   }
   const source = place?.coordinate_source_url || place?.source_url ||
     (place?.osm_id ? 'https://www.openstreetmap.org/' + place.osm_id : place?.profile_url) || ''
-  return { id, name: place ? placeName(place, language) : id, region: place ? locationName(place, language) : '',
+  return { id, name: place ? placeName(place, language) : id, region: place ? locationWithDistrict(place, language) : '',
     coordinates: place && hasVerifiedPosition(place) ? [place.longitude, place.latitude] as const : null,
     note, source, attribution: [...new Set(providers)].join('\n') }
 }

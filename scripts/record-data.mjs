@@ -62,6 +62,9 @@ export async function writeInventory() {
         : /^overture-/.test(name) ? ['overture']
         : /^shijiazhuang-a-list/.test(name) ? ['official-a-shijiazhuang']
         : /^tibet-a-list/.test(name) ? ['official-a-tibet']
+        : name === 'location-evidence.json' ? ['openstreetmap', 'wikivoyage']
+        : /^coordinate-followup(-audit)?\.json$/.test(name) ? ['openstreetmap', 'wikivoyage', 'taiwan-tourism', 'overture', 'nps-xizaikou', 'ligang-name']
+        : name === 'location-review.json' ? ['openstreetmap', 'wikivoyage', 'overture', 'municipal-followup-references', 'review-wanfo', 'review-wuling', ...configuration.sources.filter(s => s.marker && s.id.startsWith('review-')).map(s => s.id)]
         : /^verified-trail-members/.test(name) ? ['openstreetmap']
         : /^selected-place-profiles/.test(name) ? ['wikidata']
         : /^coverage-matches/.test(name) ? ['wikidata','wikivoyage','taiwan-tourism','hk-afcd-trails','wikipedia','suzhou-place-facts','national-heritage-2019']
@@ -87,11 +90,12 @@ export async function writeInventory() {
       : file.path.includes('/data-research-') ? /\.xlsx$|^CN\.zip$/.test(name) ? 'original-download' : 'research-or-inspection'
       : file.path.startsWith('.cache/data/') ? name.startsWith('publisher-page-') ? 'extracted-link-cache' : 'source-response'
       : sources.length && /\.zip$|\.xlsx$|^(china|taiwan|zhejiang)\.osm\.pbf$/.test(name) ? 'original-download'
-      : /^overture-part-/.test(name) ? 'selected-remote-query-result'
+      : /^overture-(part-|address-review-)/.test(name) ? 'selected-remote-query-result'
+      : /^overture-listing-review-/.test(name) ? 'source-response'
       : name === 'hk-afcd-trails-query.json' ? 'selected-remote-query-result'
       : /^hk-afcd-trails-(service|layer)\.json$/.test(name) ? 'source-response'
       : ['tibet-a-list.html','shijiazhuang-a-list.html'].includes(name) ? 'original-download'
-      : /^(wikivoyage-(zh|en)-(zhejiang|cities-[a-f0-9]+)|geoboundaries-.*|admin-response-.*|wiki-links-response-.*)\.json$/.test(name) ? 'source-response'
+      : /^(wikivoyage-(zh|en)-(zhejiang|(?:cities|points)-[a-f0-9]+)|geoboundaries-.*|admin-response-.*|wiki-links-response-.*)\.json$/.test(name) ? 'source-response'
       : 'derived-or-audit-cache'
     if (snapshot) role = 'source-distribution-snapshot'
     if (/\.partial$|\.part$|\.tmp/.test(name)) role = 'incomplete-file'
@@ -118,6 +122,9 @@ export async function writeInventory() {
     const importedSource = sources.filter(source => metadata.sources.some(s => s.id === source.id)).map(source => source.id)
     const row = { ...file, role, sourceIds: sources.map(source => source.id), sourceUrls: sources.map(source => source.url), requestUrl, requestEvidence, downloadedAt, downloadTimeEvidence, lastLocalWriteAt: file.modifiedAt, sourceVersion, cleaningSteps: stepFiles.get(file.path) ?? [], usedByCleaningSteps: usedBySteps.get(file.path) ?? [], historyEventIds: events.filter(e => e.artifact?.path === file.path).map(e => e.id) }
     if (publishedInput) row.derivedFrom = publishedInput
+    if (name.startsWith('overture-address-review-') && acquisition?.request?.method === 'PARQUET-RANGE-QUERY') {
+      row.query = acquisition.request
+    }
     if (name === 'hk-afcd-trails-query.json' && requestUrl) {
       const query = new URL(requestUrl)
       row.query = { serviceUrl: query.origin + query.pathname, parameters: Object.fromEntries(query.searchParams), signature: hash(requestUrl) }

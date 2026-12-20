@@ -39,14 +39,15 @@ if (process.argv[2] === '--summary') {
 }
 
 assert(global.gc, 'Use node --expose-gc')
-const project = process.argv[2] || process.cwd()
+const project = process.argv[2] === '--filters' ? process.cwd() : process.argv[2] || process.cwd()
 const load = path => import(pathToFileURL(resolve(project, path + '.ts')).href)
 const { readCatalogInputs } = await load('scripts/lib/startup-assets')
-const { matchesSearch, sortSearchResults, prepareSearchIndex, searchPlaces } = await load('src/lib/scenic')
+const { appendSearchBatch, matchesSearch, sortSearchResults, prepareSearchIndex, searchPlaces } = await load('src/lib/scenic')
 const { visibleInDiscovery } = await load('src/lib/discovery')
 const { createCatalogLookup } = await load('src/lib/catalog-lookup')
-const { places } = await readCatalogInputs('public/data')
-const lookup = createCatalogLookup(places)
+const { places: source } = await readCatalogInputs('public/data')
+const lookup = createCatalogLookup(source)
+const places = appendSearchBatch ? [] : source
 
 function cpu(start) {
   const { user, system } = process.threadCpuUsage(start)
@@ -60,23 +61,65 @@ function heap() {
 
 const initial = heap()
 const start = process.threadCpuUsage()
-for (let offset = 0; offset < places.length; offset += 750) prepareSearchIndex(places.slice(offset, offset + 750))
+for (let offset = 0; offset < source.length; offset += 750) {
+  const rows = source.slice(offset, offset + 750)
+  if (appendSearchBatch) appendSearchBatch(places, rows)
+  else prepareSearchIndex(rows)
+}
 const prepareMs = cpu(start)
 const prepareMiB = heap() - initial
 
-function run(term) {
-  const started = process.threadCpuUsage()
-  const matched = searchPlaces ? searchPlaces(places, term) : places.filter(p => matchesSearch(p, term))
-  const sorted = sortSearchResults(matched.filter(p => visibleInDiscovery(p, 'travel', term)), term)
-  return { term, cpuMs: cpu(started), count: sorted.length, top: sorted[0]?.slug }
-}
+if (process.argv[2] === '--filters') {
+  const { matchesExplorerFilters, filterExplorerAreas } = await load('src/lib/explorer-results')
+  const { emptyExplorerSnapshot } = await load('src/lib/navigation')
+  const { emptySavedPlans } = await load('src/lib/saved-plans')
+  const base = { ...emptyExplorerSnapshot('explore'), favorites: new Set(), plans: emptySavedPlans() }
+  const terms = ['', '杭州西湖', '北京', '公园', 'hangzhouxihu', '山', '西湖 杭州', '法国', 'unknown search']
+  const cases = [{ category: 'park' }, { scope: 'spot' }, { grade: 'rated' }, { grade: 'unrated' },
+    { category: 'museum', scope: 'site' }, { category: 'water', grade: '5A' }]
+  const methods = {
+    scan: (filters, term) => places.filter(place => matchesExplorerFilters(place, filters, term)),
+    indexed: (filters, term) => filterExplorerAreas(places, filters, term),
+  }
+  function sample(method, filters) {
+    return terms.map(term => {
+      const started = process.threadCpuUsage()
+      const result = methods[method](filters, term)
+      return { ms: cpu(started), ids: result.map(place => place.slug) }
+    })
+  }
+  for (const options of cases) {
+    const filters = { ...base, ...options }
+    const samples = { scan: [], indexed: [] }
+    for (let round = 0; round < 3; round++) {
+      const order = round % 2 ? ['indexed', 'scan'] : ['scan', 'indexed']
+      const runs = order.map(method => {
+        const rows = sample(method, filters)
+        samples[method].push([rows[0].ms, rows.slice(1).reduce((sum, row) => sum + row.ms, 0)])
+        return rows.map(row => row.ids)
+      })
+      assert.deepEqual(runs[1], runs[0], 'Returned order changed for ' + JSON.stringify(options))
+    }
+    const result = Object.fromEntries(Object.entries(samples).map(([method, rows]) => [method, {
+      emptyMs: median(rows.map(row => row[0])), queriesMs: median(rows.map(row => row[1])),
+    }]))
+    console.log(JSON.stringify({ count: places.length, terms: terms.length - 1, filters: options, ...result }))
+  }
+} else {
+  function run(term) {
+    const started = process.threadCpuUsage()
+    const matched = searchPlaces ? searchPlaces(places, term) : places.filter(p => matchesSearch(p, term))
+    const sorted = sortSearchResults(matched.filter(p => visibleInDiscovery(p, 'travel', term)), term)
+    return { term, cpuMs: cpu(started), count: sorted.length, top: sorted[0]?.slug }
+  }
 
-const first = queries.map(run)
-const warmMiB = heap() - initial
-const warm = queries.map(run)
-assert.equal(lookup.byId.size, places.length)
-const total = rows => rows.reduce((sum, row) => sum + row.cpuMs, 0)
-console.log(JSON.stringify({
-  node: process.version, count: places.length, prepareMs, prepareMiB, warmMiB,
-  firstMs: total(first), warmMs: total(warm), first, warm,
-}))
+  const first = queries.map(run)
+  const warmMiB = heap() - initial
+  const warm = queries.map(run)
+  assert.equal(lookup.byId.size, places.length)
+  const total = rows => rows.reduce((sum, row) => sum + row.cpuMs, 0)
+  console.log(JSON.stringify({
+    node: process.version, count: places.length, prepareMs, prepareMiB, warmMiB,
+    firstMs: total(first), warmMs: total(warm), first, warm,
+  }))
+}

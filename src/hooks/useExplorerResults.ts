@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
 import type { CatalogLookup } from '../lib/catalog-lookup.ts'
-import { visibleInDiscovery, type DiscoveryMode } from '../lib/discovery.ts'
-import { discoveryResults, matchesExplorerFilters, type ExplorerFilters } from '../lib/explorer-results.ts'
+import type { DiscoveryMode } from '../lib/discovery.ts'
+import { discoveryResults, filterExplorerAreas, type ExplorerFilters } from '../lib/explorer-results.ts'
 import type { Language } from '../lib/i18n.ts'
 import type { ExplorerSnapshot } from '../lib/navigation.ts'
 import { recommendNearby, regionalOutings } from '../lib/nearby-discovery.ts'
 import { collectionMembers } from '../lib/saved-plans.ts'
-import { nearbyPlaces, searchPlaces, sortAreas, sortSearchResults, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
+import { nearbyPlaces, sortAreas, sortSearchResults, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
 import { viewportResults } from '../lib/viewport-results.ts'
 
 type Options = ExplorerFilters & Pick<ExplorerSnapshot, 'nearbyView' | 'outings' | 'withinView'> & {
@@ -42,12 +42,10 @@ export function useExplorerResults({
 
   const filters = useMemo(() => ({ province, city, scope, category, grade, view, favorites, plans, selectedCollection }),
     [province, city, scope, category, grade, view, favorites, plans, selectedCollection])
-  const matched = useMemo(() => {
-    if (!province && !city && !scope && !category && !grade && view === 'explore') return searchPlaces(areas, deferredQuery)
-    const candidates = view === 'saved' ? (selectedCollection ? collectionAreas : savedAreas)
-      : province ? lookup.byRegion.get(province) ?? [] : areas
-    return candidates.filter(area => matchesExplorerFilters(area, filters, deferredQuery))
-  }, [areas, lookup, filters, deferredQuery, province, city, scope, category, grade, view, selectedCollection, collectionAreas, savedAreas])
+  const candidates = useMemo(() => view === 'saved' ? (selectedCollection ? collectionAreas : savedAreas)
+    : province ? lookup.byRegion.get(province) ?? [] : areas,
+  [areas, lookup, province, view, selectedCollection, collectionAreas, savedAreas])
+  const matched = useMemo(() => filterExplorerAreas(candidates, filters, deferredQuery), [candidates, filters, deferredQuery])
   const filtered = useMemo(() => discoveryResults(matched, areas, lookup, view, discoveryMode, deferredQuery, favorites),
     [matched, areas, lookup, view, discoveryMode, deferredQuery, favorites])
   const { places: visiblePlaces, hiddenCount, hiddenExample } = useMemo(
@@ -65,8 +63,7 @@ export function useExplorerResults({
   }, [visiblePlaces, deferredQuery, nearbyView, nearbyResults, picks])
 
   function immediateResults(query: string) {
-    return areas.filter(area => matchesExplorerFilters(area, filters, query)
-      && (view === 'saved' || visibleInDiscovery(area, discoveryMode, query, favorites.has(area.slug))))
+    return discoveryResults(filterExplorerAreas(candidates, filters, query), areas, lookup, view, discoveryMode, query, favorites)
   }
 
   return { nearbyResults, savedAreas, collectionIds, orderedPlaces, collectionAreas, collectionEmpty,

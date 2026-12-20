@@ -1,13 +1,18 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Compass, MapPin, Mountain, Share2, X } from 'lucide-react'
-import { chooseGuide, positionLabel, hasVerifiedPosition, getCategories, getScope, locationName, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
+import { chooseGuide, positionLabel, hasVerifiedPosition, getCategories, getScope, locationWithDistrict, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
+import { MOBILE_LAYOUT_QUERY } from '../lib/map-layout.ts'
 import PlaceMapLinks from './PlaceMapLinks.tsx'
+import ShareLinkField from './ShareLinkField.tsx'
 import ThemeContext from './ThemeContext.tsx'
+import coordinateNotes from '../data/coordinate-notes.json'
 import './AreaDetail.css'
 
 import { nearbyLine, outingNote, relationSource, type NearbyPlace } from '../lib/nearby-discovery.ts'
 
+type PositionNote = Record<Language, string> & { places?: (Record<Language, string> & { slug: string })[] }
+const pendingNotes: Record<string, PositionNote> = coordinateNotes
 const ratingAuthorities: Record<string, Record<Language, string>> = {
   'ct.zj.gov.cn': { zh: '浙江省文化广电和旅游厅', en: 'Zhejiang provincial tourism authority' },
   'whly.ln.gov.cn': { zh: '辽宁省文化和旅游厅', en: 'Liaoning provincial tourism authority' },
@@ -17,15 +22,53 @@ const ratingAuthorities: Record<string, Record<Language, string>> = {
   'wglj.sjz.gov.cn': { zh: '石家庄市文化广电和旅游局', en: 'Shijiazhuang municipal tourism authority' },
 }
 
+function PlaceShareButton({ area, language, themeId, onCopied }: Pick<Props, 'area' | 'language' | 'themeId' | 'onCopied'>) {
+  const [manual, setManual] = useState('')
+  const request = useRef(0)
+  const share = async (button: HTMLButtonElement) => {
+    const current = ++request.current
+    setManual('')
+    // The address bar can contain a private query or fragment. Use the same
+    // public URL even if sharing or clipboard access is unavailable.
+    const url = new URL(location.pathname, location.origin)
+    url.searchParams.set('place', area.slug)
+    if (themeId) {
+      url.searchParams.set('fromTheme', themeId)
+      url.searchParams.set('fromMember', area.slug)
+    }
+    url.searchParams.set('lang', language)
+    const native = window.matchMedia(MOBILE_LAYOUT_QUERY).matches && !!navigator.share
+    try {
+      if (native) await navigator.share({ title: placeName(area, language), url: url.href })
+      else {
+        await navigator.clipboard.writeText(url.href)
+        if (button.isConnected && current === request.current) onCopied()
+      }
+    } catch (error) {
+      if (native && error instanceof DOMException && error.name === 'AbortError') return
+      if (button.isConnected && current === request.current) setManual(url.href)
+    }
+  }
+  return <>
+    <button type="button" className="secondary-button" onClick={event => void share(event.currentTarget)} aria-label={t(language, 'sharePlace')}>
+      <Share2 size={17} aria-hidden="true" />{t(language, 'share')}
+    </button>
+    {manual && <div className="manual-place-link">
+      <span role="status">{t(language, 'shareError')}</span>
+      <ShareLinkField url={manual} label={t(language, 'copyLink')} selectOnOpen/>
+    </div>}
+  </>
+}
+
 interface Props {
   visited: boolean; onToggleVisited: () => void
   highlights: NearbyPlace[]; onExploreAround: () => void
   area: ScenicArea; language: Language; saved: boolean; nearby: (ScenicArea & { distance_km: number })[]
   neighborError: boolean; onRetryNeighbors: () => void; detailsError: boolean; onRetryDetails: () => void; onSelect: (slug: string) => void
-  onToggleFavorite: (slug: string) => void; onClose: () => void; onShare: () => void
+  onToggleFavorite: (slug: string) => void; onClose: () => void; onCopied: () => void
   themeId?: string; backLabel?: string; savedEditor?: ReactNode
 }
-export default function AreaDetail({ area, language, saved, visited, onToggleVisited, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onShare, backLabel, savedEditor, themeId }: Props) {
+export default function AreaDetail({ area, language, saved, visited, onToggleVisited, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onCopied, backLabel, savedEditor, themeId }: Props) {
   const container = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
@@ -36,6 +79,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
   const ratingSource = officialSource ?? (area.grade === '5A' && area.grade_snapshot ? 'https://github.com/tuansuwu/china-5a-scenic-areas' : undefined)
   const ratingDateLabel = !officialSource ? 'compilationAsOf' : authorityHost === 'wglj.sjz.gov.cn' ? 'rosterPublished' : 'rosterAsOf'
   const verified = hasVerifiedPosition(area)
+  const pending = verified ? undefined : pendingNotes[area.slug]
   const name = placeName(area, language)
   const categories = getCategories(area)
   const subtype = subtypeName(area, language)
@@ -71,7 +115,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
   correction.search = new URLSearchParams({
     template: 'data_correction.md',
     title: (language === 'zh' ? '地点纠错 · ' : 'Place correction · ') + name,
-    body: [name + ' · ' + locationName(area, language), placeLink.href,
+    body: [name + ' · ' + locationWithDistrict(area, language), placeLink.href,
       language === 'zh' ? '问题与建议' : 'Suggested correction', '',
       language === 'zh' ? '来源网址与日期' : 'Source URL and date', ''].join('\n\n'),
   }).toString()
@@ -94,11 +138,25 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
       <div className="detail-copy">
         <span className="eyebrow">{t(language, 'nextStop')}</span>
         <h2 id={headingId} ref={heading} tabIndex={-1}>{name}</h2>
-        <p className="detail-location"><MapPin size={15} />{locationName(area, language)}</p>
-        <div className="detail-actions"><button className={`primary-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleFavorite(area.slug)} aria-pressed={saved} aria-label={t(language, saved ? 'unsavePlace' : 'savePlace', { name })}>{saved ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}{t(language, saved ? 'alreadySaved' : 'addSaved')}</button><button className="secondary-button" onClick={onShare} aria-label={t(language, 'sharePlace')}><Share2 size={17} aria-hidden="true" />{t(language, 'share')}</button></div>
+        <p className="detail-location"><MapPin size={15} />{locationWithDistrict(area, language)}</p>
+        <div className="detail-actions">
+          <button className={`primary-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleFavorite(area.slug)}
+            aria-pressed={saved} aria-describedby={headingId} title={t(language, saved ? 'unsavePlace' : 'savePlace', { name })}>
+            {saved ? <Check size={17} aria-hidden="true" /> : <Bookmark size={17} aria-hidden="true" />}
+            {t(language, saved ? 'alreadySaved' : 'addSaved')}
+          </button>
+          <PlaceShareButton key={area.slug + ':' + language + ':' + themeId}
+            area={area} language={language} themeId={themeId} onCopied={onCopied}/>
+        </div>
         <button type="button" className="text-button visited-toggle" onClick={onToggleVisited} aria-pressed={visited}>
           {visited && <Check size={14} aria-hidden="true"/>}{t(language, visited ? 'visited' : 'markVisited')}</button>
-        <p className="detail-note">{t(language, positionLabel(area))}</p>
+        <p className="detail-note">{t(language, positionLabel(area))}{pending && ' ' + pending[language]}</p>
+        {pending?.places && <div className="nearby-places">
+          <h3>{language === 'zh' ? '分别查看这些地点' : 'View individual places'}</h3>
+          {pending.places.map(place => <button type="button" key={place.slug} onClick={() => onSelect(place.slug)}>
+            <span><strong>{place[language]}</strong></span><ArrowRight size={15} aria-hidden="true" />
+          </button>)}
+        </div>}
         {area.duplicate_of && <button className="text-button" onClick={() => onSelect(area.duplicate_of!)}>{language === 'zh' ? '查看同一地点的主条目' : 'Open the main entry for this place'}<ArrowRight size={14}/></button>}
         {verified && <PlaceMapLinks key={'maps-' + area.slug} area={area} language={language}/>}
         <ThemeContext key={'theme-' + area.slug} id={themeId} slug={area.slug} language={language}
@@ -152,7 +210,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
         <details key={area.slug} className="detail-source-record">
           <summary>{t(language, 'sourceDetails')}<ChevronDown size={16} /></summary>
           <dl className="detail-facts">
-            <div><dt>{t(language, 'regionFact')}</dt><dd>{locationName(area, language)}{language === 'zh' && area.district_zh && area.district_zh !== area.city_zh && <span className="fact-note">{area.district_zh}</span>}</dd></div>
+            <div><dt>{t(language, 'regionFact')}</dt><dd>{locationWithDistrict(area, language)}</dd></div>
             <div><dt>{verified ? t(language, 'coordinateSource') : language === 'zh' ? '待核的原位置来源' : 'Original location source under review'}</dt><dd>{area.coordinate_source_url
               ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{t(language, source)}<ArrowUpRight size={13} /></a>
               : t(language, source)}{area.coordinate_review_url && <a href={area.coordinate_review_url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '核对景区身份的来源' : 'Source identifying the scenic area'}<ArrowUpRight size={13}/></a>}</dd></div>

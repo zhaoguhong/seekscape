@@ -1,0 +1,541 @@
+{
+  "reviewedOn": "2026-12-20",
+  "coordinateOrder": "latitude, longitude",
+  "evidence": {
+    "review-tianchi": {
+      "url": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "99943b876af7257ae05088bf58c679ee64af209783d4bb495531688d47adf472"
+    },
+    "review-helan": {
+      "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/nx/202405/t20240508_952727.html",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "06d117f1c53699beb509af57d4423c9a33c2cac9a0237a516c59c32c555a318f"
+    },
+    "review-hongze": {
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "f5846d2d8b6bb7831f3a67c67838669508b62f20b1cf8ea98279fee301b09f7c"
+    },
+    "review-yunlong": {
+      "url": "https://tyjrswj.beijing.gov.cn/fwzl/bjjn/201912/t20191206_874545.html",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "bf5fbf9ee935609a6046bd8bfe44286db668974c11c96f2599911727390c5f42"
+    },
+    "review-qiujun": {
+      "url": "https://ggzy.haikou.gov.cn/xiangmu/66239",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "f2dd84b817effffa9ea1aea0f011023a4911b7f70a8ea119f32c199982f07cde"
+    },
+    "review-baquan": {
+      "url": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "296b09cc7218d700d2c697fad2ac8cc66cb7a8a6dd787662595afb3aa6fb3fc5"
+    },
+    "review-haikou-planning": {
+      "url": "https://ggzy.haikou.gov.cn/news/detailNoticePre/1_43_86072",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "b614f495b78e96d2599c5c56e7a89a6c2af7ce43da074b5f144926e628157898"
+    },
+    "review-yixing-street": {
+      "url": "https://ggzy.haikou.gov.cn/gonggao/82967",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "c7421d57d601a71177ab99da525de60e20218d20a7e171b72d32645cd20cea8b"
+    },
+    "review-xitian": {
+      "url": "https://news.hndaily.cn/html/2015-08/03/content_20_1.htm",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "348d41b9e46620170b2c50f76cac20fd8d93eab04b472f6c28c7a6102f45f48e"
+    },
+    "review-hainan-library": {
+      "url": "https://news.hndaily.cn/html/2025-12/15/content_58478_19130699.htm",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "409612a96983877c11c0485fd3566cb4407e5241ea7f4c8e56d960b1e6501ace"
+    },
+    "review-haikou-halls": {
+      "url": "https://hnca.miit.gov.cn/xwdt/jgdj/art/2026/art_1479eedb97a646c1a256f9f4088a85cf.html",
+      "sourceVersion": "Public page identified by URL and archived SHA-256",
+      "sha256": "96b6b8ca296ca949831b0bcba463e6ac4a8643731fe0a8abaf33146a8cafffd4"
+    }
+  },
+  "corrections": [
+    {
+      "slug": "taihang-mountains",
+      "name": "壶关太行山大峡谷八泉峡景区",
+      "previous": [
+        36.994167,
+        113.927778
+      ],
+      "conflict": "河北省邢台市",
+      "reason": "长治市资料和文旅部名录均指壶关太行山大峡谷八泉峡。采用壶关县同名闭合景区面。",
+      "evidenceId": "review-baquan",
+      "identityUrl": "https://www.changzhi.gov.cn/xwzx/jrzz/202501/t20250123_3010889.shtml",
+      "osmSlug": "osm-w1197614528",
+      "osmName": "太行山大峡谷八泉峡景区",
+      "district": "壶关县",
+      "representative": [
+        35.9577393,
+        113.5548963
+      ],
+      "coordinateUrl": "https://www.openstreetmap.org/way/1197614528",
+      "coordinateSnapshot": "2026-10-02",
+      "license": "ODbL 1.0",
+      "component": false,
+      "aliases": [
+        "太行山大峡谷八泉峡景区"
+      ]
+    },
+    {
+      "slug": "hukou-waterfalls-shaanxi-huang-he-hu-kou-pu-bu-lv",
+      "name": "黄河壶口瀑布旅游区",
+      "previous": [
+        36.14883,
+        110.44394
+      ],
+      "conflict": "两岸共用临汾市的瀑布点",
+      "reason": "名录同一项列延安和临汾。各用本岸具省名的旅游区面，保留两个原 ID 及单独的瀑布地物。",
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+      "osmSlug": "osm-w1429104877",
+      "osmName": "陕西黄河壶口瀑布旅游区",
+      "district": "宜川县",
+      "representative": [
+        36.1186381,
+        110.4485468
+      ],
+      "coordinateUrl": "https://www.openstreetmap.org/way/1429104877",
+      "coordinateSnapshot": "2026-10-02",
+      "license": "ODbL 1.0",
+      "component": false,
+      "aliases": [
+        "陕西黄河壶口瀑布旅游区",
+        "陕西壶口瀑布",
+        "宜川县壶口瀑布"
+      ]
+    },
+    {
+      "slug": "hukou-waterfalls-shanxi-huang-he-hu-kou-pu-bu-lv",
+      "name": "黄河壶口瀑布旅游区",
+      "previous": [
+        36.14883,
+        110.44394
+      ],
+      "conflict": "两岸共用临汾市的瀑布点",
+      "reason": "名录同一项列延安和临汾。各用本岸具省名的旅游区面，保留两个原 ID 及单独的瀑布地物。",
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10",
+      "osmSlug": "osm-w1427835145",
+      "osmName": "山西黄河壶口瀑布旅游区",
+      "district": "吉县",
+      "representative": [
+        36.1344924,
+        110.4453013
+      ],
+      "coordinateUrl": "https://www.openstreetmap.org/way/1427835145",
+      "coordinateSnapshot": "2026-10-02",
+      "license": "ODbL 1.0",
+      "component": false,
+      "aliases": [
+        "山西黄河壶口瀑布旅游区",
+        "山西壶口瀑布",
+        "吉县壶口瀑布"
+      ]
+    },
+    {
+      "slug": "heavenly-lake-of-tianshan-scenic-area",
+      "name": "新疆天山天池风景名胜区",
+      "previous": [
+        42.035,
+        80.125556
+      ],
+      "conflict": "新疆阿克苏地区",
+      "reason": "自治区资料确认阜康市天池属于景区。采用同名湖面代表点，湖泊保持独立，无景区评级。",
+      "evidenceId": "review-tianchi",
+      "identityUrl": "https://www.xinjiang.gov.cn/xinjiang/lyjg/201912/f74fa70bcf1c4d14ae3439fa3ba508bc.shtml",
+      "osmSlug": "osm-w261159583",
+      "osmName": "天池",
+      "district": "阜康市",
+      "representative": [
+        43.8847505,
+        88.1319749
+      ],
+      "coordinateUrl": "https://www.openstreetmap.org/way/261159583",
+      "coordinateSnapshot": "2026-10-02",
+      "license": "ODbL 1.0",
+      "component": true
+    },
+    {
+      "slug": "hongze-lake",
+      "name": "洪泽湖湿地景区",
+      "previous": [
+        33.3075,
+        118.71
+      ],
+      "conflict": "江苏省淮安市",
+      "reason": "文旅部明确泗洪县。现有自然保护区面覆盖范围不同，不能替代湿地景区。",
+      "evidenceId": "review-hongze",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876"
+    },
+    {
+      "slug": "funiu-mountains",
+      "name": "伏牛山老界岭·恐龙遗址园旅游区",
+      "previous": [
+        33.662617,
+        111.786686
+      ],
+      "conflict": "河南省洛阳市",
+      "reason": "名录指向南阳市西峡县多个游览区。老界岭一处度假区不能代表恐龙遗迹园等多处。",
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10"
+    },
+    {
+      "slug": "mount-yao-lushan-county",
+      "name": "尧山—中原大佛景区",
+      "previous": [
+        33.713611,
+        112.228056
+      ],
+      "conflict": "河南省南阳市",
+      "reason": "名录列平顶山市。现有尧山风景区面不能确认覆盖中原大佛，山峰也不能代表两处。",
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10"
+    },
+    {
+      "slug": "fujian-tulou-nanjing-tourist-scenic-area",
+      "name": "土楼南靖（土楼（永定·南靖）旅游景区）",
+      "previous": [
+        24.6587,
+        116.975
+      ],
+      "conflict": "福建省龙岩市",
+      "reason": "名录并列永定和南靖，旧 ID 只对应漳州市南靖部分。保留土楼群各自点位，未选单楼替代。",
+      "evidenceId": "review-wanfo",
+      "identityUrl": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=10"
+    }
+  ],
+  "township": {
+    "slug": "overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7",
+    "name": "花垣县边城镇",
+    "previous": [
+      28.5050373,
+      109.2685242
+    ],
+    "representative": [
+      28.5047819,
+      109.2747069
+    ],
+    "coordinateUrl": "https://www.openstreetmap.org/node/2167042542",
+    "coordinateSnapshot": "2026-10-02",
+    "license": "ODbL 1.0",
+    "version": 7,
+    "identityUrl": "https://mzw.hunan.gov.cn/mzw/ztzl/tjjb/sfjy/201809/t20180926_5103142.html",
+    "reason": "原坐标在秀山。节点 Q14308709 有旧名茶峒镇及花垣县词条，与湖南省民宗委、区划表 433124101 一致，点在 OSM 湖南省、湘西州、花垣县三个面内。低分辨率 geoBoundaries 2019 仍落贵州，不用它确定镇区。排除同名节点 3128768800、6539455676。"
+  },
+  "rockArtHold": {
+    "slug": "overture-ee112a72-6e15-49cb-8b12-32bc91b99b0a",
+    "name": "贺兰山岩画",
+    "district": "兴庆区",
+    "previous": [
+      38.4680939,
+      106.2729874
+    ],
+    "reason": "与贺兰口遗址公园相隔约 38 公里，无法核实该城区记录是否为机构或其他同名对象。"
+  },
+  "cities": [
+    {
+      "name": "观山湖公园",
+      "revision": 5432128,
+      "decision": "pending",
+      "note": "指南点邻近集翠亭、丛碧园，与同名点相隔约 1.2 公里，未取得同名园界。"
+    },
+    {
+      "name": "弘福寺",
+      "revision": 5432128,
+      "decision": "pending",
+      "note": "指南点不在 osm-w1060180330 的寺院面内，距其约 1 公里，暂不关联。"
+    },
+    {
+      "name": "南江大峡谷",
+      "revision": 5432128,
+      "decision": "pending",
+      "note": "两条近名记录距指南点约 2.8 和 12 公里，接待点和峡谷范围仍未厘清。"
+    },
+    {
+      "name": "西天庙",
+      "revision": 5403545,
+      "decision": "add",
+      "note": "海南日报载龙华区义兴街75号，与指南一致。海口市骑楼街区保护项目把西天庙、武圣庙列为义兴街同一路段的两端。指南点与武圣庙节点直线相距约74米，分别保留。",
+      "slug": "wikivoyage-xitian-temple",
+      "aliases": [
+        "海口西天庙",
+        "Xitian Temple Haikou"
+      ],
+      "category": "religious",
+      "scope": "site",
+      "evidenceId": "review-xitian",
+      "separationEvidenceId": "review-yixing-street",
+      "districtRelation": 5401982,
+      "guideAddress": "龙华区义兴街75号",
+      "streetWay": 1540263697,
+      "neighbourNode": 14024249186
+    },
+    {
+      "name": "丘浚故居",
+      "revision": 5403545,
+      "decision": "add",
+      "slug": "wikivoyage-qiu-jun-residence",
+      "aliases": [
+        "海口丘浚故居"
+      ],
+      "evidenceId": "review-qiujun",
+      "category": "culture",
+      "scope": "site",
+      "note": "海口市项目 E4601000001001113 点名琼山区丘浚故居，保护范围包括金花村三巷一带，与指南金花路三巷的指向相符。海瑞故居在约 360 米外，主体不同。"
+    },
+    {
+      "name": "琼崖红军云龙改编旧址",
+      "revision": 5403545,
+      "decision": "add",
+      "slug": "wikivoyage-yunlong-reorganization",
+      "aliases": [
+        "云龙改编旧址"
+      ],
+      "evidenceId": "review-yunlong",
+      "category": "culture",
+      "scope": "site",
+      "note": "国务院名录明确琼山区云龙镇云龙墟，指南坐标距同名镇区节点 5175889125 约 140 米，附近冯白驹故居另有其址。"
+    },
+    {
+      "name": "西海岸带状公园",
+      "revision": 5403545,
+      "decision": "link",
+      "slug": "osm-w1235194359",
+      "aliases": [
+        "West Coast Linear Park"
+      ],
+      "note": "指南点落在秀英区同名公园闭合面内，约 96 米外的观海台保持独立。"
+    },
+    {
+      "name": "海南省规划展览馆",
+      "revision": 5403545,
+      "decision": "add",
+      "note": "市公共资源交易中心公告与指南均载国兴大道9号省政府办公区会展楼西侧附楼。指南正文沿用琼山区，指南点的区界匹配结果与公告一致，采用美兰区。省政府节点仅作交叉核对，不指示展馆入口。",
+      "slug": "wikivoyage-hainan-planning-exhibition-hall",
+      "aliases": [
+        "海南规划展览馆",
+        "Hainan Planning Exhibition Hall"
+      ],
+      "category": "museum",
+      "scope": "site",
+      "evidenceId": "review-haikou-planning",
+      "districtRelation": 5402054,
+      "guideAddress": "琼山区国兴大道9号省政府办公区会展楼西侧附楼",
+      "governmentNode": 5207781376
+    },
+    {
+      "name": "海口泰迪熊博物馆",
+      "revision": 5403545,
+      "decision": "pending",
+      "note": "观澜湖度假区的馆名见海南日报，第三方页面提示暂停营业。没有取得场馆发布的复开信息及独立位置证据，暂缓收录。仅供人工核对，不把营业状态写入网站。",
+      "reviewLinks": [
+        "https://news.hndaily.cn/h5/html5/2024-08/09/content_58476_17698690.htm",
+        "https://you.ctrip.com/sight/haikou37/1976005.html"
+      ]
+    },
+    {
+      "name": "海南省图书馆",
+      "revision": 5403545,
+      "decision": "add",
+      "note": "指南点在同名图书馆范围内，面要素也标有 Q5639375。海南日报记载主楼展厅于2025年举办东坡金石拓片展。图书馆与省博物馆单独收录，不推断当前展览。",
+      "slug": "wikivoyage-hainan-provincial-library",
+      "aliases": [
+        "海南图书馆",
+        "Hainan Library"
+      ],
+      "category": "culture",
+      "scope": "site",
+      "evidenceId": "review-hainan-library",
+      "districtRelation": 5402022,
+      "guideAddress": "琼山区国兴大道36号",
+      "libraryWay": 502352378
+    },
+    {
+      "name": "贺兰山岩画",
+      "revision": 5424961,
+      "decision": "link",
+      "slug": "osm-w687881233",
+      "aliases": [
+        "贺兰山岩画",
+        "Helan Mountain Rock Art",
+        "贺兰口岩画"
+      ],
+      "evidenceId": "review-helan",
+      "note": "维基导游地址指向贺兰口遗址公园，点在贺兰县园界内。文旅部确认峡谷岩画。兴庆区同名点不并入公园，停用该点位置。"
+    },
+    {
+      "name": "鸣翠湖国家湿地公园",
+      "revision": 5424961,
+      "decision": "pending",
+      "note": "指南点更接近水体，未找到湿地公园界线，不将水体当作公园。"
+    }
+  ],
+  "profiles": [
+    {
+      "slug": "taihang-mountains",
+      "sourceId": "review-baquan",
+      "aliases": [
+        "八泉峡",
+        "壶关八泉峡",
+        "Baquan Gorge",
+        "Baquanxia"
+      ],
+      "zh": "八泉峡在山西壶关，峡谷两侧的峭壁一直延伸到水边。长治市介绍的峡内水道，连接八泉峡一号码头和里码头。",
+      "en": "In Huguan, Shanxi, the cliffs of Baquan Gorge drop to the water. The channel runs between Pier No. 1 and the inner pier.",
+      "name": "壶关太行山大峡谷八泉峡景区"
+    },
+    {
+      "slug": "heavenly-lake-of-tianshan-scenic-area",
+      "sourceId": "review-tianchi",
+      "aliases": [
+        "天山天池",
+        "阜康天池",
+        "Tianchi Lake",
+        "Tianshan Tianchi"
+      ],
+      "zh": "天池在新疆阜康，湖面上方是博格达峰。图钉标在湖面上，方便辨认雪山和湖泊的相对位置。景区还包括马牙山、白杨沟等地。",
+      "en": "Tianchi lies below Bogda Peak in Fukang, Xinjiang. The pin marks the lake itself. The wider scenic area also includes Maya Mountain and Baiyang Valley.",
+      "name": "新疆天山天池风景名胜区"
+    },
+    {
+      "slug": "hongze-lake",
+      "sourceId": "review-hongze",
+      "aliases": [
+        "泗洪洪泽湖湿地",
+        "洪泽湖湿地",
+        "Hongze Lake Wetland"
+      ],
+      "zh": "这处湿地景区在江苏泗洪。洪泽湖的淡水湿地为鱼类提供产卵场，东方白鹳、黑鹳等鸟类也在这里栖息。",
+      "en": "The wetland attraction is in Sihong, Jiangsu. Lake Hongze’s freshwater wetlands provide spawning grounds for fish and habitat for Oriental and black storks.",
+      "name": "洪泽湖湿地景区"
+    },
+    {
+      "slug": "wuling-mountains",
+      "sourceId": "review-wuling",
+      "aliases": [
+        "武陵山大裂谷",
+        "涪陵武陵山大裂谷",
+        "Wuling Mountain Great Rift Valley",
+        "Wuling Mountain Grand Canyon"
+      ],
+      "zh": "武陵山大裂谷在重庆涪陵。天门洞索桥横跨山谷，青天峡地缝两侧的石壁相向而立。",
+      "en": "The Wuling Mountain rift lies in Fuling, Chongqing. Tianmendong Suspension Bridge spans the valley, while the walls of Qingtian Gorge draw close together in a narrow fissure.",
+      "name": "武陵山大裂谷景区"
+    },
+    {
+      "slug": "osm-w687881233",
+      "sourceId": "review-helan",
+      "aliases": [],
+      "zh": "贺兰口峡谷两侧的岩壁上，牧放牲畜和狩猎的场面延续了数百米。这里的地图点标出遗址公园，单幅岩画分布在不同岩壁上。",
+      "en": "Scenes of herding and hunting stretch for hundreds of metres along the walls of Helankou Gorge. The pin marks the park. Individual carvings lie on different rock faces.",
+      "name": "贺兰山岩画遗址公园"
+    },
+    {
+      "slug": "wikivoyage-yunlong-reorganization",
+      "sourceId": "review-yunlong",
+      "aliases": [],
+      "zh": "琼崖红军云龙改编旧址在海口琼山区云龙墟，列入国务院公布的第一批国家级抗战纪念设施、遗址名录。",
+      "en": "This site in Yunlong, Qiongshan District, commemorates the reorganisation of the Qiongya Red Army. It appears on the State Council’s first national register of memorials and sites of the War of Resistance against Japanese Aggression.",
+      "name": "琼崖红军云龙改编旧址"
+    },
+    {
+      "slug": "wikivoyage-qiu-jun-residence",
+      "sourceId": "review-qiujun",
+      "aliases": [],
+      "zh": "丘浚故居在海口琼山区府城的金花路一带。故居周边的保护项目向北延伸到红城湖路，南面到金花路和大路街交口。",
+      "en": "Qiu Jun’s former residence is in Fucheng, Haikou. The surrounding conservation project extends from Hongchenghu Road in the north to the junction of Jinhua Road and Dalu Street in the south.",
+      "name": "丘浚故居"
+    },
+    {
+      "slug": "overture-50547d5f-5a30-4ad1-a4c1-b6ddf9ff79a7",
+      "sourceId": "biancheng",
+      "aliases": [
+        "茶峒",
+        "茶峒镇",
+        "边城镇",
+        "Biancheng",
+        "Chadong"
+      ],
+      "zh": "边城镇旧称茶峒，在湖南花垣县。沈从文写《边城》时取材于此。相邻的洪安镇属重庆秀山，安排住宿时可以用县名分辨两镇。",
+      "en": "Formerly called Chadong, Biancheng in Huayuan County, Hunan, inspired Shen Congwen’s novel Border Town. Neighbouring Hong’an is in Xiushan County, Chongqing. Check the county when choosing where to stay.",
+      "name": "花垣县边城镇"
+    },
+    {
+      "name": "西天庙",
+      "slug": "wikivoyage-xitian-temple",
+      "sourceId": "review-xitian",
+      "aliases": [
+        "海口西天庙",
+        "Xitian Temple Haikou"
+      ],
+      "zh": "西天庙在海口义兴街75号，供奉明代海南人王佐。抬头看正门，石匾上凸起的“西天庙”三个字出自清代书法家张岳崧之手。",
+      "en": "Xitian Temple at 75 Yixing Street in Haikou honours Wang Zuo, a native of Hainan who lived during the Ming dynasty. Above the main gate, the temple’s name stands out in relief on a stone plaque in the hand of Qing calligrapher Zhang Yuesong."
+    },
+    {
+      "name": "海南省规划展览馆",
+      "slug": "wikivoyage-hainan-planning-exhibition-hall",
+      "sourceId": "review-haikou-halls",
+      "aliases": [
+        "海南规划展览馆",
+        "Hainan Planning Exhibition Hall"
+      ],
+      "zh": "海南省规划展览馆在海口国兴大道的省政府办公区内。历史足迹厅和生态资源厅分别介绍海南的历史和自然环境。",
+      "en": "The Hainan Province Planning Exhibition Hall is in the provincial government complex on Guoxing Avenue in Haikou. Two of its galleries trace the island’s history and introduce its natural environment."
+    },
+    {
+      "name": "海南省图书馆",
+      "slug": "wikivoyage-hainan-provincial-library",
+      "sourceId": "review-hainan-library",
+      "aliases": [
+        "海南图书馆",
+        "Hainan Library"
+      ],
+      "zh": "海南省图书馆在海口国兴大道36号。2025年，主楼展厅曾展出海南各地与苏轼有关的碑刻和匾额拓片。",
+      "en": "Hainan Provincial Library is at 36 Guoxing Avenue in Haikou. In 2025, the main building hosted an exhibition of rubbings from inscribed stones and plaques connected with the poet Su Shi across Hainan."
+    }
+  ],
+  "guideDigest": "40f0bcf6db1d9a2233a5f48f292e164ba2182f397f3f2e2309680e07b5c322d7",
+  "englishLabels": [
+    {
+      "slug": "taihang-mountains",
+      "previous": "Taihang Mountains",
+      "label": "Baquan Gorge, Taihang Grand Canyon"
+    },
+    {
+      "slug": "wuling-mountains",
+      "previous": "Wuling Mountains",
+      "label": "Wuling Mountain Great Rift Valley"
+    },
+    {
+      "slug": "hongze-lake",
+      "previous": "Hongze Lake",
+      "label": "Hongze Lake Wetland Scenic Area"
+    },
+    {
+      "slug": "hukou-waterfalls-shaanxi-huang-he-hu-kou-pu-bu-lv",
+      "previous": "Hukou Waterfalls",
+      "label": "Hukou Waterfall (Shaanxi bank)"
+    },
+    {
+      "slug": "hukou-waterfalls-shanxi-huang-he-hu-kou-pu-bu-lv",
+      "previous": "Hukou Waterfalls",
+      "label": "Hukou Waterfall (Shanxi bank)"
+    }
+  ],
+  "haikouGuide": {
+    "article": ".cache/additional/wikivoyage-en-cities-859148a2f64b.json",
+    "sha256": "a15cdb2a707589c7861980cb7d3e187526190083bfa0b618d020abe58b79fc53",
+    "pageid": 13860,
+    "revision": 5403545,
+    "cityRelation": 2784613
+  }
+}

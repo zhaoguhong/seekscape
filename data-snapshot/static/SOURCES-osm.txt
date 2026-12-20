@@ -11,3 +11,4 @@ Administrative parent identities: Wikidata CC0, https://www.wikidata.org/wiki/Wi
 Wikipedia links come from OSM source tags and verified Wikipedia API counterparts; article bodies and images are not included.
 Download the complete derived OSM database: osm-places.json.gz. Other sources retain their own licenses in separate files.
 Retrieved: 2026-10-03T18:18:21.444Z
+Taiwan district_osm_id references an OSM administrative relation at the snapshot above. Districts refer to the mapped point only.

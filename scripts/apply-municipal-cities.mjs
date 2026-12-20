@@ -11,6 +11,7 @@ assert.equal(decisions.size, review.records.length)
 const followup = await recorder.json('scripts/data/municipal-city-followup.json')
 const rechecked = new Map(followup.records.map(row => [row.slug, row]))
 assert.deepEqual(new Set(rechecked.keys()), new Set(review.records.filter(row => row.decision === 'hold').map(row => row.slug)))
+const { township } = await recorder.json('scripts/data/location-review.json')
 const touched = new Set()
 const directory = 'public/data/'
 const writes = new Map()
@@ -18,7 +19,13 @@ function apply(place, primary) {
   const decision = decisions.get(place.slug)
   if (!decision) return
   const city = review.municipalities[decision.region]
-  assert.deepEqual([place.longitude, place.latitude], decision.coordinates, place.slug)
+  const town = place.slug === township.slug
+  if (town) {
+    assert.equal(place.name_zh, township.name)
+    assert.deepEqual(decision.coordinates, [...township.previous].reverse())
+  }
+  const corrected = town && place.coordinate_source_url === township.coordinateUrl
+  assert.deepEqual([place.longitude, place.latitude], corrected ? [...township.representative].reverse() : decision.coordinates, place.slug)
   if (primary) {
     assert.equal(place.source_id, decision.source, place.slug)
     assert(!touched.has(place.slug), place.slug)
@@ -26,10 +33,16 @@ function apply(place, primary) {
   }
   const correction = rechecked.get(place.slug)
   if (correction?.decision === 'correct') {
-    const fields = Object.keys(correction.after)
+    const fields = Object.keys(correction.after).filter(key => key !== 'coordinate_status')
     const matches = state => fields.every(key => place[key] === state[key])
     assert(matches(correction.before) || matches(correction.after), 'Unexpected prior values for ' + place.slug)
     Object.assign(place, correction.after)
+    if (town) {
+      const [latitude, longitude] = township.representative
+      Object.assign(place, { latitude, longitude, coordinate_source: 'openstreetmap',
+        coordinate_source_url: township.coordinateUrl, coordinate_review_url: township.identityUrl })
+      delete place.coordinate_status
+    }
     return
   }
   assert.equal(place.province_zh, city.zh, place.slug)

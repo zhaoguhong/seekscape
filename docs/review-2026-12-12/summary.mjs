@@ -24,4 +24,7 @@ for (const phase of process.argv.slice(2)) {
 	for (const [key, group] of Object.entries(Object.groupBy(measurements, row => row.visit + '-' + row.stage))) {
 		console.log(key, 'heap MiB', median(group.map(row => row.heap)), 'documents', median(group.map(row => row.documents)))
 	}
+	for (const [visit, samples] of Object.entries(Object.groupBy(runs.filter(r => r.peakMiB), r => r.visit))) {
+		console.log(visit, 'sampled page JS peak MiB', median(samples.map(r => r.peakMiB)))
+	}
 }

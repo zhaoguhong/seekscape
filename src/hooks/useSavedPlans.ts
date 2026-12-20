@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { receiveSavedRecord } from '../lib/favorites.ts'
 import { persistImportedBackup, readPlanRecord, SAVED_PLANS_KEY, saveSavedPlans, type SavedPlans } from '../lib/saved-plans.ts'
 import { currentFavoriteRecord, publishFavorites, useFavoritesProtected } from '../lib/visit-preferences.ts'
 
@@ -9,13 +10,19 @@ export function useSavedPlans(onStorageError: () => void) {
     const update = (event: StorageEvent) => {
       if (event.key !== SAVED_PLANS_KEY && event.key !== null) return
       const incoming = readPlanRecord()
-      setRecord(current => incoming.source === undefined ? { ...current, source: undefined } : incoming)
+      setRecord(current => receiveSavedRecord(current, incoming))
     }
     window.addEventListener('storage', update)
     return () => window.removeEventListener('storage', update)
   }, [])
 
-  function changePlans(value: SavedPlans) {
+  function changePlans(value: SavedPlans, draftOnly = false) {
+    if (draftOnly) {
+      // Navigating away with an unresolved edit keeps this page exportable.
+      setRecord({ value, source: undefined, unsaved: true })
+      onStorageError()
+      return false
+    }
     try {
       const source = saveSavedPlans(localStorage, value, record)
       setRecord({ value, source })
@@ -23,7 +30,7 @@ export function useSavedPlans(onStorageError: () => void) {
     } catch {
       // Keep edits exportable. A quota failure can be retried against the last
       // successful write, but a failed initial read never permits a replacement.
-      setRecord(current => ({ ...current, value }))
+      setRecord(current => ({ ...current, value, unsaved: true }))
       onStorageError()
       return false
     }

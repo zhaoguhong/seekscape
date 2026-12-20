@@ -1,4 +1,55 @@
-import { MAX_COLLECTIONS, type SavedCollection, type SavedPlans } from './saved-plans.ts'
+import { collectionMembers, collectionNameKey, MAX_COLLECTIONS, savedPlace, type SavedCollection, type SavedPlans } from './saved-plans.ts'
+
+export function hasCollectionName(plans: SavedPlans, name: string, exceptId?: string) {
+  return plans.collections.some(item => item.id !== exceptId && collectionNameKey(item.name) === collectionNameKey(name))
+}
+
+// Preserve the 80 UTF-16 unit limit without cutting a surrogate pair.
+export function availableCollectionName(plans: SavedPlans, name: string): string {
+  const used = new Set(plans.collections.map(item => collectionNameKey(item.name)))
+  let candidate = name.trim()
+  for (let n = 2; used.has(collectionNameKey(candidate)); n++) {
+    const suffix = ' (' + n + ')'
+    const prefix = name.trim().slice(0, 80 - suffix.length).replace(/[\uD800-\uDBFF]$/, '').trimEnd()
+    candidate = prefix + suffix
+  }
+  return candidate
+}
+
+// Temporarily unfavorited stops may still have notes and a place in the
+// stored order. Only replace the slots belonging to the visible membership.
+export function reorderCollection(plans: SavedPlans, id: string, members: string[]): SavedPlans {
+  const active = new Set(members)
+  return { ...plans, collections: plans.collections.map(collection => {
+    if (collection.id !== id) return collection
+    let index = 0
+    const retained = (collection.order ?? []).map(slug => active.has(slug) ? members[index++] : slug)
+    return { ...collection, order: [...retained, ...members.slice(index)] }
+  }) }
+}
+
+// Only apply explicit edits to current favorites. Preserve notes, visits,
+// other lists and the relative order of stops that stayed on this list.
+export function editCollectionMembers(plans: SavedPlans, favorites: Set<string>, id: string, edits: ReadonlyMap<string, boolean>) {
+  const collection = plans.collections.find(item => item.id === id)
+  if (!collection || !edits.size) return plans
+  const places = { ...plans.places }
+  const order = new Set([...(collection.order ?? []), ...collectionMembers(plans, favorites, id)])
+  let changed = false
+  for (const [slug, include] of edits) {
+    if (!favorites.has(slug)) continue
+    const member = savedPlace(plans, slug)
+    const ids = member?.collectionIds ?? []
+    if (ids.includes(id) === include) continue
+    changed = true
+    order.delete(slug)
+    if (include) order.add(slug)
+    places[slug] = { note: member?.note ?? '', collectionIds: include ? [...ids, id] : ids.filter(value => value !== id) }
+  }
+  if (!changed) return plans
+  const collections = plans.collections.map(item => item.id === id ? { ...item, order: [...order] } : item)
+  return { ...plans, collections, places }
+}
 
 export interface RemovedCollection {
   collection: SavedCollection
@@ -15,9 +66,8 @@ export function snapshotCollection(plans: SavedPlans, id: string): RemovedCollec
 // Merge only the removed membership into the current plans. Restoring an entire
 // old snapshot would discard notes and list edits made while Undo was visible.
 export function restoreCollection(current: SavedPlans, removed: RemovedCollection): { plans: SavedPlans; collectionId: string } | null {
-  const normalized = (name: string) => name.normalize('NFKC').trim().toLocaleLowerCase()
   const sameCollection = current.collections.find(collection => collection.id === removed.collection.id && collection.name === removed.collection.name)
-    ?? current.collections.find(collection => normalized(collection.name) === normalized(removed.collection.name))
+    ?? current.collections.find(collection => collectionNameKey(collection.name) === collectionNameKey(removed.collection.name))
   let collectionId = sameCollection?.id ?? removed.collection.id
   const collections = [...current.collections]
   if (!sameCollection) {

@@ -2,7 +2,15 @@ export const FAVORITES_KEY = 'seekscape:favorites:v1'
 
 // null is a confirmed empty key. undefined means there is no safe basis for
 // overwriting: a read failed, or the record was malformed or unsupported.
-export interface SavedRecord<T> { value: T; source: string | null | undefined }
+export interface SavedRecord<T> { value: T; source: string | null | undefined; unsaved?: boolean }
+
+// A failed write may be the only copy of an edit. Never replace that copy
+// on a storage event, or let it overwrite a newer version in another tab.
+export function receiveSavedRecord<T>(current: SavedRecord<T>, incoming: SavedRecord<T>): SavedRecord<T> {
+  if (current.source === incoming.source) return current
+  if (current.unsaved || incoming.source === undefined) return { ...current, source: undefined }
+  return incoming
+}
 
 export function validId(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0 && value.length <= 300 && !/[\u0000-\u001f\u007f]/u.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value)

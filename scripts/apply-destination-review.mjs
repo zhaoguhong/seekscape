@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { readFile } from 'node:fs/promises'
 import { pinyin } from 'pinyin-pro'
+import { resetPointLinks, applyPointFollowup } from './lib/coordinate-followup.mjs'
+import { applyLocationNotes, followUpCities } from './lib/location-review.mjs'
 import { applyReviewedGaps } from './lib/reviewed-gaps.mjs'
 import { applyRatedProfiles } from './lib/rated-visitor-profiles.mjs'
 import { recorder } from './lib/provenance.mjs'
@@ -15,6 +17,10 @@ import { adminName, gradePatch, normalizeName } from './lib/rating-match.mjs'
 const directory = 'public/data/'
 const load = name => recorder.json(directory + name + '.json')
 const review = await recorder.json('scripts/data/destinations-2026-11.json')
+const locations = await recorder.json('scripts/data/location-review.json')
+review.cityCandidates = await followUpCities(review.cityCandidates, locations)
+review.coordinates.push(...locations.corrections)
+Object.assign(review.officialEvidence, locations.evidence)
 const [base, extra, enrichments, metadata, index, additional, ratedOsm, grades, voyage, voyagePatches, catalog, audit] =
   await Promise.all(['scenic-areas', 'open-places', 'enrichments', 'metadata', 'osm-index', 'additional-places',
     'rated-osm-places', 'grade-enrichments', 'wikivoyage-places', 'additional-enrichments', 'ratings-catalog', 'expansion-audit'].map(load))
@@ -50,6 +56,8 @@ for (const [slug, patch] of Object.entries(voyagePatches)) {
   if (patch.description_sources && !Object.keys(patch.description_sources).length) delete patch.description_sources
   if (!Object.keys(patch).length) delete voyagePatches[slug]
 }
+const followup = await recorder.json('scripts/data/coordinate-followup.json')
+resetPointLinks(followup, voyagePatches)
 const original = assembleCatalog(seed, extras)
 const byId = new Map(original.map(place => [place.slug, place]))
 const sourceConfig = await recorder.json('data-records/sources.json')
@@ -88,11 +96,21 @@ for (const decision of review.coordinates) {
   assert.equal(target?.name_zh, decision.osmName)
   assert.equal(target.province_zh, place.province_zh)
   assert.equal(target.city_zh, place.city_zh)
+  if (decision.district) {
+    assert.equal(target.district_zh, decision.district)
+    if (target.city_en && !place.city_en && !patch.city_en) patch.city_en = target.city_en
+  }
   assert.equal((await details(target)).source_url, decision.coordinateUrl)
   assert.deepEqual([target.latitude, target.longitude], decision.representative)
   Object.assign(patch, { latitude: target.latitude, longitude: target.longitude, coordinate_source: 'openstreetmap',
     coordinate_source_url: decision.coordinateUrl, coordinate_review_url: decision.identityUrl })
   delete patch.coordinate_status
+  if (decision.aliases) patch.aliases = [...new Set([...(patch.aliases ?? []), ...decision.aliases])]
+  // A named lake can locate the wider destination while retaining its own identity.
+  if (decision.component) {
+    assert(!target.grade && !target.duplicate_of && target.subtype === 'lake')
+    continue
+  }
   const equivalent = patchFor(target.slug)
   assert(!equivalent.duplicate_of || equivalent.duplicate_of === place.slug)
   Object.assign(equivalent, { duplicate_of: place.slug, duplicate_kind: 'scenic-area' })
@@ -230,7 +248,12 @@ for (const decision of review.cityCandidates) {
   const detail = await details(place)
   if (s.wikidata_id && (detail.wikidata_id || place.wikidata_id)) assert.equal(detail.wikidata_id || place.wikidata_id, s.wikidata_id)
   const patch = patchFor(place.slug)
-  if (place.name_zh !== decision.name) patch.aliases = [...new Set([...(place.aliases ?? []), decision.name])]
+  if (decision.aliases) assert.equal(place.district_zh, s.district_zh)
+  if (place.name_zh !== decision.name || decision.aliases) {
+    const names = place.name_zh === decision.name ? [] : [decision.name]
+    const upstream = extra.find(row => row.slug === place.slug)
+    patch.aliases = [...new Set([...(upstream?.aliases ?? []), ...(place.aliases ?? []), ...names, ...(decision.aliases ?? [])])]
+  }
   if (!(detail.guide_links?.[s.language] || place.guide_links?.[s.language])) (patch.guide_links ??= {})[s.language] = guide
 }
 
@@ -335,6 +358,16 @@ Object.assign(enrichments[proposal.slug] ??= {}, {
 const coverageUpdate = await applyReviewedGaps({ review: coverageReview, byId, enrichments, patches: voyagePatches,
   seedIds: new Set([...base, ...extra].map(place => place.slug)), catalog, grades, metadata, details })
 coverageUpdate.ratedVisitorProfiles = await applyRatedProfiles({ review: ratedProfiles, byId, patches: voyagePatches, grades, details })
+for (const row of locations.englishLabels) {
+  const place = base.find(item => item.slug === row.slug)
+  assert.equal(place?.name_en, row.previous)
+  const patch = enrichments[row.slug]
+  assert(!patch.name_en || patch.name_en === row.label, row.slug)
+  patch.name_en = row.label
+  patch.aliases = [...new Set([...(patch.aliases ?? []), row.previous])]
+}
+applyLocationNotes({ review: locations, byId, patchFor, sourceById, enrichments })
+const restored = await applyPointFollowup(followup, byId, base, enrichments, patchFor)
 const places = assembleCatalog(seed, extras)
 const unique = new Set(places.map(p => p.slug))
 assert.equal(unique.size, places.length)
@@ -357,10 +390,19 @@ for (const source of metadata.sources) {
 }
 metadata.regionCounts = Object.fromEntries(REGIONS.map(region => [region.id, places.filter(p => p.province_zh === region.name_zh).length]))
 metadata.gradeCounts = Object.fromEntries(['5A', '4A', '3A', '2A', '1A'].map(grade => [grade, places.filter(p => p.grade === grade).length]))
-metadata.destinationReview = { date: review.release, profiles: review.profiles.length, ratingDecisions: review.ratings.length,
+metadata.destinationReview = { date: locations.reviewedOn, profiles: review.profiles.length + locations.profiles.length, ratingDecisions: review.ratings.length,
   cityCandidates: review.cityCandidates.length, newPlaces: review.cityCandidates.filter(row => row.decision === 'add').length,
   coordinateSources: review.coordinates.map(row => ({ slug: row.slug, identitySource: sourceById.get(row.evidenceId).url,
     ...(row.osmSlug ? { coordinateSource: row.coordinateUrl, license: row.license, sourceSnapshot: row.coordinateSnapshot } : { status: 'unverified' }) })) }
+for (const item of restored) {
+  const source = metadata.destinationReview.coordinateSources.find(p => p.slug === item.slug)
+  if (source) {
+    delete source.status
+    const { revision, revisionTime } = followup.records.find(p => p.slug === item.slug)
+    Object.assign(source, item, { license: 'CC BY-SA 4.0', revision, sourceSnapshot: revisionTime })
+  }
+}
+audit.coordinateFollowup = { date: followup.date, restored, held: followup.records.filter(r => r.decision === 'hold').map(r => r.slug) }
 Object.assign(audit, { ratingSubjectHolds: holds.map(({slug, reason, reviewDate}) => ({slug, reason, reviewDate})), coverageUpdate, matchedRatings: matched.length, ratingPatches: Object.keys(grades).length, unresolvedRatings: catalog.length - matched.length,
   ratingSnapshots: metadata.ratingSnapshots, addedPlaces: metadata.expansionCount + ratedOsm.length, totalPlaces: places.length,
   gradeCounts: metadata.gradeCounts, destinationReview: metadata.destinationReview })
@@ -404,11 +446,13 @@ const regionalNotice = [
   'Reviewed scenic area names and ratings use the ministry and local rosters recorded in scripts/data/coverage-review-2026-12.json. Official records do not rate the individual features inside a scenic area.',
   'Chinese and English adaptations by Seekscape of texts by Wikipedia contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The description source in each record links to the credited article revision.',
   'Selected visitor profiles also adapt individual listings by Wikivoyage contributors under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Each adaptation by Seekscape credits the original language edition and article revision. See scripts/data/rated-visitor-profiles.json.',
+  '2026-12-20: Scenic area polygons, Tianchi lake and Biancheng town coordinates © OpenStreetMap contributors (ODbL 1.0, 2026-10-02). See scripts/data/location-review.json for feature IDs and holds. New Haikou coordinates from Wikivoyage contributors, https://en.wikivoyage.org/w/index.php?oldid=5403545 (CC BY-SA 4.0). Public-source summaries by Seekscape.',
   'Additional Chinese excerpts from Wikipedia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Individual article revisions are linked in each entry.',
+  'Coordinate follow-up (2026-12-20): Wikivoyage contributors (CC BY-SA 4.0), https://en.wikivoyage.org/w/index.php?oldid=5389593 and https://en.wikivoyage.org/w/index.php?oldid=5248759. Taiwan Tourism Administration, https://data.gov.tw/dataset/7777 (Government Data Open License 1.0). © OpenStreetMap contributors, ODbL 1.0. Overture Maps Places 2026-09-23.1, Meta, CDLA-Permissive-2.0. See scripts/data/coordinate-followup.json for source IDs and corrections.',
 ].join('\n')
 const previousBlock = /Regional outing profiles:[^\n]*(?:\n(?!\n)[^\n]+)*/
 const updated = notices.includes(noticeHeading) ? notices.replace(previousBlock, regionalNotice) : notices.trimEnd() + '\n\n' + regionalNotice + '\n'
 if (updated !== notices) await recorder.atomic(sourceNoticePath, updated)
 console.log('December coverage review', coverageUpdate)
-console.log('Reviewed', review.coordinates.length, 'coordinates,', review.profiles.length, 'profiles,',
+console.log('Reviewed', review.coordinates.length, 'coordinates,', metadata.destinationReview.profiles, 'profiles,',
   review.ratings.length, 'rating subjects and', review.cityCandidates.length, 'city candidates;', places.length, 'places,', matched.length, 'official matches')

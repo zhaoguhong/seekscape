@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ComponentProps } from 'react'
 import { ArrowRight, Bookmark, MapPin, X } from 'lucide-react'
 import { t } from '../lib/i18n.ts'
-import { locationName, placeName, positionLabel } from '../lib/scenic.ts'
+import { locationWithDistrict, placeName, positionLabel } from '../lib/scenic.ts'
 import type { SavedPlans } from '../lib/saved-plans.ts'
 
 const AreaDetail = lazy(() => import('./AreaDetail.tsx'))
@@ -9,7 +9,7 @@ const SavedPlaceEditor = lazy(() => import('./SavedTools.tsx').then(module => ({
 
 type Props = Omit<ComponentProps<typeof AreaDetail>, 'visited' | 'onToggleVisited' | 'savedEditor' | 'backLabel'> & {
   plans: SavedPlans
-  onPlansChange: (value: SavedPlans) => boolean
+  onPlansChange: (value: SavedPlans, draftOnly?: boolean) => boolean
   onExpand: () => void
 }
 
@@ -30,7 +30,7 @@ export default function PlaceSelection({ plans, onPlansChange, onExpand, ...deta
           <h2>{placeName(area, language)}</h2>
           <p>
             <MapPin size={13} />
-            <span className="preview-location">{locationName(area, language)}</span>
+            <span className="preview-location">{locationWithDistrict(area, language)}</span>
             {area.grade && <span className="area-grade">{area.grade}</span>}
           </p>
         </div>

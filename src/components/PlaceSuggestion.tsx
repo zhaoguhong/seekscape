@@ -1,7 +1,8 @@
 import { ChevronRight, MapPin } from 'lucide-react'
-import { t, type Language } from '../lib/i18n.ts'
+import type { Language } from '../lib/i18n.ts'
 import { placeRegion } from '../lib/regions.ts'
-import { hasVerifiedPosition, locationName, placeName, type ScenicArea } from '../lib/scenic.ts'
+import { hasVerifiedPosition, placeName, type ScenicArea } from '../lib/scenic.ts'
+import ListLocation from './ListLocation.tsx'
 import { followsInPlace, followSiteLink } from '../lib/site-navigation.ts'
 
 export default function PlaceSuggestion({ area, language, onLeave }: {
@@ -21,7 +22,7 @@ export default function PlaceSuggestion({ area, language, onLeave }: {
   }}>
     {located && <MapPin size={17} aria-hidden="true"/>}
     <span><strong>{placeName(area, language)}</strong>
-      <small>{locationName(area, language)}{!located && ' · ' + t(language, 'coordinatePending')}</small>
+      <ListLocation place={area} language={language}/>
     </span>
     <ChevronRight size={16} aria-hidden="true"/>
   </a>

@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createCatalogLookup } from './catalog-lookup.ts'
-import { discoveryResults, matchesExplorerFilters } from './explorer-results.ts'
+import { discoveryResults, filterExplorerAreas, matchesExplorerFilters } from './explorer-results.ts'
 import { emptyExplorerSnapshot } from './navigation.ts'
 import { mergePlaceDetails } from './place-details.ts'
-import type { ScenicArea } from './place-types.ts'
+import { PLACE_CATEGORIES, SCENIC_GRADES, type ScenicArea } from './place-types.ts'
+import { appendSearchBatch } from './scenic.ts'
 import { emptySavedPlans } from './saved-plans.ts'
 
 const garden: ScenicArea = {
@@ -43,6 +44,35 @@ test('travel mode reuses the index while keeping exact search hits and saved det
   assert.deepEqual(discoveryResults([pavilion], rows, lookup, 'explore', 'travel', '湖边亭', none), [pavilion])
   assert.equal(discoveryResults(rows, rows, lookup, 'saved', 'travel', '', none), rows)
   assert.equal(discoveryResults(rows, rows, lookup, 'explore', 'all', '', none), rows)
+})
+
+test('indexed category, scope and grade combinations retain reference matches in catalog order', () => {
+  const rows: ScenicArea[] = [
+    garden, pavilion,
+    { ...pavilion, slug: 'foreign', country_codes: ['FR'], categories: ['culture', 'viewpoint'] },
+    { ...pavilion, slug: 'walk', scope: undefined, categories: ['hiking', 'water'] },
+    { ...garden, slug: 'fallback', grade: null, scope: undefined, categories: undefined },
+    ...PLACE_CATEGORIES.map((category, i) => ({
+      ...garden, slug: category, categories: [category], grade: SCENIC_GRADES[i % SCENIC_GRADES.length],
+    })),
+  ]
+  const staged: ScenicArea[] = []
+  appendSearchBatch(staged, rows.slice(0, 4))
+  appendSearchBatch(staged, rows.slice(4))
+  const base = { ...emptyExplorerSnapshot('explore'), plans: emptySavedPlans(), favorites: new Set<string>() }
+  assert.equal(filterExplorerAreas(staged, base, '  '), staged)
+  for (const category of ['', ...PLACE_CATEGORIES] as const) {
+    for (const scope of ['', 'site', 'spot', 'trail'] as const) {
+      for (const grade of ['', 'rated', 'unrated', ...SCENIC_GRADES]) {
+        for (const query of ['', '杭州湖边', 'Lake Park', '亭', 'unmatched']) {
+          const criteria = { ...base, category, scope, grade }
+          const expected = rows.filter(row => matchesExplorerFilters(row, criteria, query))
+          assert.deepEqual(filterExplorerAreas(staged, criteria, query), expected)
+          if (!query) assert.deepEqual(filterExplorerAreas(rows, criteria, query), expected)
+        }
+      }
+    }
+  }
 })
 
 test('late detail replies never cross selections or erase the other guide language', () => {

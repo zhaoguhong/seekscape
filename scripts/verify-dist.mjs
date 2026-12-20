@@ -1,4 +1,5 @@
 import subjectHolds from './data/rating-subject-holds.json' with { type: 'json' }
+import pointReview from './data/coordinate-followup.json' with { type: 'json' }
 import { verifyPublishedIds } from './lib/published-ids.ts'
 import { gunzipSync } from 'node:zlib'
 import { REGIONS } from '../src/lib/regions.ts'
@@ -10,6 +11,7 @@ import { connectionLines } from '../src/lib/collection-lines.ts'
 import { placeMapLinks } from '../src/lib/place-maps.ts'
 import { exportEntry } from '../src/lib/collection-export.ts'
 import assert from 'node:assert/strict'
+import { checkStatic } from './check-compat.mjs'
 
 const root = path.resolve(process.argv[2] ?? 'dist')
 async function walk(directory) {
@@ -75,6 +77,8 @@ await readPair('theme-memberships.json')
 // Both formats remain public. Resolve every ID to its actual city part, including
 // migrated rows. Checking only the set of keys would miss a broken deep link.
 const pending = new Set()
+const reviewed = new Map(pointReview.records.map(row => [row.slug, row]))
+const restored = new Set(pointReview.records.filter(row => row.city).map(row => row.slug))
 const assignments = JSON.parse(await readFile('scripts/data/city-gaps.json', 'utf8'))
 const assigned = new Map(assignments.records.map(row => [row.slug, row]))
 assert.equal(assigned.size, assignments.summary.filled)
@@ -99,6 +103,20 @@ async function checkCatalog(version, buckets) {
         assert(!destinations.has(row.slug), 'Duplicate ID: ' + row.slug)
         destinations.set(row.slug, file)
         if (current) {
+          const decision = reviewed.get(row.slug)
+          if (decision) {
+            const held = decision.decision === 'hold'
+            assert.equal(row.coordinate_status, held ? 'unverified' : undefined, row.slug)
+            assert.deepEqual([row.latitude, row.longitude], held ? decision.previous : decision.position, row.slug)
+            if (!held) {
+              assert.equal(row.coordinate_source_url, decision.url, row.slug)
+              if (decision.identity) assert.equal(row.coordinate_review_url, decision.identity, row.slug)
+              assert.equal(row.duplicate_of, decision.target, row.slug)
+              if (decision.city) assert.equal(row.city_zh, decision.city, row.slug)
+              assert.deepEqual(exportEntry(row.slug, row, '', [], 'zh').coordinates, [...decision.position].reverse())
+            }
+            reviewed.delete(row.slug)
+          }
           const review = assigned.get(row.slug)
           if (review) {
             assert.equal(row.city_zh, review.city, row.slug)
@@ -144,15 +162,24 @@ async function checkCatalog(version, buckets) {
   return local
 }
 await checkCatalog('local/v2', lookupShardCount)
+assert.equal(reviewed.size, 0, 'Missing reviewed places')
 for (const hold of subjectHolds) assert(pending.has(hold.slug), hold.slug)
 assert.equal(assigned.size, 0, 'Missing reviewed city assignments')
 const legacy = await checkCatalog('local/v1', 128)
 
 // The December locality review moved rows out of eleven previously published
 // buckets. Older clients know their original paths, even for multi-part cities.
+const former = unpackPlaces(await readPair('local/v2/taiwan-0-remaining.json'))
 for (const row of assignments.conflicts) {
+  if (restored.delete(row.slug)) {
+    const previous = former.find(p => p.slug === row.slug)
+    assert.equal(previous?.city_zh, '', row.slug)
+    assert.deepEqual([previous.latitude, previous.longitude], pointReview.records.find(p => p.slug === row.slug).position)
+    continue
+  }
   if (row.coordinate_status === 'unverified') assert(pending.has(row.slug), row.slug)
 }
+assert.equal(restored.size, 0, 'Unknown former city assignment')
 for (const region of new Set(assignments.records.map(row => row.region))) {
   const old = legacy.regions[region].find(city => !city.city)
   const expected = new Set(unpackPlaces(await readPair(old.file)).map(row => row.slug))
@@ -189,12 +216,39 @@ for (const name of await readdir('data-snapshot/static')) {
 assert.equal(await readFile(path.join(root, 'THIRD-PARTY-NOTICES.txt'), 'utf8'), await readFile('public/THIRD-PARTY-NOTICES.txt', 'utf8'))
 for (const name of ['osm-places.json.gz', 'ratings-catalog.json', ...REGIONS.map(r => 'osm-details/' + r.id + '.json.gz')])
   assert((await lstat(path.join(root, 'data', name))).size > 0, name)
-for (const name of await readdir(path.join(root, 'assets'))) {
+const assets = await readdir(path.join(root, 'assets'))
+async function mapModule(prefix) {
+  const names = assets.filter(file => file.startsWith(prefix + '-') && file.endsWith('.js'))
+  assert.equal(names.length, 1, 'Expected a single map chunk: ' + prefix)
+  return { file: names[0], code: await readFile(path.join(root, 'assets', names[0]), 'utf8') }
+}
+const worker = await mapModule('maplibre-gl-worker')
+const renderer = await mapModule('maplibre-renderer')
+const map = await mapModule('TravelMap')
+assert(map.code.includes(worker.file) && map.code.includes(renderer.file), 'Map renderer or worker URL is missing')
+for (const name of ['maplibre-shared', 'maplibre-style']) {
+  const shared = await mapModule(name)
+  assert(renderer.code.includes(shared.file) && worker.code.includes(shared.file), 'Expected both contexts to reuse ' + name)
+}
+const shaders = await mapModule('maplibre-shaders')
+assert(renderer.code.includes(shaders.file) && !worker.code.includes(shaders.file))
+assert(worker.code.includes('createObjectURL') && worker.code.includes('new Blob'), 'Expected a local map worker')
+let mapBytes = 0
+for (const name of assets) {
   if (!/\.(css|js)$/.test(name)) continue
   const file = path.join(root, 'assets', name)
   const content = await readFile(file)
-  assert.deepEqual(gunzipSync(await readFile(file + '.gz')), content, name)
-  // Older in-app browsers ignore range queries, leaving only the desktop layout.
-  if (name.endsWith('.css')) assert(!/@media[^{]*[<>]/i.test(content.toString()), 'Unsupported media range syntax: ' + name)
+  assert(!content.includes('!~{'), 'Unresolved asset hash: ' + name)
+  const compressed = await readFile(file + '.gz')
+  if (/^(?:TravelMap|maplibre)-/.test(name)) {
+    assert(content.length <= 500_000, 'Oversized map chunk: ' + name)
+    if (name.endsWith('.css')) assert(content.includes('maplibregl-ctrl-attrib-button'), 'Attribution styling missing')
+    mapBytes += compressed.length
+  }
+  assert.deepEqual(gunzipSync(compressed), content, name)
 }
+// Count the actual gzip assets once, independently of browser cache behavior.
+assert(mapBytes <= 340_000, 'Map scripts and styles exceed the gzip budget: ' + mapBytes)
+console.log('地图脚本和样式 gzip 合计 ' + mapBytes + ' 字节。')
+checkStatic(root)
 console.log('构建目录、专题、分片及发布 ID 检查通过。')

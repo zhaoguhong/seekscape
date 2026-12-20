@@ -4,7 +4,9 @@ import { countryLabels, getRegion, regionName, shortProvince } from './regions.t
 
 export { shortProvince } from './regions.ts'
 
-import { type ScenicArea, type PlaceCategory, type PlaceScope, type MapBounds, type GuideLink } from './place-types.ts'
+import type { ScenicArea, MapBounds, GuideLink } from './place-types.ts'
+import { getScope, placeFilterMask, selectedFilterMask, type PlaceFilters } from './place-filters.ts'
+export { getCategories, getScope, matchesGrade } from './place-filters.ts'
 export * from './place-types.ts'
 
 export { FAVORITES_KEY, readFavorites } from './favorites.ts'
@@ -17,13 +19,19 @@ import { normalizeSearch, normalizedPlaceNames } from './search-normalize.ts'
 export { normalizeSearch, normalizeSearchSpelling } from './search-normalize.ts'
 
 interface SearchTerms { words: string[]; compact: string }
-interface SearchLocations { id: number; names: string[]; regional: Set<string> }
+interface SearchLocations { id: number; names: string[]; regional: Set<string>; fullDistrict?: string; englishDistrict?: string[]; mask: Int32Array }
 interface LocalTerms { remaining: string[]; qualified: SearchTerms[] }
 interface SearchQuery extends SearchTerms { local: LocalTerms[] }
 interface SearchIndex { names: string; locations: SearchLocations }
 const searchCache = new WeakMap<ScenicArea, SearchIndex>()
-const catalogIndexes = new WeakMap<readonly ScenicArea[], SearchIndex[]>()
-const locationCache = new Map<string, SearchLocations>()
+interface SearchBatch { indexes: SearchIndex[]; masks: Int32Array; filters: Int32Array }
+const catalogIndexes = new WeakMap<readonly ScenicArea[], SearchBatch[]>()
+interface LocationEntry extends SearchLocations {
+  country: string; province: string; provinceEn: string; city: string; cityEn?: string; district?: string; districtEn?: string
+  next?: LocationEntry
+}
+let locationCount = 0
+const locationCache = new Map<string, LocationEntry>()
 const queryCache = new Map<string, SearchQuery>()
 let activeQuery: string | undefined
 let activeTerms: SearchQuery
@@ -42,36 +50,84 @@ function searchQuery(query: string): SearchQuery {
   return terms
 }
 
+// Each row carries three 32-bit character sets, one for ASCII spellings and
+// two for the low six bits of other UTF-16 code units. A collision only lets
+// an extra candidate through. The full matcher still decides every hit.
+function addCharacters(mask: Int32Array, offset: number, text: string) {
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i)
+    const slot = code < 128 ? 0 : 1 + ((code >>> 5) & 1)
+    mask[offset + slot] |= 1 << (code & 31)
+  }
+}
+
 function searchIndex(area: ScenicArea, preparedNames?: string): SearchIndex {
   let index = searchCache.get(area)
   if (index) return index
-  // Share location terms across records in the same city/district. Search and
-  // discovery use the same index, normalized only once per immutable record.
-  const locationKey = [area.country_codes?.join(','), area.province_zh, area.province_en, area.city_zh, area.city_en ?? '', area.district_zh ?? ''].join('\0')
-  let locations = locationCache.get(locationKey)
+  // Look up an existing name instead of building a six-field string for every
+  // place. District names repeat across China, so check all fields before
+  // sharing terms. Each distinct location needs its own query cache slot.
+  const country = area.country_codes?.join(',') ?? ''
+  const key = area.district_zh || area.city_zh || area.province_zh
+  const first = locationCache.get(key)
+  let locations = first
+  while (locations && (locations.city !== area.city_zh || locations.province !== area.province_zh ||
+      locations.district !== area.district_zh || locations.districtEn !== area.district_en || locations.cityEn !== area.city_en ||
+      locations.provinceEn !== area.province_en || locations.country !== country)) {
+    locations = locations.next
+  }
   if (!locations) {
     const region = getRegion(area.province_zh)
-    const city = area.city_zh.replace(/市$|地区$|盟$/, '')
-    const district = (area.district_zh ?? '').replace(/[区區县縣]$/, '')
+    const city = area.city_zh.replace(/(?:地区|市|盟|县|縣)$/, '')
+    const district = (area.district_zh ?? '').replace(/[区區县縣乡鄉镇鎮]$/, '')
     const regional = new Set([
       ...countryLabels(area.country_codes, 'zh'), ...countryLabels(area.country_codes, 'en'),
       area.province_zh, shortProvince(area.province_zh), area.province_en,
       area.city_zh, city, area.city_en ?? '',
       ...(region ? [region.name_zh, shortProvince(region.name_zh), region.name_en, region.pinyin, ...region.aliases] : []),
     ].map(normalizeSearch).filter(name => name.length >= 2))
-    locations = { id: locationCache.size, regional, names: [...new Set([...regional, ...[area.district_zh ?? '', district].map(normalizeSearch).filter(name => name.length >= 2)])].sort((a, b) => b.length - a.length) }
-    locationCache.set(locationKey, locations)
+    const districtName = normalizeSearch(area.district_zh ?? '')
+    const fullDistrict = /[区县市旗乡镇]$/.test(districtName) ? districtName : undefined
+    const englishDistrict = area.district_en ? [area.district_en, area.district_en.replace(/ (?:District|Township|Town|City)$/i, '')]
+      .map(normalizeSearch).filter(name => name.length >= 2) : undefined
+    const districtNames = [districtName, normalizeSearch(district), ...(englishDistrict ?? [])]
+    const names = [...new Set([...regional, ...districtNames.filter(name => name.length >= 2)])].sort((a, b) => b.length - a.length)
+    const mask = new Int32Array(3)
+    for (const name of names) addCharacters(mask, 0, name)
+    locations = { id: locationCount++, regional, names, mask, fullDistrict, country, province: area.province_zh, provinceEn: area.province_en,
+      city: area.city_zh, cityEn: area.city_en, district: area.district_zh, districtEn: area.district_en, englishDistrict, next: first }
+    locationCache.set(key, locations)
   }
   index = { names: preparedNames ?? normalizedPlaceNames(area), locations }
   searchCache.set(area, index)
   return index
 }
 
-// Warm each small catalog message before publishing the complete array. This
-// keeps the first keystroke from normalizing all 200k records in one UI task.
-// The caller controls batch size; the index remains weakly held and immutable.
+function indexBatch(areas: readonly ScenicArea[], names?: string[]): SearchBatch {
+  const filters = new Int32Array(areas.length)
+  const masks = new Int32Array(areas.length * 3)
+  const indexes = areas.map((area, i) => {
+    const index = searchIndex(area, names?.[i])
+    filters[i] = placeFilterMask(area)
+    // Joined searches such as 杭州西湖 can use both location and name fields.
+    masks.set(index.locations.mask, i * 3)
+    addCharacters(masks, i * 3, index.names)
+    return index
+  })
+  return { indexes, masks, filters }
+}
+
 export function prepareSearchIndex(areas: readonly ScenicArea[], names?: string[]): void {
-  for (let i = 0; i < areas.length; i++) searchIndex(areas[i], names?.[i])
+  if (!catalogIndexes.has(areas)) catalogIndexes.set(areas, [indexBatch(areas, names)])
+}
+
+// Build alongside each incoming worker message. Resetting the staged rows
+// after a rejected cache read also discards the corresponding index batches.
+export function appendSearchBatch(staged: ScenicArea[], rows: ScenicArea[], names?: string[]) {
+  const batches = staged.length ? catalogIndexes.get(staged) ?? [indexBatch(staged)] : []
+  batches.push(indexBatch(rows, names))
+  staged.push(...rows)
+  catalogIndexes.set(staged, batches)
 }
 
 function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTerms {
@@ -79,6 +135,7 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
   if (cached) return cached
   let start = 0
   let end = query.compact.length
+  let districtQuery = false
   const terms: SearchTerms[] = []
   // Accept both "杭州西湖" and "西湖 杭州", including full administrative
   // names. Only recorded locations are removed; no city is inferred from a name.
@@ -90,7 +147,12 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
     if (suffix && (!prefix || (!locations.regional.has(prefix) && locations.regional.has(suffix)))) end -= suffix.length
     else if (prefix) start += prefix.length
     else break
-    if (start === end) break
+    if (start === end) {
+      // 杭州西湖区 asks for the whole district. 杭州西湖 still asks for a
+      // landmark, and a district-only match must not count as an exact name.
+      districtQuery = !!prefix && (prefix === locations.fullDistrict || !!locations.englishDistrict?.includes(prefix))
+      break
+    }
     const words: string[] = []
     let position = 0
     for (const word of query.words) {
@@ -103,7 +165,10 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
   }
   // The same words match the same city and district across thousands of
   // places. Check those once per query, leaving just the name for each row.
-  const remaining = query.words.filter(word => !locations.names.some(name => name.includes(word)))
+  // "District" in another district must not turn an unrelated park named
+  // Xinyi into a match for the complete phrase "Xinyi District".
+  const remaining = districtQuery ? [] : query.words.filter(word => !locations.names.some(name =>
+    name.includes(word) && (!locations.englishDistrict?.includes(name) || query.compact.includes(name))))
   const result = { remaining, qualified: terms }
   query.local[locations.id] = result
   return result
@@ -123,17 +188,27 @@ export function matchesSearch(area: ScenicArea, query: string): boolean {
 
 // National and city catalogs are immutable. Keep their index references in
 // source order to avoid one WeakMap lookup per place on every keystroke.
-export function searchPlaces(areas: ScenicArea[], query: string): ScenicArea[] {
+export function searchPlaces(areas: ScenicArea[], query: string, criteria?: PlaceFilters): ScenicArea[] {
   const terms = searchQuery(query)
-  if (!terms.words.length) return areas
-  let indexes = catalogIndexes.get(areas)
-  if (!indexes) {
-    indexes = areas.map(area => searchIndex(area))
-    catalogIndexes.set(areas, indexes)
-  }
+  const selected = criteria ? selectedFilterMask(criteria) : 0
+  const hasWords = terms.words.length > 0
+  if (!hasWords && !selected) return areas
+  // Small catalogs and first-paint previews do not need a text index just
+  // because a filter is selected.
+  if (!hasWords && !catalogIndexes.has(areas)) return areas.filter(area => (placeFilterMask(area) & selected) === selected)
+  prepareSearchIndex(areas)
+  const required = new Int32Array(3)
+  addCharacters(required, 0, terms.compact)
+  const [ascii, low, high] = required
   const matches: ScenicArea[] = []
-  for (let n = 0; n < indexes.length; n++) {
-    if (matchesTerms(indexes[n], terms)) matches.push(areas[n])
+  let offset = 0
+  for (const { indexes, masks, filters } of catalogIndexes.get(areas)!) {
+    for (let n = 0, i = 0; n < indexes.length; n++, i += 3) {
+      if (selected && (filters[n] & selected) !== selected) continue
+      if ((masks[i] & ascii) !== ascii || (masks[i + 1] & low) !== low || (masks[i + 2] & high) !== high) continue
+      if (!hasWords || matchesTerms(indexes[n], terms)) matches.push(areas[offset + n])
+    }
+    offset += indexes.length
   }
   return matches
 }
@@ -210,21 +285,11 @@ export function locationName(area: ScenicArea, language: Language): string {
   return city && city !== province && shortProvince(city) !== province ? `${province} · ${city}` : province
 }
 
-export function getCategories(area: ScenicArea): PlaceCategory[] {
-  if (area.categories?.length) return area.categories
-  const name = area.name_zh
-  if (/博物|博览|博覽|美术馆|美術館|艺术馆|藝術館|纪念馆|紀念館|陈列馆|陳列館|展馆|展館|展览馆|展覽館|科技馆|科技館|科学馆|科學館/.test(name)) return ['museum']
-  if (/园林|園林|庭园|庭園|公园|公園|湿地|濕地|乐园|樂園|动物园|動物園|水族馆|水族館|海洋世界/.test(name)) return ['park']
-  if (/观景|觀景/.test(name)) return ['viewpoint']
-  if (/寺|庙|廟|教堂/.test(name)) return ['religious']
-  if (/古|宫|宮|陵|城|故居|遗址|遺址|塔|阁|閣|碑|祠|印社|广场|廣場/.test(name)) return ['culture']
-  if (/湖|江|河|溪|涧|澗|潭|海|岛|島|泉|瀑/.test(name)) return ['water']
-  if (/山|峰|岭|嶺|峡|峽|森林|草原|沟|溝/.test(name)) return ['mountain']
-  return ['attraction']
-}
-
-export function getScope(area: ScenicArea): PlaceScope {
-  return area.scope ?? (area.grade || getCategories(area).includes('park') ? 'site' : getCategories(area).includes('hiking') ? 'trail' : 'spot')
+export function locationWithDistrict(area: ScenicArea, language: Language): string {
+  const location = locationName(area, language)
+  const district = language === 'zh' ? area.district_zh : area.district_en
+  const city = language === 'zh' ? area.city_zh : area.city_en
+  return district && district !== city ? [location, district].filter(Boolean).join(' · ') : location
 }
 
 export function positionLabel(area: ScenicArea) {
@@ -232,10 +297,6 @@ export function positionLabel(area: ScenicArea) {
   if (area.trail_kind === 'segment') return 'segmentPreview'
   if (getScope(area) === 'trail') return 'routePreview'
   return 'representativePoint'
-}
-
-export function matchesGrade(area: ScenicArea, filter: string): boolean {
-  return !filter || (filter === 'rated' ? Boolean(area.grade) : filter === 'unrated' ? !area.grade && !area.country_codes?.length : area.grade === filter)
 }
 
 const subtypeLabels: Record<string, [string, string]> = {
@@ -293,12 +354,7 @@ export function chooseGuide(area: ScenicArea, language: Language): (GuideLink & 
   return undefined
 }
 
-export function ratingSourceUrl(area: ScenicArea): string | undefined {
-  try {
-    const url = new URL(area.grade_source_url ?? '')
-    return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password && url.hostname.endsWith('.gov.cn') ? url.href : undefined
-  } catch { return undefined }
-}
+export { ratingSourceUrl } from './rating-subject.ts'
 
 export function safeGuideUrl(area: ScenicArea): string | undefined {
   return chooseGuide(area, 'en')?.url

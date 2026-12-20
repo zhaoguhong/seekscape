@@ -99,3 +99,17 @@ test('list connections break on missing coordinates and cross the date line on t
   assert.equal(lines.features.length, 1)
   assert.deepEqual(lines.features[0].geometry.coordinates.map(point => point[0]), [179, 181])
 })
+
+test('distance summary only compares adjacent pairs with confirmed locations', async () => {
+  const { widestGap } = await import('./collection-lines.ts')
+  const places = new Map<string, ScenicArea>([['a', lake], ['b', { ...lake, longitude: 120 }],
+    ['c', { ...lake, longitude: 10 }], ['d', { ...lake, longitude: 10.5 }],
+    ['pending', { ...lake, coordinate_status: 'unverified' }]])
+  for (const id of ['pending', 'missing']) {
+    assert.equal(widestGap(['a', id, 'c', 'd'], places), undefined)
+    const gap = widestGap(['a', 'b', id, 'c', 'd'], places)!
+    assert.equal(gap.index, 4)
+    assert.ok(gap.km > 40 && gap.km < 50)
+  }
+  assert.equal(widestGap(['a', 'b', 'c', 'd'], places)?.index, 2)
+})

@@ -232,3 +232,60 @@ test('documented site membership can cross the nearby radius without inheriting 
   assert.equal(highlights.length, 2)
   assert.ok(highlights.every(p => p.distance_km > 10 && !p.grade))
 })
+
+test('reviewed polygons preserve old IDs, city searches, separate banks and ungraded features', () => {
+  const review = JSON.parse(readFileSync(new URL('../../scripts/data/location-review.json', import.meta.url), 'utf8'))
+  const placesById = new Map(places.map(place => [place.slug, place]))
+  for (const row of review.corrections) {
+    const place = placesById.get(row.slug)!
+    assert.equal(place.grade, '5A')
+    if (row.slug === 'hongze-lake') {
+      assert.equal(place.coordinate_source, 'wikivoyage')
+      assert.deepEqual([place.latitude, place.longitude], [33.2474, 118.32896])
+      assert.equal(place.coordinate_review_url, row.identityUrl)
+      continue
+    }
+    if (!row.osmSlug) {
+      assert.equal(place.coordinate_status, 'unverified')
+      assert.deepEqual([place.latitude, place.longitude], row.previous)
+      continue
+    }
+    const feature = placesById.get(row.osmSlug)!
+    assert.equal(feature.grade, null)
+    assert.equal(feature.duplicate_of, row.component ? undefined : row.slug)
+    assert.deepEqual([place.latitude, place.longitude], row.representative)
+    assert.equal(feature.district_zh, row.district)
+    assert.equal(place.coordinate_source_url, row.coordinateUrl)
+    assert.ok(visibleInDiscovery(feature, 'travel', '', true))
+  }
+  const search = (term: string) => sortSearchResults(searchPlaces(places, term).filter(p => visibleInDiscovery(p, 'travel', term)), term)[0]
+  const east = search('山西壶口瀑布'), west = search('陕西壶口瀑布')
+  assert.equal(east.city_zh, '临汾市')
+  assert.equal(west.city_zh, '延安市')
+  assert.notEqual(east.longitude, west.longitude)
+  assert.equal(search('茶峒').slug, review.township.slug)
+  assert.equal(search('八泉峡').slug, 'taihang-mountains')
+  assert.equal(search('Helan Mountain Rock Art').slug, 'osm-w687881233')
+  assert.equal(placesById.get(review.rockArtHold.slug)?.coordinate_status, 'unverified')
+  const haikou = [
+    ['海口西天庙', 'wikivoyage-xitian-temple', '龙华区'],
+    ['Haikou Hainan Planning Exhibition Hall', 'wikivoyage-hainan-planning-exhibition-hall', '美兰区'],
+    ['海口海南省图书馆', 'wikivoyage-hainan-provincial-library', '琼山区'],
+  ]
+  for (const [term, slug, district] of haikou) {
+    const place = search(term)
+    assert.equal(place.slug, slug)
+    assert.equal(place.district_zh, district)
+    assert.equal(place.grade, null)
+    assert.equal(place.coordinate_source, 'wikivoyage')
+    assert.equal(place.guide_links?.en?.url, 'https://en.wikivoyage.org/wiki/Haikou')
+  }
+  assert.equal(placesById.get('osm-n14024249186')?.name_zh, '武圣庙')
+  assert.equal(placesById.get('wd-q11150077')?.name_zh, '海南省博物馆')
+  for (const row of review.profiles) {
+    const place = placesById.get(row.slug)!
+    assert.equal(place.description_zh, row.zh)
+    assert.equal(place.description_en, row.en)
+    assert.equal(place.description_sources?.en?.translation_by, 'Seekscape')
+  }
+})

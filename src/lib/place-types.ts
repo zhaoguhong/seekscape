@@ -1,6 +1,7 @@
 import type { Language } from './i18n.ts'
 
-export type CoordinateSource = 'wikipedia' | 'wikidata' | 'openstreetmap' | 'manual' | 'taiwan-tourism' | 'hong-kong-afcd' | 'geonames' | 'overture' | 'wikivoyage'
+export const COORDINATE_SOURCES = ['wikipedia', 'wikidata', 'openstreetmap', 'manual', 'taiwan-tourism', 'hong-kong-afcd', 'geonames', 'overture', 'wikivoyage'] as const
+export type CoordinateSource = typeof COORDINATE_SOURCES[number]
 export const SCENIC_GRADES = ['5A', '4A', '3A', '2A', '1A'] as const
 export type ScenicGrade = typeof SCENIC_GRADES[number]
 export type PlaceCategory = 'attraction' | 'mountain' | 'water' | 'park' | 'culture' | 'museum' | 'hiking' | 'viewpoint' | 'religious' | 'transport'
@@ -11,7 +12,7 @@ export interface GuideLink { url: string; language: Language; provider: string; 
 
 export interface ScenicArea {
   slug: string
-  duplicate_kind?: 'garden' | 'scenic-area'
+  duplicate_kind?: 'garden' | 'scenic-area' | 'location'
   duplicate_of?: string
   name_zh: string
   name_en: string
@@ -46,6 +47,7 @@ export interface ScenicArea {
   scope?: PlaceScope
   subtype?: string
   district_zh?: string
+  district_en?: string
   osm_id?: string
   osm_ids?: string[]
   name_en_source?: 'source' | 'transliteration'

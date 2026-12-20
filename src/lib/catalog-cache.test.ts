@@ -29,6 +29,10 @@ test('cache rejects incomplete manifests, duplicate IDs and rows that break sear
   await writeCatalogCache('current', [base, base])
   assert.equal(await readCatalogCache('current', 2), undefined)
   for (const fields of [{ city_zh: undefined }, { province_zh: undefined }, { aliases: 1 },
+    { categories: ['unused'] }, { scope: 'wrong' }, { trail_kind: 'road' }, { coordinate_source: null },
+    { grade: '6A', grade_snapshot: '2026-10-01' }, { grade: '5A' }, { grade: '5A', grade_snapshot: '2026-02-30' },
+    { grade: '4A', grade_snapshot: '2026-10', grade_source_url: 'https://not-a-roster.example/' },
+    { grade: '5A', grade_snapshot: '2026-10', subtype: 'pavilion' },
     { country_codes: ['bad!'] }, { latitude: 100 }, { coordinate_status: 'typo' }]) {
     await writeCatalogCache('current', [{ ...base, ...fields } as ScenicArea])
     assert.equal(await readCatalogCache('current', 1), undefined)

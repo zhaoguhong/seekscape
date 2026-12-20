@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import cityReview from '../data/municipal-city-review.json' with { type: 'json' }
 import cityFollowup from '../data/municipal-city-followup.json' with { type: 'json' }
+import points from '../data/coordinate-followup.json' with { type: 'json' }
 import publishedSlots from '../data/published-city-slots.json' with { type: 'json' }
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
@@ -62,6 +63,22 @@ function placeBounds(rows: ScenicArea[]): PlaceFile['bounds'] {
     Math.min(w, p.longitude), Math.min(s, p.latitude), Math.max(e, p.longitude), Math.max(n, p.latitude),
   ], [180, 90, -180, -90])
 }
+const oldPoints = new Map(points.records.filter(row => row.position).map(row => [row.slug, row.previous]))
+const restoredCities = new Set(points.records.filter(row => row.city).map(row => row.slug))
+const laterRestorations = new Set(points.records.filter(row => row.city && row.round === 2).map(row => row.slug))
+
+// Preserve geographic split membership for tabs that cached a previous ID
+// index. Only the sort keys use the old location, never the published data.
+function stableParts(rows: ScenicArea[]): ScenicArea[][] {
+  if (rows.length <= 1600 || !rows.some(p => oldPoints.has(p.slug))) return partitionCity(rows)
+  const current = new Map(rows.map(p => [p.slug, p]))
+  const keys = rows.map(p => {
+    const original = oldPoints.get(p.slug)
+    return original ? { ...p, latitude: original[0], longitude: original[1] } : p
+  })
+  return partitionCity(keys).map(group => group.map(p => current.get(p.slug)!))
+}
+
 function partitionCity(rows: ScenicArea[]): ScenicArea[][] {
   if (rows.length <= 1600) return [rows]
   const [west, south, east, north] = placeBounds(rows)
@@ -147,8 +164,8 @@ export async function createLocalCatalogAssets(directory: string) {
     let previous = place
     if (before) {
       // Retain former shard membership without reviving a disputed position.
-      previous = { ...place, ...before }
-    } else if ((formerEmptyCity.has(place.slug) || assigned.has(place.slug)) && place.city_zh) {
+      previous = { ...place, ...before, coordinate_status: 'unverified' }
+    } else if ((formerEmptyCity.has(place.slug) || assigned.has(place.slug) || restoredCities.has(place.slug)) && place.city_zh) {
       previous = { ...place, city_zh: '', city_en: '' }
     }
     addToCity(legacy, placeRegion(previous)!.id, previous)
@@ -164,12 +181,24 @@ export async function createLocalCatalogAssets(directory: string) {
     const stem = region + '-' + cityFileSlot(region, '')
     const previous = legacy.get(region)?.get('')
     if (!previous || Object.hasOwn(cityReview.municipalities, region)) throw Error('Check old city paths: ' + region)
-    for (const [i, rows] of partitionCity(previous).entries()) {
+    for (const [i, rows] of stableParts(previous).entries()) {
       const file = stem + (i ? '-' + i : '') + '.json'
       assets.set('local/v2/' + file, packJson(packPlaces(rows), assets.get('local/v1/' + file)))
     }
   }
   const changedEmptyRegions = new Set<string>()
+  for (const [region, cities] of legacy) {
+    const previous = cities.get('') ?? []
+    if (!previous.some(p => restoredCities.has(p.slug))) continue
+    const stem = 'local/v2/' + region + '-' + cityFileSlot(region, '') + '-remaining'
+    const first = previous.filter(p => !assigned.has(p.slug))
+    assets.set(stem + '.json', packJson(packPlaces(first)))
+    // Cached lookups from the first restoration still point to this part.
+    if (previous.some(p => laterRestorations.has(p.slug))) {
+      assets.set(stem + '-2.json', packJson(packPlaces(first.filter(p => !restoredCities.has(p.slug) || laterRestorations.has(p.slug)))))
+    }
+    changedEmptyRegions.add(region)
+  }
   // Old ID/name lookups cached in v2 tabs still point into the original
   // empty-city file. Keep that file, and keep existing populated city parts
   // stable by publishing the moved rows in a supplemental part.
@@ -189,20 +218,23 @@ export async function createLocalCatalogAssets(directory: string) {
     manifest.regions[region] = [...cities].map(([city, rows]) => {
       const stem = `local/v2/${region}-${cityFileSlot(region, city)}`
       const reviewedRegion = Object.hasOwn(cityReview.municipalities, region)
-      const regular = city ? rows.filter(p => !formerEmptyCity.has(p.slug) && !assigned.has(p.slug)) : rows
+      const regular = city ? rows.filter(p => !formerEmptyCity.has(p.slug) && !assigned.has(p.slug) && !restoredCities.has(p.slug)) : rows
       const migrated = city ? rows.filter(p => formerEmptyCity.has(p.slug)) : []
       const additions = city ? rows.filter(p => assigned.has(p.slug)) : []
-      const remainingSuffix = changedEmptyRegions.has(region) ? '-remaining-2' : '-remaining'
+      const remainingSuffix = assets.has(stem + '-remaining-2.json') ? '-remaining-3'
+        : changedEmptyRegions.has(region) ? '-remaining-2' : '-remaining'
       const batches = [
         { rows: regular, stem: (reviewedRegion || reassignedRegions.has(region)) && !city ? stem + remainingSuffix : stem },
         { rows: migrated, stem: stem + '-municipal' },
         { rows: additions, stem: stem + '-assigned' },
+        { rows: city ? rows.filter(p => restoredCities.has(p.slug) && !laterRestorations.has(p.slug)) : [], stem: stem + '-restored' },
+        { rows: city ? rows.filter(p => laterRestorations.has(p.slug)) : [], stem: stem + '-restored-2' },
       ]
       const parts: PlaceFile[] = []
       // Group geographically before splitting larger cities, so a single ID or
       // a 10 km search can decode fewer records. City order is restored at read.
       for (const batch of batches.filter(batch => batch.rows.length)) {
-        for (const [n, group] of partitionCity(batch.rows).entries()) {
+        for (const [n, group] of stableParts(batch.rows).entries()) {
           const file = batch.stem + (n ? '-' + n : '') + '.json'
           assets.set(file, packJson(packPlaces(group), assets.get(file.replace('local/v2/', 'local/v1/'))))
           parts.push({ file, count: group.length, bounds: placeBounds(group) })
