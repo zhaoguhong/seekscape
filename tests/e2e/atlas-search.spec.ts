@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { lookupShard } from '../../src/lib/local-catalog.ts'
 
 test.beforeEach(async ({ page }) => {
 	await page.route('https://tiles.openfreemap.org/**', (route) => route.abort())
@@ -79,11 +80,25 @@ test('searching the notes opens the chosen second match and Back restores its fo
 	await input.fill('苏州 假山')
 	await expect(page.locator('[data-theme="suzhou-gardens"] .atlas-excerpt')).toContainText('假山')
 	await expect(page.locator('[data-theme="jiangnan-gardens"]')).toHaveCount(0)
+	// An exact place can arrive between pointerdown and pointerup and push
+	// the second note out from under the pointer. Check both sides of that lookup.
+	const shard = '**/local/v2/names-' + lookupShard('白堤') + '.json*'
+	let release!: () => void
+	const wait = new Promise<void>((resolve) => {
+		release = resolve
+	})
+	await page.route(shard, (route) => wait.then(() => route.continue()))
+	const lookup = page.waitForRequest(shard)
 	await input.fill('白堤')
+	await lookup
+	const bridge = page.locator('[data-theme-member="osm-n1468743794"]')
+	const premature = await bridge.count()
+	release()
+	expect(premature).toBe(0)
+	await expect(page.locator('[data-search-place]').first()).toContainText('白堤')
 	const first = page.locator('[data-theme="west-lake-ten"]')
 	await expect(first.locator('.atlas-match')).toContainText('平湖秋月')
 	await expect(first.locator('.atlas-excerpt')).toContainText('白堤')
-	const bridge = page.locator('[data-theme-member="osm-n1468743794"]')
 	await expect(bridge).toHaveText('断桥残雪')
 	await bridge.click()
 	await expect(page.locator('.atlas-row[aria-expanded=true]')).toContainText('断桥残雪')

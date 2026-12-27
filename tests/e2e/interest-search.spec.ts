@@ -219,9 +219,22 @@ test('theme titles have a local answer and ambiguous aliases do not hide real na
 	await expect(guide).toHaveCount(3)
 	await expect(guide).toHaveText([/江南六大水乡古镇/, /中国古镇选集/, /浙北水乡/])
 	expect(downloads).toEqual([])
+	// Check the intermediate render too, even if it ends before fill returns.
+	const staleLinks = await page.locator('#place-results').evaluateHandle((results) => {
+		const links: string[] = []
+		const observer = new MutationObserver(() => {
+			if (results.getAttribute('aria-busy') === 'true') {
+				links.push(...Array.from(results.querySelectorAll('.guide-result a'), (link) => link.textContent || ''))
+			} else observer.disconnect()
+		})
+		observer.observe(results, { attributeFilter: ['aria-busy'] })
+		return links
+	})
 	await input.fill('五岳')
+	await expect(guide).toHaveCount(1)
 	await expect(guide).toHaveAttribute('href', /theme=five-peaks/)
 	await expect(places(page).first()).toContainText('泰安')
+	expect(await staleLinks.jsonValue()).toEqual([])
 })
 
 test('recent places are deduplicated across views, can be cleared and disappear on reload', async ({ page }) => {

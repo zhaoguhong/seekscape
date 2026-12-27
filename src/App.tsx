@@ -63,6 +63,7 @@ export default function App({ active }: { active: boolean }) {
   const pendingInterest = useRef<string | undefined>(undefined)
   const searchTerm = useMemo(() => normalizeSearch(query) ? query.trim() : '', [query])
   const deferredQuery = useDeferredValue(searchTerm)
+  const updatingQuery = searchTerm !== deferredQuery
   const pendingSubmit = useRef<{ query: string; mobile: boolean; source: Element | null } | undefined>(undefined)
   const [province, setProvince] = useState(initialSnapshot.province)
   const [city, setCity] = useState(initialSnapshot.city)
@@ -187,7 +188,9 @@ export default function App({ active }: { active: boolean }) {
     localRegion, searchCity, directory, {
       ids: lookupIds, center: nearbyView, editingQuery, query: view === 'explore' ? resultQuery : '', directoryFailed, retryDirectory,
       active, mapReady, ratedOnly, sample, seedOnly: emptySavedView || !!guide || (starter && !sample), selectedSlug,
-      enabled: !here && !ambiguous && (!browsingRegion || (!query && !searchCity && !ratedOnly) || !!directory || directoryFailed),
+      // Leaving a location search clears 'here' before the deferred request
+      // changes. Its empty place query must never start the national catalog.
+      enabled: !here && !request?.here && !ambiguous && (!browsingRegion || (!query && !searchCity && !ratedOnly) || !!directory || directoryFailed),
       urgent: !!(query || province || city || category || grade || scope || selectedSlug || sheetExpanded || view === 'saved' || discoveryMode === 'all' || withinView || nearbyView),
     })
   const snapshotRef = useRef<ExplorerSnapshot>(initialSnapshot)
@@ -849,14 +852,14 @@ export default function App({ active }: { active: boolean }) {
             </div>
             <div className="mobile-filter-footer"><button className="primary-button" onClick={() => { if (!mapReady) openSheet('results'); else { if (!withinView) focusResults(); collapseSheet() } }}><MapPin size={17} />{t(language, mapReady ? 'showMap' : 'placesList')}<span>{countLabel}</span></button></div>
             {activeFilters.length > 0 && <div className="active-filters" data-location-only={browsingRegion && !query && !district && !scope && !category && !grade && !withinView} aria-label={t(language, 'activeFilters')}>{activeFilters.map(filter => <button key={filter.id} type="button" onClick={filter.clear} aria-label={t(language, 'removeFilter', { name: filter.name })}>{filter.name}<X size={12} aria-hidden="true" /></button>)}</div>}
-            {searchTerm !== deferredQuery && <p className="search-progress" role="status">{t(language, 'searchingPlaces')}</p>}
+            {updatingQuery && <p className="search-progress" role="status">{t(language, 'searchingPlaces')}</p>}
             {here ? null : comparison.places ? <CompareControls selection={comparison} language={language}
               onMap={mapReady ? places => previewOnMap(places, true) : undefined}/> :
               <div className="results-heading"><h2 aria-live="polite" aria-atomic="true">{resultPage.more.length ? zh ? '地点记录' : 'Place records' : resultTitle}<span>{countLabel}</span></h2>
                 {listed.length > 0 && <CompareStart language={language} onStart={comparison.start}/>}
                 <button className="text-button results-map-button" disabled={!mapReady || (nearbyView ? !listed.length : !filtered.length && !searchRegion)} onClick={() => { if (!withinView) focusResults(); collapseSheet() }}>{t(language, 'mapResults')}<ArrowUpRightIcon /></button>
               </div>}
-            <div id="place-results" ref={listRef} tabIndex={-1} aria-busy={searchTerm !== deferredQuery} className={`results-scroll ${searchTerm !== deferredQuery ? 'is-updating' : ''}`} onScroll={(event) => { if (!event.currentTarget.getClientRects().length) return; listPositionRef.current.scrollTop = event.currentTarget.scrollTop; scheduleHistory() }}>
+            <div id="place-results" ref={listRef} tabIndex={-1} aria-busy={updatingQuery} className={`results-scroll ${updatingQuery ? 'is-updating' : ''}`} onScroll={(event) => { if (!event.currentTarget.getClientRects().length) return; listPositionRef.current.scrollTop = event.currentTarget.scrollTop; scheduleHistory() }}>
               {here ? active && <LocationSearch key={query} language={language} options={here}
                 onLocated={startNearby} onChooseCity={() => setPicker({})}/> : <>
               {browsingRegion && !request && !landmark && resultQuery && !withinView && !filtered.length && deferredQuery === searchTerm &&
@@ -864,14 +867,14 @@ export default function App({ active }: { active: boolean }) {
                 <ExplorerSuggestions term={resultQuery} language={language} province={searchProvince} city={searchCity} district={searchDistrict}
                   category={resultCategory} grade={resultGrade} scope={scope} directory={directory} onOpen={openPreviewPlace}
                   onCity={row => chooseDestination(row, undefined, true)} onSearch={name => browseResults({ query: name })}/>}
-              {guides && Array.isArray(guideIndex) && guideIndex.map(index => {
+              {!updatingQuery && guides && Array.isArray(guideIndex) && guideIndex.map(index => {
                 const option = guides.results[index]
                 return <div className="guide-result" key={index}>
                   <a onClick={followSiteLink} href={'?' + new URLSearchParams({ theme: option.theme, lang: language })}>
                     {zh ? '主题' : 'Theme'} · {option.title[language]} <ArrowRight size={14}/></a>
                 </div>
               })}
-              {guide && <div className="guide-result">
+              {!updatingQuery && guide && <div className="guide-result">
                 <a onClick={followSiteLink} href={'?' + new URLSearchParams({ theme: guide.theme, lang: language })}>
                   {guide.title[language]}{guide.label && ' · ' + guide.label[language]} <ArrowRight size={14}/></a>
                 <button type="button" className="text-button" onClick={() => browseResults({ outings: 'all' })}>

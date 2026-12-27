@@ -81,7 +81,8 @@ for (const view of ['themes', 'explore']) {
 	test(view + ' asks for location only by button and ignores a response after changing the query', async ({ page }) => {
 		const large: string[] = []
 		page.on('request', (req) => {
-			if (req.url().includes('/osm-index.json')) large.push(req.url())
+			// The worker may be cancelled before its first data request.
+			if (/\/(catalog\.worker-|osm-index\.json)/.test(req.url())) large.push(req.url())
 		})
 		await page.goto(view === 'themes' ? '/?lang=zh' : '/?view=explore&lang=zh')
 		const input = page.locator('input[type=search]:visible').first()
@@ -93,9 +94,11 @@ for (const view of ['themes', 'explore']) {
 		expect(await calls(page)).toBe(0)
 		await action.click()
 		await expect(action).toBeDisabled()
+		if (view === 'explore') await expect(page.locator('#place-results')).toHaveAttribute('aria-busy', 'false')
 		await input.fill('杭州公园')
 		await finish(page, true)
 		await expect(input).toHaveValue('杭州公园')
+		if (view === 'explore') await expect(page.locator('.search-destinations')).toContainText('杭州')
 		await expect(page.locator('.nearby-range')).toHaveCount(0)
 		await input.fill('附近 3 公里的公园')
 		await action.click()

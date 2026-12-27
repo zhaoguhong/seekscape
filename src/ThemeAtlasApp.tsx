@@ -109,12 +109,16 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
   const searching = !route.themeId && hasQuery
   const { intent, category, showExamples, searchKey, skipNational, exactOnly, hits, results, showingPlaces, currentPreview, inThemes, destination, setPreview, text } =
     useAtlasSearch(atlas, query, region, scope, topic, active && searching)
+  const pendingPreview = searching && !!intent.term && !intent.here && !exactOnly && (!currentPreview || currentPreview.loading)
+  // An exact place can push a note down or move it to the promoted slot.
+  // Expose its links only once they have their final position.
+  const pendingMatches = pendingPreview && !!hits[0]?.members.length
   const promoted = searching && (exactOnly || (!showingPlaces && !!hits[0]?.members.length)) ? hits[0] : undefined
   const intro = !searching && !filterCount && !expandedDirectory
   const showInterest = scope !== 'world' && !intent.term && !!(category || intent.grade || intent.outings || intent.activity)
   const interestName = intent.activity ? activities[intent.activity].label[language] : category ? t(language, category) : intent.grade ? intent.grade + (language === 'zh' ? ' 景区' : ' scenic areas') :
     intent.outings ? t(language, intent.outings === 'museum' ? 'museumIntent' : intent.outings) : ''
-  const related = intro ? starterThemes.flatMap(id => hits.filter(hit => hit.theme.id === id)) : promoted ? hits.slice(1) : hits
+  const related = intro ? starterThemes.flatMap(id => hits.filter(hit => hit.theme.id === id)) : pendingMatches ? [] : promoted ? hits.slice(1) : hits
   const keyboardTargets = intent.here ? '[data-search-here]' : intent.around && (!currentPreview || currentPreview.loading) ? '[data-search-around]' :
     promoted || !intent.term || (currentPreview && !currentPreview.loading)
     ? resultTargets : '[data-search-city],[data-search-place]'
@@ -229,7 +233,6 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
   }, [current, c.title, language, active])
   // Restore the directory only once its links exist. A keyboard visitor should
   // resume on the theme they opened, even after using the browser Back button.
-  const pendingPreview = searching && !!intent.term && !intent.here && !exactOnly && (!currentPreview || currentPreview.loading)
   const directoryRestored = useRef(false)
   useLayoutEffect(() => {
     if (!atlas || !active || !panel.current) return
@@ -484,6 +487,7 @@ export default function ThemeAtlasApp({ active }: { active: boolean }) {
                 region={region} language={language} favorites={favorites} onPreview={setPreview} onLeave={slug => { lastPlace.current = slug }}/>
             </Suspense>}
             {atlas && route.themeId && !current && <p role="status">{c.unavailable}</p>}
+            {pendingMatches && <small role="status">{t(language, 'searchingPlaces')}</small>}
             {atlas && related.length > 0 && <div className="atlas-list-heading">
               <h2>{intro ? (language === 'zh' ? '精选主题' : 'Featured') : searching ? (language === 'zh' ? '相关主题' : 'Related themes') : region ? regionName(REGIONS.find(r => r.id === region)!, language) : c.all}
                 <span>{related.length}</span>
