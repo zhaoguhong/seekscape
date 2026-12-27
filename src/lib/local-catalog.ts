@@ -1,10 +1,27 @@
 import { nearbyBounds, type NearbyRadius } from './geo.ts'
 import { normalizeSearch, distanceKm, placeRank, type DatasetMetadata, type MapBounds, type ScenicArea } from './scenic.ts'
-import { getRegion, placeRegion } from './regions.ts'
+import { getRegion, placeRegion, shortCity } from './regions.ts'
+import type { TravelCounts } from './city-coverage.ts'
+import type { Theme } from './themes.ts'
+import type { Activity } from './place-activity.ts'
+import type { PlaceCategory } from './place-types.ts'
 
 export interface PlaceFile { file: string; count: number; bounds: MapBounds }
-export interface CityFile extends PlaceFile { city: string; en: string; parts?: PlaceFile[] }
-export interface LocalDirectory { metadata: DatasetMetadata; regions: Record<string, CityFile[]>; spatial: string[] }
+export interface CityFile extends PlaceFile {
+  city: string; en: string; parts?: PlaceFile[]
+  districts?: [name: string, english?: string][]
+  travel?: TravelCounts
+}
+export type GuideResult = { theme: string; title: Theme['name']; label?: Theme['name']; ids: string[] }
+export interface LocalDirectory {
+  guides?: { queries: Record<string, number | number[]>; results: GuideResult[] }
+  venueNames?: string[]
+  rated?: PlaceFile
+  samples?: Partial<Record<Activity | PlaceCategory, PlaceFile>>
+  metadata: DatasetMetadata
+  regions: Record<string, CityFile[]>
+  spatial: string[]
+}
 export type Center = Pick<ScenicArea, 'latitude' | 'longitude'> & { radius?: NearbyRadius }
 export type SpatialTile = Record<string, [longitude: number, latitude: number][]>
 export function cityParts(city: CityFile): PlaceFile[] { return city.parts ?? [city] }
@@ -61,9 +78,13 @@ export function matchingCities(directory: LocalDirectory, query: string, region 
     if (region && id !== region) continue
     for (const city of cities) {
       if (!city.city) continue
-      const local = normalizeSearch(city.city.replace(/市$/, ''))
+      const local = normalizeSearch(shortCity(city.city))
       const english = normalizeSearch(city.en)
-      const length = Math.max(spelling.startsWith(local) ? local.length : 0,
+      const full = normalizeSearch(city.city)
+      // A bare 海南 normally denotes the province, not 海南藏族自治州.
+      const conflict = !region && city.city.endsWith('自治州') && getRegion(local)
+      const length = Math.max(spelling.startsWith(full) ? full.length : 0,
+        !conflict && local.length >= 2 && spelling.startsWith(local) ? local.length : 0,
         spelling.startsWith(english) ? english.length : 0)
       if (!length || length < longest) continue
       if (length > longest) { matches.length = 0; longest = length }

@@ -4,7 +4,7 @@ import type { MapCamera } from './map-layout.ts'
 
 export type AtlasVisit = {
   query: string; region: string; scope: string; topic: keyof typeof TOPICS | ''; reading: boolean
-  filtersOpen: boolean; top: number; directoryTop: number; camera?: MapCamera; focusPlace?: string
+  expandedDirectory?: boolean; filtersOpen: boolean; top: number; directoryTop: number; camera?: MapCamera; focusPlace?: string
 }
 
 export function readAtlasVisit(state: unknown): AtlasVisit | undefined {
@@ -22,6 +22,7 @@ export function readAtlasVisit(state: unknown): AtlasVisit | undefined {
     query: data.query, scope: ['world', 'national', 'region', 'city'].includes(data.scope) ? data.scope : '',
     region: REGIONS.some(r => r.id === data.region) ? data.region : '',
     topic: data.topic && Object.hasOwn(TOPICS, data.topic) ? data.topic : '',
+    expandedDirectory: data.expandedDirectory === true,
     reading: data.reading === true, filtersOpen: data.filtersOpen === true,
     top: finite(data.top, 0, Number.MAX_SAFE_INTEGER) ? data.top! : 0,
     directoryTop: finite(data.directoryTop, 0, Number.MAX_SAFE_INTEGER) ? data.directoryTop! : 0,

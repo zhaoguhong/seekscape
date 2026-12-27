@@ -51,6 +51,21 @@ test('search ranks exact local names ahead of other matches without removing sam
   assert.deepEqual(sortSearchResults(input, '  '), sortAreas(input))
 })
 
+test('location-qualified institution names outrank nearby stops without replacing a source title', () => {
+  const museum = Object.freeze({ ...areas[0], name_zh: '国立台湾博物馆', name_en: 'National Taiwan Museum',
+    province_zh: '台湾省', province_en: 'Taiwan', city_zh: '台北市', city_en: 'Taipei', aliases: [], pinyin: '' })
+  const hall = { ...museum, name_zh: museum.name_zh + '土银展示馆', name_en: museum.name_en + ' Exhibition Hall' }
+  const stop = { ...museum, name_zh: '博物馆公车站', name_en: 'Museum Bus Stop' }
+  for (const term of ['臺灣博物館', '台湾 博物馆', 'Taiwan Museum']) {
+    assert.equal(matchesExactSearchName(museum, term), true, term)
+    assert.equal(sortSearchResults([stop, hall, museum], term)[0], museum, term)
+  }
+  assert.equal(matchesExactSearchName(museum, 'Museum'), false)
+  assert.equal(matchesExactSearchName({ ...museum, name_en: 'National History Museum' }, 'History Museum'), false)
+  assert.equal(museum.name_zh, '国立台湾博物馆')
+  assert.deepEqual(museum.aliases, [])
+})
+
 test('location-aware search preserves English, pinyin and every region entry', () => {
   const base = areas.find(area => area.slug === 'west-lake')!
   const lake = { ...base, city_en: 'Hangzhou' }

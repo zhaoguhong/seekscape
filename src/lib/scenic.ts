@@ -1,6 +1,6 @@
 import type { FeatureCollection, Point } from 'geojson'
 import type { Language } from './i18n.ts'
-import { countryLabels, getRegion, regionName, shortProvince } from './regions.ts'
+import { countryLabels, getRegion, regionName, shortCity, shortProvince } from './regions.ts'
 
 export { shortProvince } from './regions.ts'
 
@@ -15,12 +15,12 @@ import { placeRank, sortByRank } from './place-rank.ts'
 export { featuredNames, placeRank, sortAreas } from './place-rank.ts'
 
 // Fold spelling only for lookup. Keep source names and editorial labels intact.
-import { normalizeSearch, normalizedPlaceNames } from './search-normalize.ts'
+import { normalizeSearch, normalizedPlaceNames, titleAfterLocation } from './search-normalize.ts'
 export { normalizeSearch, normalizeSearchSpelling } from './search-normalize.ts'
 
 interface SearchTerms { words: string[]; compact: string }
 interface SearchLocations { id: number; names: string[]; regional: Set<string>; fullDistrict?: string; englishDistrict?: string[]; mask: Int32Array }
-interface LocalTerms { remaining: string[]; qualified: SearchTerms[] }
+interface LocalTerms { remaining: string[]; qualified: SearchTerms[]; explicitLocation: boolean; districtQuery: boolean }
 interface SearchQuery extends SearchTerms { local: LocalTerms[] }
 interface SearchIndex { names: string; locations: SearchLocations }
 const searchCache = new WeakMap<ScenicArea, SearchIndex>()
@@ -78,7 +78,7 @@ function searchIndex(area: ScenicArea, preparedNames?: string): SearchIndex {
   }
   if (!locations) {
     const region = getRegion(area.province_zh)
-    const city = area.city_zh.replace(/(?:地区|市|盟|县|縣)$/, '')
+    const city = shortCity(area.city_zh)
     const district = (area.district_zh ?? '').replace(/[区區县縣乡鄉镇鎮]$/, '')
     const regional = new Set([
       ...countryLabels(area.country_codes, 'zh'), ...countryLabels(area.country_codes, 'en'),
@@ -136,6 +136,8 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
   let start = 0
   let end = query.compact.length
   let districtQuery = false
+  let explicitLocation = false
+  let bareDistrict = false
   const terms: SearchTerms[] = []
   // Accept both "杭州西湖" and "西湖 杭州", including full administrative
   // names. Only recorded locations are removed; no city is inferred from a name.
@@ -144,15 +146,22 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
     const suffix = locations.names.find(name => name.length <= end - start && query.compact.startsWith(name, end - name.length))
     // A district can share the sought name (西湖区 / 西湖). Prefer removing
     // a recorded city/province on the other edge before swallowing that name.
-    if (suffix && (!prefix || (!locations.regional.has(prefix) && locations.regional.has(suffix)))) end -= suffix.length
-    else if (prefix) start += prefix.length
-    else break
+    if (!prefix && !suffix) break
+    const fromEnd = suffix && (!prefix || (!locations.regional.has(prefix) && locations.regional.has(suffix)))
+    const part = fromEnd ? suffix : prefix!
+    if (fromEnd) end -= part.length
+    else start += part.length
+    const district = part === locations.fullDistrict || !!locations.englishDistrict?.includes(part)
+    explicitLocation ||= locations.regional.has(part) || district
     if (start === end) {
       // 杭州西湖区 asks for the whole district. 杭州西湖 still asks for a
       // landmark, and a district-only match must not count as an exact name.
-      districtQuery = !!prefix && (prefix === locations.fullDistrict || !!locations.englishDistrict?.includes(prefix))
+      districtQuery = district
+      bareDistrict = !districtQuery && !locations.regional.has(part) && !!terms.length
       break
     }
+    // 朝阳区 is a district, not a place containing 区 anywhere in 朝阳市.
+    if (end - start === 1 && /[区县市旗乡镇]/.test(query.compact[start])) break
     const words: string[] = []
     let position = 0
     for (const word of query.words) {
@@ -167,9 +176,12 @@ function localNameTerms(query: SearchQuery, locations: SearchLocations): LocalTe
   // places. Check those once per query, leaving just the name for each row.
   // "District" in another district must not turn an unrelated park named
   // Xinyi into a match for the complete phrase "Xinyi District".
-  const remaining = districtQuery ? [] : query.words.filter(word => !locations.names.some(name =>
-    name.includes(word) && (!locations.englishDistrict?.includes(name) || query.compact.includes(name))))
-  const result = { remaining, qualified: terms }
+  // Keep the bare landmark when it is separated by a space, too. Otherwise
+  // 杭州 西湖 would match every garden in 西湖区 while 杭州西湖 would not.
+  const remaining = districtQuery ? [] : bareDistrict ? terms[terms.length - 1].words : query.words.filter(word =>
+    !locations.names.some(name => name.includes(word) && (name === word || !/^..+[区县市旗乡镇]$/.test(word)) &&
+      (!locations.englishDistrict?.includes(name) || query.compact.includes(name))))
+  const result = { remaining, qualified: terms, explicitLocation, districtQuery }
   query.local[locations.id] = result
   return result
 }
@@ -213,6 +225,12 @@ export function searchPlaces(areas: ScenicArea[], query: string, criteria?: Plac
   return matches
 }
 
+// Reuse the same knowledge of regional prefixes and suffixes as ranking.
+export function hasLocationQualifier(area: ScenicArea, query: string) {
+  const { explicitLocation, qualified } = localNameTerms(searchQuery(query), searchIndex(area).locations)
+  return explicitLocation && qualified.some(term => term.compact.length >= 2)
+}
+
 export function matchesExactSearchName(area: ScenicArea, query: string): boolean {
   const terms = searchQuery(query)
   if (!terms.compact) return false
@@ -243,25 +261,49 @@ export function searchResultRank(area: ScenicArea, query: string, rank = placeRa
   const terms = searchQuery(query)
   if (!terms.compact) return rank
   const index = searchIndex(area)
-  const { qualified: localTerms } = localNameTerms(terms, index.locations)
-  const nameRank = exact ? 0 : nameMatchRank(index.names, terms)
-  // A full official name may itself include its recorded city. Treat it as
-  // equally local as an exact short name after stripping that city prefix.
-  const directRank = nameRank === 0 && localTerms.length ? 0 : nameRank * 2 + 1
+  const { qualified: localTerms, explicitLocation, districtQuery } = localNameTerms(terms, index.locations)
+  let nameRank = exact ? 0 : nameMatchRank(index.names, terms)
+  if (nameRank === 2 && terms.compact.length >= 2 && titleAfterLocation(area)?.startsWith(terms.compact)) nameRank = 1
+  // A city may be part of the venue name. For 成都大熊猫, let a documented
+  // 成都大熊猫… entry compete with 大熊猫… exhibits on the same prefix tier.
+  // A bare district such as 南浔 in 南浔古镇 may be part of the name. A
+  // scenic entry without district data must still compete on equal terms.
+  const offset = explicitLocation && localTerms[0]?.compact.length >= 2 ? 0 : 1
+  const directRank = nameRank * 2 + offset
   // A whole city or country outranks an unrelated substring, e.g. Paris
   // before "The Parisian Macao". Exact place names still take precedence.
-  let localRank = index.locations.regional.has(terms.compact) ? 2 : 9
-  for (const local of localTerms) localRank = Math.min(localRank, nameMatchRank(index.names, local) * 2)
-  return Math.min(directRank, localRank) * 10000 + rank
+  let localRank = districtQuery || index.locations.regional.has(terms.compact) ? 2 : 9
+  for (const local of localTerms) {
+    let match = nameMatchRank(index.names, local)
+    if (explicitLocation && /^(?:博物馆|展览馆|美术馆|图书馆|公园|动物园|植物园|科技馆|museum|park|zoo)$/.test(local.compact)) {
+      // 武汉博物馆 can be a full title, even in 湖北省武汉市博物馆.
+      // A row called only 博物馆 should not outrank a named local venue.
+      if (match === 0 && index.names.startsWith('\0' + local.compact + '\0')) match = 3
+      const city = normalizeSearch(shortCity(area.city_zh))
+      if (city && terms.compact.includes(city) && index.names.startsWith('\0' + city + local.compact + '\0')) match = 0
+    }
+    localRank = Math.min(localRank, match * 2 + offset)
+  }
+  // When evidence ties, prefer the actual title (昆明湖) over an alias
+  // of another site (滇池). Keep the alias and its place in the results.
+  const alias = (nameRank === 0 || localRank === 0) && !index.names.startsWith('\0' + terms.compact + '\0')
+  return Math.min(directRank, localRank) * 10000 + rank + Number(alias)
 }
 
 // A city plus a partial landmark name can also be the exact name of a
 // distant venue. Promote the best local hit while preserving the alternatives.
 export function preferLocalSearchResult(sorted: ScenicArea[], query: string): ScenicArea[] {
   const terms = searchQuery(query)
-  const index = sorted.findIndex(area => {
+  const index = sorted.findIndex((area, position) => {
     const item = searchIndex(area)
-    return localNameTerms(terms, item.locations).qualified.some(local => nameMatchRank(item.names, local) <= 2)
+    const { explicitLocation, qualified } = localNameTerms(terms, item.locations)
+    // Keep a full local district landmark such as 朝阳公园 ahead of a
+    // partial park match from an identically named city (朝阳市).
+    if (position === 0 && ((qualified.length && nameMatchRank(item.names, terms) === 0) ||
+      (terms.compact.endsWith('公园') && normalizeSearch(area.name_zh) === terms.compact))) return true
+    // A single remaining character is weak evidence: 千佛山 can split
+    // into 千 and 佛山, but that should not promote 千灯湖公园 in Foshan.
+    return explicitLocation && qualified.some(local => local.compact.length >= 2 && nameMatchRank(item.names, local) <= 2)
   })
   if (index <= 0) return sorted
   const [local] = sorted.splice(index, 1)

@@ -11,9 +11,14 @@ import publishedSlots from '../data/published-city-slots.json' with { type: 'jso
 import { gzipSync } from 'node:zlib'
 import type { ThemeAtlas } from '../../src/lib/themes.ts'
 import { assembleCatalog, withWorldCounts } from '../../src/lib/catalog-assembly.ts'
+import { countTravelPlaces } from '../../src/lib/city-coverage.ts'
+import { guideResults } from './guide-results.ts'
+import { interestExamples } from './interest-examples.ts'
 import { lookupShard, lookupShardCount, packPlaces, searchCard, spatialTile, type PlaceFile, type SpatialTile, type ExactNames, type LocalDirectory } from '../../src/lib/local-catalog.ts'
-import { countryLabels, placeRegion } from '../../src/lib/regions.ts'
-import { hasVerifiedPosition, normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
+import { countryLabels, placeRegion, REGIONS, shortCity, shortProvince } from '../../src/lib/regions.ts'
+import { regionalNameForms } from '../../src/lib/search-normalize.ts'
+import { suggestionFile, suggestionNames, suggestionShard, suggestionShardCount } from '../../src/lib/suggest-index.ts'
+import { getCategories, hasVerifiedPosition, normalizeSearchSpelling, normalizeSearch, type ScenicArea } from '../../src/lib/scenic.ts'
 import type { Plugin } from 'vite'
 
 const seedFiles = ['scenic-areas.json', 'open-places.json', 'enrichments.json', 'metadata.json', 'theme-atlas.json', 'world-places.json']
@@ -37,13 +42,25 @@ function packJson(value: unknown, previous?: {source: string; compressed: Buffer
 }
 
 export async function createThemeAssets(directory: string) {
-  const atlas: ThemeAtlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
+  const atlas: ThemeAtlas & { preview: ScenicArea[] } = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
+  // Short theme names do not necessarily reveal the type. For instance,
+  // Hong Kong Trail has “island” in its Chinese name. Reuse the catalog
+  // classification for the exact ID without copying any site designation.
+  const records = await Promise.all(['scenic-areas', 'open-places', 'world-places'].map(async file =>
+    JSON.parse(await readFile(join(directory, file + '.json'), 'utf8')) as ScenicArea[]))
+  const catalog = new Map([...records.flat(), ...atlas.preview].map(row => [row.slug, row]))
   const summaries = Object.fromEntries(Object.entries(atlas.places).map(([id, place]) => {
     const { description_en, description_zh, guide_links, ...summary } = place
-    return [id, summary]
+    const row = catalog.get(id)
+    if (!row) throw Error('Missing catalog record for theme member ' + id)
+    return [id, { ...summary, categories: getCategories(row) }]
   }))
   const discoveryMembers = Object.values(atlas.places).filter(p => p.description_zh && p.description_en && hasVerifiedPosition(p)).map(p => p.slug)
   const assets = new Map([['theme-directory.json', packJson({ themes: atlas.themes, places: summaries, discoveryMembers })]])
+  // Text is shared by the search index and the region cards. Keep it off the
+  // home page's critical path and leave source links in the per-theme files.
+  assets.set('theme-text.json', packJson(Object.fromEntries(Object.entries(atlas.places).map(([id, place]) =>
+    [id, [place.description_zh, place.description_en]]))))
   assets.set('theme-memberships.json', packJson(atlas.themes.map(({ id, name, members, source }) => ({ id, name, members, source }))))
   for (const theme of atlas.themes) {
     const notes = Object.fromEntries(theme.members.map(id => {
@@ -171,9 +188,44 @@ export async function createLocalCatalogAssets(directory: string) {
     addToCity(legacy, placeRegion(previous)!.id, previous)
   }
   const manifest: LocalDirectory = { metadata: withWorldCounts(metadata, worldCount), regions: {}, spatial: [] }
+  // A complete park name can also look like a city followed by 公园.
+  // Keep names backed by a local record or a guide, and common names
+  // shared across several catalog entries. A space still means a filter.
+  const locationNames = new Set([...REGIONS.map(r => shortProvince(r.name_zh)),
+    ...[...groups.values()].flatMap(cities => [...cities.keys()].filter(Boolean).flatMap(city => [city, shortCity(city)]))]
+    .map(normalizeSearch))
+  const venueNames = new Set<string>()
+  const counts = new Map<string, number>()
+  for (const place of places) {
+    if (place.duplicate_of || !/公[园園]$/.test(place.name_zh)) continue
+    const name = normalizeSearch(place.name_zh)
+    const prefix = name.slice(0, -2)
+    if (!locationNames.has(prefix)) continue
+    const local = [place.city_zh, shortCity(place.city_zh), shortProvince(place.province_zh)]
+      .some(s => normalizeSearch(s) === prefix)
+    const count = (counts.get(name) ?? 0) + 1
+    counts.set(name, count)
+    if (local || place.has_guide || place.grade || Object.values(place.guide_links ?? {}).some(link => link?.kind !== 'sourceInfo') ||
+        count >= 5) venueNames.add(name)
+  }
+  manifest.venueNames = [...venueNames].sort()
   const spatial = new Map<string, SpatialTile>()
   const legacyCounts = Object.fromEntries([...legacy].map(([id, cities]) => [id, [...cities.values()].reduce((n, rows) => n + rows.length, 0)]))
   const assets = legacyLocalAssets(legacy, { ...metadata, regionCounts: legacyCounts })
+  // Positive rating filters can use a small subset of the final catalog.
+  // Include complete reviewed rows, never proposals or inherited grades.
+  const rated = places.filter(place => place.grade)
+  if (rated.length) {
+    manifest.rated = { file: 'local/v2/rated.json', count: rated.length, bounds: placeBounds(rated) }
+    assets.set(manifest.rated.file, packJson(packPlaces(rated)))
+  }
+  manifest.samples = {}
+  for (const [key, rows] of interestExamples(places)) {
+    if (!rows.length) continue
+    const file = 'local/v2/examples-' + key + '.json'
+    manifest.samples[key] = { file, count: rows.length, bounds: placeBounds(rows) }
+    assets.set(file, packJson(packPlaces(rows)))
+  }
   // A tab with a cached ID lookup can still request any old part of an
   // unassigned city. Recreate its original geographic partitions, including
   // the four Taiwan shards, and give today's remaining rows a new stem.
@@ -213,6 +265,7 @@ export async function createLocalCatalogAssets(directory: string) {
     }
   }
   const names: ExactNames[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
+  const suggestions: ExactNames[] = Array.from({ length: suggestionShardCount }, () => Object.create(null))
   const locations: Record<string,string>[] = Array.from({ length: lookupShardCount }, () => Object.create(null))
   for (const [region, cities] of groups) {
     manifest.regions[region] = [...cities].map(([city, rows]) => {
@@ -249,20 +302,33 @@ export async function createLocalCatalogAssets(directory: string) {
             }
             const card = searchCard(p, file)
             const countries = p.country_codes ? [...countryLabels(p.country_codes, 'zh'), ...countryLabels(p.country_codes, 'en')] : []
-            const keys = new Set([p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? []), ...countries].filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
+            const namesForSearch = [p.name_zh, p.name_en, p.pinyin, ...(p.aliases ?? []), ...countries, ...(regionalNameForms(p) ?? [])]
+            const keys = new Set(namesForSearch.filter(Boolean).flatMap(name => [normalizeSearchSpelling(name), normalizeSearch(name)]))
             for (const key of keys) if (key) (names[lookupShard(key)][key] ??= []).push(card)
+            for (const key of suggestionNames(p)) (suggestions[suggestionShard(key)!][key] ??= []).push(card)
           }
         }
       }
+      // Only list recorded districts. An unassigned point remains unassigned.
+      const labels = new Map<string, string | undefined>()
+      if (city && region !== 'world') for (const p of rows) {
+        if (!p.duplicate_of && p.district_zh && p.district_zh !== city)
+          labels.set(p.district_zh, labels.get(p.district_zh) || p.district_en)
+      }
+      const districts = Array.from(labels, ([name, en]): [string, string?] => en ? [name, en] : [name])
       return { city, en: rows.find(p => p.city_en)?.city_en || city, file: parts[0].file, count: rows.length,
-        bounds: placeBounds(rows), ...(parts.length > 1 ? { parts } : {}) }
+        travel: region === 'world' ? undefined : countTravelPlaces(rows),
+        bounds: placeBounds(rows), ...(districts.length ? { districts } : {}), ...(parts.length > 1 ? { parts } : {}) }
     })
   }
   for (let i = 0; i < lookupShardCount; i++) {
     assets.set('local/v2/names-' + i + '.json', packJson(names[i]))
     assets.set('local/v2/ids-' + i + '.json', packJson(locations[i]))
   }
+  for (const [index, shard] of suggestions.entries()) assets.set(suggestionFile(index), packJson(shard))
   for (const [file, entries] of spatial) assets.set(file, packJson(entries))
+  const atlas: ThemeAtlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
+  manifest.guides = guideResults(atlas, names)
   manifest.spatial = [...spatial.keys()].sort()
   assets.set('local/v2/directory.json', packJson(manifest))
   return assets
@@ -284,7 +350,7 @@ export function startupAssets(directory: string, version: string): Plugin {
       server.watcher.on('all', (_event, file) => { if (inputs.has(file)) { seed = undefined; themes = undefined } })
       server.middlewares.use((request, response, next) => {
         const path = new URL(request.url ?? '/', 'http://localhost').pathname
-        const match = path.match(/\/data\/(catalog-seed\.json|theme-(?:directory|memberships)\.json|theme-notes\/[a-z0-9-]+\.json|local\/v[12]\/[a-z0-9-]+\.json)(?:\.gz)?$/)
+        const match = path.match(/\/data\/(catalog-seed\.json|theme-(?:directory|memberships|text)\.json|theme-notes\/[a-z0-9-]+\.json|local\/v[12]\/[a-z0-9-]+\.json)(?:\.gz)?$/)
         if (!match) { next(); return }
         const name = match[1]
         const assetRequest = name.startsWith('local/')

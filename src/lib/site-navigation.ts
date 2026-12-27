@@ -1,5 +1,10 @@
 import type { MouseEvent } from 'react'
 import { usesExplorer } from './themes.ts'
+import { emptyExplorerSnapshot } from './navigation.ts'
+import { hasVerifiedPosition } from './geo.ts'
+import type { ScenicArea } from './place-types.ts'
+import type { NearbyView } from './nearby-discovery.ts'
+import type { NeighborhoodOptions } from './destination-search.ts'
 import type { Language } from './i18n.ts'
 
 import { restoreLanguage } from './visit-preferences.ts'
@@ -45,6 +50,32 @@ export function switchSiteView(view: SiteView, language: Language) {
   url.searchParams.set('lang', language)
   const state = previous?.state
   enter(url, state?.seekscape ? { ...state, fromSiteLink: false, seekscape: { ...state.seekscape, hasParent: false } } : state)
+}
+
+// Only the private history entry records the destination collection.
+export function openSavedCollection(language: Language, selectedCollection: string) {
+  leaveView()
+  const url = new URL(location.pathname, location.href)
+  url.searchParams.set('view', 'saved')
+  url.searchParams.set('lang', language)
+  const snapshot = { ...emptyExplorerSnapshot('saved'), selectedCollection }
+  enter(url, { seekscape: { version: 2, view: 'saved', hasParent: true, snapshot } })
+}
+
+// Match the existing nearby view. Coordinates are local to this history
+// entry. A link to a place never requests the device's position.
+export function openNeighborhood(place: ScenicArea, language: Language, options?: NeighborhoodOptions) {
+  if (!hasVerifiedPosition(place)) return
+  openNearbyView({ ...options, latitude: place.latitude, longitude: place.longitude, originSlug: place.slug }, language)
+}
+
+export function openNearbyView(nearbyView: NearbyView, language: Language) {
+  leaveView()
+  const url = new URL(location.pathname, location.href)
+  url.searchParams.set('view', 'explore')
+  url.searchParams.set('lang', language)
+  const snapshot = { ...emptyExplorerSnapshot(), sheetExpanded: true, nearbyView }
+  enter(url, { seekscape: { version: 2, view: 'explore', hasParent: true, snapshot } })
 }
 
 export function followsInPlace(event: MouseEvent<HTMLAnchorElement>) {

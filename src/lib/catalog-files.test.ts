@@ -17,6 +17,16 @@ test('the release directory needs every region and complete, distinct city files
   })
   const valid = fixture()
   assert.equal(checkDirectory(valid), valid)
+  const guide = fixture()
+  const label = { zh: '看水景', en: 'Pond views' }
+  guide.guides = { queries: { 看水景: 0 },
+    results: [{ title: label, label, theme: 'gardens', ids: ['garden'] }] }
+  assert.equal(checkDirectory(guide), guide)
+  guide.guides.queries.看水景 = 1
+  assert.throws(() => checkDirectory(guide), /Invalid theme guides/)
+  guide.guides.queries.看水景 = 0
+  guide.guides.results[0].ids.push('garden')
+  assert.throws(() => checkDirectory(guide), /Invalid theme guides/)
   const absent = fixture()
   delete absent.regions.taiwan
   assert.throws(() => checkDirectory(absent))

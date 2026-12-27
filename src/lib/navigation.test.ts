@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { emptyExplorerSnapshot, explorerUrl, readExplorerUrl } from './navigation.ts'
+import { detailFilterKey, emptyExplorerSnapshot, explorerUrl, readExplorerUrl } from './navigation.ts'
 
 test('explorer URLs retain meaningful filters and preserve language and unrelated parameters', () => {
   const snapshot = { ...emptyExplorerSnapshot(), query: '杭州 西湖', province: 'zhejiang', city: '杭州市',
@@ -13,6 +13,20 @@ test('explorer URLs retain meaningful filters and preserve language and unrelate
   assert.equal(cleared.searchParams.has('place'), false)
   assert.equal(cleared.searchParams.has('q'), false)
   assert.equal(cleared.searchParams.get('lang'), 'en')
+})
+
+test('temporary details are bound to explicit search filters, never an unfiltered or saved view', () => {
+  const link = new URL('https://seekscape.test/?view=explore&details=1')
+  assert.equal(readExplorerUrl(link).expandedDetails, undefined)
+  const normal = emptyExplorerSnapshot()
+  const scoped = { ...normal, province: 'guangdong', city: '广州市', category: 'hiking' as const, expandedDetails: true as const }
+  const url = explorerUrl(link, scoped)
+  assert.equal(readExplorerUrl(url).expandedDetails, true)
+  assert.equal(detailFilterKey(readExplorerUrl(url)), detailFilterKey(scoped))
+  assert.notEqual(detailFilterKey(scoped), detailFilterKey({ ...scoped, city: '深圳市' }))
+  assert.equal(explorerUrl(url, { ...normal, expandedDetails: true }).searchParams.has('details'), false)
+  url.searchParams.set('view', 'saved')
+  assert.equal(readExplorerUrl(url).expandedDetails, undefined)
 })
 
 test('invalid shared filters cannot hide the catalog behind unsupported values', () => {

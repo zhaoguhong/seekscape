@@ -9,6 +9,10 @@ import { join } from 'node:path'
 const derivedRules = [
   '../../src/lib/rating-subject.ts', '../../src/lib/catalog-validation.ts', '../data/rating-subject-holds.json',
   '../../src/lib/search-normalize.ts', '../data/published-city-slots.json', '../data/municipal-city-review.json', '../data/municipal-city-followup.json',
+  '../../src/lib/suggest-index.ts', '../../src/lib/city-coverage.ts', '../../src/lib/place-activity.ts',
+  '../../src/lib/beaches.ts', '../../data-snapshot/static/coast-search-audit.json',
+  './guide-results.ts', '../../src/lib/theme-choice-search.ts', '../../src/lib/theme-choices.ts', '../../src/lib/themes.ts',
+  './interest-examples.ts', '../../src/lib/nearby-discovery.ts', '../../src/data/outing-groups.json',
   '../data/city-gaps.json', '../data/coordinate-followup.json', './startup-assets.ts', '../../src/lib/catalog-assembly.ts', '../../src/lib/local-catalog.ts',
   '../../src/lib/place-types.ts', '../../src/lib/place-filters.ts', '../../src/lib/place-rank.ts', '../../src/lib/geo.ts', '../../src/lib/scenic.ts', '../../src/lib/discovery.ts', '../../src/lib/regions.ts',
 ]

@@ -3,10 +3,16 @@ import pointReview from './data/coordinate-followup.json' with { type: 'json' }
 import { verifyPublishedIds } from './lib/published-ids.ts'
 import { gunzipSync } from 'node:zlib'
 import { REGIONS } from '../src/lib/regions.ts'
+import { countTravelPlaces } from '../src/lib/city-coverage.ts'
+import { isTravelPlace } from '../src/lib/discovery.ts'
+import { activities, matchesActivity } from '../src/lib/place-activity.ts'
+import { hasVerifiedPosition } from '../src/lib/geo.ts'
+import coast from '../data-snapshot/static/coast-search-audit.json' with { type: 'json' }
 import { lstat, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { lookupShard, lookupShardCount, cityParts, unpackPlaces } from '../src/lib/local-catalog.ts'
-import { distanceKm, makeGeoJSON } from '../src/lib/scenic.ts'
+import { suggestionFile, suggestionNames, suggestionShard, suggestionShardCount } from '../src/lib/suggest-index.ts'
+import { distanceKm, getCategories, makeGeoJSON } from '../src/lib/scenic.ts'
 import { connectionLines } from '../src/lib/collection-lines.ts'
 import { placeMapLinks } from '../src/lib/place-maps.ts'
 import { exportEntry } from '../src/lib/collection-export.ts'
@@ -53,6 +59,10 @@ async function readPair(file) {
   return JSON.parse(plain)
 }
 const directory = await readPair('theme-directory.json')
+assert.deepEqual(JSON.parse(await readFile(path.join(root, 'data/coast-search-audit.json'))), coast)
+assert.equal(Object.keys(coast.positions).length, coast.counts.matched)
+const themeText = await readPair('theme-text.json')
+assert.deepEqual(Object.keys(themeText).sort(), Object.keys(directory.places).sort(), 'Missing theme text')
 assert(directory.themes.length > 0, 'Empty theme directory')
 assert(html.indexOf('charset=') >= 0 && html.indexOf('charset=') < html.indexOf('modulepreload'))
 checkMetadata(html, '')
@@ -61,7 +71,10 @@ for (const theme of directory.themes) {
   const page = await readFile(path.join(root, target, 'index.html'), 'utf8')
   assert(html.includes('href="' + base + target + '"'), target)
   checkMetadata(page, target)
-  await readPair('theme-notes/' + theme.id + '.json')
+  const notes = await readPair('theme-notes/' + theme.id + '.json')
+  for (const id of theme.members) {
+    assert.deepEqual(themeText[id], [notes[id].description_zh, notes[id].description_en], 'Mismatched theme text for ' + id)
+  }
 }
 if (origin) {
   assert((await lstat(path.join(root, 'share-mark.png'))).size > 0)
@@ -71,7 +84,8 @@ if (origin) {
   assert.equal(new Set(urls).size, urls.length)
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(), urls.sort())
 }
-await readPair('catalog-seed.json')
+const seed = await readPair('catalog-seed.json')
+const seedIds = new Set([...seed.base, ...seed.extra, ...seed.world, ...seed.preview].map(row => row.slug))
 await readPair('theme-memberships.json')
 
 // Both formats remain public. Resolve every ID to its actual city part, including
@@ -92,17 +106,62 @@ async function checkCatalog(version, buckets) {
   if (current) regions.push('world')
   assert.deepEqual(Object.keys(local.regions).sort(), regions.sort())
   const destinations = new Map()
-  for (const city of Object.values(local.regions).flat()) {
+  const suggestions = new Map()
+  const rated = new Map()
+  const remainingCoast = new Set(Object.keys(coast.positions))
+  const samples = new Map()
+  if (current) {
+    const guides = local.guides
+    for (const { theme, title, label, ids } of guides.results) {
+      const match = directory.themes.find(t => t.id === theme)
+      assert.deepEqual(title, match.name)
+      assert(ids.length && ids.every(id => seedIds.has(id)))
+      assert.deepEqual(label ? match.members.filter(id => ids.includes(id)) : match.members, ids)
+    }
+    assert(Object.values(guides.queries).flat().every(n => guides.results[n]))
+    const expected = [...Object.keys(activities), 'mountain', 'water', 'park', 'hiking', 'religious', 'museum']
+    assert.deepEqual(Object.keys(local.samples).sort(), expected.sort())
+    for (const [key, description] of Object.entries(local.samples)) {
+      assert.equal(description.file, 'local/v2/examples-' + key + '.json')
+      const rows = unpackPlaces(await readPair(description.file))
+      assert.equal(rows.length, description.count)
+      assert(rows.length && rows.length <= 24 && new Set(rows.map(r => r.slug)).size === rows.length)
+      for (const row of rows) {
+        assert(isTravelPlace(row) && hasVerifiedPosition(row) && !row.country_codes?.length)
+        assert(activities[key] ? matchesActivity(row, key) : getCategories(row).includes(key), key + '/' + row.slug)
+        if (samples.has(row.slug)) assert.deepEqual(row, samples.get(row.slug))
+        samples.set(row.slug, row)
+      }
+    }
+  }
+  for (const [region, cities] of Object.entries(local.regions)) for (const city of cities) {
+    const districts = new Map()
+    const cityRows = []
     const parts = cityParts(city)
     assert.equal(parts.reduce((sum, part) => sum + part.count, 0), city.count, city.file)
     for (const { file, count } of parts) {
       const rows = unpackPlaces(await readPair(file))
       assert.equal(rows.length, count, file)
+      if (current && region !== 'world') cityRows.push(...rows)
       for (const row of rows) {
         assert.equal(row.city_zh || '', city.city, file + ': ' + row.slug)
         assert(!destinations.has(row.slug), 'Duplicate ID: ' + row.slug)
         destinations.set(row.slug, file)
         if (current) {
+          if (city.city && region !== 'world' && !row.duplicate_of && row.district_zh && row.district_zh !== city.city) {
+            if (!districts.has(row.district_zh)) districts.set(row.district_zh, new Set())
+            if (row.district_en) districts.get(row.district_zh).add(row.district_en)
+          }
+          if (row.grade) rated.set(row.slug, row)
+          if (remainingCoast.delete(row.slug)) assert(matchesActivity(row, 'coast'), 'Stale coastal point: ' + row.slug)
+          if (samples.has(row.slug)) {
+            assert.deepEqual(samples.get(row.slug), row, 'Sample mismatch: ' + row.slug)
+            samples.delete(row.slug)
+          }
+          const names = suggestionNames(row)
+          if (names.size) suggestions.set(row.slug, names)
+          const member = directory.places[row.slug]
+          if (member) assert.deepEqual(member.categories, getCategories(row), 'Theme category mismatch: ' + row.slug)
           const decision = reviewed.get(row.slug)
           if (decision) {
             const held = decision.decision === 'hold'
@@ -137,9 +196,47 @@ async function checkCatalog(version, buckets) {
         } else checkStatus(row, file)
       }
     }
+    if (current) {
+      if (region !== 'world') assert.deepEqual(city.travel, countTravelPlaces(cityRows), 'Travel counts: ' + city.file)
+      assert.equal(city.districts?.length ?? 0, districts.size, 'District count: ' + city.file)
+      for (const [name, english] of city.districts ?? []) {
+        const labels = districts.get(name)
+        assert(labels && (english ? labels.has(english) : !labels.size), 'District mismatch: ' + city.file + '/' + name)
+        districts.delete(name)
+      }
+      assert.equal(districts.size, 0, 'Missing district: ' + city.file)
+    }
   }
   assert.equal(destinations.size, local.metadata.totalCount)
-  if (current) await verifyPublishedIds([...destinations.keys()])
+  if (current) {
+    await verifyPublishedIds([...destinations.keys()])
+    assert.equal(samples.size, 0, 'Missing sampled place')
+    assert.equal(remainingCoast.size, 0, 'Missing coastal place')
+    assert.equal(local.rated.file, 'local/v2/rated.json')
+    assert.equal(local.rated.count, rated.size)
+    for (const row of unpackPlaces(await readPair(local.rated.file))) {
+      assert.deepEqual(row, rated.get(row.slug), 'Rating subset mismatch: ' + row.slug)
+      rated.delete(row.slug)
+    }
+    assert.equal(rated.size, 0, 'Incomplete rating subset')
+    for (const slug of Object.keys(directory.places)) assert(destinations.has(slug), 'Missing theme member: ' + slug)
+    for (let n = 0; n < suggestionShardCount; n++) {
+      const file = suggestionFile(n)
+      const shard = await readPair(file)
+      assert((await lstat(path.join(root, 'data', file + '.gz'))).size <= 180_000, 'Oversized suggestion file: ' + file)
+      for (const [name, cards] of Object.entries(shard)) {
+        assert.equal(suggestionShard(name), n, name)
+        for (const card of cards) {
+          const names = suggestions.get(card[0])
+          assert(names?.delete(name), 'Unexpected suggestion: ' + card[0] + ' ' + name)
+          if (!names.size) suggestions.delete(card[0])
+          assert.equal(destinations.get(card[0]), card[11], 'Misrouted suggestion: ' + name)
+          if (pending.has(card[0])) assert.equal(card[12], 'unverified', card[0])
+        }
+      }
+    }
+    assert.equal(suggestions.size, 0, 'Incomplete suggestion index')
+  }
   const indexed = new Set()
   for (let n = 0; n < buckets; n++) {
     const shard = await readPair(version + '/ids-' + n + '.json')
@@ -240,9 +337,9 @@ for (const name of assets) {
   const content = await readFile(file)
   assert(!content.includes('!~{'), 'Unresolved asset hash: ' + name)
   const compressed = await readFile(file + '.gz')
-  if (/^(?:TravelMap|maplibre)-/.test(name)) {
+  if (/^(?:TravelMap|MapFallback|maplibre)-/.test(name)) {
     assert(content.length <= 500_000, 'Oversized map chunk: ' + name)
-    if (name.endsWith('.css')) assert(content.includes('maplibregl-ctrl-attrib-button'), 'Attribution styling missing')
+    if (name.endsWith('.css') && !name.startsWith('MapFallback-')) assert(content.includes('maplibregl-ctrl-attrib-button'), 'Attribution styling missing')
     mapBytes += compressed.length
   }
   assert.deepEqual(gunzipSync(compressed), content, name)

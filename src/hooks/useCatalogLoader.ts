@@ -1,5 +1,5 @@
 import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
-import { loadCatalogSeed, loadFullCatalog, seedPlaces, type CatalogSeed } from '../lib/datasets.ts'
+import { initialCatalogSeed, loadFullCatalog, seedPlaces, type CatalogSeed } from '../lib/datasets.ts'
 import { createCatalogPool } from '../lib/catalog-pool.ts'
 import { scheduleCatalogLoad } from '../lib/catalog-startup.ts'
 import { appendCatalogLookup, createCatalogLookup, type CatalogLookup } from '../lib/catalog-lookup.ts'
@@ -9,13 +9,15 @@ import { appendSearchBatch, prepareSearchIndex, sortAreas, type DatasetMetadata,
 export type CatalogLoadState = 'loading' | 'partial' | 'partial-error' | 'ready' | 'error'
 export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: boolean, seedOnly: boolean) {
   const [catalog, setCatalog] = useState(() => ({ areas: [] as ScenicArea[], lookup: createCatalogLookup() }))
+  const [sample, setSample] = useState<typeof catalog>()
   const [metadata, setMetadata] = useState<DatasetMetadata | null>(null)
   const [loadState, setLoadState] = useState<CatalogLoadState>('loading')
   const [receivedCount, setReceivedCount] = useState(0)
   const [attempt, setAttempt] = useState(0)
   const finished = useRef(false)
-  const scheduleRef = useRef<ReturnType<typeof scheduleCatalogLoad> | null>(null)
-  const loadNational = useRef<() => void>(undefined)
+  // With a cached seed React can batch loading → partial back to partial.
+  // Track each new load explicitly so returning from a city can start it.
+  const [pending, setPending] = useState<{ start: () => void }>()
   const retryCatalog = useCallback(() => setAttempt(value => value + 1), [])
 
   useEffect(() => {
@@ -103,32 +105,32 @@ export function useCatalogLoader(enabled: boolean, mapReady: boolean, urgent: bo
         worker.postMessage(seed)
       } catch { startFallback() }
     }
-    void loadCatalogSeed(controller.signal).then(seed => {
+    // Keep a stable small view for Back after opening the full catalog.
+    void initialCatalogSeed().then(seed => {
       if (controller.signal.aborted) return
       const areas = sortAreas([...seedPlaces(seed), ...(seed.preview ?? [])])
       prepareSearchIndex(areas)
-      setCatalog({ areas, lookup: createCatalogLookup(areas) })
+      const initial = { areas, lookup: createCatalogLookup(areas) }
+      setSample(initial)
+      setCatalog(initial)
       setMetadata(seed.metadata)
       setLoadState('partial')
-      loadNational.current = () => start(seed)
+      setPending({ start: () => start(seed) })
     }).catch(() => { if (!controller.signal.aborted) setLoadState('error') })
     return () => {
       controller.abort()
-      scheduleRef.current?.cancel()
-      scheduleRef.current = null
-      loadNational.current = undefined
+      setPending(undefined)
       // A published catalog may still be finishing its atomic IndexedDB write.
       // Its final message terminates that worker even after the view changes.
       if (!completed) worker?.terminate()
     }
   }, [attempt, enabled])
   useEffect(() => {
-    if (seedOnly || loadState !== 'partial' || !loadNational.current) return
-    const schedule = scheduleCatalogLoad(loadNational.current, window.matchMedia(MOBILE_LAYOUT_QUERY).matches)
-    scheduleRef.current = schedule
-    return () => { schedule.cancel(); scheduleRef.current = null }
-  }, [seedOnly, loadState])
-  useEffect(() => { if (mapReady) scheduleRef.current?.mapReady() }, [mapReady, loadState, seedOnly])
-  useEffect(() => { if (urgent || attempt > 0) scheduleRef.current?.start() }, [urgent, attempt, loadState, seedOnly])
-  return { ...catalog, metadata, loadState, receivedCount, retryCatalog }
+    if (!enabled || seedOnly || loadState !== 'partial' || !pending) return
+    const schedule = scheduleCatalogLoad(pending.start, window.matchMedia(MOBILE_LAYOUT_QUERY).matches)
+    if (urgent || attempt > 0) schedule.start()
+    else if (mapReady) schedule.mapReady()
+    return schedule.cancel
+  }, [enabled, seedOnly, loadState, pending, urgent, attempt, mapReady])
+  return { ...catalog, sample, metadata, loadState, receivedCount, retryCatalog }
 }

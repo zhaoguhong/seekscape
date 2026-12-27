@@ -1,3 +1,5 @@
+import type { CoordinateSource } from './place-types.ts'
+
 export type Language = 'zh' | 'en'
 export const LANGUAGE_KEY = 'seekscape:language:v1'
 
@@ -128,6 +130,10 @@ const zh = {
   clearSearch: '清空搜索', submitSearch: '在地图上查看搜索结果', regionFilter: '按地区筛选', allRegions: '全部地区',
   categoryFilter: '按类型筛选', allCategories: '全部类型', gradeFilter: '按 A 级景区评级筛选', allGrades: '不限 A 级评级', ratedGrades: '已收录 A 级景区', otherGrades: '未收录 A 级评级',
   transport: '公共交通', attraction: '旅游景点', mountain: '山岳与溪谷', water: '湖海泉瀑', park: '公园与花园', culture: '人文古迹', museum: '博物馆与展馆', hiking: '步道与路线', viewpoint: '观景点', religious: '寺庙与宗教场所',
+  trailMatches: '收录了 {count} 条步道记录，可能只覆盖部分路段，通行情况未核实。',
+  detailMatches: '有 {count} 条匹配的地图记录，收在「全部细节」里。',
+  trailCaution: '步道记录可能只覆盖部分路段，通行情况未核实。',
+  revealMatches: '只展开本次搜索', matchesRevealed: '本次搜索已包含细节，修改条件后恢复原来的偏好。', hideMatches: '收起细节',
   discoveryLabel: '地点展示范围', travelMode: '旅行地点', allDetailsMode: '全部细节', travelModeHelp: '优先景区、公园和有介绍的地点；精确搜索和收藏仍可显示细地点。', allDetailsHelp: '含普通山头、自然地物和步道分段，不代表推荐或可通行。', hiddenDetails: '另有 {count} 个细地点，可按需展开。', showAllDetails: '显示全部细节',
   moreFilters: '更多筛选', cityFilter: '按城市筛选', allCities: '全部城市', scopeFilter: '按地点层级筛选', allScopes: '全部地点层级', site: '景区与公园总览', spot: '具体地点', trail: '步道与路线',
   onlyInView: '只看地图范围', inView: '地图范围内', outsideView: '此范围内暂无地点', outsideViewBody: '移动或缩小地图，也可以关闭“只看地图范围”。',
@@ -164,6 +170,7 @@ const zh = {
   sourcesIntro: '寻境收录 {count} 个旅行点位，覆盖中国全部 34 个省级行政区，并收录世界名胜。',
   baseSnapshot: '5A 名单快照', osmSnapshot: 'OpenStreetMap 快照', fetchedAt: '目录处理日期', notProvided: '未提供', sourcesLimit: '收录包含景区、公园、自然地物与细地点，不代表逐项推荐或完整旅游名录。A 级是景区名单评级，不是游客星评分；景区内的小地点不继承评级。名称、开放与通行状态仍可能有缺漏。',
   originalDataset: '5A 数据 · 原始项目', extraDataset: '补充地点 · Wikidata', taiwanDataset: '台湾景点 · 官方开放数据', hikingDataset: '香港行山径 · 官方开放数据',
+  downloadCoast: '下载沿海沙滩位置核对表',
   downloadBase: '下载 5A 景区数据', downloadExtra: '下载 Wikidata 等补充地点', downloadOsm: '下载 OSM 细地点（gzip）', osmDataset: '细地点 · OpenStreetMap', basemapService: '地图服务 · OpenFreeMap',
   licenseNote: '各来源的许可和署名随数据保留；Wikidata 结构化数据采用 CC0。地图署名显示在地图角落。',
 } as const
@@ -298,6 +305,10 @@ const en: Record<CopyKey, string> = {
   clearSearch: 'Clear search', submitSearch: 'Show search results on the map', regionFilter: 'Filter by region', allRegions: 'All regions',
   categoryFilter: 'Filter by type', allCategories: 'All types', gradeFilter: 'Filter by scenic A rating', allGrades: 'Any A rating', ratedGrades: 'Rated scenic areas', otherGrades: 'No A rating recorded',
   transport: 'Public transport', attraction: 'Attraction', mountain: 'Mountains & valleys', water: 'Lakes & springs', park: 'Parks & gardens', culture: 'Heritage', museum: 'Museums & galleries', hiking: 'Trails & routes', viewpoint: 'Viewpoints', religious: 'Temples & worship',
+  trailMatches: 'Trail records found ({count}). Coverage may be partial and access is unverified.',
+  detailMatches: 'Matching map records ({count}) are available under All details.',
+  trailCaution: 'Trail records may cover only part of a route. Access is unverified.',
+  revealMatches: 'Include details for this search', matchesRevealed: 'Details are on for this search. Changing filters restores your preference.', hideMatches: 'Hide details',
   discoveryLabel: 'Place coverage', travelMode: 'Travel places', allDetailsMode: 'All details', travelModeHelp: 'Scenic areas, parks and places with guides. Exact searches and saved places also show details.', allDetailsHelp: 'Includes geographic features and trail segments; access is not verified.', hiddenDetails: '{count} more detailed places are available.', showAllDetails: 'Show all details',
   moreFilters: 'More filters', cityFilter: 'Filter by city', allCities: 'All cities', scopeFilter: 'Filter by place scope', allScopes: 'All place scopes', site: 'Scenic areas & parks', spot: 'Individual places', trail: 'Trails & routes',
   onlyInView: 'Within map view', inView: 'Places in view', outsideView: 'No places in this view', outsideViewBody: 'Move or zoom out on the map, or turn off “Within map view”.',
@@ -334,6 +345,7 @@ const en: Record<CopyKey, string> = {
   sourcesIntro: 'Seekscape includes {count} travel locations across all 34 provincial-level regions of China and a selection of landmarks around the world.',
   baseSnapshot: '5A list snapshot', osmSnapshot: 'OpenStreetMap snapshot', fetchedAt: 'Catalog processed', notProvided: 'Not provided', sourcesLimit: 'The catalog includes scenic areas, parks, natural features and individual places. Inclusion is not an individual recommendation or a complete tourism inventory. A ratings come from scenic-area lists, not visitor scores, and are not inherited by smaller places. Names, opening status and access may be incomplete.',
   originalDataset: '5A places · Original dataset', extraDataset: 'Additional places · Wikidata', taiwanDataset: 'Taiwan places · Official open data', hikingDataset: 'Hong Kong trails · Official open data',
+  downloadCoast: 'Download the coastal beach location review',
   downloadBase: 'Download 5A place data', downloadExtra: 'Download Wikidata and other places', downloadOsm: 'Download detailed OSM places (gzip)', osmDataset: 'Detailed places · OpenStreetMap', basemapService: 'Basemap · OpenFreeMap',
   licenseNote: 'Source licenses and attribution are preserved with the data. Wikidata structured data is CC0. Basemap attribution appears on the map.',
 }
@@ -344,6 +356,11 @@ export function t(language: Language, key: CopyKey, values: Record<string, strin
     if (key === 'missingSavedPlaces') return '1 saved place is missing from this catalog. It is still included in backups.'
   }
   return (language === 'en' ? en[key] : zh[key]).replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? `{${name}}`))
+}
+
+export function coordinateSourceLabel(source: CoordinateSource, language: Language) {
+  const key = source === 'taiwan-tourism' ? 'taiwanTourism' : source === 'hong-kong-afcd' ? 'hongKongAfcd' : source
+  return t(language, key)
 }
 
 export function readLanguage(storage: Pick<Storage, 'getItem'>, urlLanguage: string | null = null): Language {

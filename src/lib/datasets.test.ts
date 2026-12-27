@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gzipSync } from 'node:zlib'
-import { applyGradeEnrichments, assembleCatalog, datasetRequest, decodeDatasetResponse, loadDataset, seedPlaces, type CatalogSeed } from './datasets.ts'
+import { applyGradeEnrichments, assembleCatalog, datasetRequest, decodeDatasetResponse, loadDataset, preloadDataset, seedPlaces, type CatalogSeed } from './datasets.ts'
 import { validatePlace } from './catalog-validation.ts'
 import { mobileMapPadding } from './map-layout.ts'
 import type { ScenicArea } from './scenic.ts'
@@ -96,6 +96,33 @@ test('versioned dataset requests preserve subpath hosting and share the content 
   assert.equal(legacyInit.cache, 'default')
   assert.equal(datasetRequest('metadata.json', undefined, { ...environment, PROD: false })[1].cache, 'no-cache')
   assert.equal(datasetRequest('metadata.json', undefined, {})[0], '/data/metadata.json')
+})
+
+test('a preload is consumed once and still checks the file before falling back to uncompressed JSON', async context => {
+  const requests: string[] = []
+  context.mock.method(globalThis, 'fetch', async (url: string) => {
+    requests.push(url)
+    return Response.json(url.endsWith('.gz') ? { wrong: true } : sample)
+  })
+  preloadDataset('regional.json')
+  preloadDataset('regional.json')
+  const parsed = await loadDataset('regional.json', undefined, row => {
+    assert.deepEqual(row, sample)
+    return row
+  })
+  assert.deepEqual(parsed, sample)
+  assert.deepEqual(requests, ['/data/regional.json.gz', '/data/regional.json'])
+})
+
+test('a reader can abort a pending preload without retrying a second format', async context => {
+  const reader = new AbortController()
+  const request = context.mock.method(globalThis, 'fetch', (_url: string, init: RequestInit) =>
+    new Promise<Response>((_, reject) => init.signal!.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')))))
+  preloadDataset('abort-warm.json')
+  const data = loadDataset('abort-warm.json', reader.signal)
+  reader.abort()
+  await assert.rejects(data, { name: 'AbortError' })
+  assert.equal(request.mock.callCount(), 1)
 })
 
 test('dataset loader falls back from missing gzip and forwards cancellation without retrying an aborted request', async (context) => {

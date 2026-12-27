@@ -16,22 +16,46 @@ export function datasetRequest(file: string, signal?: AbortSignal, environment: 
 // wrong kind of JSON. Bypass that URL's HTTP cache on the next attempt.
 const invalidResponses = new Set<string>()
 
+// WebKit can fetch a link preload a second time when the reader uses a
+// versioned cache policy. Hand the initial response to exactly one reader,
+// keeping validation, cancellation and plain JSON fallback in loadDataset.
+const preloads = new Map<string, { response: Promise<Response>; controller: AbortController }>()
+export function preloadDataset(file: string) {
+  const controller = new AbortController()
+  const [url, options] = datasetRequest(file + ('DecompressionStream' in globalThis ? '.gz' : ''), controller.signal)
+  if (preloads.has(url) || invalidResponses.has(url)) return
+  const response = fetch(url, options)
+  preloads.set(url, { response, controller })
+  void response.catch(() => { if (preloads.get(url)?.response === response) preloads.delete(url) })
+}
+
 export function loadDataset<T>(file: string, signal?: AbortSignal): Promise<T>
 export function loadDataset<T, R>(file: string, signal: AbortSignal | undefined, parse: (value: T) => R): Promise<R>
 export async function loadDataset<T, R>(file: string, signal?: AbortSignal, parse?: (value: T) => R) {
   async function read(path: string, compressed: boolean) {
     const [url, options] = datasetRequest(path, signal)
     if (invalidResponses.has(url)) options.cache = 'reload'
-    const response = await fetch(url, options)
-    if (!response.ok) throw new Error(`Data unavailable: ${path}`)
+    const preload = preloads.get(url)
+    if (preload && signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+    const abort = () => preload?.controller.abort()
+    if (preload) {
+      preloads.delete(url)
+      signal?.addEventListener('abort', abort, { once: true })
+    }
     try {
-      const data = compressed ? await decodeDatasetResponse<T>(response) : await response.json() as T
-      const value = parse ? parse(data) : data
-      invalidResponses.delete(url)
-      return value
-    } catch (error) {
-      if (!signal?.aborted) invalidResponses.add(url)
-      throw error
+      const response = await (preload?.response ?? fetch(url, options))
+      if (!response.ok) throw new Error(`Data unavailable: ${path}`)
+      try {
+        const data = compressed ? await decodeDatasetResponse<T>(response) : await response.json() as T
+        const value = parse ? parse(data) : data
+        invalidResponses.delete(url)
+        return value
+      } catch (error) {
+        if (!signal?.aborted) invalidResponses.add(url)
+        throw error
+      }
+    } finally {
+      if (preload) signal?.removeEventListener('abort', abort)
     }
   }
   if ('DecompressionStream' in globalThis) {
@@ -88,6 +112,17 @@ export async function loadCatalogSeed(signal?: AbortSignal): Promise<CatalogSeed
   ])
   if (!Array.isArray(base) || !base.length || !Array.isArray(extra)) throw new Error('Invalid place data')
   return { base, extra, enrichments, world, metadata: withWorldCounts(metadata, world.length) }
+}
+
+// The initial page and catalog provider can ask for the same seed before
+// the HTTP cache is warm. Keep one in-flight read and allow retries on error.
+let initialCatalog: Promise<CatalogSeed> | undefined
+export function initialCatalogSeed() {
+  initialCatalog ??= loadCatalogSeed().catch(error => {
+    initialCatalog = undefined
+    throw error
+  })
+  return initialCatalog
 }
 
 export async function loadFullCatalog(seed: CatalogSeed, signal?: AbortSignal): Promise<ScenicArea[]> {

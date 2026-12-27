@@ -8,6 +8,9 @@ import type { Interest, NearbyView } from './nearby-discovery.ts'
 export interface ExplorerSnapshot {
   outings?: Interest | 'all'
   nearbyView?: NearbyView
+  district?: string
+  expandedDetails?: true
+  pickPage?: number
   query: string
   province: string
   city: string
@@ -35,9 +38,19 @@ export function emptyExplorerSnapshot(view: 'explore' | 'saved' = 'explore'): Ex
     selectedSlug: undefined, selectedCollection: '', visibleCount: 30, scrollTop: 0, sheetExpanded: view === 'saved', sheetTab: 'results' }
 }
 
+// A one-off look at minor features applies only to this search. Moving the
+// map, opening a card or returning from it must not change that choice.
+export function detailFilterKey({ query, province, city, district, category, grade, scope }: Pick<ExplorerSnapshot,
+  'query' | 'province' | 'city' | 'district' | 'category' | 'grade' | 'scope'>) {
+  return query.trim() || province || city || category || grade || scope
+    ? JSON.stringify([query, province, city, district, category, grade, scope]) : undefined
+}
+
 export function readExplorerUrl(url: URL): ExplorerSnapshot {
   const params = url.searchParams
   const snapshot = emptyExplorerSnapshot(params.get('view') === 'saved' ? 'saved' : 'explore')
+  const district = params.get('district')?.trim()
+  if (district && (params.get('city') || getRegion(params.get('region') || ''))) snapshot.district = district
   const category = params.get('type') ?? ''
   const outings = params.get('outings')
   if (outings === 'walk' || outings === 'museum' || outings === 'heritage' || outings === 'all') snapshot.outings = outings
@@ -45,6 +58,7 @@ export function readExplorerUrl(url: URL): ExplorerSnapshot {
   const grade = params.get('grade') ?? ''
   const hasSearch = !!(params.get('q') || getRegion(params.get('region') ?? '') || params.get('city') ||
     PLACE_CATEGORIES.includes(category as PlaceCategory) || ['site', 'spot', 'trail'].includes(scope) || ['rated', 'unrated', ...SCENIC_GRADES].includes(grade))
+  if (hasSearch && snapshot.view === 'explore' && params.get('details') === '1') snapshot.expandedDetails = true
   return { ...snapshot, sheetExpanded: snapshot.sheetExpanded || (hasSearch && !params.get('place')), query: params.get('q') ?? '', province: getRegion(params.get('region') ?? '')?.id ?? '',
     city: params.get('city') ?? '', category: PLACE_CATEGORIES.includes(category as PlaceCategory) ? category as PlaceCategory : '',
     scope: ['site', 'spot', 'trail'].includes(scope) ? scope as PlaceScope : '',
@@ -54,7 +68,7 @@ export function readExplorerUrl(url: URL): ExplorerSnapshot {
 // The camera and list position belong to history, not to the shareable URL.
 export function explorerUrl(current: URL, snapshot: ExplorerSnapshot): URL {
   const url = new URL(current)
-  const values = { outings: snapshot.outings ?? '', q: snapshot.query, region: snapshot.province, city: snapshot.city, type: snapshot.category,
+  const values = { details: snapshot.expandedDetails && snapshot.view === 'explore' && detailFilterKey(snapshot) ? '1' : '', outings: snapshot.outings ?? '', q: snapshot.query, region: snapshot.province, city: snapshot.city, district: snapshot.district ?? '', type: snapshot.category,
     scope: snapshot.scope, grade: snapshot.grade, view: snapshot.view, place: snapshot.selectedSlug ?? '' }
   for (const [key, value] of Object.entries(values)) {
     if (value) url.searchParams.set(key, value)
@@ -73,7 +87,7 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   const raw = entry.snapshot
   if (!raw || typeof raw !== 'object') return shared
   const saved = raw as Partial<ExplorerSnapshot>
-  const routeKeys = ['selectedSlug', 'query', 'province', 'city', 'category', 'grade', 'scope', 'view', 'outings'] as const
+  const routeKeys = ['selectedSlug', 'query', 'province', 'city', 'district', 'category', 'grade', 'scope', 'view', 'outings', 'expandedDetails'] as const
   if (routeKeys.some(key => saved[key] !== shared[key])) return shared
   const finite = (value: unknown, min: number, max: number): value is number =>
     typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
@@ -83,7 +97,8 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   const nearby = saved.nearbyView
   if (nearby && shared.view === 'explore' && finite(nearby.latitude, -90, 90) && finite(nearby.longitude, -180, 180)) {
     shared.nearbyView = { latitude: nearby.latitude, longitude: nearby.longitude, all: nearby.all === true,
-      interest: ['walk', 'heritage', 'museum'].includes(nearby.interest ?? '') ? nearby.interest : undefined,
+      ...(!nearby.originSlug && finite(nearby.accuracy, 0, Number.MAX_VALUE) ? { accuracy: nearby.accuracy } : {}),
+      interest: ['walk', 'heritage', 'museum', 'park'].includes(nearby.interest ?? '') ? nearby.interest : undefined,
       ...(nearby.radius && nearbyRadii.includes(nearby.radius) ? { radius: nearby.radius } : {}),
       originSlug: typeof nearby.originSlug === 'string' ? nearby.originSlug : undefined }
   }
@@ -93,6 +108,7 @@ export function readExplorerEntry(url: URL, state: unknown): ExplorerSnapshot {
   if (saved.mapMode === 'names' || saved.mapMode === 'numbers') shared.mapMode = saved.mapMode
   shared.sheetExpanded = saved.sheetExpanded === true
   shared.sheetTab = saved.sheetTab === 'filters' ? 'filters' : 'results'
+  if (finite(saved.pickPage, 0, 2)) shared.pickPage = Math.floor(saved.pickPage)
   if (finite(saved.visibleCount, 1, 1_000_000)) shared.visibleCount = Math.floor(saved.visibleCount)
   if (finite(saved.scrollTop, 0, Number.MAX_SAFE_INTEGER)) shared.scrollTop = saved.scrollTop
   if (typeof saved.focusSlug === 'string') shared.focusSlug = saved.focusSlug

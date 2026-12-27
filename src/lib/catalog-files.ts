@@ -36,6 +36,12 @@ export function checkDirectory(directory: LocalDirectory) {
     for (const city of regions[id]) {
       if (typeof city.city !== 'string' || typeof city.en !== 'string' || !validFile(city.file))
         throw Error('Invalid city in ' + id)
+      if (city.travel !== undefined && (!city.travel || typeof city.travel !== 'object' || Array.isArray(city.travel) ||
+          Object.values(city.travel).some(n => !Number.isSafeInteger(n) || n < 1 || n > city.count)))
+        throw Error('Invalid travel counts in ' + id)
+      if (city.districts !== undefined && (!Array.isArray(city.districts) || city.districts.some(row =>
+        !Array.isArray(row) || row.length < 1 || row.length > 2 || row.some(name => typeof name !== 'string' || !name))))
+        throw Error('Invalid districts in ' + id)
       const parts = cityParts(city)
       let size = 0
       for (const part of parts) {
@@ -48,6 +54,26 @@ export function checkDirectory(directory: LocalDirectory) {
       if (size !== city.count || !size) throw Error('Incomplete city in ' + id)
       count += size
     }
+  }
+  if (directory.venueNames && (!Array.isArray(directory.venueNames) || !directory.venueNames.every(name => typeof name === 'string')))
+    throw Error('Invalid venue names')
+  if (directory.rated && (directory.rated.file !== 'local/v2/rated.json' || !Number.isSafeInteger(directory.rated.count) ||
+    directory.rated.count < 1 || directory.rated.count > count)) throw Error('Invalid rating subset')
+  const guides = directory.guides
+  if (guides) {
+    const validGuide = (n: number) => Number.isInteger(n) && n >= 0 && n < guides.results.length
+    const bilingual = (name: { zh: string; en: string }) =>
+      name && typeof name.zh === 'string' && typeof name.en === 'string' && name.zh.trim() && name.en.trim()
+    if (!Array.isArray(guides.results) ||
+        !guides.results.every(row => /^[a-z0-9-]+$/.test(row.theme) && bilingual(row.title) && (!row.label || bilingual(row.label)) &&
+          Array.isArray(row.ids) && row.ids.length && row.ids.every(id => typeof id === 'string' && id) &&
+          row.ids.length === new Set(row.ids).size) || !guides.queries || typeof guides.queries !== 'object' ||
+        Array.isArray(guides.queries) || !Object.values(guides.queries).every(n => Array.isArray(n) ? n.length && n.every(validGuide) : validGuide(n)))
+      throw Error('Invalid theme guides')
+  }
+  for (const [key, item] of Object.entries(directory.samples ?? {})) {
+    if (!/^[a-z]+$/.test(key) || !item || item.file !== 'local/v2/examples-' + key + '.json' ||
+        !Number.isSafeInteger(item.count) || item.count < 1 || item.count > 24) throw Error('Invalid place sample')
   }
   if (metadata.totalCount !== count) throw Error('Incomplete local directory')
   return directory
@@ -80,7 +106,8 @@ export function loadNames(file: string, signal: AbortSignal) {
 export async function readRows(item: Pick<PlaceFile, 'file' | 'count'>, signal: AbortSignal) {
   const rows = await placesCache.read(item.file, signal, signal => loadDataset<PlaceTable, ScenicArea[]>(item.file, signal, table => {
     const places = unpackPlaces(table)
-    if (places.length !== item.count || !validateCatalogBatch(places, new Set()))
+    if (places.length !== item.count || !validateCatalogBatch(places, new Set()) ||
+        (item.file === 'local/v2/rated.json' && places.some(place => !place.grade)))
       throw Error('Invalid or incomplete local catalog')
     return places
   }))

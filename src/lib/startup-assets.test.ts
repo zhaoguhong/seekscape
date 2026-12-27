@@ -1,3 +1,4 @@
+import { getCategories, type ScenicArea } from './scenic.ts'
 import { withWorldCounts } from './catalog-assembly.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -54,6 +55,13 @@ test('small theme packages reconstruct every member note and use the same IDs as
   const atlas = JSON.parse(await readFile(join(directory, 'theme-atlas.json'), 'utf8'))
   const assets = await createThemeAssets(directory)
   const summary = JSON.parse(assets.get('theme-directory.json')!.source)
+  const seed = JSON.parse((await createCatalogSeedAsset(directory)).source)
+  const places: ScenicArea[] = [...seed.base, ...seed.extra, ...seed.world, ...seed.preview]
+  const byId = new Map(places.map(p => [p.slug, p]))
+  assert.deepEqual(summary.places['osm-r11814655'].categories, ['hiking'])
+  const text = JSON.parse(gunzipSync(assets.get('theme-text.json')!.compressed).toString())
+  assert.deepEqual(Object.keys(text), Object.keys(atlas.places))
+  assert.ok(assets.get('theme-text.json')!.compressed.length < 70_000)
   const memberships = JSON.parse(assets.get('theme-memberships.json')!.source)
   assert.deepEqual(memberships, atlas.themes.map(({ id, name, members, source }: typeof atlas.themes[number]) =>
     JSON.parse(JSON.stringify({ id, name, members, source }))))
@@ -63,7 +71,10 @@ test('small theme packages reconstruct every member note and use the same IDs as
     const notes = JSON.parse(gunzipSync(assets.get('theme-notes/' + theme.id + '.json')!.compressed).toString())
     assert.deepEqual(Object.keys(notes), theme.members)
     for (const id of theme.members) {
-      assert.deepEqual({ ...summary.places[id], ...notes[id] }, atlas.places[id])
+      const expected = { ...atlas.places[id], categories: getCategories(byId.get(id)!) }
+      assert.deepEqual({ ...summary.places[id], ...notes[id] }, expected)
+      assert.deepEqual(text[id], [notes[id].description_zh, notes[id].description_en])
+      assert.ok(!summary.places[id].description_zh && !summary.places[id].description_en)
     }
   }
 })

@@ -56,6 +56,12 @@ export function shortProvince(value: string): string {
   return value.replace(/壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区|省|市$/g, '')
 }
 
+// Retain the toponym at the start of an autonomous prefecture's recorded
+// name (e.g. 大理白族自治州, 西双版纳傣族自治州). Display and URL use the full name.
+export function shortCity(value: string) {
+  return value.replace(/(?:(?:藏|羌|彝|土家|苗|白|壮|傣|哈尼|傈僳|景颇|布依|侗|回|朝鲜)族|蒙古族?|哈萨克|柯尔克孜)+自治州$|(?:地区|自治州|市|盟|县|縣)$/, '')
+}
+
 export const INTERNATIONAL = region('world', '海外名胜', 'International landmarks', 'haiwaimingsheng', -180, -60, 180, 80)
 export const BROWSE_REGIONS = [...REGIONS, INTERNATIONAL]
 
