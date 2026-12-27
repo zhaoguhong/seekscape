@@ -1,15 +1,36 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { t, type Language } from '../lib/i18n.ts'
-import { widestGap } from '../lib/collection-lines.ts'
+import { orderDistances } from '../lib/collection-lines.ts'
+import { changeOrder, movedOrder, sameOrder, type OrderAction, type OrderHistory } from '../lib/order-history.ts'
 import ListLocation from './ListLocation.tsx'
 import { distanceKm, locationWithDistrict, placeName, type ScenicArea } from '../lib/scenic.ts'
+import './CollectionOrder.css'
 
 const batch = 30
-const sameOrder = (a: string[], b: string[]) => a === b || (a.length === b.length && a.every((id, i) => id === b[i]))
+const copy = {
+  zh: {
+    showPair: '在地图上看这两处', redo: '重做', before: '移动前', after: '移动后',
+    total: '相邻地点直线距离合计', partial: '已知分段的直线距离小计', unknown: '暂无距离',
+    missing: '位置未确认的分段不计入，无法比较完整清单的总距离。',
+    count: (n: number, all: number) => `已知 ${n}/${all} 段`,
+  },
+  en: {
+    showPair: 'Show both on map', redo: 'Redo', before: 'Before', after: 'After',
+    total: 'Total straight-line distance', partial: 'Straight-line distance for known segments', unknown: 'Unavailable',
+    missing: 'Segments with missing or unverified positions are excluded. Full totals cannot be compared.',
+    count: (n: number, all: number) => `${n}/${all} segments`,
+  },
+}
 
-function PositionForm({ ids, byId, language, move, close }: {
+function formatKm(km: number, language: Language) {
+  return km > 0 && km < 0.1 ? '<0.1' : km.toLocaleString(language, { maximumFractionDigits: 1 })
+}
+
+type Distances = ReturnType<typeof orderDistances>
+
+function PositionForm({ ids, byId, language, move, close, before }: {
   ids: string[]; byId: Map<string, ScenicArea>; language: Language
-  move: (from: number, to: number) => void; close: () => void
+  move: (from: number, to: number) => void; close: () => void; before: Distances
 }) {
   const [positions, setPositions] = useState(['1', ''])
   const hint = useId()
@@ -17,6 +38,11 @@ function PositionForm({ ids, byId, language, move, close }: {
   useLayoutEffect(() => { first.current?.select() }, [])
   const [from, to] = positions.map(value => /^\d+$/.test(value) ? Number(value) - 1 : -1)
   const valid = from !== to && !!ids[from] && !!ids[to]
+  const after = useMemo(() => valid ? orderDistances(movedOrder(ids, { from, to }), byId) : undefined,
+    [valid, ids, byId, from, to])
+  const c = copy[language]
+  const segments = ids.length - 1
+  const partial = before.pairs !== segments || after?.pairs !== segments
   const label = (index: number) => {
     const place = byId.get(ids[index])
     return place ? [placeName(place, language), locationWithDistrict(place, language)].filter(Boolean).join(' · ') : ids[index]
@@ -39,15 +65,27 @@ function PositionForm({ ids, byId, language, move, close }: {
         </label>)}
       <button type="submit" disabled={!valid}>{t(language, 'moveStop')}</button>
     </div>
-    <p id={hint} aria-live="polite">{valid
-      ? t(language, from < to ? 'moveAfter' : 'moveBefore', { name: label(from), other: label(to) })
-      : t(language, 'moveHint', { count: ids.length })}</p>
+    <div id={hint} aria-live="polite" aria-atomic="true">
+      <p>{valid
+        ? t(language, from < to ? 'moveAfter' : 'moveBefore', { name: label(from), other: label(to) })
+        : t(language, 'moveHint', { count: ids.length })}</p>
+      {after && <div className="order-comparison">
+        <strong>{partial ? c.partial : c.total}</strong>
+        <dl>{[before, after].map(({ total, pairs }, i) =>
+          <div key={i}>
+            <dt>{i ? c.after : c.before}{partial && <small>{c.count(pairs, segments)}</small>}</dt>
+            <dd>{pairs ? formatKm(total, language) + ' km' : c.unknown}</dd>
+          </div>)}</dl>
+        {partial && <small>{c.missing}</small>}
+      </div>}
+    </div>
   </form>
 }
 
-export default function CollectionOrder({ ids, byId, language, visible, onOrder, onToggle }: {
+export default function CollectionOrder({ ids, byId, language, visible, onOrder, onToggle, onShowPair }: {
   ids: string[]; byId: Map<string, ScenicArea>; language: Language; visible: boolean
   onOrder: (ids: string[]) => void; onToggle: () => void
+  onShowPair?: (first: ScenicArea, second: ScenicArea) => void
 }) {
   const dragging = useRef<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -55,19 +93,22 @@ export default function CollectionOrder({ ids, byId, language, visible, onOrder,
   const start = range[0] < ids.length ? range[0] : 0
   const end = Math.min(ids.length, start === range[0] ? range[1] : batch)
   const [editing, setEditing] = useState<string[]>()
-  const [last, setLast] = useState<{ before: string[]; after: string[]; from: number; to: number }>()
+  const [history, setHistory] = useState<OrderHistory>()
   const edit = useRef<HTMLButtonElement>(null)
   const undo = useRef<HTMLButtonElement>(null)
+  const redo = useRef<HTMLButtonElement>(null)
   const movedRow = useRef<HTMLLIElement>(null)
-  const pendingFocus = useRef<'edit' | 'undo' | 'up' | 'down' | 'row' | null>(null)
-  const current = last && sameOrder(ids, last.after) ? last : undefined
+  const pendingFocus = useRef<'edit' | 'undo' | 'redo' | 'up' | 'down' | 'row' | null>(null)
+  const current = history && sameOrder(ids, history.ids) ? history : undefined
+  const last = current?.last
   const formOpen = !!editing && sameOrder(ids, editing)
   useLayoutEffect(() => {
     if (editing && !formOpen) setEditing(undefined)
-    if (last && !current) setLast(undefined)
+    if (history && !current) setHistory(undefined)
     const focus = pendingFocus.current
     if (focus === 'edit') edit.current?.focus()
     if (focus === 'undo') undo.current?.focus()
+    if (focus === 'redo') redo.current?.focus()
     if ((focus === 'up' || focus === 'down' || focus === 'row') && movedRow.current) {
       if (focus !== 'row') {
         const buttons = movedRow.current.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
@@ -76,10 +117,10 @@ export default function CollectionOrder({ ids, byId, language, visible, onOrder,
       movedRow.current.scrollIntoView({ block: 'nearest' })
     }
     pendingFocus.current = null
-  }, [current, editing, formOpen, last])
+  }, [current, editing, formOpen, history])
   useLayoutEffect(() => {
     const row = movedRow.current
-    if (!row?.parentElement || !row.contains(document.activeElement)) return
+    if (!row?.parentElement || !row.contains(document.activeElement) || typeof ResizeObserver === 'undefined') return
     // Late city data replaces IDs with names and distances above the moved
     // row. Keep the focused control in view until the next user gesture.
     const observer = new ResizeObserver(() => {
@@ -95,8 +136,9 @@ export default function CollectionOrder({ ids, byId, language, visible, onOrder,
     return stop
   }, [current, open])
   const keyPrefix = useId()
-  const gap = useMemo(() => open ? widestGap(ids, byId) : undefined, [open, ids, byId])
-  const format = (km: number) => km < 0.1 ? '<0.1' : km.toLocaleString(language, { maximumFractionDigits: 1 })
+  const distances = useMemo(() => open ? orderDistances(ids, byId) : undefined, [open, ids, byId])
+  const gap = distances?.gap
+  const first = gap && byId.get(ids[gap.index - 1]), second = gap && byId.get(ids[gap.index])
   const stopName = (index: number) => {
     const place = byId.get(ids[index])
     return place ? placeName(place, language) : ids[index]
@@ -112,37 +154,51 @@ export default function CollectionOrder({ ids, byId, language, visible, onOrder,
     pendingFocus.current = 'edit'
     setEditing(undefined)
   }
-  const move = (from: number, to: number, mode: 'row' | 'up' | 'down' | 'jump' = 'row') => {
-    if (!ids[from] || !ids[to] || from === to) return
-    const order = [...ids]
-    order.splice(to, 0, ...order.splice(from, 1))
-    pendingFocus.current = mode === 'jump' ? 'undo' : mode
+  const move = (action: OrderAction, mode: 'row' | 'up' | 'down' | 'jump' = 'row') => {
+    const next = changeOrder(ids, current, action)
+    if (!next) return
+    if (action === 'undo') pendingFocus.current = next.cursor ? 'undo' : 'edit'
+    else if (action === 'redo') pendingFocus.current = next.cursor < next.steps.length ? 'redo' : 'edit'
+    else pendingFocus.current = mode === 'jump' ? 'undo' : mode
     setEditing(undefined)
-    setLast({ before: ids, after: order, from, to })
-    reveal(to, mode === 'jump')
-    onOrder(order)
+    setHistory(next)
+    reveal(next.last.to, mode === 'jump' || typeof action === 'string')
+    onOrder(next.ids)
   }
-  return <details className="collection-order" onToggle={e => setOpen(e.currentTarget.open)}>
+  return <details className="collection-order" onToggle={e => setOpen(e.currentTarget.open)} onKeyDown={event => {
+    if (!open || !current || event.defaultPrevented || event.nativeEvent.isComposing || event.altKey ||
+        !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' ||
+        (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable]'))) return
+    const action = event.shiftKey ? 'redo' : 'undo'
+    if (action === 'undo' ? !current.cursor : current.cursor === current.steps.length) return
+    event.preventDefault()
+    move(action)
+  }}>
     <summary>{t(language, 'collectionOrder')}</summary>
     {open && <><p>{t(language, 'directDistance')}</p>
-      {gap && <p className="collection-gap" aria-live="polite">{t(language, 'widestGap', {
-        from: gap.index, to: gap.index + 1, distance: format(gap.km),
-        first: stopName(gap.index - 1), second: stopName(gap.index),
-      })}</p>}
+      {gap && first && second && <div className="collection-gap">
+        <p id={keyPrefix + '-gap'} aria-live="polite">{t(language, 'widestGap', {
+          from: gap.index, to: gap.index + 1, distance: formatKm(gap.km, language),
+          first: placeName(first, language), second: placeName(second, language),
+        })}</p>
+        {onShowPair && <button className="text-button" type="button" aria-describedby={keyPrefix + '-gap'}
+          onClick={() => onShowPair(first, second)}>{copy[language].showPair}</button>}
+      </div>}
       <div className="order-tools">
         <button type="button" ref={edit} aria-expanded={formOpen}
           onClick={() => formOpen ? closeForm() : setEditing(ids)}>{t(language, 'moveNumber')}</button>
         <small>{t(language, 'orderRange', { start: start + 1, end, count: ids.length })}</small>
       </div>
-      {formOpen && <PositionForm ids={ids} byId={byId} language={language} move={(from, to) => move(from, to, 'jump')} close={closeForm}/>}
-      {current && <div className="saved-undo">
-        <p role="status">{t(language, 'movedStop', { name: stopName(current.to), from: current.from + 1, to: current.to + 1 })}</p>
-        <button type="button" ref={undo} onClick={() => {
-          closeForm()
-          reveal(current.from, true)
-          setLast(undefined)
-          onOrder(current.before)
-        }}>{t(language, 'undoAction')}</button>
+      {formOpen && distances && <PositionForm ids={ids} byId={byId} language={language} before={distances}
+        move={(from, to) => move({ from, to }, 'jump')} close={closeForm}/>}
+      {current && last && <div className="saved-undo">
+        <p role="status">{t(language, 'movedStop', { name: stopName(last.to), from: last.from + 1, to: last.to + 1 })}</p>
+        <div className="order-history">
+          <button type="button" ref={undo} disabled={!current.cursor} aria-keyshortcuts="Control+z Meta+z"
+            onClick={() => move('undo')}>{t(language, 'undoAction')}</button>
+          <button type="button" ref={redo} disabled={current.cursor === current.steps.length} aria-keyshortcuts="Control+Shift+z Meta+Shift+z"
+            onClick={() => move('redo')}>{copy[language].redo}</button>
+        </div>
       </div>}
       {start > 0 && <button className="order-more" type="button"
         onClick={() => setRange([Math.max(0, start - batch), end])}>{t(language, 'earlierStops')}</button>}
@@ -151,16 +207,16 @@ export default function CollectionOrder({ ids, byId, language, visible, onOrder,
         const place = byId.get(id), previous = byId.get(ids[i - 1])
         const km = place && previous ? distanceKm(previous, place) : Infinity
         const name = stopName(i)
-        return <li key={id} ref={current?.to === i ? movedRow : undefined} className={current?.to === i ? 'just-moved' : undefined}
+        return <li key={id} ref={last?.to === i ? movedRow : undefined} className={last?.to === i ? 'just-moved' : undefined}
           draggable onDragStart={e => { dragging.current = id; e.dataTransfer.setData('text/plain', id) }}
           onDragEnd={() => { dragging.current = null }} onDragOver={e => e.preventDefault()}
-          onDrop={e => { e.preventDefault(); if (dragging.current) move(ids.indexOf(dragging.current), i); dragging.current = null }}>
+          onDrop={e => { e.preventDefault(); if (dragging.current) move({ from: ids.indexOf(dragging.current), to: i }); dragging.current = null }}>
           <span id={keyPrefix + i}>{name}
             {place && <ListLocation place={place} language={language}/>}
-            {Number.isFinite(km) && <small>{t(language, 'straightDistance', { distance: format(km) })}</small>}
+            {Number.isFinite(km) && <small>{t(language, 'straightDistance', { distance: formatKm(km, language) })}</small>}
           </span>
           {(['moveUp', 'moveDown'] as const).map((key, j) => <button key={key} type="button" aria-describedby={keyPrefix + i} aria-label={t(language, key) + ' · ' + name}
-            disabled={j ? i === ids.length - 1 : i === 0} onClick={() => move(i, i + (j ? 1 : -1), j ? 'down' : 'up')}>{j ? '↓' : '↑'}</button>)}
+            disabled={j ? i === ids.length - 1 : i === 0} onClick={() => move({ from: i, to: i + (j ? 1 : -1) }, j ? 'down' : 'up')}>{j ? '↓' : '↑'}</button>)}
         </li>
       })}</ol>
       <div className="order-tools">

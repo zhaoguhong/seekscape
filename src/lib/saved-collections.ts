@@ -1,5 +1,9 @@
 import { collectionMembers, collectionNameKey, MAX_COLLECTIONS, savedPlace, type SavedCollection, type SavedPlans } from './saved-plans.ts'
 
+export function newCollectionId() {
+  return 'list-' + (globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2))
+}
+
 export function hasCollectionName(plans: SavedPlans, name: string, exceptId?: string) {
   return plans.collections.some(item => item.id !== exceptId && collectionNameKey(item.name) === collectionNameKey(name))
 }

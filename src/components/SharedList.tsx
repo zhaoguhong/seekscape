@@ -4,7 +4,7 @@ import { t, type Language } from '../lib/i18n.ts'
 import { placeName } from '../lib/scenic.ts'
 import ListLocation from './ListLocation.tsx'
 import ShareLinkField from './ShareLinkField.tsx'
-import { decodeSharedList, encodeSharedList, maxSharedPlaces, type SharedList } from '../lib/shared-list.ts'
+import { decodeSharedList, sharedListUrl, maxSharedPlaces, type SharedList } from '../lib/shared-list.ts'
 import { availableCollectionName } from '../lib/saved-collections.ts'
 import { collectionNameKey, conflictingNotes, MAX_COLLECTIONS, mergeSavedPlans, savedPlace, type SavedPlans } from '../lib/saved-plans.ts'
 import { followSiteLink, subscribeNavigation } from '../lib/site-navigation.ts'
@@ -33,15 +33,11 @@ export function ShareListButton({ ids, name, plans, language, subset }: {
     setStatus(undefined)
     try {
       const notes = includeNotes ? Object.fromEntries(ids.map(id => [id, savedPlace(plans, id)?.note ?? ''])) : undefined
-      const token = await encodeSharedList({ name, ids, notes })
+      const url = await sharedListUrl({ name, ids, notes }, language)
       if (request !== generation.current) return
-      const url = new URL(location.pathname, location.origin)
-      url.searchParams.set('view', 'saved')
-      url.searchParams.set('lang', language)
-      url.hash = 'list=' + token
-      setLink(url.href)
+      setLink(url)
       try {
-        await navigator.clipboard.writeText(url.href)
+        await navigator.clipboard.writeText(url)
         if (request === generation.current) setStatus('listLinkCopied')
       } catch { if (request === generation.current) setStatus('copyLink') }
     } catch { if (request === generation.current) setStatus('shareTooLarge') }

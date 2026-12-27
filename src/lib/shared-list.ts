@@ -27,6 +27,14 @@ export async function encodeSharedList(list: SharedList) {
   const base64 = btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
   return (compressed ? '1g.' : '1u.') + base64
 }
+export async function sharedListUrl(list: SharedList, language: 'zh' | 'en') {
+  const url = new URL(location.pathname, location.origin)
+  url.searchParams.set('view', 'saved')
+  url.searchParams.set('lang', language)
+  url.hash = 'list=' + await encodeSharedList(list)
+  return url.href
+}
+
 export async function decodeSharedList(token: string) {
   if (token.length > maxCharacters || !/^1[gu]\.[A-Za-z0-9_-]+$/.test(token)) throw Error('Invalid link')
   const binary = atob(token.slice(3).replaceAll('-', '+').replaceAll('_', '/'))

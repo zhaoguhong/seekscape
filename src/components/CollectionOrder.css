@@ -1,0 +1,47 @@
+.collection-gap .text-button {
+	min-height: 44px;
+	font-weight: 600;
+	font-size: 13px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.order-comparison {
+	margin-top: 10px;
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+.order-comparison dl {
+	display: grid;
+	gap: 6px;
+	margin-block: 6px;
+}
+.order-comparison dl > div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	column-gap: 10px;
+}
+.order-comparison dd {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.order-comparison small {
+	color: var(--muted);
+}
+
+.collection-order .saved-undo {
+	flex-wrap: wrap;
+}
+.collection-order .saved-undo p {
+	flex: 1 1 14ch;
+}
+.order-history {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-inline-start: auto;
+}
