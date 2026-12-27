@@ -18,6 +18,20 @@ export function mapExtent(map: MapInstance): MapBounds {
   return [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]
 }
 
+// MapLibre's label placement cannot see a DOM marker. Reserve its on-screen
+// footprint so a variable-anchor name can move to another side of the pin.
+export function reserveMarker(map: MapInstance, point?: { longitude: number; latitude: number }) {
+  const id = 'nearby-marker-space'
+  const source = map.getSource(id) as GeoJSONSource | undefined
+  if (!point) { source?.setData(emptyPoints); return }
+  if (!map.hasImage(id)) map.addImage(id, { width: 22, height: 22, data: new Uint8Array(22 * 22 * 4) })
+  const data: GeoJSON.Point = { type: 'Point', coordinates: [point.longitude, point.latitude] }
+  if (source) { source.setData(data); return }
+  map.addSource(id, { type: 'geojson', data })
+  map.addLayer({ id, type: 'symbol', source: id,
+    layout: { 'icon-image': id, 'icon-allow-overlap': true, 'icon-ignore-placement': false } })
+}
+
 // Snapshots belong to a single map. Resolve sources by ID on each write since
 // WebGL recovery recreates source objects from the serialized style.
 export function installPlaceSources(map: MapInstance, themeMap: boolean) {

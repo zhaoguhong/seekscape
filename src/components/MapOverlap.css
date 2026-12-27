@@ -1,0 +1,78 @@
+.map-overlap {
+	margin: auto;
+	padding: 0;
+	width: min(390px, calc(100% - 28px));
+	max-height: calc(100vh - 48px);
+	max-height: calc(100dvh - 48px);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	background: var(--paper);
+	color: var(--ink, #263e35);
+	box-shadow: 0 12px 46px #14291f30;
+	line-height: 1.5;
+}
+.map-overlap[open] {
+	display: flex;
+	flex-direction: column;
+}
+.map-overlap::backdrop {
+	background: #12251e61;
+}
+.map-overlap header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 8px 0 18px;
+}
+.map-overlap h2 {
+	font-size: 17px;
+	font-weight: 600;
+}
+.map-overlap button {
+	color: var(--mint, #2b5a48);
+	border-radius: 9px;
+	min-height: 44px;
+}
+.map-overlap header button {
+	display: grid;
+	place-items: center;
+	width: 44px;
+}
+.map-overlap p {
+	font-size: 13px;
+	color: var(--muted);
+	padding: 0 18px 12px;
+}
+.map-overlap ul {
+	padding: 5px 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-top: 1px solid var(--border);
+}
+.map-overlap li button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	width: 100%;
+	text-align: start;
+	padding: 10px 12px;
+	overflow-wrap: anywhere;
+}
+.map-overlap button:hover,
+.map-overlap button:focus-visible {
+	background: var(--raised, #eaf2e9);
+}
+.map-overlap button:focus-visible {
+	outline-offset: -3px;
+}
+.map-overlap strong {
+	font-size: 15px;
+	font-weight: 600;
+}
+.map-overlap small {
+	display: block;
+	font-size: 12px;
+	color: var(--muted);
+	margin-top: 3px;
+}

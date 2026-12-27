@@ -18,12 +18,17 @@ function mapFixture() {
   const filters: string[] = []
   const state: string[] = []
   const layers: string[] = []
+  const colors = new Map<string, unknown>()
   const sources = new Set<string>()
   const map = {
     getBounds: () => ({ getWest: () => 115, getEast: () => 125, getSouth: () => 25, getNorth: () => 35 }),
     getZoom: () => 8,
     addSource(id: string) { sources.add(id) },
-    addLayer(layer: {id: string; source: string}) { assert(sources.has(layer.source)); layers.push(layer.id) },
+    addLayer(layer: {id: string; source: string; paint?: Record<string, unknown>}) {
+      assert(sources.has(layer.source))
+      layers.push(layer.id)
+      colors.set(layer.id, layer.paint?.['circle-color'])
+    },
     getSource(id: string) {
       assert(sources.has(id))
       return { setData(data: FeatureCollection) { writes.push([id, data.features.length]) } }
@@ -33,7 +38,7 @@ function mapFixture() {
     setFeatureState({ id }: {id: string}) { state.push('+' + id) },
     removeFeatureState({ id }: {id: string}) { state.push('-' + id) },
   } as unknown as MapInstance
-  return { map, writes, layout, state, filters, layers }
+  return { map, writes, layout, state, filters, layers, colors }
 }
 
 test('basemap preparation applies the initial locale and POIs once, including changes during load', () => {
@@ -60,13 +65,15 @@ test('basemap preparation applies the initial locale and POIs once, including ch
 })
 
 test('cluster favorites use feature state and recover after context loss without rebuilding the catalog', () => {
-  const { map, writes, layout, state, filters, layers } = mapFixture()
+  const { map, writes, layout, state, filters, layers, colors } = mapFixture()
   const places = installPlaceSources(map, false)
   const data = { areas: [area], mode: 'numbers' as const, favorites: new Set<string>(), language: 'zh' as const }
   places.update(data)
   places.update(data)
   assert.deepEqual(writes, [['scenic-areas', 1]])
   assert.equal(layers.length, 9)
+  assert.deepEqual(colors.get('scenic-points'), ['case', ['boolean', ['feature-state', 'favorite'], false], '#c98947', '#2b5a48'])
+  assert.deepEqual(colors.get('named-points'), ['case', ['get', 'favorite'], '#c98947', '#2b5a48'])
   assert.equal(layout.length, 6)
   const selected = { ...data, selected: area }
   places.update(selected)

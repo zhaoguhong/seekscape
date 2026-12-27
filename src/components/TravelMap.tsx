@@ -1,18 +1,22 @@
+import MapSketch from './MapSketch.tsx'
+import MapOverlap from './MapOverlap.tsx'
 import { connectionLines } from '../lib/collection-lines.ts'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import type { GeoJSONSource, Map as MapInstance, StyleSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import { Check, Compass, Globe2, Hash, Layers, LocateFixed, MapPin, Minus, Plus, RotateCcw, Type, WifiOff } from 'lucide-react'
-import { hasVerifiedPosition, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
+import { Check, Compass, Globe2, Hash, Layers, LocateFixed, MapPin, Minus, Plus, RotateCcw, Type, WifiOff, X } from 'lucide-react'
+import { hasVerifiedPosition, placeName, type MapBounds, type ScenicArea } from '../lib/scenic.ts'
 import { t, type Language } from '../lib/i18n.ts'
 import type { Region } from '../lib/regions.ts'
-import { MOBILE_LAYOUT_QUERY, mobileMapPadding, themeMapPadding, type MapCamera } from '../lib/map-layout.ts'
-import { requestLocation, type UserLocation, type LocationError } from '../lib/geolocation.ts'
+import { MOBILE_LAYOUT_QUERY, mobileMapPadding, themeMapPadding, type MapCamera, type SearchCenter } from '../lib/map-layout.ts'
+import { useLocationRequest } from '../hooks/useLocationRequest.ts'
+import type { UserLocation } from '../lib/geolocation.ts'
 import { useAppearance } from '../lib/appearance.ts'
 import { applyMapColors } from '../lib/basemap-appearance.ts'
-import { emptyPoints, nameLayers, prepareBasemap, type DisplayMode } from '../lib/map-layers.ts'
-import { installPlaceSources, mapExtent } from '../lib/map-sources.ts'
+import { emptyPoints, prepareBasemap, type DisplayMode } from '../lib/map-layers.ts'
+import { overlapPlaces, pointLayers, resolveMapHit } from '../lib/map-hits.ts'
+import { installPlaceSources, mapExtent, reserveMarker } from '../lib/map-sources.ts'
 import { createMapFocusGuard } from '../lib/map-focus.ts'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
@@ -32,13 +36,15 @@ interface Props {
   onModeChange?: (mode: DisplayMode) => void; focusAreas: ScenicArea[] | null; focusRegion: Region | null; focusVersion: number
   onSelect: (slug: string) => void; onReadyChange?: (ready: boolean) => void; onBoundsChange?: (bounds: MapBounds) => void
   onInteraction?: () => void; sheetExpanded: boolean
-  withinView?: boolean; onSearchView?: () => void; resultsScope?: string; visibleCount?: number
-  onLocated?: (point: { longitude: number; latitude: number }, accuracy?: number) => void
+  withinView?: boolean; onSearchView?: () => void; onExitPreview?: () => void; resultsScope?: string; visibleCount?: number
+  onLocated?: (point: UserLocation) => void
+  locatedPoint?: UserLocation
+  searchCenter?: SearchCenter
   onNationwide?: () => void
   onChooseCity?: () => void
   onCameraChange?: (camera: MapCamera) => void; restoreCamera?: MapCamera
 }
-export default function TravelMap({ connections, themeMap = false, scopeBounds, onLocated, onChooseCity, onNationwide, areas, showAllDetails, favorites, selected, language, mode, onModeChange, focusAreas, focusRegion, focusVersion, onSelect, onReadyChange, onBoundsChange, onInteraction, sheetExpanded, withinView = false, onSearchView, resultsScope, visibleCount, onCameraChange, restoreCamera }: Props) {
+export default function TravelMap({ connections, themeMap = false, scopeBounds, onLocated, locatedPoint, searchCenter, onChooseCity, onNationwide, areas, showAllDetails, favorites, selected, language, mode, onModeChange, focusAreas, focusRegion, focusVersion, onSelect, onReadyChange, onBoundsChange, onInteraction, sheetExpanded, withinView = false, onSearchView, onExitPreview, resultsScope, visibleCount, onCameraChange, restoreCamera }: Props) {
   const appearance = useAppearance()
   const basemap = useRef<ReturnType<typeof prepareBasemap> | null>(null)
   const container = useRef<HTMLDivElement>(null)
@@ -51,7 +57,8 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
   const lastSelection = useRef({ key: '', expanded: false })
   const lastFocus = useRef<{ areas: ScenicArea[] | null; region: Region | null; version: number } | undefined>(undefined)
   const focusGuard = useRef(createMapFocusGuard())
-  const fittedTheme = useRef<maplibregl.LngLatBounds | null>(null)
+  const fitted = useRef<{ bounds: maplibregl.LngLatBounds; maxZoom: number; compact: boolean;
+    expanded: boolean; ids?: string[] } | null>(null)
   const lastCamera = useRef<MapCamera | undefined>(undefined)
   const updateSourcesRef = useRef<(() => void) | null>(null)
   const initialView = useRef({ restoreCamera, focusRegion, focusAreas, scopeBounds })
@@ -62,14 +69,13 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
   onInteractionRef.current = onInteraction
   onCameraRef.current = onCameraChange
   current.current = { areas, favorites, selected, language, mode, sheetExpanded, showAllDetails }
-  const locationMarker = useRef<maplibregl.Marker | null>(null)
-  const cancelLocation = useRef<(() => void) | undefined>(undefined)
-  const [locatedPoint, setLocatedPoint] = useState<UserLocation>()
-  const [locationStatus, setLocationStatus] = useState<'idle' | 'locating' | 'located' | LocationError>('idle')
-  const [locationAccuracy, setLocationAccuracy] = useState(0)
+  const { status: requestStatus, dismissError, locate: requestPoint, cancel: cancelPendingLocation } = useLocationRequest(onLocated)
+  const locationStatus = requestStatus === 'idle' && locatedPoint ? 'located' : requestStatus
+  const locationAccuracy = Math.ceil(locatedPoint?.accuracy ?? 0)
   const [status, setStatus] = useState<'loading' | 'slow' | 'ready' | 'error'>('loading')
   const [retry, setRetry] = useState(0)
   const [zoom, setZoom] = useState(3)
+  const [overlap, setOverlap] = useState<ScenicArea[]>()
   const [offline, setOffline] = useState(() => !navigator.onLine)
   const [partial, setPartial] = useState(false)
   useEffect(() => {
@@ -84,6 +90,13 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     return () => window.removeEventListener('online', retryMap)
   }, [status])
   const ready = status === 'ready'
+  useEffect(() => {
+    if (!overlap) return
+    const dismiss = () => setOverlap(undefined)
+    window.addEventListener('popstate', dismiss)
+    return () => window.removeEventListener('popstate', dismiss)
+  }, [overlap])
+  useEffect(() => { setOverlap(undefined) }, [mode, ready, selected?.slug, areas])
   useEffect(() => {
     if (!ready || !onReadyChange) return
     onReadyChange(true)
@@ -100,18 +113,30 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     const safeArea = panel ? parseFloat(getComputedStyle(panel).paddingBottom) || 0 : 0
     return mobileMapPadding(height, expanded, !!current.current.selected, safeArea, nation)
   }
-  function cameraOffset(): [number, number] {
+  function resultPadding(compact: boolean) {
     const inset = padding()
+    // Keep short-list markers clear of the search field and zoom rail.
+    if (compact && typeof inset !== 'number') { inset.left = 54; inset.right = 82 }
+    return inset
+  }
+  function adjustFit(map: MapInstance, duration: number) {
+    const fit = fitted.current
+    const view = current.current
+    if (!fit || view.selected) return
+    if (fit.ids && (fit.ids.length !== view.areas.length || fit.ids.some((id, i) => view.areas[i].slug !== id))) return
+    fit.expanded = view.sheetExpanded
+    map.fitBounds(fit.bounds, { padding: resultPadding(fit.compact), maxZoom: fit.maxZoom, duration })
+  }
+  function cameraOffset(expanded = current.current.sheetExpanded): [number, number] {
+    const inset = padding(false, expanded)
     return typeof inset === 'number' ? [0, 0] : [(inset.left - inset.right) / 2, (inset.top - inset.bottom) / 2]
   }
-
-  function cancelPendingLocation() {
-    cancelLocation.current?.()
-    cancelLocation.current = undefined
-    setLocationStatus((value) => value === 'locating' ? 'idle' : value)
+  function focusPlace(map: MapInstance, place: ScenicArea, expanded: boolean) {
+    map.easeTo({ center: [place.longitude, place.latitude], zoom: Math.max(map.getZoom(), 10.5), duration: 650, offset: cameraOffset(expanded) })
   }
+
   function beginInteraction() {
-    fittedTheme.current = null
+    fitted.current = null
     focusGuard.current.cancelInitial()
     cancelPendingLocation()
     onInteractionRef.current?.()
@@ -121,30 +146,24 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     setRetry((value) => value + 1)
   }
   function locate() {
+    fitted.current = null
     focusGuard.current.cancelInitial()
-    cancelPendingLocation()
-    setLocationStatus('locating')
-    cancelLocation.current = requestLocation(navigator.geolocation, window.isSecureContext, (position) => {
-      setLocatedPoint(position)
-      setLocationAccuracy(Math.ceil(position.accuracy))
-      setLocationStatus('located')
-      onLocated?.({ longitude: position.longitude, latitude: position.latitude }, position.accuracy)
-    }, setLocationStatus)
+    requestPoint()
   }
 
-  useEffect(() => () => cancelLocation.current?.(), [])
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !ready || !locatedPoint) return
-    const { longitude, latitude } = locatedPoint
+    const point = locatedPoint ?? searchCenter
+    if (!map || !ready) return
+    reserveMarker(map, point)
+    if (!point) return
     const dot = document.createElement('div')
-    dot.className = 'user-location-dot'
+    dot.className = locatedPoint ? 'user-location-dot' : 'search-center-dot'
     dot.setAttribute('role', 'img')
-    dot.setAttribute('aria-label', t(current.current.language, 'myLocation'))
-    const marker = new maplibregl.Marker({ element: dot }).setLngLat([longitude, latitude]).addTo(map)
-    locationMarker.current = marker
-    return () => { marker.remove(); locationMarker.current = null }
-  }, [locatedPoint, ready])
+    dot.setAttribute('aria-label', searchCenter?.label ?? t(language, 'myLocation'))
+    const marker = new maplibregl.Marker({ element: dot }).setLngLat([point.longitude, point.latitude]).addTo(map)
+    return () => { marker.remove() }
+  }, [locatedPoint, searchCenter, language, ready])
 
   useEffect(() => {
     if (!container.current) return
@@ -251,31 +270,32 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
           }
           sources = installPlaceSources(map, themeMap)
           sources.update(current.current)
-          const clickableLayers = ['selected-point', 'selected-label', ...nameLayers, 'clusters', 'scenic-points', 'scenic-labels']
-          const pointLayers = ['selected-point', 'named-points', 'clusters', 'scenic-points']
+          const clickableLayers = [...pointLayers, 'selected-label', 'named-labels', 'scenic-labels']
           map.on('click', async (event) => {
             if (!map?.getSource('selected-area')) return
             beginInteraction()
-            // One handler resolves a single target. Labels and overlapping
-            // circles must not fire independent navigation events.
-            const hits = map.queryRenderedFeatures(event.point, { layers: clickableLayers })
-            // A neighbouring text label can overlap an actual marker on a
-            // compact map. A direct hit on the marker takes precedence.
-            let feature = hits.find(hit => pointLayers.includes(hit.layer.id)) ?? hits[0]
-            if (!feature) {
+            const activeMap = map
+            const hit = resolveMapHit(map.queryRenderedFeatures(event.point, { layers: clickableLayers }), () => {
               const tolerance = window.matchMedia('(pointer: coarse)').matches ? 18 : 9
               const { x, y } = event.point
-              const nearby = map.queryRenderedFeatures([[x - tolerance, y - tolerance], [x + tolerance, y + tolerance]], { layers: pointLayers })
-              feature = nearby.sort((a, b) => {
-                const distance = (item: typeof a) => {
-                  if (item.geometry.type !== 'Point') return Infinity
-                  const point = map!.project(item.geometry.coordinates as [number, number])
-                  return (point.x - x) ** 2 + (point.y - y) ** 2
-                }
-                return distance(a) - distance(b)
-              })[0]
+              const nearby = activeMap.queryRenderedFeatures([[x - tolerance, y - tolerance], [x + tolerance, y + tolerance]], { layers: pointLayers })
+              return nearby.flatMap(feature => {
+                if (feature.geometry.type !== 'Point') return []
+                const point = activeMap.project(feature.geometry.coordinates as [number, number])
+                return [{ feature, distance: Math.hypot(point.x - x, point.y - y) }]
+              })
+            })
+            if (!hit) return
+            if (hit.kind === 'places') {
+              if (hit.slugs.length === 1) { onSelectRef.current(hit.slugs[0]); return }
+              const choices = overlapPlaces(hit.slugs, current.current.areas, current.current.selected)
+              if (choices.length > 1) {
+                map.getCanvas().focus({ preventScroll: true })
+                setOverlap(choices)
+              } else if (choices.length) onSelectRef.current(choices[0].slug)
+              return
             }
-            if (!feature) return
+            const { feature } = hit
             const properties = feature.properties
             if (feature.layer.id === 'clusters' && feature.geometry.type === 'Point') {
               try {
@@ -284,12 +304,11 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
               } catch { /* A filter update may replace the cluster. */ }
               return
             }
-            if (nameLayers.includes(feature.layer.id) && Number(properties?.count) > 1) {
+            if (properties?.bounds) {
               const extent = JSON.parse(String(properties.bounds)) as MapBounds
               map.fitBounds([[extent[0], extent[1]], [extent[2], extent[3]]], { padding: padding(), maxZoom: 16, duration: 650 })
               return
             }
-            if (typeof properties?.slug === 'string') onSelectRef.current(properties.slug)
           })
           const hoverInput = window.matchMedia('(any-hover: hover)')
           map.on('mousemove', (event) => {
@@ -318,9 +337,7 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
       map.resize()
       // Rotating the phone can cut off most members of the previous overview.
       // A manual camera movement or a selected place takes precedence.
-      if (fittedTheme.current && !current.current.selected && width > 120 && height > 88) {
-        map.fitBounds(fittedTheme.current, { padding: padding(), maxZoom: 15, duration: 0 })
-      }
+      if (width > 120 && height > 88) adjustFit(map, 0)
     })
     observer.observe(container.current)
     return () => {
@@ -359,7 +376,6 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     const map = mapRef.current
     if (!map || !ready) return
     map.getCanvas().setAttribute('aria-label', t(language, 'mapCanvas'))
-    locationMarker.current?.getElement().setAttribute('aria-label', t(language, 'myLocation'))
     const attributionButton = container.current?.querySelector<HTMLButtonElement>('.maplibregl-ctrl-attrib-button')
     attributionButton?.setAttribute('aria-label', t(language, 'mapAttribution'))
     attributionButton?.setAttribute('title', t(language, 'mapAttribution'))
@@ -372,8 +388,8 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     if (!selected || !hasVerifiedPosition(selected)) { lastSelection.current = { key: '', expanded: sheetExpanded }; return }
     focusGuard.current.cancelInitial()
     if (!map || !ready) return
+    fitted.current = null
     if (themeMap) {
-      fittedTheme.current = null
       if (worldTheme || !map.getBounds().contains([selected.longitude, selected.latitude])) {
         map.easeTo({ center: [selected.longitude, selected.latitude], zoom: worldTheme ? 9 : map.getZoom(), duration: 400 })
       }
@@ -385,7 +401,7 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     lastSelection.current = { key, expanded: sheetExpanded }
     if (alreadyVisible) return
     cancelPendingLocation()
-    map.easeTo({ center: [selected.longitude, selected.latitude], zoom: Math.max(map.getZoom(), 10.5), duration: 650, offset: cameraOffset() })
+    focusPlace(map, selected, sheetExpanded)
   }, [selected?.slug, selected?.latitude, selected?.longitude, selected?.coordinate_status, sheetExpanded, ready, worldTheme])
   useEffect(() => {
     const map = mapRef.current
@@ -401,29 +417,44 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     if (!focusGuard.current.claim(focusVersion)) return
     lastFocus.current = { areas: focusAreas, region: focusRegion, version: focusVersion }
     cancelPendingLocation()
+    fitted.current = null
     if (focusRegion) { map.fitBounds(focusRegion.bounds, { padding: padding(), maxZoom: 11, duration: 650 }); return }
     const bounds = new maplibregl.LngLatBounds()
     focusAreas?.filter(hasVerifiedPosition).forEach((area) => bounds.extend([area.longitude, area.latitude]))
     if (bounds.isEmpty()) return
-    if (themeMap) fittedTheme.current = bounds
-    const inset = padding()
-    const shortlist = focusAreas === areas && areas.length <= 5
-    // Leave horizontal space for marker labels and the mobile map tools.
-    if (!themeMap && shortlist && typeof inset !== 'number') { inset.left = 54; inset.right = 82 }
-    map.fitBounds(bounds, { padding: inset, maxZoom: themeMap ? 15 : shortlist ? 13 : 10.5, duration: 650 })
+    // The origin is a reference, never an extra result. It may be outside
+    // the envelope of all matches, especially with a narrow interest.
+    const origin = !onExitPreview && !selected && (searchCenter ?? locatedPoint)
+    if (origin) bounds.extend([origin.longitude, origin.latitude])
+    const compact = !themeMap && !!focusAreas && (focusAreas.length <= 8 || !!origin)
+    const maxZoom = themeMap ? 15 : origin ? 14 : compact && focusAreas!.length <= 5 ? 13 : 10.5
+    if (themeMap || (compact && !withinView && !selected)) {
+      fitted.current = { bounds, maxZoom, compact, expanded: sheetExpanded,
+        ids: themeMap ? undefined : focusAreas?.map(place => place.slug) }
+    }
+    map.fitBounds(bounds, { padding: resultPadding(compact), maxZoom, duration: 650 })
   }, [focusVersion, focusAreas, focusRegion, ready])
   useEffect(() => {
     if (!ready || !mapRef.current || !restoreCamera || lastRestore.current === restoreCamera) return
     focusGuard.current.cancelInitial()
     cancelPendingLocation()
+    fitted.current = null
     lastRestore.current = restoreCamera
     mapRef.current.jumpTo(restoreCamera)
   }, [restoreCamera, ready])
+  useEffect(() => {
+    // Only reframe an untouched automatic selection. A drag, a viewport
+    // search and a restored history entry must keep the visitor's camera.
+    if (withinView) { fitted.current = null; return }
+    if (!ready || !mapRef.current || !fitted.current?.ids || fitted.current.expanded === sheetExpanded ||
+        !window.matchMedia(MOBILE_LAYOUT_QUERY).matches) return
+    adjustFit(mapRef.current, 300)
+  }, [ready, withinView, sheetExpanded])
 
   return (
     <section className="map-section" aria-label={t(language, 'mapLabel')} data-display-mode={mode} data-map-status={status}>
       <div ref={container} className="map-canvas" />
-      <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? mappedCount : mappedCount).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></div>
+      <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span>{mappedCount > 0 && <><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? mappedCount : mappedCount).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></>}</div>
       {!themeMap && <details className="map-layers" onKeyDown={e => {
         if (e.key === 'Escape' && e.currentTarget.open) {
           e.preventDefault()
@@ -443,15 +474,24 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
             {t(language, value === 'names' ? 'namesMode' : 'numbersMode')}</button>)}
         </div>
       </details>}
-      {onSearchView && ready && <button className={`map-search-view ${withinView ? 'is-active' : ''}`} onClick={onSearchView}>{withinView ? <Check size={16} /> : <MapPin size={16} />}{t(language, withinView ? 'viewAreaResults' : 'searchThisArea')}</button>}
+      {onExitPreview && ready && <button className="map-search-view map-pair-close" onClick={onExitPreview}><X size={16}/>{language === 'zh' ? '返回原地图' : 'Back to map'}</button>}
+      {!onExitPreview && !themeMap && ready && (selected && hasVerifiedPosition(selected)
+        ? <button type="button" className="map-search-view map-recenter" title={placeName(selected, language)}
+          onClick={() => { beginInteraction(); if (mapRef.current) focusPlace(mapRef.current, selected, false) }}>
+          <MapPin size={16}/>{language === 'zh' ? '回到该地点' : 'Back to place'}
+        </button>
+        : onSearchView && <button className={`map-search-view ${withinView ? 'is-active' : ''}`} onClick={onSearchView}>{withinView ? <Check size={16} /> : <MapPin size={16} />}{t(language, withinView ? 'viewAreaResults' : 'searchThisArea')}</button>)}
+      {overlap && ready && <MapOverlap places={overlap} selected={selected?.slug} favorites={favorites} language={language}
+        onClose={() => setOverlap(undefined)} onSelect={slug => { setOverlap(undefined); onSelect(slug) }}/>}
       <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= -2} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide?.(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
-      {locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{onChooseCity && locationStatus !== 'located' && locationStatus !== 'locating' && <button className="text-button" onClick={() => { setLocationStatus('idle'); onChooseCity() }}>{language === 'zh' ? '选择地区或城市' : 'Choose a region or city'}</button>}</div>}
+      {locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{onChooseCity && locationStatus !== 'located' && locationStatus !== 'locating' && <button className="text-button" onClick={() => { dismissError(); onChooseCity() }}>{language === 'zh' ? '选择地区或城市' : 'Choose a region or city'}</button>}</div>}
       {!themeMap && <div className="map-legend"><span><i className="legend-dot" />{t(language, 'placeLegend')}</span><span><i className="legend-dot saved" />{t(language, 'savedLegend')}</span></div>}
       {ready && (offline || partial) && <div className="map-network" role="status">
         <WifiOff size={16} aria-hidden="true" />
         <span>{t(language, offline ? 'mapOfflineReady' : 'mapPartial')}</span>
         {!offline && <button type="button" className="text-button" onClick={retryMap}>{t(language, 'retry')}</button>}
       </div>}
+      {(status === 'error' || status === 'slow') && <MapSketch areas={areas} selected={selected} searchCenter={searchCenter} favorites={favorites} language={language} onSelect={onSelect}/>}
       {status !== 'ready' && <div className={`map-status ${status === 'error' ? 'is-error' : ''}`} role="status">{status !== 'error' ? <Compass size={28} className="loading-compass" /> : <WifiOff size={28} />}<strong>{t(language, offline ? 'mapOffline' : status === 'error' ? 'mapError' : status === 'slow' ? 'mapSlow' : 'mapLoading')}</strong><p>{t(language, status === 'error' ? 'mapErrorBody' : status === 'slow' ? 'mapSlowBody' : 'mapLoadingBody')}</p>{(status === 'error' || status === 'slow') && <button className="text-button" onClick={retryMap}><RotateCcw size={15} />{t(language, 'mapRetry')}</button>}</div>}
     </section>
   )

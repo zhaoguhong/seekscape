@@ -6,13 +6,23 @@ test('theme overview leaves room for the title, label offset and phone zoom rail
   for (const [width, height] of [[320, 229], [390, 430], [506, 342], [980, 848]]) {
     const inset = themeMapPadding(width, height)
     assert.ok(inset.top - 28 >= 46, 'north label clears the title bar')
-    assert.ok(inset.bottom >= 32 && inset.right >= 54)
+    assert.ok(inset.bottom >= 32 && inset.right >= 104)
     assert.ok(height - inset.top - inset.bottom >= 96)
   }
   const landscape = themeMapPadding(568, 120)
   assert.ok(landscape.left >= 150 && landscape.right >= 100)
   assert.ok(120 - landscape.top - landscape.bottom >= 50)
   assert.ok(themeMapPadding(320, 229).top > landscape.top)
+})
+
+test('the westernmost English theme label fits beside its marker on phones', () => {
+  // A centered label up to 11 em at 12 px needs half its width plus a halo.
+  const labelSpace = Math.ceil(11 * 12 / 2) + 2
+  for (const width of [320, 360, 390, 430]) {
+    const { left, right } = themeMapPadding(width, 430)
+    assert.ok(left >= labelSpace && right >= labelSpace, String(width))
+    assert.ok(width - left - right >= width / 3 - 1)
+  }
 })
 
 test('a small map pan reuses its prepared markers but crossing an edge or zooming refreshes them', () => {

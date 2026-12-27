@@ -1,6 +1,7 @@
 import type { MapBounds } from './scenic.ts'
 
 export interface MapCamera { center: [number, number]; zoom: number; bearing: number; pitch: number }
+export interface SearchCenter { longitude: number; latitude: number; label: string }
 
 export function bufferedMapBounds(bounds: MapBounds, padding = .2): MapBounds {
   const width = (bounds[2] - bounds[0]) * padding
@@ -28,9 +29,9 @@ export function themeMapPadding(width: number, height: number) {
   }
   const bottom = Math.max(0, Math.min(52, Math.round(height * .2)))
   const top = Math.max(0, Math.min(84, height - bottom - 64))
-  // Leave the zoom rail clear while keeping room for labels on both sides.
-  const left = width < 360 ? 46 : 66
-  return { top, bottom, left: Math.min(left, width / 4), right: Math.min(80, width / 3) }
+  // Leave room for a centered name at the western edge and the zoom rail
+  // at the eastern edge. Keep at least a third of narrow maps for markers.
+  return { top, bottom, left: Math.min(96, width / 3), right: Math.min(112, width / 3) }
 }
 
 export function mobileMapPadding(height: number, expanded: boolean, detail: boolean, safeArea = 0, nation = false) {

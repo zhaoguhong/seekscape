@@ -80,7 +80,7 @@ export function installPlaceLayers(map: MapInstance, themeMap: boolean) {
   })
   map.addLayer({
     id: 'scenic-points', type: 'circle', source: 'scenic-areas', filter: ['!', ['has', 'point_count']],
-    paint: { 'circle-color': ['case', ['get', 'favorite'], '#c98947', '#2b5a48'], 'circle-radius': 7,
+    paint: { 'circle-color': ['case', ['boolean', ['feature-state', 'favorite'], false], '#c98947', '#2b5a48'], 'circle-radius': 7,
       'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' },
   })
   map.addLayer({
@@ -99,7 +99,9 @@ export function installPlaceLayers(map: MapInstance, themeMap: boolean) {
   map.addLayer({
     id: 'named-labels', type: 'symbol', source: 'named-areas',
     layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 2, 11, 7, 12],
-      'text-variable-anchor': themeMap ? ['left', 'right', 'top', 'bottom'] : ['top', 'bottom', 'left', 'right'], 'text-radial-offset': themeMap ? 1.15 : .9,
+      // At the western edge a label to the left of its pin may run offscreen.
+      // Try both centered positions before falling back to that side.
+      'text-variable-anchor': themeMap ? ['left', 'top', 'bottom', 'right'] : ['top', 'bottom', 'left', 'right'], 'text-radial-offset': themeMap ? 1.15 : .9,
       'text-max-width': themeMap ? ['interpolate', ['linear'], ['zoom'], 8, 11, 11, 7] : 11,
       'text-padding': themeMap ? 2 : 5, 'symbol-sort-key': ['get', 'rank'] },
     paint: { 'text-color': '#24483c', 'text-halo-color': '#ffffff', 'text-halo-width': 2 },

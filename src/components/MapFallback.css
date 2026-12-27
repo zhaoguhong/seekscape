@@ -1,0 +1,173 @@
+/* Scope the strip to the optional sketch. Failed imports and empty results
+   retain the ordinary status card and its retry action. */
+.map-section .map-fallback + .map-status {
+	top: 14px;
+	width: min(580px, calc(100% - 48px));
+	transform: translateX(-50%);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 8px 14px;
+	gap: 2px 12px;
+	border-radius: 10px;
+	text-align: start;
+	z-index: 1;
+}
+.map-section .map-fallback + .map-status > svg {
+	display: none;
+}
+.map-section .map-fallback + .map-status > p {
+	grid-column: 1;
+	line-height: 1.4;
+}
+.map-section .map-fallback + .map-status > button {
+	grid-column: 2;
+	grid-row: 1 / 3;
+}
+.map-fallback {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	color: var(--ink, #263e35);
+	background: var(--paper);
+	isolation: isolate;
+}
+.map-fallback-content {
+	position: absolute;
+	inset: var(--plot-inset, 0) 36px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.workspace .map-fallback-content {
+	right: 100px;
+}
+.map-fallback-info {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 12px;
+	color: var(--muted);
+	font-size: 12px;
+	line-height: 1.55;
+	text-align: center;
+}
+.map-fallback-plot {
+	flex: 1;
+	position: relative;
+	min-height: 0;
+	border-radius: 12px;
+	background-color: var(--surface, #edf2ea);
+	background-image: radial-gradient(#779d8750 1px, transparent 1px);
+	background-size: 16px 16px;
+}
+.map-fallback-plot .search-center-dot {
+	position: absolute;
+	transform: translate(-50%, -50%);
+}
+.sketch-pin {
+	position: absolute;
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	transform: translate(-50%, -50%);
+	background: transparent;
+	border-radius: 50%;
+	pointer-events: auto;
+	cursor: pointer;
+}
+.sketch-pin:focus-within {
+	outline: 3px solid var(--focus-color);
+	outline-offset: -3px;
+	z-index: 2;
+}
+.sketch-pin select {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+	font-size: 16px;
+}
+.sketch-dot {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--forest);
+	color: white;
+	border: 2px solid white;
+	font-size: 13px;
+	font-weight: 650;
+}
+.sketch-dot:empty {
+	width: 16px;
+	height: 16px;
+}
+.sketch-dot[data-saved="true"] {
+	background: #98551b;
+}
+.sketch-dot[data-selected="true"] {
+	background: #98551b;
+	outline: 2px solid currentColor;
+	box-shadow: 0 0 0 8px #b8753566;
+}
+.sketch-name {
+	position: absolute;
+	display: block;
+	color: inherit;
+	background: var(--paper);
+	border-radius: 6px;
+	padding: 0 5px;
+	font-size: 12px;
+	line-height: 24px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: center;
+}
+.sketch-name[data-crowded="true"] {
+	display: none;
+	pointer-events: none;
+}
+.sketch-pin:focus-within .sketch-name {
+	display: block;
+}
+@media (hover: hover) {
+	.sketch-pin:hover {
+		z-index: 1;
+	}
+	.sketch-pin:hover .sketch-name {
+		display: block;
+	}
+}
+
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+	.map-section .map-fallback + .map-status {
+		top: 6px;
+		width: calc(100% - 24px);
+		gap: 2px 6px;
+		padding: 4px 8px;
+	}
+	.map-section .map-fallback + .map-status strong {
+		font-size: 12px;
+	}
+	.workspace .map-section .map-fallback + .map-status {
+		left: 12px;
+		top: calc(74px + var(--location-inset, 0px));
+		width: calc(100% - 100px);
+		transform: none;
+	}
+	.workspace[data-sheet-expanded="true"] .map-fallback + .map-status {
+		width: calc(100% - 24px);
+	}
+	.workspace .map-fallback {
+		bottom: var(--drag-height, var(--sheet-height));
+	}
+	.map-fallback .map-fallback-content {
+		inset-inline: 12px;
+		bottom: 8px;
+	}
+}
