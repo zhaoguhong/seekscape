@@ -3,6 +3,37 @@
   "notes": "Definitions of cleaning and import steps. Exact future executions are recorded in history/ with input/output SHA-256, code hashes, timings, status and stdout/stderr logs. Historical manual work is explicitly marked.",
   "steps": [
     {
+      "id": "coast-search-review",
+      "script": "scripts/review-coastal-places.py",
+      "inputs": [
+        ".cache/osm/china.osm.pbf",
+        ".cache/osm/taiwan.osm.pbf",
+        "public/data/{scenic-areas,open-places,enrichments,metadata,osm-index,additional-places,rated-osm-places,grade-enrichments,wikivoyage-places,additional-enrichments,world-places}.json",
+        "scripts/data/{municipal-city-review,municipal-city-followup,coordinate-followup,city-gaps,rating-subject-holds}.json"
+      ],
+      "outputs": [
+        "data-snapshot/static/coast-search-audit.json",
+        ".cache/additional/coast-search-review.json"
+      ],
+      "reports": [
+        "data-snapshot/static/coast-search-audit.json",
+        ".cache/additional/coast-search-review.json"
+      ],
+      "code": [
+        "scripts/review-coastal-places.py",
+        "scripts/coastal-candidates.mjs",
+        "scripts/lib/startup-assets.ts",
+        "src/lib/beaches.ts",
+        "src/lib/catalog-assembly.ts",
+        "src/lib/geo.ts"
+      ],
+      "rules": [
+        "离线核对已归档的两份 Geofabrik 2026-10-02 提取文件及 SHA-256。按统一规则读取 natural=coastline 折线与节点，不按行政区推断海岸。",
+        "取已收录的沙滩和浴场，排除名称明确涉及人工、内陆水体和水上乐园的候选。保留重复记录的对应 ID、坐标待核及未匹配原因。按地点纬度近似投影，计算到有限海岸线段的最短距离，约 1 公里内列入看海搜索。",
+        "公开摘要仅记录规则、来源、计数与通过的地点 ID 和原坐标。逐条审核与对应 way 和版本留在本地。只用于缩小搜索范围，不更改任何地点、坐标或评级，不推断能否看见海、进入或游泳。"
+      ]
+    },
+    {
       "id": "hk-trails-extraction",
       "inputs": [
         ".cache/additional/hk-afcd-trails-query.json"

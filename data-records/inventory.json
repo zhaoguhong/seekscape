@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:01:38.531Z",
+  "generatedAt": "2026-12-26T05:53:07.771Z",
   "projectRoot": ".",
   "timezone": "Asia/Shanghai",
   "timeFormat": "UTC ISO 8601; local filesystem timestamps are observations only",
@@ -969,10 +969,12 @@
       "publishedPatterns": [
         "public/data/osm-*.json*",
         "public/data/osm-details/*.json*",
+        "public/data/coast-search-audit.json",
         "public/data/rated-osm-places.json*"
       ],
       "cleaningSteps": [
         "osm-extraction",
+        "coast-search-review",
         "osm-pavilions",
         "osm-assignment",
         "osm-import",
@@ -989,6 +991,7 @@
         ".cache/additional/additional-rejected.json",
         ".cache/additional/china-rated-signature.txt",
         ".cache/additional/china-rated.osm.pbf",
+        ".cache/additional/coast-search-review.json",
         ".cache/additional/coordinate-followup-audit.json",
         ".cache/additional/download-envelopes.json",
         ".cache/additional/import-2026-10-04.log",
@@ -1024,6 +1027,8 @@
         "data-snapshot/osm-deduplication.json.zst",
         "data-snapshot/osm-places.json.zst",
         "data-snapshot/rated-osm-places.json.zst",
+        "data-snapshot/static/coast-search-audit.json",
+        "public/data/coast-search-audit.json",
         "public/data/osm-deduplication.json",
         "public/data/osm-details/anhui.json",
         "public/data/osm-details/anhui.json.gz",
@@ -1145,9 +1150,11 @@
         ".cache/data-research-*/admin1CodesASCII.txt"
       ],
       "publishedPatterns": [
+        "public/data/coast-search-audit.json",
         "public/data/additional-places.json*"
       ],
       "cleaningSteps": [
+        "coast-search-review",
         "additional-extraction",
         "additional-assignment",
         "additional-import"
@@ -1162,6 +1169,7 @@
         ".cache/additional/additional-rejected.json",
         ".cache/additional/assigned-additional.json",
         ".cache/additional/assignment-audit.json",
+        ".cache/additional/coast-search-review.json",
         ".cache/additional/extraction.json",
         ".cache/additional/geonames-candidates.json",
         ".cache/additional/import-2026-10-04.log",
@@ -1169,8 +1177,10 @@
         ".cache/data-research-2026-10-04/CN.zip",
         ".cache/data-research-2026-10-04/admin1CodesASCII.txt",
         "data-snapshot/additional-places.json.zst",
+        "data-snapshot/static/coast-search-audit.json",
         "public/data/additional-places.json",
-        "public/data/additional-places.json.gz"
+        "public/data/additional-places.json.gz",
+        "public/data/coast-search-audit.json"
       ]
     },
     {
@@ -2552,21 +2562,21 @@
   "roleCounts": {
     "combined-api-and-geometry-cache": 1,
     "curated-rules-or-catalog": 25,
-    "derived-or-audit-cache": 63,
+    "derived-or-audit-cache": 64,
     "extracted-link-cache": 109,
     "local-project-configuration": 1,
     "original-download": 14,
     "published-data": 88,
-    "published-report-or-license": 14,
+    "published-report-or-license": 15,
     "research-only-source-page": 1,
     "research-or-inspection": 9,
     "research-sample": 2,
     "selected-remote-query-result": 18,
-    "source-distribution-snapshot": 28,
+    "source-distribution-snapshot": 29,
     "source-response": 605,
     "verification-artifact": 108
   },
-  "fileCount": 1086,
+  "fileCount": 1089,
   "bytesNote": "Logical file sizes; duplicates/versions are separate paths, not browser RAM or measured physical disk use.",
   "files": [
     {
@@ -2990,6 +3000,36 @@
         "additional-import",
         "destination-review"
       ],
+      "historyEventIds": []
+    },
+    {
+      "path": ".cache/additional/coast-search-review.json",
+      "bytes": 105659,
+      "mtimeNs": "1798264382601783696",
+      "ctimeNs": "1798264382601972238",
+      "sha256": "25738e38e619eec1c50e3e1de54599ab2b971ab12142e69b0be8ce0b1b7b2a01",
+      "modifiedAt": "2026-12-26T05:53:02.601Z",
+      "role": "derived-or-audit-cache",
+      "sourceIds": [
+        "openstreetmap",
+        "geonames"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html",
+        "https://www.geonames.org/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-26T05:53:02.601Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [
+        "coast-search-review"
+      ],
+      "usedByCleaningSteps": [],
       "historyEventIds": []
     },
     {
@@ -28544,6 +28584,7 @@
         "osm-download"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "osm-extraction",
         "osm-pavilions",
         "rated-osm-extraction",
@@ -28951,6 +28992,7 @@
         "osm-download"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "osm-subarea-evidence",
         "osm-extraction",
         "osm-pavilions",
@@ -31502,10 +31544,10 @@
     {
       "path": "data-snapshot/manifest.json",
       "bytes": 10374,
-      "mtimeNs": "1797742720941434018",
-      "ctimeNs": "1797742720941854974",
+      "mtimeNs": "1798264386241049445",
+      "ctimeNs": "1798264386241191029",
       "sha256": "11fec24703281a642b43da199eceaea92d4c85831c99734030fe8ad4f55c96f4",
-      "modifiedAt": "2026-12-20T04:58:40.941Z",
+      "modifiedAt": "2026-12-26T05:53:06.241Z",
       "role": "source-distribution-snapshot",
       "sourceIds": [],
       "sourceUrls": [],
@@ -31513,7 +31555,7 @@
       "requestEvidence": null,
       "downloadedAt": null,
       "downloadTimeEvidence": "not-recorded",
-      "lastLocalWriteAt": "2026-12-20T04:58:40.941Z",
+      "lastLocalWriteAt": "2026-12-26T05:53:06.241Z",
       "sourceVersion": [],
       "cleaningSteps": [
         "snapshot-pack"
@@ -31940,6 +31982,38 @@
       ],
       "usedByCleaningSteps": [],
       "historyEventIds": []
+    },
+    {
+      "path": "data-snapshot/static/coast-search-audit.json",
+      "bytes": 19537,
+      "mtimeNs": "1798264382603196993",
+      "ctimeNs": "1798264382603349160",
+      "sha256": "fb1746de9148d21816b494b2518c8de887b52dc8e04383855fe157b29fd7cdc2",
+      "modifiedAt": "2026-12-26T05:53:02.603Z",
+      "role": "source-distribution-snapshot",
+      "sourceIds": [
+        "openstreetmap",
+        "geonames"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html",
+        "https://www.geonames.org/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-26T05:53:02.603Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [
+        "coast-search-review",
+        "snapshot-pack"
+      ],
+      "usedByCleaningSteps": [],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/fb1746de9148d21816b494b2518c8de887b52dc8e04383855fe157b29fd7cdc2/coast-search-audit.json"
     },
     {
       "path": "data-snapshot/static/data-audit.json",
@@ -32389,6 +32463,7 @@
         "destination-review"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -32478,6 +32553,7 @@
         "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -32524,6 +32600,38 @@
         "snapshot-pack"
       ],
       "historyEventIds": []
+    },
+    {
+      "path": "public/data/coast-search-audit.json",
+      "bytes": 19537,
+      "mtimeNs": "1798264386240487568",
+      "ctimeNs": "1798264386240692277",
+      "sha256": "fb1746de9148d21816b494b2518c8de887b52dc8e04383855fe157b29fd7cdc2",
+      "modifiedAt": "2026-12-26T05:53:06.240Z",
+      "role": "published-report-or-license",
+      "sourceIds": [
+        "openstreetmap",
+        "geonames"
+      ],
+      "sourceUrls": [
+        "https://download.geofabrik.de/asia/china.html",
+        "https://www.geonames.org/"
+      ],
+      "requestUrl": null,
+      "requestEvidence": null,
+      "downloadedAt": null,
+      "downloadTimeEvidence": "not-recorded",
+      "lastLocalWriteAt": "2026-12-26T05:53:06.240Z",
+      "sourceVersion": [
+        "2026-10-02T20:21:34Z"
+      ],
+      "cleaningSteps": [],
+      "usedByCleaningSteps": [
+        "snapshot-pack",
+        "destination-review"
+      ],
+      "historyEventIds": [],
+      "storedPath": ".cache/provenance/snapshots/fb1746de9148d21816b494b2518c8de887b52dc8e04383855fe157b29fd7cdc2/coast-search-audit.json"
     },
     {
       "path": "public/data/data-audit.json",
@@ -32581,6 +32689,7 @@
         "destination-review"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "place-profile-extraction",
         "theme-landmarks",
@@ -32668,6 +32777,7 @@
         "destination-review"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -32753,6 +32863,7 @@
         "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -32795,6 +32906,7 @@
         "municipal-city-apply"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "place-profile-extraction",
         "theme-landmarks",
@@ -34981,6 +35093,7 @@
         "osm-import"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -35088,6 +35201,7 @@
         "additional-import"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -35254,6 +35368,7 @@
         "base-coordinate-review"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "place-profile-extraction",
         "theme-landmarks",
@@ -35337,6 +35452,7 @@
         "destination-review"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "coverage-audit",
         "theme-landmarks",
         "theme-atlas",
@@ -35409,6 +35525,7 @@
         "world-landmarks"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "theme-atlas",
         "snapshot-pack",
         "destination-review"
@@ -35458,6 +35575,7 @@
         "city-gap-evidence"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "destination-review"
       ],
       "historyEventIds": [],
@@ -35500,6 +35618,7 @@
       ],
       "cleaningSteps": [],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "destination-review",
         "coordinate-followup-evidence"
       ],
@@ -35704,6 +35823,7 @@
       ],
       "cleaningSteps": [],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "municipal-followup-evidence",
         "municipal-city-apply"
       ],
@@ -35730,6 +35850,7 @@
         "municipal-city-evidence"
       ],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "municipal-city-apply"
       ],
       "historyEventIds": [],
@@ -35863,6 +35984,7 @@
       "sourceVersion": [],
       "cleaningSteps": [],
       "usedByCleaningSteps": [
+        "coast-search-review",
         "destination-review"
       ],
       "historyEventIds": [],
@@ -36134,10 +36256,10 @@
   ],
   "history": {
     "directory": "data-records/history/",
-    "eventCount": 3289,
+    "eventCount": 3297,
     "acquisitionCount": 2532,
     "networkAttempts": 609,
     "reuseCount": 1923,
-    "processingRuns": 377
+    "processingRuns": 381
   }
 }

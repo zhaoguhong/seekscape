@@ -1,8 +1,8 @@
 # 本地数据台账
 
-生成于 2026-12-20T05:01:38.531Z；当前网站 200,197 个地点。此命令只读本地数据并写台账，不请求外部数据。
+生成于 2026-12-26T05:53:07.771Z；当前网站 200,197 个地点。此命令只读本地数据并写台账，不请求外部数据。
 
-- [完整逐文件记录](./inventory.json)：1086 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
+- [完整逐文件记录](./inventory.json)：1089 个文件，包含相对路径、来源/下载地址、快照、字节数、SHA-256、清洗步骤和历史事件。
 - [来源配置](./sources.json)、[清洗规则与输入输出](./pipeline.json)。
 - 追加的抓取与处理历史 `history/` 和每次处理的完整日志 `logs/` 仅在本机保留，不随 Git 分发；原始响应/审核表版本保存在 `.cache/provenance/snapshots/<SHA-256>/`。
 - 完整去重、排除、评级状态表的具体路径与哈希在台账中，审核摘要在 inventory.processing。
@@ -21,9 +21,9 @@
 | Wikidata | 各条记录/来源快照 | 226 | 2026-11-18T17:30:15.624Z 至 2026-12-02T15:56:25.590Z（204 个时间） | extra-places、base-coordinate-review、admin-parents、theme-landmarks、place-profile-extraction、world-landmarks |
 | 维基百科真实中英文链接与实体核对 | 各条记录/来源快照 | 255 | 2026-11-20T01:23:49.203Z 至 2026-12-02T15:17:44.871Z（217 个时间） | extra-places、zhejiang-links、article-profiles、sparse-city-profiles |
 | Taiwan tourism open data | 各条记录/来源快照 | 4 | 旧抓取时间未完整记录；见文件修改时间与证据 | extra-places、additional-import、coordinate-followup-evidence、destination-review |
-| OpenStreetMap contributors / Geofabrik | 2026-10-02T20:21:34Z | 37 | 2026-10-03T17:28:03.222Z 至 2026-10-03T17:33:49.425Z（3 个时间） | osm-extraction、osm-pavilions、osm-assignment、osm-import、osm-subarea-evidence、osm-subarea-apply、rated-osm-extraction、location-evidence、coordinate-followup-evidence、destination-review |
+| OpenStreetMap contributors / Geofabrik | 2026-10-02T20:21:34Z | 38 | 2026-10-03T17:28:03.222Z 至 2026-10-03T17:33:49.425Z（3 个时间） | osm-extraction、coast-search-review、osm-pavilions、osm-assignment、osm-import、osm-subarea-evidence、osm-subarea-apply、rated-osm-extraction、location-evidence、coordinate-followup-evidence、destination-review |
 | geoBoundaries 行政归属回退 | 2019 geometry / CHN-ADM1-43563684 | 2 | 旧抓取时间未完整记录；见文件修改时间与证据 | osm-assignment、additional-assignment |
-| GeoNames | 各条记录/来源快照 | 13 | 旧抓取时间未完整记录；见文件修改时间与证据 | additional-extraction、additional-assignment、additional-import |
+| GeoNames | 各条记录/来源快照 | 14 | 旧抓取时间未完整记录；见文件修改时间与证据 | coast-search-review、additional-extraction、additional-assignment、additional-import |
 | Overture Maps Places | 2026-09-23.1 | 33 | 2026-12-20T04:52:27.858Z 至 2026-12-20T04:56:39.689Z（3 个时间） | additional-extraction、additional-assignment、additional-import、coordinate-followup-evidence |
 | Wikivoyage / 维基导游 | 各条记录/来源快照 | 32 | 2026-11-19T14:32:55.672Z 至 2026-12-20T04:06:18.834Z（14 个时间） | wikivoyage-extraction、additional-import、city-guide-extraction、coordinate-followup-evidence、destination-review |
 | 浙江省文旅部门 · A 级名录 | 2024-12-31 | 5 | 旧抓取时间未完整记录；见文件修改时间与证据 | official-catalog-history、additional-import |

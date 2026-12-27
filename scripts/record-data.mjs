@@ -63,6 +63,7 @@ export async function writeInventory() {
         : /^shijiazhuang-a-list/.test(name) ? ['official-a-shijiazhuang']
         : /^tibet-a-list/.test(name) ? ['official-a-tibet']
         : name === 'location-evidence.json' ? ['openstreetmap', 'wikivoyage']
+        : name === 'coast-search-review.json' ? ['openstreetmap', 'geonames']
         : /^coordinate-followup(-audit)?\.json$/.test(name) ? ['openstreetmap', 'wikivoyage', 'taiwan-tourism', 'overture', 'nps-xizaikou', 'ligang-name']
         : name === 'location-review.json' ? ['openstreetmap', 'wikivoyage', 'overture', 'municipal-followup-references', 'review-wanfo', 'review-wuling', ...configuration.sources.filter(s => s.marker && s.id.startsWith('review-')).map(s => s.id)]
         : /^verified-trail-members/.test(name) ? ['openstreetmap']

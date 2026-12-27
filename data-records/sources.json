@@ -202,10 +202,12 @@
       "publishedPatterns": [
         "public/data/osm-*.json*",
         "public/data/osm-details/*.json*",
+        "public/data/coast-search-audit.json",
         "public/data/rated-osm-places.json*"
       ],
       "cleaningSteps": [
         "osm-extraction",
+        "coast-search-review",
         "osm-pavilions",
         "osm-assignment",
         "osm-import",
@@ -256,9 +258,11 @@
         ".cache/data-research-*/admin1CodesASCII.txt"
       ],
       "publishedPatterns": [
+        "public/data/coast-search-audit.json",
         "public/data/additional-places.json*"
       ],
       "cleaningSteps": [
+        "coast-search-review",
         "additional-extraction",
         "additional-assignment",
         "additional-import"
