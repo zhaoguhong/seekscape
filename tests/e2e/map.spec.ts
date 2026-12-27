@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const style = {
   version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
@@ -221,4 +221,68 @@ test('nearby search keeps one side of a tile boundary usable while the other ret
   expect(Number((await label.innerText()).replaceAll(',', ''))).toBeGreaterThan(partial)
   await expect(page.locator('[data-place-id="' + place + '"]')).toHaveCount(1)
   expect(page.url()).not.toContain('30.25')
+})
+
+async function holdBasemapTiles(page: Page) {
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  await page.route(styleUrl, route => route.fulfill({ json: {
+    ...style,
+    sources: { base: { type: 'vector', tiles: ['https://tiles.openfreemap.org/test/{z}/{x}/{y}.pbf'], maxzoom: 5 } },
+    layers: [...style.layers, { id: 'fixture', type: 'fill', source: 'base', 'source-layer': 'fixture' }],
+  } }))
+  await page.route('https://tiles.openfreemap.org/test/**', async route => {
+    await gate
+    await route.fulfill({ body: Buffer.alloc(0) })
+  })
+  await page.clock.install()
+  return release
+}
+
+test('delayed basemap tiles report progress without blocking theme markers and recover after a slow load', async ({ page }) => {
+  const release = await holdBasemapTiles(page)
+  await page.goto('/?theme=five-peaks&lang=zh')
+  const map = page.locator('[data-map-status="ready"]')
+  const notice = map.locator('.map-network')
+  await expect(notice).toContainText('正在加载底图')
+  await expect(notice).toBeInViewport()
+  await expect(notice).toHaveCSS('pointer-events', 'none')
+  await page.locator('[data-member="mount-tai"] .atlas-row').click()
+  await expect(page).toHaveURL(/member=mount-tai/)
+  await page.clock.fastForward(20_000)
+  await expect(notice).toContainText('底图加载超时')
+  await expect(notice.getByRole('button')).toBeInViewport()
+  const box = (await notice.boundingBox())!
+  const fit = (await page.locator('.atlas-fit').boundingBox())!
+  const canvas = (await map.locator('.map-canvas').boundingBox())!
+  expect(box.x + box.width).toBeLessThan(fit.x)
+  expect(box.y + box.height).toBeLessThan(canvas.y + 84)
+  release()
+  await expect(notice).toHaveCount(0)
+  await expect(map.locator('.map-context')).toContainText('五岳')
+  await expect(page.locator('[data-member="mount-tai"] .atlas-member-body')).toBeVisible()
+})
+
+test('leaving a pending basemap keeps search usable and late tiles cannot change the new map', async ({ page, isMobile }) => {
+  const release = await holdBasemapTiles(page)
+  await page.goto('/?theme=five-peaks&lang=en')
+  await expect(page.locator('.map-network')).toContainText('Loading basemap')
+  await page.locator('.atlas-back').click()
+  const input = page.locator('.atlas-search input')
+  await input.fill('西湖十景')
+  await expect(page.locator('[data-theme="west-lake-ten"]')).toBeVisible()
+  await page.unroute(styleUrl)
+  await page.getByRole('link', { name: 'Saved', exact: true }).click()
+  await expect(page).toHaveURL(/view=saved/)
+  const map = page.locator('[data-map-status="ready"]')
+  await expect(map.locator('.map-layers')).toBeVisible()
+  release()
+  await page.clock.fastForward(20_000)
+  await expect(map.locator('.map-network')).toHaveCount(0)
+  // Empty saved lists initially cover the zoom controls on phones.
+  if (isMobile) await page.getByRole('button', { name: 'Hide', exact: true }).click()
+  const canvas = map.locator('.map-canvas')
+  const zoom = await canvas.getAttribute('data-map-zoom')
+  await map.getByRole('button', { name: 'Zoom in' }).click()
+  await expect(canvas).not.toHaveAttribute('data-map-zoom', zoom!)
 })

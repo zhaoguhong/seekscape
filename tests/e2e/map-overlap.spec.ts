@@ -100,7 +100,7 @@ test('unclustered number markers offer a localized picker and Escape restores ma
 	expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), FAVORITES_KEY)).toEqual(places)
 })
 
-test('the western label of the English West Lake overview stays clear of the phone edge', async ({ page }) => {
+async function phoneThemeMap(page: Page) {
 	await page.setViewportSize({ width: 390, height: 844 })
 	// Force local glyph fallback so we exercise real label placement without external fonts or basemap text.
 	await page.route('https://tiles.openfreemap.org/**', (route) =>
@@ -115,6 +115,10 @@ test('the western label of the English West Lake overview stays clear of the pho
 				})
 			: route.fulfill({ status: 503 }),
 	)
+}
+
+test('the western label of the English West Lake overview stays clear of the phone edge', async ({ page }) => {
+	await phoneThemeMap(page)
 	await page.goto('/?theme=west-lake-ten&lang=en')
 	await expect(page.locator('[data-map-status="ready"]')).toBeVisible()
 	await expect(page.locator('.atlas-members [data-member]')).toHaveCount(10)
@@ -145,4 +149,55 @@ test('the western label of the English West Lake overview stays clear of the pho
 			}, 'data:image/png;base64,' + png.toString('base64'))
 		})
 		.toEqual({ painted: true, edge: 0 })
+})
+
+test('theme names stay readable and tappable when the selected halo moves between West Lake pins', async ({
+	page,
+	isMobile,
+}) => {
+	await phoneThemeMap(page)
+	await page.goto('/?theme=west-lake-ten&lang=zh')
+	await expect(page.locator('[data-map-status="ready"]')).toBeVisible()
+	const active = page.locator('.atlas-row[aria-expanded=true]')
+	await page.locator('.atlas-row').filter({ hasText: '三潭印月' }).click()
+	await expect(active).toContainText('三潭印月')
+	// The unselected name has four 12px glyphs. Require ink in each cell and a
+	// painted selection, so a missing name or a stale frame cannot pass.
+	async function checkLabel(left: number, top: number, pinX: number, pinY: number) {
+		await expect
+			.poll(async () => {
+				const png = await page.screenshot({ clip: { x: 0, y: 280, width: 360, height: 80 }, scale: 'css' })
+				return page.evaluate(
+					async ({ url, left, top, pinX, pinY }) => {
+						const image = new Image()
+						image.src = url
+						await image.decode()
+						const canvas = document.createElement('canvas')
+						canvas.width = image.width
+						const ctx = canvas.getContext('2d')!
+						ctx.drawImage(image, 0, 0)
+						const [r, g, b] = ctx.getImageData(pinX, pinY - 280, 1, 1).data
+						const glyphs = Array.from({ length: 4 }, (_, i) => {
+							const data = ctx.getImageData(left + i * 12, top - 280, 12, 14).data
+							let ink = 0
+							for (let j = 0; j < data.length; j += 4) {
+								if (data[j] < 160 && data[j] < data[j + 1] && data[j + 2] < 170) ink++
+							}
+							return ink > 10
+						})
+						return { selected: r > 170 && g < 160 && b < 110, glyphs }
+					},
+					{ url: 'data:image/png;base64,' + png.toString('base64'), left, top, pinX, pinY },
+				)
+			})
+			.toEqual({ selected: true, glyphs: [true, true, true, true] })
+	}
+	const tap = (x: number, y: number) => (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y))
+	await checkLabel(294, 302, 218, 315)
+	await tap(316, 309)
+	await expect(active).toContainText('柳浪闻莺')
+	await checkLabel(194, 328, 278, 309)
+	await tap(236, 335)
+	await expect(active).toContainText('三潭印月')
+	await checkLabel(294, 302, 218, 315)
 })

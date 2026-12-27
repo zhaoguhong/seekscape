@@ -47,6 +47,7 @@ export function prepareBasemap(style: StyleSpecification, compact: boolean, them
   }
   return {
     colors: basemapColors(style),
+    vectorSources: Object.keys(style.sources).filter(id => style.sources[id].type === 'vector'),
     deferredTerrain,
     update(map: MapInstance, nextLanguage: Language, nextDetails: boolean) {
       if (language !== nextLanguage) {
@@ -107,10 +108,12 @@ export function installPlaceLayers(map: MapInstance, themeMap: boolean) {
     paint: { 'text-color': '#24483c', 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
   })
 
+  const haloRadius = 17
+  const haloStroke = 1
   map.addSource('selected-area', { type: 'geojson', data: emptyPoints })
   map.addLayer({
     id: 'selected-halo', type: 'circle', source: 'selected-area',
-    paint: { 'circle-radius': 17, 'circle-color': '#bd864c', 'circle-opacity': .22, 'circle-stroke-width': 1, 'circle-stroke-color': '#bd864c' },
+    paint: { 'circle-radius': haloRadius, 'circle-color': '#bd864c', 'circle-opacity': .22, 'circle-stroke-width': haloStroke, 'circle-stroke-color': '#bd864c' },
   })
   map.addLayer({
     id: 'selected-point', type: 'circle', source: 'selected-area',
@@ -122,4 +125,13 @@ export function installPlaceLayers(map: MapInstance, themeMap: boolean) {
       'text-anchor': 'top', 'text-max-width': 15, 'text-allow-overlap': true },
     paint: { 'text-color': '#684a22', 'text-halo-color': '#fff', 'text-halo-width': 2 },
   })
+  if (themeMap) {
+    // Circle layers don't participate in symbol collisions. Reserve the halo's
+    // footprint above the variable-anchor names, outside the hit-test layers.
+    const id = 'selected-halo-space'
+    const size = 2 * (haloRadius + haloStroke)
+    map.addImage(id, { width: size, height: size, data: new Uint8Array(size * size * 4) })
+    map.addLayer({ id, type: 'symbol', source: 'selected-area',
+      layout: { 'icon-image': id, 'icon-allow-overlap': true, 'icon-padding': 0 } })
+  }
 }

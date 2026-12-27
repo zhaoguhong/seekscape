@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { Map as MapInstance, StyleSpecification } from 'maplibre-gl'
 import type { FeatureCollection } from 'geojson'
 import { prepareBasemap } from './map-layers.ts'
-import { installPlaceSources } from './map-sources.ts'
+import { installPlaceSources, watchBasemap, type TileNotice } from './map-sources.ts'
 import type { ScenicArea } from './place-types.ts'
 
 const area: ScenicArea = {
@@ -18,11 +18,13 @@ function mapFixture() {
   const filters: string[] = []
   const state: string[] = []
   const layers: string[] = []
+  const images = new Map<string, number[]>()
   const colors = new Map<string, unknown>()
   const sources = new Set<string>()
   const map = {
     getBounds: () => ({ getWest: () => 115, getEast: () => 125, getSouth: () => 25, getNorth: () => 35 }),
     getZoom: () => 8,
+    addImage(id: string, { width, height }: { width: number; height: number }) { images.set(id, [width, height]) },
     addSource(id: string) { sources.add(id) },
     addLayer(layer: {id: string; source: string; paint?: Record<string, unknown>}) {
       assert(sources.has(layer.source))
@@ -38,18 +40,19 @@ function mapFixture() {
     setFeatureState({ id }: {id: string}) { state.push('+' + id) },
     removeFeatureState({ id }: {id: string}) { state.push('-' + id) },
   } as unknown as MapInstance
-  return { map, writes, layout, state, filters, layers, colors }
+  return { map, writes, layout, state, filters, layers, colors, images }
 }
 
 test('basemap preparation applies the initial locale and POIs once, including changes during load', () => {
   const { map, layout } = mapFixture()
-  const style: StyleSpecification = { version: 8, sources: {}, layers: [
+  const style: StyleSpecification = { version: 8, sources: { base: { type: 'vector' }, ne2_shaded: { type: 'raster' } }, layers: [
     { id: 'relief', type: 'raster', source: 'ne2_shaded' },
     { id: 'museum', type: 'symbol', source: 'base', 'source-layer': 'poi',
       layout: { 'text-field': 'Museum', 'text-font': ['Noto Sans Bold'] } },
     { id: 'poi_transit', type: 'symbol', source: 'base', 'source-layer': 'poi' },
   ] }
   const base = prepareBasemap(style, true, false, 'zh', false)
+  assert.deepEqual(base.vectorSources, ['base'])
   assert.deepEqual(base.deferredTerrain, ['relief'])
   assert.equal(style.layers[0].layout?.visibility, 'none')
   const layer = style.layers[1]
@@ -103,7 +106,36 @@ test('named layers reuse buffered markers, switch cleanly and exclude unverified
   assert.deepEqual(writes.slice(1), [['named-areas', 1], ['scenic-areas', 1], ['named-areas', 0], ['selected-area', 0]])
   const fixture = mapFixture()
   const theme = installPlaceSources(fixture.map, true)
+  assert.deepEqual(fixture.images.get('selected-halo-space'), [36, 36])
+  assert(fixture.layers.indexOf('selected-halo-space') > fixture.layers.indexOf('named-labels'))
   theme.update(data)
   theme.updateNames(data, [0, 0, 1, 1])
   assert.deepEqual(fixture.writes, [['named-areas', 1]])
+})
+
+test('fast basemaps never flash a notice and replacing a pending view cancels its timers', context => {
+  context.mock.timers.enable({ apis: ['setTimeout'] })
+  const notices: TileNotice[] = []
+  const listeners = new Set<() => void>()
+  let loaded = false
+  const map = {
+    on(event: string, listener: () => void) {
+      assert.equal(event, 'render')
+      listeners.add(listener)
+      return { unsubscribe: () => listeners.delete(listener) }
+    },
+    isSourceLoaded: (id: string) => id === 'roads' || loaded,
+    triggerRepaint: () => listeners.forEach(listener => listener()),
+  } as unknown as MapInstance
+  const start = () => watchBasemap(map, ['roads', 'land'], notice => notices.push(notice))
+  const cancel = start()
+  context.mock.timers.tick(399)
+  cancel()
+  assert.equal(listeners.size, 0)
+  assert.deepEqual(notices, [])
+  loaded = true
+  start()
+  context.mock.timers.tick(20_000)
+  assert.deepEqual(notices, [undefined])
+  assert.equal(listeners.size, 0)
 })

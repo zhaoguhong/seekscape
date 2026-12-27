@@ -18,6 +18,27 @@ export function mapExtent(map: MapInstance): MapBounds {
   return [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()]
 }
 
+export type TileNotice = 'loading' | 'timeout' | undefined
+
+// A style can accept markers before the first basemap tiles arrive. Check
+// the current viewport after paint, excluding GeoJSON and deferred terrain.
+export function watchBasemap(map: MapInstance, ids: string[], notify: (notice: TileNotice) => void) {
+  const delay = setTimeout(() => notify('loading'), 400)
+  const timeout = setTimeout(() => notify('timeout'), 12_000)
+  const subscription = map.on('render', () => {
+    if (!ids.every(id => map.isSourceLoaded(id))) return
+    stop()
+    notify(undefined)
+  })
+  function stop() {
+    clearTimeout(delay)
+    clearTimeout(timeout)
+    subscription.unsubscribe()
+  }
+  map.triggerRepaint()
+  return stop
+}
+
 // MapLibre's label placement cannot see a DOM marker. Reserve its on-screen
 // footprint so a variable-anchor name can move to another side of the pin.
 export function reserveMarker(map: MapInstance, point?: { longitude: number; latitude: number }) {

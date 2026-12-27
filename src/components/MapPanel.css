@@ -27,7 +27,8 @@
 }
 .map-network svg { flex: none; }
 .map-network button { pointer-events: auto; min-height: 32px; }
-.atlas-map .map-network { left: 16px; bottom: 26px; max-width: calc(100% - 96px); }
+/* Use the theme title's reserved space so retry never covers the southernmost pin. */
+.atlas-map .map-network { left: 16px; top: 16px; bottom: auto; max-width: calc(100% - 140px); }
 
 @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
   .map-section .map-status { top: 50%; gap: 6px; padding: 10px 14px; }
@@ -51,6 +52,7 @@
     bottom: calc(var(--sheet-height) + 8px);
     max-width: calc(100% - 128px);
   }
+  .atlas-map .map-network { top: 8px; left: 8px; max-width: calc(100% - 112px); }
   .map-network { padding: 4px 8px; }
   .map-network button { min-height: 44px; }
 }

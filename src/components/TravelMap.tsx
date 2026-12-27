@@ -16,7 +16,7 @@ import { useAppearance } from '../lib/appearance.ts'
 import { applyMapColors } from '../lib/basemap-appearance.ts'
 import { emptyPoints, prepareBasemap, type DisplayMode } from '../lib/map-layers.ts'
 import { overlapPlaces, pointLayers, resolveMapHit } from '../lib/map-hits.ts'
-import { installPlaceSources, mapExtent, reserveMarker } from '../lib/map-sources.ts'
+import { installPlaceSources, mapExtent, reserveMarker, watchBasemap, type TileNotice } from '../lib/map-sources.ts'
 import { createMapFocusGuard } from '../lib/map-focus.ts'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
@@ -78,6 +78,7 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
   const [overlap, setOverlap] = useState<ScenicArea[]>()
   const [offline, setOffline] = useState(() => !navigator.onLine)
   const [partial, setPartial] = useState(false)
+  const [tileNotice, setTileNotice] = useState<TileNotice>()
   useEffect(() => {
     const update = () => setOffline(!navigator.onLine)
     window.addEventListener('online', update)
@@ -451,10 +452,20 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
     adjustFit(mapRef.current, 300)
   }, [ready, withinView, sheetExpanded])
 
+  useEffect(() => {
+    setTileNotice(undefined)
+    const map = mapRef.current
+    const ids = basemap.current?.vectorSources
+    if (!ready || partial || offline || !map || !ids?.length) return
+    return watchBasemap(map, ids, setTileNotice)
+  }, [ready, partial, offline, focusVersion])
+
+  const notice = offline ? 'mapOfflineReady' : partial ? 'mapPartial'
+    : tileNotice === 'loading' ? 'mapTilesLoading' : tileNotice === 'timeout' ? 'mapTilesTimeout' : undefined
   return (
     <section className="map-section" aria-label={t(language, 'mapLabel')} data-display-mode={mode} data-map-status={status}>
       <div ref={container} className="map-canvas" />
-      <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span>{mappedCount > 0 && <><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? mappedCount : mappedCount).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></>}</div>
+      {(!themeMap || !notice) && <div className="map-context"><span className="map-context-dot" /><span>{withinView ? t(language, 'inView') : resultsScope ?? t(language, 'allRegions')}</span>{mappedCount > 0 && <><span className="map-context-divider" /><span className="map-context-count">{t(language, 'pointCount', { count: (withinView ? visibleCount ?? mappedCount : mappedCount).toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}</span></>}</div>}
       {!themeMap && <details className="map-layers" onKeyDown={e => {
         if (e.key === 'Escape' && e.currentTarget.open) {
           e.preventDefault()
@@ -486,10 +497,10 @@ export default function TravelMap({ connections, themeMap = false, scopeBounds, 
       <div className="map-tools"><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomIn() }} disabled={!ready || zoom >= 17} title={t(language, 'zoomIn')} aria-label={t(language, 'zoomIn')}><Plus size={20} /></button><button className="map-tool" onClick={() => { beginInteraction(); mapRef.current?.zoomOut() }} disabled={!ready || zoom <= -2} title={t(language, 'zoomOut')} aria-label={t(language, 'zoomOut')}><Minus size={20} /></button>{!themeMap && <><button className={`map-tool nearby-map-tool ${locationStatus === 'located' ? 'is-located' : ''}`} onClick={locate} disabled={locationStatus === 'locating'} title={t(language, 'findNearby')} aria-label={t(language, 'findNearby')} aria-busy={locationStatus === 'locating'}><LocateFixed size={20} className={locationStatus === 'locating' ? 'loading-compass' : undefined} /><span>{t(language, 'findNearby')}</span></button><span className="map-tool-divider" /><button className="map-tool map-nationwide" onClick={() => { beginInteraction(); onNationwide?.(); mapRef.current?.fitBounds(CHINA_BOUNDS, { padding: padding(true, false), duration: 650 }) }} disabled={!ready} title={t(language, 'nationwide')} aria-label={t(language, 'nationwide')}><Globe2 size={19} /><span>{t(language, 'nationwideShort')}</span></button></>}</div>
       {locationStatus !== 'idle' && <div className="map-location-status" role="status">{t(language, locationStatus === 'located' ? 'locationFound' : locationStatus, { accuracy: locationAccuracy.toLocaleString(language === 'zh' ? 'zh-CN' : 'en') })}{onChooseCity && locationStatus !== 'located' && locationStatus !== 'locating' && <button className="text-button" onClick={() => { dismissError(); onChooseCity() }}>{language === 'zh' ? '选择地区或城市' : 'Choose a region or city'}</button>}</div>}
       {!themeMap && <div className="map-legend"><span><i className="legend-dot" />{t(language, 'placeLegend')}</span><span><i className="legend-dot saved" />{t(language, 'savedLegend')}</span></div>}
-      {ready && (offline || partial) && <div className="map-network" role="status">
-        <WifiOff size={16} aria-hidden="true" />
-        <span>{t(language, offline ? 'mapOfflineReady' : 'mapPartial')}</span>
-        {!offline && <button type="button" className="text-button" onClick={retryMap}>{t(language, 'retry')}</button>}
+      {ready && notice && <div className="map-network" role="status">
+        {notice === 'mapTilesLoading' ? <Compass size={16} aria-hidden="true" className="loading-compass" /> : <WifiOff size={16} aria-hidden="true" />}
+        <span>{t(language, notice)}</span>
+        {!offline && notice !== 'mapTilesLoading' && <button type="button" className="text-button" onClick={retryMap}>{t(language, 'retry')}</button>}
       </div>}
       {(status === 'error' || status === 'slow') && <MapSketch areas={areas} selected={selected} searchCenter={searchCenter} favorites={favorites} language={language} onSelect={onSelect}/>}
       {status !== 'ready' && <div className={`map-status ${status === 'error' ? 'is-error' : ''}`} role="status">{status !== 'error' ? <Compass size={28} className="loading-compass" /> : <WifiOff size={28} />}<strong>{t(language, offline ? 'mapOffline' : status === 'error' ? 'mapError' : status === 'slow' ? 'mapSlow' : 'mapLoading')}</strong><p>{t(language, status === 'error' ? 'mapErrorBody' : status === 'slow' ? 'mapSlowBody' : 'mapLoadingBody')}</p>{(status === 'error' || status === 'slow') && <button className="text-button" onClick={retryMap}><RotateCcw size={15} />{t(language, 'mapRetry')}</button>}</div>}
