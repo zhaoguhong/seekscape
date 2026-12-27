@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react'
 import { loadDataset } from '../lib/datasets.ts'
 import { followSiteLink } from '../lib/site-navigation.ts'
+import { loadMemberships } from '../lib/theme-memberships.ts'
 import type { ThemeMembership, ThemeMemberNote } from '../lib/themes.ts'
 import { t, type Language } from '../lib/i18n.ts'
-
-let membershipRequest: Promise<ThemeMembership[]> | undefined
-function loadMemberships() {
-  membershipRequest ??= loadDataset<ThemeMembership[]>('theme-memberships.json').catch(error => {
-    membershipRequest = undefined
-    throw error
-  })
-  return membershipRequest
-}
 
 export default function ThemeContext({ id, slug, language, description }: {
   id?: string; slug: string; language: Language; description?: string

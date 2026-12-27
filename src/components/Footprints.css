@@ -1,0 +1,53 @@
+.footprint-themes {
+	margin-top: 8px;
+	padding: 4px 10px;
+	border-radius: 9px;
+	background: var(--raised, #eef3ea);
+	font-size: 13px;
+	line-height: 1.5;
+}
+.footprint-themes-heading,
+.footprint-themes a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.footprint-themes h3 {
+	font-weight: 600;
+	padding-block: 5px;
+}
+.footprint-themes a {
+	padding-block: 6px;
+	min-height: 44px;
+	overflow-wrap: anywhere;
+}
+.footprint-themes a + a {
+	border-top: 1px solid var(--border);
+}
+.footprint-themes strong {
+	font-weight: 500;
+}
+.footprint-themes small {
+	display: block;
+	color: var(--muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.footprint-themes a > span:last-child,
+.footprint-themes button,
+.footprint-retry {
+	color: var(--mint, var(--forest));
+}
+.footprint-themes a > span:last-child {
+	flex: none;
+}
+.footprint-themes button,
+.footprint-retry {
+	min-height: 40px;
+}
+.footprint-themes a:hover strong,
+.footprint-themes button:hover,
+.footprint-retry:hover {
+	text-decoration: underline;
+}

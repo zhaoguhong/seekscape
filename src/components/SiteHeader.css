@@ -27,11 +27,11 @@
   .site-header .brand { min-height: 44px; }
   .site-header .brand-copy { display: none; }
 }
-@media (max-width: 360px) {
+@media (max-width: 395px) {
   .app-shell .site-header { gap: 4px; padding-inline: 4px; }
   .site-header .nav-button { padding: 0 6px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 360px) {
   .site-header .brand { display: none; }
 }
 

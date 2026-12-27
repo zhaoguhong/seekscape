@@ -11,7 +11,7 @@ export default function SheetHandle({ size, onChange, language, controls }: {
   const moved = useRef(false)
   const handle = useRef<HTMLButtonElement>(null)
   const next = size === 'default' ? 'full' : 'default'
-  const label = language === 'zh' ? { peek: '展开面板', default: '全屏阅读', full: '缩小面板' } : { peek: 'Open panel', default: 'Expand to full screen', full: 'Reduce panel' }
+  const label = language === 'zh' ? { peek: '展开面板', default: '全屏阅读', full: '缩小面板' } : { peek: 'Open panel', default: 'Full screen', full: 'Reduce panel' }
   return <div className="sheet-grabber">
     {size === 'default' && <button type="button" className="sheet-hide" aria-controls={controls}
       onClick={() => { onChange('peek'); handle.current?.focus() }}>

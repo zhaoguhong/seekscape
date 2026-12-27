@@ -3,7 +3,7 @@ import { Check, Download, FolderPlus, LoaderCircle, Pencil, RotateCcw, Trash2, U
 import { t, type Language } from '../lib/i18n.ts'
 import { BackupSizeError, MAX_BACKUP_BYTES, MAX_COLLECTIONS, MAX_NOTE_LENGTH, SAVED_PLANS_KEY, conflictingNotes, mergeSavedPlans, parseSavedBackup, removeCollection, savedPlace, serializeSavedBackup, type SavedBackup, type SavedCollection, type SavedPlans } from '../lib/saved-plans.ts'
 import { FAVORITES_KEY } from '../lib/favorites.ts'
-import { editCollectionMembers, hasCollectionName, reorderCollection, restoreCollection, snapshotCollection, type RemovedCollection } from '../lib/saved-collections.ts'
+import { editCollectionMembers, hasCollectionName, newCollectionId, reorderCollection, restoreCollection, snapshotCollection, type RemovedCollection } from '../lib/saved-collections.ts'
 import { SharedListPreview } from './SharedList.tsx'
 import Footprints from './Footprints.tsx'
 import CollectionOutput from './CollectionOutput.tsx'
@@ -31,7 +31,7 @@ function NewCollectionForm({ plans, language, addPlace, onCreate }: {
       input.current?.focus()
       return
     }
-    const id = 'list-' + (globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2))
+    const id = newCollectionId()
     onCreate({ id, name: trimmed })
     setError(undefined)
     setName('')
@@ -53,6 +53,7 @@ interface SavedToolsProps extends SharedProps {
   outputResults?: ScenicArea[]
   lineVisible: boolean
   onToggleLine: () => void
+  onShowPair?: (first: ScenicArea, second: ScenicArea) => void
   byId: Map<string, ScenicArea>
   sources: DatasetMetadata['sources']
   ready: boolean
@@ -64,7 +65,7 @@ interface SavedToolsProps extends SharedProps {
 type SavedStatus = 'savedImportStorageError' | 'savedStorageError' | 'savedImportError' | 'savedImportSuccess' | 'savedExportError'
   | 'importTooLarge' | 'exportTooLarge' | 'collectionDuplicate' | 'savedCollectionLimit' | 'collectionRenamed' | 'collectionRestored' | 'savedCollectionsUpdated'
 
-export default function SavedTools({ protectedStorage, footprintRegion, onFootprintRegion, collectionIds, outputResults, lineVisible, onToggleLine, byId, sources, ready, favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
+export default function SavedTools({ protectedStorage, footprintRegion, onFootprintRegion, collectionIds, outputResults, lineVisible, onToggleLine, onShowPair, byId, sources, ready, favorites, plans, language, selectedCollection, onSelectCollection, onPlansChange, onImportBackup }: SavedToolsProps) {
   const [status, setStatus] = useState<SavedStatus | ''>('')
   const [managing, setManaging] = useState(false)
   const [importing, setImporting] = useState(false)
@@ -221,7 +222,7 @@ export default function SavedTools({ protectedStorage, footprintRegion, onFootpr
     {removed && <div className="saved-undo"><p role="status">{t(language, 'collectionDeleted')}</p><button ref={undoButton} type="button" onClick={undoDelete}><RotateCcw size={14} aria-hidden="true" />{t(language, 'undoAction')}</button></div>}
     <Footprints visits={plans.visited ?? []} saved={favorites} byId={byId} language={language} region={footprintRegion} onRegion={onFootprintRegion}/>
     {currentCollection && collectionIds.length > 1 && <CollectionOrder key={'order-' + currentCollection.id} ids={collectionIds} byId={byId} language={language}
-      visible={lineVisible} onToggle={onToggleLine} onOrder={order => {
+      visible={lineVisible} onToggle={onToggleLine} onShowPair={onShowPair} onOrder={order => {
         const saved = onPlansChange(reorderCollection(plans, currentCollection.id, order))
         setStatus(saved ? '' : 'savedStorageError')
       }}/>}

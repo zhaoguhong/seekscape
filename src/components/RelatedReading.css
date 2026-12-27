@@ -1,0 +1,34 @@
+.related-reading {
+	margin-block: 16px;
+}
+.related-reading h2,
+.related-reading h3 {
+	margin: 0 0 3px;
+	font-size: 15px;
+	font-weight: 600;
+}
+.related-reading a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-height: 44px;
+	padding: 8px 0;
+	color: var(--mint, #315b46);
+	font-size: 14px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+.related-reading a + a {
+	border-top: 1px solid var(--border);
+}
+.related-reading small {
+	display: block;
+	color: var(--muted);
+	font-size: 12px;
+}
+.related-reading a:hover span,
+.related-reading a:focus-visible span {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}

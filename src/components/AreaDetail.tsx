@@ -1,10 +1,12 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Compass, MapPin, Mountain, Share2, X } from 'lucide-react'
+import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Columns2, Compass, MapPin, Mountain, Share2, X } from 'lucide-react'
 import { chooseGuide, positionLabel, hasVerifiedPosition, getCategories, getScope, locationWithDistrict, placeName, ratingSourceUrl, subtypeName, type ScenicArea } from '../lib/scenic.ts'
-import { t, type Language } from '../lib/i18n.ts'
+import { coordinateSourceLabel, t, type Language } from '../lib/i18n.ts'
 import { MOBILE_LAYOUT_QUERY } from '../lib/map-layout.ts'
 import PlaceMapLinks from './PlaceMapLinks.tsx'
 import ShareLinkField from './ShareLinkField.tsx'
+import PlaceDescription from './PlaceDescription.tsx'
+import { RelatedReading } from './OptionalTools.tsx'
 import ThemeContext from './ThemeContext.tsx'
 import coordinateNotes from '../data/coordinate-notes.json'
 import './AreaDetail.css'
@@ -66,9 +68,10 @@ interface Props {
   area: ScenicArea; language: Language; saved: boolean; nearby: (ScenicArea & { distance_km: number })[]
   neighborError: boolean; onRetryNeighbors: () => void; detailsError: boolean; onRetryDetails: () => void; onSelect: (slug: string) => void
   onToggleFavorite: (slug: string) => void; onClose: () => void; onCopied: () => void
+  comparisonIndex: number; comparisonFull: boolean; onCompare: () => void
   themeId?: string; backLabel?: string; savedEditor?: ReactNode
 }
-export default function AreaDetail({ area, language, saved, visited, onToggleVisited, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onCopied, backLabel, savedEditor, themeId }: Props) {
+export default function AreaDetail({ area, language, saved, visited, onToggleVisited, comparisonIndex, comparisonFull, onCompare, nearby, highlights, onExploreAround, detailsError, onRetryDetails, neighborError, onRetryNeighbors, onSelect, onToggleFavorite, onClose, onCopied, backLabel, savedEditor, themeId }: Props) {
   const container = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
@@ -87,9 +90,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
   const descriptionLanguage = preferredDescription ? language : language === 'en' ? 'zh' : 'en'
   const description = descriptionLanguage === 'en' ? area.description_en : area.description_zh
   const note = outingNote(area, language)
-  const descriptionSource = area.description_sources?.[descriptionLanguage]
-  const descriptionLicenseUrl = descriptionSource?.license_url || (descriptionSource?.license === 'CC BY-SA 4.0' ? 'https://creativecommons.org/licenses/by-sa/4.0/' : undefined)
-  const source = area.coordinate_source === 'taiwan-tourism' ? 'taiwanTourism' : area.coordinate_source === 'hong-kong-afcd' ? 'hongKongAfcd' : area.coordinate_source
+  const source = coordinateSourceLabel(area.coordinate_source, language)
 
   useEffect(() => {
     const panel = container.current
@@ -120,13 +121,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
       language === 'zh' ? '来源网址与日期' : 'Source URL and date', ''].join('\n\n'),
   }).toString()
 
-  const descriptionBlock = <p className="place-description" lang={descriptionLanguage}>
-          {description}
-          {descriptionSource && <> <a className="rating-source-link" href={descriptionSource.url} target="_blank" rel="noreferrer">
-            {descriptionSource.provider}{descriptionSource.source_language && descriptionSource.source_language !== language && (language === 'zh' ? '（英文来源）' : ' (Chinese source)')}
-            <ArrowUpRight size={13}/>
-          </a>{descriptionSource.translation_by && <> · {language === 'zh' ? '译写' : 'Translated by'} {descriptionSource.translation_by}</>}{descriptionSource.license && <> · {descriptionLicenseUrl ? <a className="rating-source-link" href={descriptionLicenseUrl} target="_blank" rel="noreferrer">{descriptionSource.license}</a> : descriptionSource.license}</>}</>}
-        </p>
+  const descriptionBlock = <PlaceDescription area={area} language={language} descriptionLanguage={descriptionLanguage}/>
 
   return (
     <section ref={container} className="area-detail" aria-labelledby={headingId}>
@@ -150,6 +145,11 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
         </div>
         <button type="button" className="text-button visited-toggle" onClick={onToggleVisited} aria-pressed={visited}>
           {visited && <Check size={14} aria-hidden="true"/>}{t(language, visited ? 'visited' : 'markVisited')}</button>
+        <button type="button" className="text-button compare-detail" onClick={onCompare} disabled={!comparisonIndex && comparisonFull}>
+          <Columns2 size={15}/>{comparisonIndex ? (language === 'zh' ? '返回对比选择' : 'Back to selection') :
+            comparisonFull ? (language === 'zh' ? '对比已满' : 'Comparison full') :
+              (language === 'zh' ? '加入对比' : 'Add to comparison')}
+        </button>
         <p className="detail-note">{t(language, positionLabel(area))}{pending && ' ' + pending[language]}</p>
         {pending?.places && <div className="nearby-places">
           <h3>{language === 'zh' ? '分别查看这些地点' : 'View individual places'}</h3>
@@ -168,6 +168,7 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
         {area.official_visitor_url && <a className="rating-source-link" href={area.official_visitor_url} target="_blank" rel="noreferrer">
           {language === 'zh' ? '文化和旅游部景区介绍' : 'Official visitor profile (Chinese)'}<ArrowUpRight size={13}/></a>}
         {guide && <a className="guide-link" href={guide.url} hrefLang={guide.language} data-link-language={guide.language} target="_blank" rel="noreferrer"><span><strong>{t(language, guide.kind === 'sourceInfo' ? 'readSource' : 'readMore')}</strong><small>{guide.provider === 'Wikipedia' ? t(language, 'wikipedia') : guide.provider} · {t(language, guide.kind)} · {t(language, guide.language === 'zh' ? 'linkChinese' : 'linkEnglish')}</small>{guide.isFallback && <small className="link-fallback">{t(language, 'linkFallback', { language: t(language, guide.language === 'zh' ? 'linkChinese' : 'linkEnglish') })}</small>}</span><ArrowUpRight size={20} /></a>}
+        <Suspense fallback={null}><RelatedReading slug={area.slug} language={language}/></Suspense>
         {([{ title: 'siteHighlights', places: highlights }, { title: 'otherDestinations', places: nearby }] as const).map(({ title, places }) =>
           places.length > 0 && <div className="nearby-places" key={title}>
             <h3>{t(language, title)}</h3>
@@ -212,8 +213,8 @@ export default function AreaDetail({ area, language, saved, visited, onToggleVis
           <dl className="detail-facts">
             <div><dt>{t(language, 'regionFact')}</dt><dd>{locationWithDistrict(area, language)}</dd></div>
             <div><dt>{verified ? t(language, 'coordinateSource') : language === 'zh' ? '待核的原位置来源' : 'Original location source under review'}</dt><dd>{area.coordinate_source_url
-              ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{t(language, source)}<ArrowUpRight size={13} /></a>
-              : t(language, source)}{area.coordinate_review_url && <a href={area.coordinate_review_url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '核对景区身份的来源' : 'Source identifying the scenic area'}<ArrowUpRight size={13}/></a>}</dd></div>
+              ? <a className="rating-source-link" href={area.coordinate_source_url} target="_blank" rel="noreferrer">{source}<ArrowUpRight size={13} /></a>
+              : source}{area.coordinate_review_url && <a href={area.coordinate_review_url} className="rating-source-link" target="_blank" rel="noreferrer">{language === 'zh' ? '核对景区身份的来源' : 'Source identifying the scenic area'}<ArrowUpRight size={13}/></a>}</dd></div>
             {area.source_snapshot && <div><dt>{t(language, 'sourceSnapshot')}</dt><dd>{area.source_snapshot}</dd></div>}
             <div><dt>{t(language, 'locationFact')}</dt><dd className="coordinate-value">{verified ? Math.abs(area.longitude).toFixed(4) + (area.longitude < 0 ? '° W · ' : '° E · ') + Math.abs(area.latitude).toFixed(4) + (area.latitude < 0 ? '° S' : '° N') : t(language, 'coordinatePending')}</dd></div>
           </dl>

@@ -26,3 +26,5 @@
 .place-map-links p { margin-block: 6px; }
 .place-map-links div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .place-map-links a { padding-block: 5px; text-decoration: underline; }
+
+.area-detail .compare-detail { min-height: 42px; margin-left: 18px; color: var(--mint, var(--forest)); }

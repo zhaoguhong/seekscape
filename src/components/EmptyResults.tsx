@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react'
 import { ArrowRight, Bookmark, Heart, MapPin, Search } from 'lucide-react'
 import { t, type Language } from '../lib/i18n.ts'
 import { switchSiteView } from '../lib/site-navigation.ts'
 
 type Reason = 'nearby' | 'collection' | 'saved' | 'outside' | 'region' | 'search'
 
-export default function EmptyResults({ reason, language, onReset }: { reason: Reason; language: Language; onReset: () => void }) {
+export default function EmptyResults({ reason, language, onReset, children, location }: { reason: Reason; location?: string; language: Language; onReset: () => void; children?: ReactNode }) {
   if (reason === 'nearby') return <div className="empty-state"><MapPin size={28} /><h3>{t(language, 'nearbyEmpty')}</h3></div>
 
   if (reason === 'saved') return <div className="empty-state">
@@ -21,7 +22,7 @@ export default function EmptyResults({ reason, language, onReset }: { reason: Re
   const [title, body, action] = messages[reason]
   return <div className="empty-state">
     {reason === 'collection' ? <Bookmark size={30} /> : <Search size={30} strokeWidth={1.4} />}
-    <h3>{t(language, title)}</h3><p>{t(language, body)}</p>
+    <h3>{reason === 'search' && location ? language === 'zh' ? location + '内暂无匹配地点' : 'No matches in ' + location : t(language, title)}</h3>{children ?? <p>{t(language, body)}</p>}
     <button className="text-button" onClick={onReset}>{t(language, action)}</button>
   </div>
 }

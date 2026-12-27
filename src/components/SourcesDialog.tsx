@@ -14,6 +14,7 @@ const downloads = [
   ['downloadRatedOsm', 'rated-osm-places.json.gz'],
   ['downloadVoyage', 'wikivoyage-places.json.gz'],
   ['downloadRatings', 'ratings-catalog.json'],
+  ['downloadCoast', 'coast-search-audit.json'],
 ] as const
 const licenses = [['CC BY 4.0', 'LICENSE-CC-BY-4.0.txt'], ['CC BY-SA 4.0', 'LICENSE-CC-BY-SA-4.0.txt'], ['CDLA Permissive 2.0', 'LICENSE-CDLA-Permissive-2.0.txt'], ['Apache 2.0', 'LICENSE-Apache-2.0.txt']] as const
 

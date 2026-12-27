@@ -1,0 +1,215 @@
+.place-comparison {
+	--accent: var(--mint, #29553e);
+	margin: auto;
+	padding: 0;
+	width: min(990px, calc(100% - 38px));
+	max-height: calc(100% - 48px);
+	max-height: calc(100dvh - 48px);
+	border-radius: 17px;
+	background: var(--paper);
+	color: var(--ink, #263e35);
+	border: 1px solid var(--border);
+	box-shadow: 0 14px 50px #14291f30;
+	overscroll-behavior: contain;
+	font-size: 14px;
+	line-height: 1.65;
+}
+.place-comparison[open] {
+	display: flex;
+	flex-direction: column;
+}
+.place-comparison[data-count="2"] {
+	max-width: 680px;
+}
+.place-comparison[data-count="3"] {
+	max-width: 840px;
+}
+.place-comparison::backdrop {
+	background: #12251e80;
+}
+.place-comparison :is(header, footer) {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 20px;
+}
+.place-comparison header {
+	justify-content: space-between;
+}
+.place-comparison header button {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	margin-inline-end: -10px;
+}
+.place-comparison footer {
+	justify-content: flex-end;
+	border-top: 1px solid var(--border);
+}
+.place-comparison footer button {
+	min-height: 42px;
+	font-size: 14px;
+}
+.place-comparison footer .primary-button {
+	flex: none;
+}
+.place-comparison h2 {
+	font-size: 19px;
+	font-weight: 620;
+}
+.comparison-body {
+	padding: 0 20px 18px;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.comparison-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+.place-comparison[data-count="2"] .comparison-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.place-comparison[data-count="3"] .comparison-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.comparison-grid article {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	border: 1px solid var(--border);
+	background: var(--surface, #fff);
+	border-radius: 12px;
+	padding: 14px;
+	overflow-wrap: anywhere;
+}
+.place-comparison h3 {
+	font-size: 15px;
+	font-weight: 620;
+}
+.comparison-grid h3 small {
+	display: inline-grid;
+	place-items: center;
+	width: 23px;
+	height: 23px;
+	border-radius: 50%;
+	color: var(--accent);
+	background: var(--raised, #e8f1e4);
+	margin-inline-end: 6px;
+}
+.comparison-grid h3 + p,
+.comparison-distances p,
+.comparison-grade small {
+	color: var(--muted);
+	font-size: 12px;
+}
+.comparison-grid p {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+.comparison-grid .comparison-kind {
+	color: var(--accent);
+	font-weight: 550;
+	font-size: 13px;
+}
+.comparison-grid .comparison-grade {
+	color: var(--amber, #844616);
+	text-decoration: none;
+}
+.comparison-grade small:first-of-type {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.comparison-grade small:last-child {
+	font-variant-numeric: tabular-nums;
+}
+.comparison-grid a {
+	font-size: 13px;
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.comparison-grid a svg {
+	display: inline;
+	margin-left: 3px;
+}
+.comparison-grade small {
+	display: block;
+}
+.comparison-links {
+	margin-top: auto;
+	padding-top: 3px;
+	display: flex;
+	gap: 4px 12px;
+	flex-wrap: wrap;
+}
+.comparison-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+}
+.comparison-distances {
+	margin-top: 18px;
+}
+.comparison-distances div {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	border-bottom: 1px solid var(--border);
+	padding: 7px 0;
+	overflow-wrap: anywhere;
+}
+.comparison-distances strong {
+	white-space: nowrap;
+	font-weight: 600;
+	color: var(--accent);
+	font-variant-numeric: tabular-nums;
+}
+.comparison-distances p {
+	margin-top: 7px;
+}
+@media (max-width: 840px) {
+	.place-comparison[data-count] .comparison-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 575px) {
+	.place-comparison {
+		width: calc(100% - 16px);
+		max-width: calc(100% - 16px);
+		font-size: 13px;
+	}
+	.place-comparison :is(header, footer) {
+		padding: 6px 14px;
+	}
+	.place-comparison footer {
+		justify-content: space-around;
+	}
+	.comparison-body {
+		padding: 0 10px 12px;
+	}
+	.comparison-grid {
+		gap: 6px;
+	}
+	.comparison-grid article {
+		padding: 10px;
+	}
+	.comparison-grid h3 {
+		font-size: 14px;
+	}
+	.comparison-links a {
+		min-height: 40px;
+	}
+}
+@media (max-height: 370px) {
+	.place-comparison {
+		max-height: calc(100% - 12px);
+	}
+	.place-comparison :is(header, footer) {
+		padding-block: 3px;
+	}
+}

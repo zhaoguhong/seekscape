@@ -28,7 +28,7 @@ export function useExactPlaceSearch(term: string, active: boolean) {
 // Resolve exact identities with the same small dictionary as the theme page.
 // Load actual source rows so aliases, rating filters, coordinates and saves
 // work even if the visitor opens a suggestion before the national worker ends.
-export function useQueryPreview(term: string, active: boolean, directory: LocalDirectory | undefined, allFiles: PlaceFile[]) {
+export function useQueryPreview(term: string, active: boolean, directory: LocalDirectory | undefined, allFiles: PlaceFile[], editing = false) {
   const key = normalizeSearch(term.trim())
   const exact = useExactPlaceSearch(term, active)
   const [preview, setPreview] = useState<{ term: string; areas: ScenicArea[]; lookup: ReturnType<typeof createCatalogLookup> }>()
@@ -94,19 +94,19 @@ export function useQueryPreview(term: string, active: boolean, directory: LocalD
     if (!active) { setReleased(false); return }
     if (released) return
     if (!key) { setReleased(true); return }
-    // Keep a fixed upper bound across keystrokes, slow shards and partial
-    // results. Once released, the national worker survives later queries.
+    // While typing, let each keystroke renew the pause before a national
+    // download. Submitted searches and deep links keep a fixed upper bound.
     const timer = setTimeout(() => setReleased(true), 1200)
     return () => clearTimeout(timer)
-  }, [active, released, !!key])
+  }, [active, released, !!key, editing ? term : ''])
   // A click on the sole exact match switches to an ID lookup. Give the
   // visitor a moment to open it without starting a redundant national read.
   const soleMatch = exact.cards.length === 1 && result?.areas.length === 1 &&
     result.areas[0].slug === exact.cards[0][0]
   useEffect(() => {
-    if (!active || released || !result) return
+    if (!active || editing || released || !result) return
     const timer = setTimeout(() => setReleased(true), soleMatch ? 650 : 160)
     return () => clearTimeout(timer)
-  }, [active, released, !!result, soleMatch])
+  }, [active, editing, released, !!result, soleMatch])
   return { result: result?.areas.length ? result : indexed ?? result, released: !key || released }
 }

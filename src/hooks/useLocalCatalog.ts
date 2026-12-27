@@ -1,39 +1,16 @@
 import { missingHighlightIds } from '../lib/nearby-discovery.ts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { loadDataset } from '../lib/datasets.ts'
 import { createCatalogLookup } from '../lib/catalog-lookup.ts'
 import { hasVerifiedPosition, sortAreas, type ScenicArea } from '../lib/scenic.ts'
 import { readSavedPreviews } from '../lib/saved-preview.ts'
 import { cityParts, type Center, type LocalDirectory, type PlaceFile } from '../lib/local-catalog.ts'
-import { checkActive, checkDirectory, idFiles, spatialFiles, readIdCatalog, readRows } from '../lib/catalog-files.ts'
+import { checkActive, idFiles, spatialFiles, readIdCatalog, readRows } from '../lib/catalog-files.ts'
 import { useCatalog, useCompletedCatalog } from './useCatalog.tsx'
 import { useQueryPreview } from './useQueryPreview.ts'
 export { useExactPlaceSearch } from './useQueryPreview.ts'
 import type { CatalogLoadState } from './useCatalogLoader.ts'
 
-let directoryRequest: Promise<LocalDirectory> | undefined
-export function loadCityDirectory() {
-  directoryRequest ??= loadDataset('local/v2/directory.json', undefined, checkDirectory).catch(error => {
-    directoryRequest = undefined
-    throw error
-  })
-  return directoryRequest
-}
-
-export function useCityDirectory(enabled: boolean) {
-  const [directory, setDirectory] = useState<LocalDirectory>()
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  const retry = useCallback(() => setAttempt(n => n + 1), [])
-  useEffect(() => {
-    if (!enabled || directory) return
-    let active = true
-    setFailed(false)
-    void loadCityDirectory().then(value => { if (active) setDirectory(value) }, () => { if (active) setFailed(true) })
-    return () => { active = false }
-  }, [enabled, directory, attempt])
-  return { directory, failed, retry }
-}
+export { useCityDirectory, loadCityDirectory } from './useCityDirectory.ts'
 
 const emptyAreas: ScenicArea[] = []
 const emptyLookup = createCatalogLookup()
@@ -43,8 +20,8 @@ function localResult(key: string, areas: ScenicArea[], files: Set<string>, state
 }
 
 interface Options {
-  active: boolean; enabled?: boolean; mapReady?: boolean; urgent: boolean; seedOnly?: boolean
-  selectedSlug?: string; ids?: string[]; center?: Center; query?: string
+  active: boolean; enabled?: boolean; mapReady?: boolean; urgent: boolean; seedOnly?: boolean; ratedOnly?: boolean
+  selectedSlug?: string; ids?: string[]; center?: Center; query?: string; editingQuery?: boolean; sample?: PlaceFile
   directoryFailed?: boolean; retryDirectory?: () => void
 }
 export function usePlaceCatalog(region: string, city: string, directory: LocalDirectory | undefined, options: Options) {
@@ -53,20 +30,23 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
   // A single shared destination also needs the rest of its local package
   // for site highlights. Avoid separate ID lookups for those neighbors.
   const direct = ids?.length === 1 && ids[0] === selectedSlug
-  const scoped = !!region || !!city || !!ids || !!center
+  const sample = !region && !city && !ids && !center && !selectedSlug ? options.sample : undefined
+  const subset = sample ?? (options.ratedOnly && !region && !city && !ids && !center && !selectedSlug ? directory?.rated : undefined)
+  const scoped = !!region || !!city || !!ids || !!center || !!subset
   const term = !scoped ? options.query?.trim() || '' : ''
-  const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude, center?.radius])
+  const key = JSON.stringify([region, city, ids, center?.latitude, center?.longitude, center?.radius, subset?.file])
   const previews = useMemo(() => ids ? readSavedPreviews(ids) : emptyAreas, [ids])
   const previewLookup = useMemo(() => previews.length ? createCatalogLookup(previews) : emptyLookup, [previews])
   const allFiles = useMemo(() => directory ? Object.values(directory.regions).flat().flatMap(cityParts) : [], [directory])
-  const complete = useCompletedCatalog()
+  const resident = useCompletedCatalog()
+  const complete = sample ? undefined : resident
   const residentAreas = useMemo(() => {
     if (!active || !complete) return emptyAreas
     if (ids) return ids.flatMap(id => { const area = complete.lookup.byId.get(id); return area ? [area] : [] })
     const regional = region ? complete.lookup.byRegion.get(region) ?? emptyAreas : complete.areas
     return city ? regional.filter(area => area.city_zh === city) : regional
   }, [active, complete, ids, region, city])
-  const quick = useQueryPreview(term, active && !scoped && !complete, directory, allFiles)
+  const quick = useQueryPreview(term, active && !options.seedOnly && !scoped && !complete, directory, allFiles, options.editingQuery)
   const national = useCatalog(!!options.mapReady, options.urgent, !!options.seedOnly,
     active && !scoped && (!!complete || !term || quick.released || !!directoryFailed))
   const [local, setLocal] = useState<LocalResult>()
@@ -96,7 +76,8 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
       }
       let files: PlaceFile[]
       let failed = false
-      if (ids || center) {
+      if (subset) files = [subset]
+      else if (ids || center) {
         const selection = ids ? await idFiles(ids, signal) : await spatialFiles(manifest, center!, signal)
         files = allFiles.filter(item => selection.files.has(item.file))
         failed = selection.failed || files.length !== selection.files.size
@@ -132,7 +113,7 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
     }
     void load().catch(() => { if (!signal.aborted) setLocal(localResult(key, [], new Set(), 'error')) })
     return () => controller.abort()
-  }, [active, complete, scoped, directory, allFiles, key, ids, direct, region, city, center?.latitude, center?.longitude, attempt])
+  }, [active, complete, scoped, directory, allFiles, key, ids, direct, subset, region, city, center?.latitude, center?.longitude, attempt])
 
   const selected = selectedSlug && result?.lookup.byId.get(selectedSlug)
   // A valid historical share can carry a stale city/region. Resolve its ID
@@ -187,6 +168,9 @@ export function usePlaceCatalog(region: string, city: string, directory: LocalDi
   const currentNeighbors = primary && neighbors?.slug === primary.slug && neighbors.key === key ? neighbors : undefined
   const nearby = { neighborError: !!currentNeighbors?.failed, retryNeighbors }
   if (!active) return { ...national, areas: emptyAreas, lookup: emptyLookup, nearbyAreas: emptyAreas, ...nearby }
+  if (options.seedOnly && !scoped && national.sample) {
+    return { ...national, ...national.sample, loadState: 'ready' as const, nearbyAreas: national.sample.areas, ...nearby }
+  }
   if (complete) return { ...complete, areas: residentAreas, nearbyAreas: complete.areas, neighborError: false, retryNeighbors }
   if (!scoped) {
     const early = quick.result

@@ -41,3 +41,28 @@ test('place details keep readable notices and the visible name of the save butto
     expect(result.violations.map(v => [v.id, v.nodes.map(n => n.target)]), mode).toEqual([])
   }
 })
+
+test('a failed nationwide search has a readable retry notice and keeps the original query', async ({ page, isMobile }) => {
+  test.setTimeout(65_000)
+  await page.route('https://tiles.openfreemap.org/**', route => route.fulfill({ status: 503 }))
+  const index = '**/data/osm-index.json*'
+  await page.route(index, route => route.fulfill({ status: 503 }))
+  await page.goto('/?view=explore&q=看海&lang=zh')
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
+  const sheet = page.locator('button[aria-controls=place-results]')
+  if (isMobile && await sheet.getAttribute('aria-expanded') !== 'true') await sheet.click()
+  await page.locator('.narrow-tools .outings-all').click()
+  const retry = page.locator('.catalog-notice').getByRole('button', { name: '重新加载' })
+  await expect(retry).toBeVisible()
+  for (const mode of ['light', 'dark']) {
+    if (await page.locator('html').getAttribute('data-appearance') !== mode) await page.locator('.appearance-toggle:visible').click()
+    await expect(page.locator('html')).toHaveAttribute('data-appearance', mode)
+    const result = await new AxeBuilder({ page }).include('.catalog-notice').withRules(['color-contrast']).analyze()
+    expect(result.violations, mode).toEqual([])
+  }
+  await page.unroute(index)
+  await retry.click()
+  await expect(page.locator('.results-heading h2 span')).toHaveText('375', { timeout: 35_000 })
+  await expect(page.locator('input[type=search]:visible').first()).toHaveValue('看海')
+  await expect(retry).toHaveCount(0)
+})

@@ -1,0 +1,87 @@
+.selection-dialog {
+	margin: auto;
+	padding: 0;
+	width: min(410px, calc(100% - 28px));
+	max-height: calc(100% - 36px);
+	max-height: calc(100dvh - 36px);
+	overscroll-behavior: contain;
+	background: var(--paper);
+	color: var(--ink, #263e35);
+	border: 1px solid var(--border);
+	border-radius: 17px;
+	box-shadow: 0 14px 50px #14291f30;
+}
+.selection-dialog::backdrop {
+	background: #12251e80;
+}
+.selection-dialog form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	padding: 16px 20px 20px;
+}
+.selection-dialog header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.selection-dialog header h2 {
+	font-size: 18px;
+	font-weight: 650;
+}
+.selection-dialog header button {
+	display: grid;
+	place-items: center;
+	min-width: 40px;
+	min-height: 40px;
+	margin-inline-end: -8px;
+}
+.selection-dialog p {
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+.selection-dialog p.selection-summary {
+	font-size: 14px;
+	color: inherit;
+}
+.selection-dialog label {
+	min-width: 0;
+	display: grid;
+	gap: 5px;
+	font-size: 13px;
+	font-weight: 600;
+}
+.selection-dialog :is(input, select) {
+	min-width: 0;
+	width: 100%;
+	padding: 8px 10px;
+	min-height: 44px;
+	border: 1px solid var(--border);
+	border-radius: 9px;
+	background: var(--surface, white);
+	font-size: 16px;
+	font-weight: 400;
+}
+.selection-dialog p.selection-warning {
+	color: var(--amber, #89440d);
+}
+.selection-dialog .primary-button {
+	font-size: 14px;
+	min-height: 44px;
+}
+.selection-share {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 6px;
+	border-top: 1px solid var(--border);
+	padding-top: 4px;
+}
+.selection-share .text-button {
+	min-height: 40px;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--mint, var(--forest));
+	justify-content: center;
+}

@@ -1,0 +1,31 @@
+.location-search {
+	padding: 12px;
+	margin: 8px 0;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface, white);
+}
+.location-search .primary-button {
+	width: 100%;
+	min-height: 44px;
+	justify-content: center;
+}
+.location-search p {
+	margin: 9px 0 0;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--muted);
+}
+.location-search .text-button {
+	min-height: 40px;
+	font-size: 14px;
+}
+@media (max-height: 500px) {
+	.location-search {
+		padding: 4px 7px;
+		margin: 0;
+	}
+	.location-search p {
+		font-size: 13px;
+	}
+}

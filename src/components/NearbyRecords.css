@@ -1,0 +1,34 @@
+.nearby-records {
+	margin: -4px 0 5px;
+	padding-inline-start: 10px;
+}
+.nearby-records summary {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 8px;
+	cursor: pointer;
+	list-style: none;
+	min-height: 34px;
+	width: fit-content;
+	max-width: 100%;
+	border-radius: 7px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--mint, var(--forest));
+	background: var(--raised, #ebf2e9);
+}
+.nearby-records summary::-webkit-details-marker {
+	display: none;
+}
+.nearby-records summary svg {
+	flex: none;
+}
+.nearby-records[open] summary svg {
+	transform: rotate(180deg);
+}
+.nearby-records > .area-card {
+	margin: 4px 0 0 4px;
+	border-inline-start: 2px solid var(--border);
+	border-radius: 0;
+}
